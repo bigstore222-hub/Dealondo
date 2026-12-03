@@ -475,7 +475,6 @@
   }
  },
  "done_updates": [
-  303762976,
   303762977,
   303762978,
   303762980,
@@ -797,11 +796,6 @@
  ],
  "runs": [
   {
-   "at": "2026-11-30T11:49:44+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-11-30T12:04:03+09:00",
    "updates": 3,
    "errors": []
@@ -994,6 +988,11 @@
   {
    "at": "2026-12-03T20:27:44+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-03T20:30:00+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -1230,6 +1229,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DgY-_IFm31C",
     "error": ""
+   },
+   "2026-12-03-evening": {
+    "tries": 1,
+    "at": "2026-12-03T20:28:42+09:00",
+    "id": "L11",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DgfBe2uCZyZ",
+    "error": ""
    }
   },
   "log": [
@@ -1464,6 +1471,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DgY-_IFm31C",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-03T20:28:42+09:00",
+    "id": "L11",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DgfBe2uCZyZ",
+    "first_line": "직구는 반품이 제일 비싸요. 사기 전에 상품 페이지에서 세 가지만 보세요."
    }
   ]
  },
