@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T05:30:38.566382+00:00",
-  "count": 97,
+  "generated_at": "2026-12-03T05:41:25.626496+00:00",
+  "count": 102,
   "deals": [
     {
       "source": "zappos.com",
@@ -47,7 +47,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-11-26T22:21:12.279105+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -57,118 +57,73 @@
       "history": []
     },
     {
-      "source": "amazon.com",
+      "source": "slickdeals:walmart.com",
       "source_tier": "T1",
-      "url": "https://www.amazon.com/TAGRY-Cancelling-Headphones-Bluetooth-Headphone/dp/B0HR9PNVWJ",
-      "title": "TAGRY Hybrid Active Noise Cancelling Headphones 100H Playtime Wireless Over Ear Bluetooth Headphone with Fast Charging H",
-      "brand": "",
+      "url": "https://slickdeals.net/f/20440335",
+      "title": "4-Pc Nintendo Super Mario 4\" Action Figure Box Set $20",
+      "brand": "Nintendo",
       "category": "electronics",
-      "image": "https://m.media-amazon.com/images/I/71h2ziczT3L._AC_SR255,340_.jpg",
-      "price_current": 49.99,
-      "price_list": 240.0,
-      "price_baseline": 240.0,
+      "image": "https://static.slickdealscdn.com/attachment/3/0/3/6/3/4/6/300x300/22754547.thumb",
+      "price_current": 20.0,
+      "price_list": 40.0,
+      "price_baseline": null,
       "price_alltime_low": null,
       "currency": "USD",
-      "coupon_code": "쿠폰 50% 추가할인",
-      "coupon_stackable": true,
+      "coupon_code": "",
+      "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": null,
+      "community_votes": 72,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 66325,
+      "krw_effective": 26535,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
+      "collection_method": "rss",
+      "frontpage": true,
       "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://www.amazon.com/TAGRY-Cancelling-Headphones-Bluetooth-Headphone/dp/B0HR9PNVWJ",
-      "discount_pct": 79.2,
-      "score": 89,
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20440335",
+      "discount_pct": 50.0,
+      "score": 93,
       "score_breakdown": {
-        "discount_depth": 40,
+        "discount_depth": 30,
         "price_history": null,
         "category": 15,
-        "bonus": 12,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "헤드폰",
-      "id": "538436295a",
-      "history": [
-        [
-          "2026-12-03",
-          49.99
-        ]
-      ]
-    },
-    {
-      "source": "amazon.com",
-      "source_tier": "T1",
-      "url": "https://www.amazon.com/GOLREX-Cancelling-Playtime-Display-Earphones/dp/B0GX12XV98",
-      "title": "Active Noise Cancelling Ear Buds Wireless Bluetooth Headphones 80H Playtime Display Charging Case 50dB ANC Over Ear Hook",
-      "brand": "",
-      "category": "electronics",
-      "image": "https://m.media-amazon.com/images/I/71JunErTWgL._AC_SR255,340_.jpg",
-      "price_current": 44.99,
-      "price_list": 189.99,
-      "price_baseline": 189.99,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "쿠폰 50% 추가할인",
-      "coupon_stackable": true,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 59691,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://www.amazon.com/GOLREX-Cancelling-Playtime-Display-Earphones/dp/B0GX12XV98",
-      "discount_pct": 76.3,
-      "score": 89,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 15,
-        "bonus": 12,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T02:43:12+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Kids Toys",
+        "sd_store": "Walmart",
+        "sd_brand": "Nintendo",
+        "sd_hot_origin": false,
+        "sd_age_min": 178,
+        "sd_votes": 72,
+        "sd_velocity": 24.2,
+        "sd_fp_min": 163
       },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "헤드폰",
-      "id": "bb32f2f704",
+      "title_kr": "Nintendo 4-Pc Nintendo Super Mario 4\" Action…",
+      "id": "bb4e779ad5",
       "history": [
         [
           "2026-12-03",
-          44.99
+          20.0
         ]
       ]
     },
@@ -218,7 +173,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-11-30T23:41:00+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -273,7 +228,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-11-30T17:22:42.392340+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -328,7 +283,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-11-30T22:02:02.661091+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -789,7 +744,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-11-30T05:51:38.839290+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -844,7 +799,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-11-30T17:22:42.392340+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -899,7 +854,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-11-30T17:22:42.392340+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1025,6 +980,78 @@
       ]
     },
     {
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20462673",
+      "title": "Under Armour Men's Armour Fleece Camo Emboss Hoodie (2 Colors) $22 + Free S&H",
+      "brand": "Under Armour",
+      "category": "sports_outdoor",
+      "image": "https://static.slickdealscdn.com/attachment/5/7/4/5/9/6/3/300x300/22755063.thumb",
+      "price_current": 22.0,
+      "price_list": 44.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "EXTRA20",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 26,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 29189,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "public",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20462673",
+      "discount_pct": 50.0,
+      "score": 81,
+      "score_breakdown": {
+        "discount_depth": 26,
+        "price_history": null,
+        "category": 17,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "공개코드 EXTRA20 → 하한 75",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T03:43:45+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Men's Activewear",
+        "sd_store": "Under Armour",
+        "sd_brand": "Under Armour",
+        "sd_hot_origin": false,
+        "sd_age_min": 118,
+        "sd_votes": 26,
+        "sd_velocity": 13.3,
+        "sd_fp_min": 103
+      },
+      "title_kr": "언더아머 남성용 후드티",
+      "id": "c4427d4a2e",
+      "history": [
+        [
+          "2026-12-03",
+          22.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/dell-precision-3490-14in-laptop-ultra-5-256gb-ssd/819748.htm",
@@ -1085,75 +1112,6 @@
     {
       "source": "slickdeals:slickdeals.net",
       "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20462673",
-      "title": "Under Armour Men's Armour Fleece Camo Emboss Hoodie (2 Colors) $22 + Free S&H",
-      "brand": "Under Armour",
-      "category": "sports_outdoor",
-      "image": "https://static.slickdealscdn.com/attachment/5/7/4/5/9/6/3/300x300/22755063.thumb",
-      "price_current": 22.0,
-      "price_list": 44.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "EXTRA20",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 26,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 29189,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
-      "code_kind": "public",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20462673",
-      "discount_pct": 50.0,
-      "score": 81,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": null,
-        "category": 17,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "code_deal": "공개코드 EXTRA20 → 하한 75",
-        "frontpage": "+6"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:20.895356+00:00",
-      "posted_at": "2026-12-03T03:43:45+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_hot_origin": false,
-        "sd_age_min": 103,
-        "sd_votes": 26,
-        "sd_velocity": 15.2,
-        "sd_fp_min": 103
-      },
-      "title_kr": "언더아머 남성용 후드티",
-      "id": "c4427d4a2e",
-      "history": [
-        [
-          "2026-12-03",
-          22.0
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:slickdeals.net",
-      "source_tier": "T1",
       "url": "https://slickdeals.net/f/20446839",
       "title": "1516-Pc LEGO Maersk Dual-Fuel Container Vessel $90 + Free S&H",
       "brand": "LEGO",
@@ -1200,7 +1158,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-11-30T18:41:58.902172+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "2026-11-30T19:27:03+00:00",
       "signals": {
         "sd_feeds": [
@@ -1731,7 +1689,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-01T02:51:56.467453+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1973,15 +1931,15 @@
       ]
     },
     {
-      "source": "slickdeals:amazon.com",
+      "source": "slickdeals:bestbuy.com",
       "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20465358",
-      "title": "4-Pack Philips Hue A19 Smart LED Bulbs (White & Color Ambiance) $104.91 + Free Shipping",
-      "brand": "Philips",
-      "category": "home",
-      "image": "https://static.slickdealscdn.com/attachment/1/4/8/5/3/3/0/300x300/22755486.thumb",
-      "price_current": 105.0,
-      "price_list": 219.99,
+      "url": "https://slickdeals.net/f/20461563",
+      "title": "11\" Samsung Galaxy Tab A11+ Wi-Fi Tablet (Graphite): 256GB $290, 128GB $200 + Free S&H",
+      "brand": "Samsung",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/2/1/9/3/4/6/6/300x300/22745613.thumb",
+      "price_current": 200.0,
+      "price_list": 299.99,
       "price_baseline": null,
       "price_alltime_low": null,
       "currency": "USD",
@@ -1989,58 +1947,314 @@
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 11,
+      "community_votes": 55,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 139311,
+      "krw_effective": 315240,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
       "collection_method": "rss",
-      "frontpage": false,
+      "frontpage": true,
       "code_kind": "",
       "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20465358",
-      "discount_pct": 52.3,
+      "buy_url": "https://slickdeals.net/f/20461563",
+      "discount_pct": 33.3,
       "score": 74,
       "score_breakdown": {
-        "discount_depth": 30,
+        "discount_depth": 20,
         "price_history": null,
-        "category": 8,
-        "bonus": 4,
+        "category": 15,
+        "bonus": 0,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 11표/54분 → 하한 74"
+        "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "2026-12-03T04:32:03+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:39:12+00:00",
       "signals": {
         "sd_feeds": [
-          "hotdeals"
+          "frontpage"
         ],
-        "sd_cat": "Home Automation",
-        "sd_store": "Amazon",
-        "sd_brand": "Philips",
-        "sd_hot_origin": true,
-        "sd_age_min": 54,
-        "sd_votes": 11,
-        "sd_velocity": 12.2
+        "sd_cat": "Tablets & eReaders",
+        "sd_store": "Best Buy",
+        "sd_brand": "Samsung",
+        "sd_hot_origin": false,
+        "sd_age_min": 62,
+        "sd_votes": 55,
+        "sd_velocity": 53.1,
+        "sd_fp_min": 47
       },
-      "title_kr": "Philips 4-Pack Philips Hue A19 Smart LED…",
-      "id": "73f9b3029f",
+      "title_kr": "삼성 태블릿",
+      "id": "0bf8cb3f66",
       "history": [
         [
           "2026-12-03",
-          105.0
+          200.0
         ]
       ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20371503",
+      "title": "Prime Members: UGREEN 17-in-1 Maxidok Thunderbolt 5 Docking Station $320 + Free S&H & More",
+      "brand": "UGREEN",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/3/0/6/4/8/2/2/0/300x300/22525236.thumb",
+      "price_current": 320.0,
+      "price_list": 499.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 65,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 504385,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20371503",
+      "discount_pct": 36.0,
+      "score": 74,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T03:44:43+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Docking Stations",
+        "sd_store": "Amazon",
+        "sd_brand": "UGREEN",
+        "sd_hot_origin": false,
+        "sd_age_min": 117,
+        "sd_votes": 65,
+        "sd_velocity": 33.4,
+        "sd_fp_min": 102
+      },
+      "title_kr": "UGREEN 도킹 스테이션",
+      "id": "7fcba7485d",
+      "history": [
+        [
+          "2026-12-03",
+          320.0
+        ]
+      ]
+    },
+    {
+      "source": "amazon.com",
+      "source_tier": "T1",
+      "url": "https://www.amazon.com/FreAire-Purifiers-1800Ft%C2%B2-HAP606-Real-Time/dp/B0HKN9JYB8",
+      "title": "FreAire Air Purifiers for Home Large Room Up to 1800Ft² in Bedroom, HAP606 | True HEPA Filter, 20dB Sleep Mode, Real-Tim",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://m.media-amazon.com/images/I/616w5Jt26CL._AC_SR255,340_.jpg",
+      "price_current": 99.99,
+      "price_list": 269.99,
+      "price_baseline": 269.99,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 132664,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.amazon.com/FreAire-Purifiers-1800Ft%C2%B2-HAP606-Real-Time/dp/B0HKN9JYB8",
+      "discount_pct": 63.0,
+      "score": 73,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T05:41:23.744326+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "",
+      "signals": {},
+      "title_kr": "FreAire Air Purifiers for Home Large…",
+      "id": "853298097f",
+      "history": [
+        [
+          "2026-12-03",
+          99.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20461803",
+      "title": "adidas Men's Entrada26 Soccer Shorts (Select Sizes & Colors) from $4.25",
+      "brand": "Adidas",
+      "category": "sports_outdoor",
+      "image": "https://static.slickdealscdn.com/attachment/1/0/6/6/9/4/300x300/22755450.thumb",
+      "price_current": 4.25,
+      "price_list": 18.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 38,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 5639,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20461803",
+      "discount_pct": 76.4,
+      "score": 73,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 17,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:27:27+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Men's Pants & Shorts",
+        "sd_store": "Amazon",
+        "sd_brand": "adidas",
+        "sd_hot_origin": false,
+        "sd_age_min": 74,
+        "sd_votes": 38,
+        "sd_velocity": 30.8,
+        "sd_fp_min": 59
+      },
+      "title_kr": "아디다스 남성용 반바지",
+      "id": "fd43ed9cc5",
+      "history": [
+        [
+          "2026-12-03",
+          4.25
+        ]
+      ]
+    },
+    {
+      "source": "dealsofamerica.com",
+      "source_tier": "T2",
+      "url": "https://www.dealsofamerica.com/logitech-g-920-011921-wireless-keyboard/847251.htm",
+      "title": "Logitech G Pro X 60% Lightspeed Wireless Gaming Keyboard (Tactile Optical)",
+      "brand": "",
+      "category": "electronics",
+      "image": null,
+      "price_current": 89.99,
+      "price_list": 179.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 120072,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.dealsofamerica.com/logitech-g-920-011921-wireless-keyboard/847251.htm",
+      "discount_pct": 50.0,
+      "score": 73,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-01T01:51:05+09:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "키보드",
+      "id": "6211d50ae4",
+      "history": []
     },
     {
       "source": "zappos.com",
@@ -2088,7 +2302,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-01T12:41:13+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2212,61 +2426,6 @@
           61.99
         ]
       ]
-    },
-    {
-      "source": "dealsofamerica.com",
-      "source_tier": "T2",
-      "url": "https://www.dealsofamerica.com/logitech-g-920-011921-wireless-keyboard/847251.htm",
-      "title": "Logitech G Pro X 60% Lightspeed Wireless Gaming Keyboard (Tactile Optical)",
-      "brand": "",
-      "category": "electronics",
-      "image": null,
-      "price_current": 89.99,
-      "price_list": 179.99,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 120072,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "telegram_pick",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.dealsofamerica.com/logitech-g-920-011921-wireless-keyboard/847251.htm",
-      "discount_pct": 50.0,
-      "score": 73,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-01T01:51:05+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "키보드",
-      "id": "6211d50ae4",
-      "history": []
     },
     {
       "source": "dealsofamerica",
@@ -2778,7 +2937,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-11-30T16:21:13+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2833,7 +2992,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-11-30T18:01:18+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2955,6 +3114,77 @@
         [
           "2026-12-03",
           24.5
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20462199",
+      "title": "Microsoft XBOX Wireless Controller (Velocity Green) $45 + Free S&H",
+      "brand": "Xbox",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/1/1/7/1/5/2/7/300x300/22747476.thumb",
+      "price_current": 45.0,
+      "price_list": 69.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 39,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 59705,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20462199",
+      "discount_pct": 35.7,
+      "score": 66,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T03:33:32+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Video Game Accessories",
+        "sd_store": "Amazon",
+        "sd_brand": "Xbox",
+        "sd_hot_origin": false,
+        "sd_age_min": 128,
+        "sd_votes": 39,
+        "sd_velocity": 18.3,
+        "sd_fp_min": 113
+      },
+      "title_kr": "Xbox 게임 컨트롤러",
+      "id": "a4275de29b",
+      "history": [
+        [
+          "2026-12-03",
+          45.0
         ]
       ]
     },
@@ -3179,7 +3409,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
       "posted_at": "2026-12-03T04:46:13+00:00",
       "signals": {
         "sd_feeds": [
@@ -3189,9 +3419,9 @@
         "sd_store": "Amazon",
         "sd_brand": "Hot Wheels",
         "sd_hot_origin": false,
-        "sd_age_min": 40,
+        "sd_age_min": 55,
         "sd_votes": 24,
-        "sd_velocity": 35.9,
+        "sd_velocity": 26.1,
         "sd_fp_min": 40
       },
       "title_kr": "Mattel 장난감",
@@ -3249,7 +3479,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-11-30T19:40:47+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3257,6 +3487,143 @@
       "title_kr": "남성용 바람막이",
       "id": "910020e866",
       "history": []
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20465367",
+      "title": "18-Piece Fisher-Price Wood Picnic Tea Set Preschool Toy $7.50 + Free Shipping w/ Prime or on $35+",
+      "brand": "Fisher-Price",
+      "category": "kids",
+      "image": "https://static.slickdealscdn.com/attachment/6/3/5/4/7/1/300x300/22755519.thumb",
+      "price_current": 7.5,
+      "price_list": 29.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 2,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 9951,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20465367",
+      "discount_pct": 75.0,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:35:07+00:00",
+      "signals": {
+        "sd_feeds": [
+          "hotdeals"
+        ],
+        "sd_cat": "Kids Toys",
+        "sd_store": "Amazon",
+        "sd_hot_origin": true,
+        "sd_age_min": 66,
+        "sd_votes": 2,
+        "sd_velocity": 1.8
+      },
+      "title_kr": "Fisher-Price 장난감",
+      "id": "631f0b30e4",
+      "history": [
+        [
+          "2026-12-03",
+          7.5
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20465358",
+      "title": "4-Pack Philips Hue A19 Smart LED Bulbs (White & Color Ambiance) $104.91 + Free Shipping",
+      "brand": "Philips",
+      "category": "home",
+      "image": "https://static.slickdealscdn.com/attachment/1/4/8/5/3/3/0/300x300/22755486.thumb",
+      "price_current": 105.0,
+      "price_list": 219.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 11,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 139311,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20465358",
+      "discount_pct": 52.3,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 8,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:32:03+00:00",
+      "signals": {
+        "sd_feeds": [
+          "hotdeals"
+        ],
+        "sd_cat": "Home Automation",
+        "sd_store": "Amazon",
+        "sd_brand": "Philips",
+        "sd_hot_origin": true,
+        "sd_age_min": 69,
+        "sd_votes": 11,
+        "sd_velocity": 9.5
+      },
+      "title_kr": "Philips 4-Pack Philips Hue A19 Smart LED…",
+      "id": "73f9b3029f",
+      "history": [
+        [
+          "2026-12-03",
+          105.0
+        ]
+      ]
     },
     {
       "source": "nordstromrack.com",
@@ -3429,74 +3796,6 @@
         [
           "2026-12-03",
           29.99
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:amazon.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20465367",
-      "title": "18-Piece Fisher-Price Wood Picnic Tea Set Preschool Toy $7.50 + Free Shipping w/ Prime or on $35+",
-      "brand": "Fisher-Price",
-      "category": "kids",
-      "image": "https://static.slickdealscdn.com/attachment/6/3/5/4/7/1/300x300/22755519.thumb",
-      "price_current": 7.5,
-      "price_list": 29.99,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 2,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 9951,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20465367",
-      "discount_pct": 75.0,
-      "score": 64,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 15,
-        "bonus": 0,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "2026-12-03T04:35:07+00:00",
-      "signals": {
-        "sd_feeds": [
-          "hotdeals"
-        ],
-        "sd_cat": "Kids Toys",
-        "sd_store": "Amazon",
-        "sd_hot_origin": true,
-        "sd_age_min": 51,
-        "sd_votes": 2,
-        "sd_velocity": 2.3
-      },
-      "title_kr": "Fisher-Price 장난감",
-      "id": "631f0b30e4",
-      "history": [
-        [
-          "2026-12-03",
-          7.5
         ]
       ]
     },
@@ -3791,6 +4090,149 @@
       ]
     },
     {
+      "source": "slickdeals:lenovo.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20461875",
+      "title": "8.8\" Legion Tab Gen 5 Tablet: 3K 165Hz IPS, Snapdragon 8 Elite, 12GB RAM, 256GB $582 + Free S&H",
+      "brand": "Lenovo",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/2/6/8/0/6/1/2/1/300x300/22746534.thumb",
+      "price_current": 582.0,
+      "price_list": 899.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 33,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 917350,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20461875",
+      "discount_pct": 35.3,
+      "score": 61,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:49:21+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Tablets & eReaders",
+        "sd_store": "Lenovo",
+        "sd_brand": "Lenovo",
+        "sd_hot_origin": false,
+        "sd_age_min": 52,
+        "sd_votes": 33,
+        "sd_velocity": 38.0,
+        "sd_fp_min": 37
+      },
+      "title_kr": "Lenovo 태블릿",
+      "id": "bb5de4ef03",
+      "history": [
+        [
+          "2026-12-03",
+          582.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20462172",
+      "title": "251-Pc LEGO Speed Champions Oracle Red Bull Racing RB20 F1 Race Car $15.40",
+      "brand": "LEGO",
+      "category": "sports_outdoor",
+      "image": "https://static.slickdealscdn.com/attachment/1/1/7/1/5/2/7/300x300/22747290.thumb",
+      "price_current": 15.0,
+      "price_list": 26.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 35,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 19902,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20462172",
+      "discount_pct": 44.4,
+      "score": 61,
+      "score_breakdown": {
+        "discount_depth": 18,
+        "price_history": null,
+        "category": 17,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "community": "투표 35+할인44% → 하한 55",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T03:12:54+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Kids Toys",
+        "sd_store": "Amazon",
+        "sd_brand": "LEGO",
+        "sd_hot_origin": false,
+        "sd_age_min": 148,
+        "sd_votes": 35,
+        "sd_velocity": 14.1,
+        "sd_fp_min": 133
+      },
+      "title_kr": "LEGO 레고",
+      "id": "bca0e299e4",
+      "history": [
+        [
+          "2026-12-03",
+          15.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/vans-mens-sneaker-filmore-trainers/834982.htm",
@@ -3907,15 +4349,15 @@
       ]
     },
     {
-      "source": "slickdeals:lenovo.com",
+      "source": "slickdeals:amazon.com",
       "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20461875",
-      "title": "8.8\" Legion Tab Gen 5 Tablet: 3K 165Hz IPS, Snapdragon 8 Elite, 12GB RAM, 256GB $582 + Free S&H",
-      "brand": "Lenovo",
+      "url": "https://slickdeals.net/f/20465436",
+      "title": "APC UPS Battery Backup BE425M for Router and Office Electronics 425VA/255W Backup Battery, $53.12",
+      "brand": "A.P.C.",
       "category": "electronics",
-      "image": "https://static.slickdealscdn.com/attachment/2/6/8/0/6/1/2/1/300x300/22746534.thumb",
-      "price_current": 582.0,
-      "price_list": 899.99,
+      "image": "https://static.slickdealscdn.com/attachment/6/2/0/0/0/9/300x300/22755690.thumb",
+      "price_current": 53.0,
+      "price_list": 79.99,
       "price_baseline": null,
       "price_alltime_low": null,
       "currency": "USD",
@@ -3923,57 +4365,56 @@
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 33,
+      "community_votes": 3,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 917350,
+      "krw_effective": 70319,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
       "collection_method": "rss",
-      "frontpage": true,
+      "frontpage": false,
       "code_kind": "",
       "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20461875",
-      "discount_pct": 35.3,
-      "score": 61,
+      "buy_url": "https://www.amazon.com/dp/B01HDC236Q",
+      "discount_pct": 33.7,
+      "score": 60,
       "score_breakdown": {
         "discount_depth": 20,
         "price_history": null,
         "category": 15,
-        "bonus": 0,
+        "bonus": 4,
         "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "frontpage": "+6"
+        "note": "가격이력 미축적 → 87점 척도 정규화"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "2026-12-03T04:49:21+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T04:49:33+00:00",
       "signals": {
         "sd_feeds": [
-          "frontpage"
+          "hotdeals"
         ],
-        "sd_cat": "Tablets & eReaders",
-        "sd_store": "Lenovo",
-        "sd_brand": "Lenovo",
-        "sd_hot_origin": false,
-        "sd_age_min": 37,
-        "sd_votes": 33,
-        "sd_velocity": 53.6,
-        "sd_fp_min": 37
+        "sd_cat": "Batteries",
+        "sd_store": "Amazon",
+        "sd_brand": "APC",
+        "direct_url": "https://www.amazon.com/dp/B01HDC236Q",
+        "sd_hot_origin": true,
+        "sd_age_min": 52,
+        "sd_votes": 3,
+        "sd_velocity": 3.5
       },
-      "title_kr": "Lenovo 태블릿",
-      "id": "bb5de4ef03",
+      "title_kr": "아페쎄 공유기",
+      "id": "8d0f04db6c",
       "history": [
         [
           "2026-12-03",
-          582.0
+          53.0
         ]
       ]
     },
@@ -4023,7 +4464,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-01T08:41:54+09:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4261,76 +4702,6 @@
         [
           "2026-12-03",
           89.99
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:amazon.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20465436",
-      "title": "APC UPS Battery Backup BE425M for Router and Office Electronics 425VA/255W Backup Battery, $53.12",
-      "brand": "A.P.C.",
-      "category": "electronics",
-      "image": "https://static.slickdealscdn.com/attachment/6/2/0/0/0/9/300x300/22755690.thumb",
-      "price_current": 53.0,
-      "price_list": 79.99,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 3,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 70319,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.amazon.com/dp/B01HDC236Q",
-      "discount_pct": 33.7,
-      "score": 60,
-      "score_breakdown": {
-        "discount_depth": 20,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-03T05:26:17.704925+00:00",
-      "last_seen": "2026-12-03T05:26:18.137861+00:00",
-      "posted_at": "2026-12-03T04:49:33+00:00",
-      "signals": {
-        "sd_feeds": [
-          "hotdeals"
-        ],
-        "sd_cat": "Batteries",
-        "sd_store": "Amazon",
-        "sd_brand": "APC",
-        "direct_url": "https://www.amazon.com/dp/B01HDC236Q",
-        "sd_hot_origin": true,
-        "sd_age_min": 37,
-        "sd_votes": 3,
-        "sd_velocity": 4.9
-      },
-      "title_kr": "아페쎄 공유기",
-      "id": "8d0f04db6c",
-      "history": [
-        [
-          "2026-12-03",
-          53.0
         ]
       ]
     },
@@ -5306,65 +5677,6 @@
       ]
     },
     {
-      "source": "techbargains:amazon",
-      "source_tier": "T2",
-      "url": "https://www.amazon.com/gp/product/B0DHLHBGSF/ref=ox_sc_act_title_1?smid=ATVPDKIKX0DER&psc=1",
-      "title": "LEGO Art Love Collectible Building Set (31214, 791-Pieces) $55.99",
-      "brand": "LEGO",
-      "category": "kids",
-      "image": "https://www.techbargains.com/imagery/deals/263220.1796212727.fit_lim.size_125x125.jpg",
-      "price_current": 55.99,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 74286,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.amazon.com/gp/product/B0DHLHBGSF/ref=ox_sc_act_title_1?smid=ATVPDKIKX0DER&psc=1",
-      "discount_pct": null,
-      "score": 55,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "curated": "DealNews 엄선 → 하한 55"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-03T05:26:43.138014+00:00",
-      "last_seen": "2026-12-03T05:26:44.116872+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "LEGO 블록 세트",
-      "id": "956da97890",
-      "history": [
-        [
-          "2026-12-03",
-          55.99
-        ]
-      ]
-    },
-    {
       "source": "techbargains:walmart",
       "source_tier": "T2",
       "url": "https://www.walmart.com/ip/Crocs-Adult-Baya-Lined-Clogs/555825811",
@@ -5478,6 +5790,77 @@
         [
           "2026-12-03",
           5.62
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20401089",
+      "title": "15.75-Oz McCormick Garlic Salt Seasoning $3.60 w/ S&S",
+      "brand": "McCormick",
+      "category": "etc",
+      "image": "https://static.slickdealscdn.com/attachment/3/1/5/9/4/1/5/9/300x300/22600569.thumb",
+      "price_current": 3.6,
+      "price_list": 5.54,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 58,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 4776,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20401089",
+      "discount_pct": 35.0,
+      "score": 53,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 5,
+        "bonus": 0,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T05:26:17.704925+00:00",
+      "last_seen": "2026-12-03T05:41:24.260901+00:00",
+      "posted_at": "2026-12-03T03:08:45+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Condiments & Spices",
+        "sd_store": "Amazon",
+        "sd_brand": "McCormick",
+        "sd_hot_origin": false,
+        "sd_age_min": 153,
+        "sd_votes": 58,
+        "sd_velocity": 22.8,
+        "sd_fp_min": 138
+      },
+      "title_kr": "McCormick 15.75-Oz McCormick Garlic Salt Seasoning w/…",
+      "id": "60f6911c31",
+      "history": [
+        [
+          "2026-12-03",
+          3.6
         ]
       ]
     },
@@ -5643,7 +6026,7 @@
       "reject_reason": "H7: The North Face 할인 0% < 40% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-11-30T17:44:14.286384+00:00",
-      "last_seen": "2026-12-03T05:30:38.566382+00:00",
+      "last_seen": "2026-12-03T05:41:25.626496+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5656,7 +6039,7 @@
   "fx_usd_krw": 1326.8,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-03T05:24:59+00:00",
+      "T1": "2026-12-03T05:40:34+00:00",
       "T2": "2026-12-03T05:26:31+00:00",
       "T3": "2026-12-03T05:26:45+00:00",
       "T4": "2026-12-03T05:27:27+00:00"
@@ -5690,14 +6073,15 @@
       1,
       2975,
       1,
-      3
+      3,
+      11
     ],
     "naver": {
       "keys": false,
-      "queried": 75,
+      "queried": 25,
       "matched": 0,
       "errors": 0,
-      "at": "2026-12-03T05:30:09+00:00"
+      "at": "2026-12-03T05:41:24+00:00"
     },
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -5705,13 +6089,13 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-03T05:26:44+00:00"
+      "at": "2026-12-03T05:41:24+00:00"
     }
   },
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-03T05:26:17+00:00",
+        "at": "2026-12-03T05:41:23+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
