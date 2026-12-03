@@ -244,17 +244,53 @@
    "msg": 5791,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/DgekL_Nlkwh"
+  },
+  "e97fc1bb": {
+   "created": "2026-12-03T17:19:52+09:00",
+   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+   "hint": {
+    "at": 1796285966,
+    "title": "Polo Ralph Lauren Lauren Mens Classic Fit Crew Neck T Shirt"
+   },
+   "status": "replaced",
+   "msg": 5815
+  },
+  "86347fbb": {
+   "created": "2026-12-03T17:21:51+09:00",
+   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Lauren Lauren Mens Classic Fit Crew Neck T Shirt",
+    "brand": "Polo Ralph Lauren",
+    "category": "etc",
+    "price_current": 30.0,
+    "price_list": 55.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+    "discount_pct": 45,
+    "krw_effective": 39803,
+    "kr_lowest_price": null
+   },
+   "seen": "2026-12-03T17:21:50.591156+09:00",
+   "text": "Macy's에 폴로 랄프로렌 셔츠 45% 할인 떴어요.\n\n$200 아래라 관부가세 없이 받아요.\n원화로 약 4만 원, 여기에 배대지 배송비만 더하면 돼요.\n\n딜온도 판단: 괜찮은 가격이에요. 급하지 않다면 가격을 조금 더 지켜봐도 되는 할인 폭이에요.\n이 정도면 장바구니 담으시겠어요?",
+   "reply": "상품 링크: https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather\n다른 사이즈·색상은 링크에서 확인하세요.",
+   "notes": [
+    "직접 알려주신 가격으로 썼어요."
+   ],
+   "angle": "basic",
+   "hook": "",
+   "already": false,
+   "img_ok": false,
+   "msg": 5825,
+   "status": "posted",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo//threads/deals/86347fbb.png",
+   "link": "https://www.threads.com/@deal_ondo/post/Dgeur2Xiaze"
   }
  },
  "done_updates": [
-  303762959,
-  303762960,
-  303762963,
-  303762964,
-  303762966,
-  303762967,
-  303762968,
-  303762970,
   303762972,
   303762973,
   303762974,
@@ -449,7 +485,13 @@
   303763240,
   303763241,
   303763242,
-  303763243
+  303763243,
+  303763244,
+  303763245,
+  303763246,
+  303763247,
+  303763248,
+  303763249
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -568,26 +610,6 @@
   "zappos.com/product/10055718"
  ],
  "runs": [
-  {
-   "at": "2026-11-30T01:22:17+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
-   "at": "2026-11-30T04:33:00+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
-   "at": "2026-11-30T07:42:16+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
-   "at": "2026-11-30T09:04:03+09:00",
-   "updates": 1,
-   "errors": []
-  },
   {
    "at": "2026-11-30T10:11:36+09:00",
    "updates": 1,
@@ -768,6 +790,26 @@
   {
    "at": "2026-12-03T16:14:47+09:00",
    "updates": 3,
+   "errors": []
+  },
+  {
+   "at": "2026-12-03T17:28:36+09:00",
+   "updates": 3,
+   "errors": []
+  },
+  {
+   "at": "2026-12-03T17:32:59+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-03T17:36:52+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-03T17:46:36+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -2798,6 +2840,26 @@
     "buy_url": "https://www.patagonia.com/product/mens-lightweight-synchilla-snap-t-fleece-pullover/25551.html?dwvar_25551_color=ELGR",
     "discount_pct": 50,
     "krw_effective": 91547,
+    "kr_lowest_price": null
+   }
+  },
+  "macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt": {
+   "created": "2026-12-03T17:21:51+09:00",
+   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Lauren Lauren Mens Classic Fit Crew Neck T Shirt",
+    "brand": "Polo Ralph Lauren",
+    "category": "etc",
+    "price_current": 30.0,
+    "price_list": 55.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-crew-neck-t-shirt?ID=22917545&swatchColor=Derby+Blue+Heather",
+    "discount_pct": 45,
+    "krw_effective": 39803,
     "kr_lowest_price": null
    }
   }
