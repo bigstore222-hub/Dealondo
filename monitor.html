@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 보안(CSP): 외부 스크립트·외부 통신 차단 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>딜온도 운영 모니터</title>
+<style>
+:root{--bg:#f7f5f2;--card:#fff;--ink:#222;--muted:#6b6b6b;--line:#e6e2dc;--ok:#1f8a4c;--bad:#c0392b;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#16181f;--card:#1f222b;--ink:#eee;--muted:#9a9a9a;--line:#2e323d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Noto Sans KR",sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+.big{font-size:22px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}td.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.y{background:rgba(31,138,76,.15);color:var(--ok)}.pill.n{background:rgba(192,57,43,.12);color:var(--bad)}
+.why{color:var(--muted);font-size:12px}a{color:inherit}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>딜온도 운영 모니터</h1>
+<p class="sub" id="gen">불러오는 중…</p>
+<h2 style="font-size:15px;margin:8px 0">수집 상태</h2>
+<div class="cards" id="pipe"></div>
+<h2 style="font-size:15px;margin:8px 0">스레드 자동 게시</h2>
+<div class="cards" id="threads"></div>
+<h2 style="font-size:15px;margin:8px 0">스레드 글별 성과</h2>
+<p class="sub" id="insAt"></p>
+<div class="wrap" style="margin-bottom:16px"><table><thead><tr><th>게시</th><th>글 첫 줄</th><th>형식</th><th>조회</th><th>좋아요</th><th>답글</th><th>리포스트</th><th>공유</th></tr></thead><tbody id="ins"></tbody></table></div>
+<h2 style="font-size:15px;margin:8px 0">메일 수집</h2>
+<div class="cards" id="cards"></div>
+<div class="wrap"><table><thead><tr><th>처음 본 시각</th><th>출처</th><th>딜</th><th>가격</th><th>할인</th><th>점수</th><th>딜보드</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 링크는 http(s)만 — 메일·API에서 온 주소가 javascript: 이면 클릭 시 실행되므로 차단
+const safeUrl=u=>{u=String(u??'');return /^https?:\/\//i.test(u)?u:'';};
+const kst=iso=>{try{return new Date(iso).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
+const NAMES={sd_alert:'슬릭딜 알림 메일',newsletter:'쇼핑몰 뉴스레터'};
+Promise.all([fetch('deals.json',{cache:'no-store'}).then(r=>r.json()),
+  fetch('threads_status.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,ts])=>{
+  window.__threads=ts;
+  const m=d.email_monitor||{};const st=m.status||{};const t=m.totals||{};
+  document.getElementById('gen').textContent='딜보드 갱신 '+kst(d.generated_at)+' · 최근 72시간 기록';
+  let h=`<div class="card"><h2>72시간 동안 메일로 들어온 딜</h2><div class="big">${t.collected_72h??0}건</div><div class="why">딜보드 통과 ${t.published_72h??0}건</div></div>`;
+  for(const k of ['sd_alert','newsletter']){const s=st[k];
+    if(!s){h+=`<div class="card"><h2>${NAMES[k]}</h2><div class="big warn">기록 없음</div><div class="why">아직 이 수집이 실행되지 않았어요</div></div>`;continue}
+    const cls=s.state==='정상'?'ok':(s.state==='미설정'?'warn':'bad');
+    h+=`<div class="card"><h2>${NAMES[k]}</h2><div class="big ${cls}">${esc(s.state)}</div><div class="why">마지막 실행 ${kst(s.at)} · 메일 ${s.mails}통 → 딜 ${s.deals}건</div></div>`}
+  document.getElementById('cards').innerHTML=h;
+  // 수집 상태: 마지막 갱신 경과 시간, 티어별 마지막 실행, 최근 공백
+  const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<60?m+'분 전':Math.floor(m/60)+'시간 '+(m%60)+'분 전'};
+  const age=Math.round((Date.now()-new Date(d.generated_at))/60000);
+  const pc=age<=30?'ok':(age<=60?'warn':'bad');
+  const pl=d.pipeline||{};const tr=pl.tier_last_run||{};const gaps=pl.recent_gaps_min||[];
+  const TN={T1:'빠른 수집(슬릭딜·알림메일·Woot)',T2:'딜사이트(DoA·DealNews 등)',T3:'리테일러',T4:'뉴스레터'};
+  let ph=`<div class="card"><h2>딜보드 마지막 갱신</h2><div class="big ${pc}">${ago(d.generated_at)}</div><div class="why">30분 안이면 정상</div></div>`;
+  for(const k of ['T1','T2','T3','T4']){if(tr[k])ph+=`<div class="card"><h2>${TN[k]}</h2><div class="big">${ago(tr[k])}</div></div>`}
+  if(gaps.length){const mx=Math.max(...gaps);ph+=`<div class="card"><h2>최근 갱신 간격(최대)</h2><div class="big ${mx<=30?'ok':(mx<=60?'warn':'bad')}">${mx}분</div><div class="why">최근 ${gaps.length}회 · 평균 ${Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)}분</div></div>`}
+  const nv=pl.naver;
+  if(nv){const st=!nv.keys?['bad','키 없음']:(nv.matched>0?['ok','정상']:(nv.errors>0?['bad','조회 실패']:['warn','매칭 0건']));
+    ph+=`<div class="card"><h2>국내 최저가 조회(네이버)</h2><div class="big ${st[0]}">${st[1]}</div><div class="why">최근 실행 ${nv.queried||0}건 조회 → ${nv.matched||0}건 매칭${nv.last_error?' · '+esc(nv.last_error):''}</div></div>`}
+  const rd=pl.reddit;
+  if(rd){const st=rd.found>0?['ok','정상']:(rd.errors>0?['bad','막힘']:['warn','기록 없음']);
+    ph+=`<div class="card"><h2>레딧 과거 가격(보조)</h2><div class="big ${st[0]}">${st[1]}</div><div class="why">${esc(rd.mode||'')} · ${rd.queried||0}건 조회 → ${rd.found||0}건 찾음${rd.last_error?' · '+esc(rd.last_error):''}</div></div>`}
+  document.getElementById('pipe').innerHTML=ph;
+  const tm=window.__threads||{};const hist=tm.history||[];
+  const tcls=r=>r==='게시 완료'?'ok':(r==='실패'?'bad':'warn');
+  let th='';
+  if(!hist.length){th='<div class="card"><h2>최근 시도</h2><div class="big warn">기록 없음</div><div class="why">매일 20:20 이후 게시 시도 때 기록돼요</div></div>';}
+  else{th=hist.slice(0,6).map(x=>`<div class="card"><h2>${kst(x.at)}</h2><div class="big ${tcls(x.result)}">${esc(x.result)}</div><div class="why">${esc(x.item)}${x.date?' · 예정 '+esc(x.date):''}</div>${x.detail?`<div class="why">${esc(x.detail)}</div>`:''}${safeUrl(x.link)?`<div class="why"><a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">글 보기</a></div>`:''}</div>`).join('');}
+  document.getElementById('threads').innerHTML=th;
+  const ins=tm.insights||{};const ip=ins.posts||[];
+  document.getElementById('insAt').textContent=ins.at?('수집 '+kst(ins.at)+(ins.error?' · 오류: '+ins.error:'')):'아직 수집 전이에요(다음 저녁 게시 때 수집)';
+  const MT={IMAGE:'이미지',TEXT_POST:'글만',CAROUSEL_ALBUM:'사진 여러 장',VIDEO:'영상'};
+  document.getElementById('ins').innerHTML=ip.map(r=>`<tr><td>${kst(r.at)}</td><td>${safeUrl(r.link)?`<a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">${esc(r.first_line)}</a>`:esc(r.first_line)}<div class="why">${esc(r.kind||'')}${r.tag?' · #'+esc(r.tag):''}</div></td><td>${esc(MT[r.media]||r.media||'')}</td><td class="num">${r.views??''}</td><td class="num">${r.likes??''}</td><td class="num">${r.replies??''}</td><td class="num">${r.reposts??''}</td><td class="num">${r.shares??''}</td></tr>`).join('')||'<tr><td colspan="8" class="why">기록 없음</td></tr>';
+  const rows=(m.recent||[]).map(r=>`<tr><td>${kst(r.first_seen)}</td><td>${esc((r.source||'').replace('slickdeals:','SD · '))}</td>
+   <td><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>${r.reject_reason?`<div class="why">${esc(r.reject_reason)}</div>`:''}</td>
+   <td class="num">${r.price!=null?'$'+r.price:''}${r.list_price!=null?`<div class="why">$${r.list_price}</div>`:''}</td>
+   <td class="num">${r.discount_pct!=null?Math.round(r.discount_pct)+'%':''}</td><td class="num">${r.score??''}</td>
+   <td>${r.published?'<span class="pill y">통과</span>':'<span class="pill n">탈락</span>'}</td></tr>`).join('');
+  document.getElementById('rows').innerHTML=rows||'<tr><td colspan="7" class="why">아직 메일로 들어온 딜이 없습니다</td></tr>';
+}).catch(()=>{document.getElementById('gen').textContent='deals.json 을 불러오지 못했습니다'});
+</script>
+</body>
+</html>

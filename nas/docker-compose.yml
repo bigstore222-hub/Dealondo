@@ -1,0 +1,32 @@
+# 시놀로지 Container Manager → 프로젝트 → 생성 → 경로: /docker/dealondo (이 파일이 있는 폴더)
+# 비밀값은 같은 폴더의 .env 에만 넣는다 (.env.example 을 복사해서 채우기)
+services:
+  radar:
+    build: .
+    image: dealondo-nas:latest
+    container_name: dealondo-radar
+    command: ["/opt/dealondo/loop_radar.sh"]
+    env_file: .env
+    environment:
+      RADAR_MIN_FREE_MB: "500"
+      RADAR_DISABLE_RENDER: "1"
+      RADAR_T1_MINUTES: "8"
+      RADAR_FETCH_BUDGET_SEC: "150"
+      RADAR_SITE_BUDGET_SEC: "20"
+      RADAR_DOA_ENRICH_BUDGET_SEC: "70"
+    volumes:
+      - ./data:/data          # 가격 기록 DB(radar.db)와 백업 — 컨테이너를 지워도 남는다
+      - ./repo-radar:/work/repo
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: "5m", max-file: "3"}}
+
+  inbox:
+    build: .                  # radar 와 같은 이미지(두 번째는 캐시로 바로 끝남)
+    image: dealondo-nas:latest
+    container_name: dealondo-inbox
+    command: ["/opt/dealondo/loop_inbox.sh"]
+    env_file: .env
+    volumes:
+      - ./repo-inbox:/work/repo
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: "5m", max-file: "3"}}

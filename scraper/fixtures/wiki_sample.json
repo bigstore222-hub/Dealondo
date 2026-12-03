@@ -1,0 +1,1465 @@
+{
+ "stores": [
+  {
+   "id": 1,
+   "slug": "nordstromrack",
+   "name": "Nordstrom Rack",
+   "domain": "nordstromrack.com",
+   "ships_to_kr": false,
+   "free_return": true,
+   "policy_note": "미국 주소 기준 무료 반품. 배대지 주소로 반품 라벨 발급 가능."
+  },
+  {
+   "id": 2,
+   "slug": "macys",
+   "name": "Macy's",
+   "domain": "macys.com",
+   "ships_to_kr": false,
+   "free_return": false,
+   "policy_note": null
+  },
+  {
+   "id": 3,
+   "slug": "zappos",
+   "name": "Zappos",
+   "domain": "zappos.com",
+   "ships_to_kr": false,
+   "free_return": true,
+   "policy_note": null
+  },
+  {
+   "id": 4,
+   "slug": "adidas-us",
+   "name": "adidas US",
+   "domain": "adidas.com",
+   "ships_to_kr": false,
+   "free_return": false,
+   "policy_note": "해외카드 결제 거절 사례가 있어 페이팔 결제를 많이 씀."
+  }
+ ],
+ "brands": [
+  {
+   "id": 1,
+   "slug": "nike",
+   "name": "Nike",
+   "official_store_id": null
+  },
+  {
+   "id": 2,
+   "slug": "adidas",
+   "name": "adidas",
+   "official_store_id": 4
+  },
+  {
+   "id": 3,
+   "slug": "ugg",
+   "name": "UGG",
+   "official_store_id": null
+  },
+  {
+   "id": 4,
+   "slug": "citizen",
+   "name": "Citizen",
+   "official_store_id": null
+  }
+ ],
+ "forwarders": [
+  {
+   "id": 1,
+   "slug": "malltail",
+   "name": "몰테일"
+  },
+  {
+   "id": 2,
+   "slug": "ohmyzip",
+   "name": "오마이집"
+  }
+ ],
+ "deals": [
+  {
+   "id": "d1",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 49.25,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-11-20T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d2",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 34.86,
+   "was_usd": 80,
+   "status": "live",
+   "posted_at": "2026-09-13T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d3",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 33.44,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-11-15T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d4",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 77.45,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-09-17T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d5",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 88.23,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-10-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d6",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 38.77,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-10-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d7",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 39.09,
+   "was_usd": 80,
+   "status": "live",
+   "posted_at": "2026-10-04T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d8",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 49.19,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-09-16T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d9",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 57.94,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-11-02T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d10",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 69.66,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-09-15T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d11",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 38.1,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-09-19T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d12",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 66.68,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-09-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d13",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 64.81,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-08-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d14",
+   "store_id": 1,
+   "brand_id": 1,
+   "price_usd": 58.36,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-09-24T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d15",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 48.49,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-11-17T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d16",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 35.81,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-10-14T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d17",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 36.33,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-09-02T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d18",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 31.77,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-10-17T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d19",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 49.31,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-09-13T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d20",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 80.44,
+   "was_usd": 150,
+   "status": "live",
+   "posted_at": "2026-10-23T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d21",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 61.59,
+   "was_usd": 150,
+   "status": "live",
+   "posted_at": "2026-08-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d22",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 50.47,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-09-30T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d23",
+   "store_id": 1,
+   "brand_id": 2,
+   "price_usd": 48.8,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-10-13T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d24",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 40.95,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-09-09T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d25",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 48.1,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-10-21T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d26",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 55.23,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-09-24T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d27",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 53.34,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-10-22T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d28",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 53.61,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-10-22T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d29",
+   "store_id": 1,
+   "brand_id": 3,
+   "price_usd": 75.41,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-10-09T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d30",
+   "store_id": 2,
+   "brand_id": 2,
+   "price_usd": 46.98,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-10-28T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d31",
+   "store_id": 2,
+   "brand_id": 2,
+   "price_usd": 49.76,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-11-03T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d32",
+   "store_id": 2,
+   "brand_id": 2,
+   "price_usd": 53.23,
+   "was_usd": 120,
+   "status": "live",
+   "posted_at": "2026-09-19T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d33",
+   "store_id": 2,
+   "brand_id": 2,
+   "price_usd": 45.36,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-11-10T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d34",
+   "store_id": 2,
+   "brand_id": 2,
+   "price_usd": 32.69,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-08-31T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d35",
+   "store_id": 2,
+   "brand_id": 1,
+   "price_usd": 63.06,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-09-26T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d36",
+   "store_id": 2,
+   "brand_id": 1,
+   "price_usd": 73.13,
+   "was_usd": 150,
+   "status": "live",
+   "posted_at": "2026-10-31T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d37",
+   "store_id": 2,
+   "brand_id": 1,
+   "price_usd": 70.13,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-11-20T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d38",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 56.0,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-11-14T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d39",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 69.27,
+   "was_usd": 120,
+   "status": "live",
+   "posted_at": "2026-10-31T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d40",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 100.54,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-10-13T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d41",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 72.62,
+   "was_usd": 120,
+   "status": "live",
+   "posted_at": "2026-09-25T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d42",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 90.59,
+   "was_usd": 150,
+   "status": "expired",
+   "posted_at": "2026-11-08T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d43",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 44.01,
+   "was_usd": 80,
+   "status": "expired",
+   "posted_at": "2026-09-26T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d44",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 59.67,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-09-20T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d45",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 80.48,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-11-23T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d46",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 60.52,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-08-29T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d47",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 71.56,
+   "was_usd": 120,
+   "status": "expired",
+   "posted_at": "2026-10-12T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d48",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 59.35,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-10-15T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d49",
+   "store_id": 4,
+   "brand_id": 2,
+   "price_usd": 57.74,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-11-02T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d50",
+   "store_id": 1,
+   "brand_id": 4,
+   "price_usd": 41.82,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-10-28T00:53:31.880139+00:00"
+  },
+  {
+   "id": "d51",
+   "store_id": 1,
+   "brand_id": 4,
+   "price_usd": 44.82,
+   "was_usd": 100,
+   "status": "expired",
+   "posted_at": "2026-11-23T00:53:31.880139+00:00"
+  }
+ ],
+ "comments": [
+  {
+   "id": 3,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-11-25T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 12,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 41,
+   "tag": "kr_price",
+   "body": "무신사가 훨씬 비싸네요",
+   "created_at": "2026-11-23T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [],
+   "comment_return": null,
+   "comment_kr_price": [
+    {
+     "kr_price_krw": 139000,
+     "kr_shop": "무신사",
+     "observed_at": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-11-13T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 9,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 23,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-11-05T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 23000,
+     "days_to_arrive": 8,
+     "size_ordered": "US 9",
+     "fit": "large"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 38,
+   "tag": "arrival",
+   "body": "메이시스 첫 직구 성공",
+   "created_at": "2026-10-24T00:53:31.880139+00:00",
+   "helpful_count": 3,
+   "store_id": 2,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "days_to_arrive": 10,
+     "duty_paid_krw": 0
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 29,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2026-10-18T00:53:31.880139+00:00",
+   "helpful_count": 0,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 12
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 42,
+   "tag": "kr_price",
+   "body": "오래된 국내가(30일 밖이라 제외)",
+   "created_at": "2026-10-17T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [],
+   "comment_return": null,
+   "comment_kr_price": [
+    {
+     "kr_price_krw": 99000,
+     "kr_shop": "쿠팡",
+     "observed_at": "2026-10-17"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-10-15T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": "US 9",
+     "fit": "large"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 40,
+   "tag": "arrival",
+   "body": "메이시스 첫 직구 성공",
+   "created_at": "2026-10-14T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 2,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "days_to_arrive": 10,
+     "duty_paid_krw": 0
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 26,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2026-10-07T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 18
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 22,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-29T00:53:31.880139+00:00",
+   "helpful_count": 0,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 23000,
+     "days_to_arrive": 13,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 39,
+   "tag": "arrival",
+   "body": "메이시스 첫 직구 성공",
+   "created_at": "2026-09-27T00:53:31.880139+00:00",
+   "helpful_count": 3,
+   "store_id": 2,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "days_to_arrive": 10,
+     "duty_paid_krw": 0
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 36,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-09-22T00:53:31.880139+00:00",
+   "helpful_count": 0,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 35,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-09-17T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 18,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-13T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 34,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-09-12T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 11,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 11,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-10T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 6,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-09T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "신발덕후"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 7,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-07T00:53:31.880139+00:00",
+   "helpful_count": 0,
+   "store_id": 1,
+   "brand_id": 3,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": null,
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 19,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-09-03T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 3,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 23000,
+     "days_to_arrive": 13,
+     "size_ordered": null,
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 8,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-08-18T00:53:31.880139+00:00",
+   "helpful_count": 2,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 4,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-08-15T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 13,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-07-07T00:53:31.880139+00:00",
+   "helpful_count": 3,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "신발덕후"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 7,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 33,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-06-18T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 9,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-06-12T00:53:31.880139+00:00",
+   "helpful_count": 0,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 37,
+   "tag": "arrival",
+   "body": "공식몰 페이팔로 결제했어요",
+   "created_at": "2026-05-22T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 4,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 12,
+     "size_ordered": "270",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 20,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-04-24T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 3,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 9,
+     "size_ordered": null,
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 17,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-04-20T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 12,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 14,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-04-13T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 11,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 16,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-04-10T00:53:31.880139+00:00",
+   "helpful_count": 3,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 7,
+     "size_ordered": "US 9",
+     "fit": "large"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 5,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-04-02T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 7,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 1,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-03-29T00:53:31.880139+00:00",
+   "helpful_count": 2,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 12,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 10,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-03-14T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 3,
+   "profiles": {
+    "nickname": "런닝맨"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 8,
+     "size_ordered": null,
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 15,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-03-10T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 2,
+   "profiles": {
+    "nickname": "신발덕후"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 2,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "US 9",
+     "fit": "true"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 12,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-03-05T00:53:31.880139+00:00",
+   "helpful_count": 4,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 10,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 31,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2026-02-25T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "store_label",
+    "result": "refunded",
+    "cost_usd": 0
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 21,
+   "tag": "arrival",
+   "body": "잘 받았어요. 박스 상태 양호.",
+   "created_at": "2026-02-15T00:53:31.880139+00:00",
+   "helpful_count": 3,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [
+    {
+     "forwarder_id": 1,
+     "duty_paid_krw": 0,
+     "days_to_arrive": 12,
+     "size_ordered": "US 9",
+     "fit": "small"
+    }
+   ],
+   "comment_return": null,
+   "comment_kr_price": []
+  },
+  {
+   "id": 30,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2026-02-11T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 18
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 28,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2025-10-07T00:53:31.880139+00:00",
+   "helpful_count": 6,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "블프헌터"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 18
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 24,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2025-09-28T00:53:31.880139+00:00",
+   "helpful_count": 1,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "신발덕후"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 12
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 27,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2025-08-20T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "직구초보"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "via_forwarder",
+    "result": "refunded",
+    "cost_usd": 0
+   },
+   "comment_kr_price": []
+  },
+  {
+   "id": 25,
+   "tag": "return",
+   "body": "사이즈 안 맞아서 반품했어요.",
+   "created_at": "2025-08-08T00:53:31.880139+00:00",
+   "helpful_count": 5,
+   "store_id": 1,
+   "brand_id": 1,
+   "profiles": {
+    "nickname": "대구아빠"
+   },
+   "comment_arrival": [],
+   "comment_return": {
+    "method": "store_label",
+    "result": "partial",
+    "cost_usd": 12
+   },
+   "comment_kr_price": []
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 보안(CSP): 스크립트는 이 사이트·jsDelivr 에서만, 데이터 통신은 이 사이트·Supabase 로만. sb-config.js 의 Supabase 주소를 바꾸면 connect-src 도 같이 바꿀 것 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://bxjfkeacxgsqrgxjjpzi.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>딜 판정 — 딜온도</title>
+<meta name="description" content="해외직구 딜의 한국 도착가, 면세 여부, 가격 기록으로 지금 사도 되는지 판정합니다.">
+<meta property="og:site_name" content="딜온도">
+<style>
+  :root{
+    --bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.09);--line-s:rgba(255,255,255,.16);
+    --txt:#f5f5f7;--sub:#86868b;--sub2:#a1a1a6;--accent:#2997ff;--accent-h:#0a84ff;
+    --deal:#ff9f0a;--deal-soft:rgba(255,159,10,.14);--good:#30d158;--good-soft:rgba(48,209,88,.14);
+    --bad:#ff453a;--bad-soft:rgba(255,69,58,.14);--track:rgba(255,255,255,.06);--glass:rgba(10,10,12,.72);
+  }
+  @media (prefers-color-scheme: light){:root{
+    --bg:#f5f5f7;--card:#fff;--line:rgba(0,0,0,.08);--line-s:rgba(0,0,0,.14);
+    --txt:#1d1d1f;--sub:#6e6e73;--sub2:#515154;--accent:#0071e3;--accent-h:#0077ed;
+    --deal:#bf5a00;--deal-soft:rgba(191,90,0,.10);--good:#248a3d;--good-soft:rgba(36,138,61,.10);
+    --bad:#d70015;--bad-soft:rgba(215,0,21,.08);--track:rgba(0,0,0,.05);--glass:rgba(245,245,247,.72);}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.5;letter-spacing:-.01em;
+    font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);
+    padding:14px 20px;display:flex;align-items:center;gap:14px}
+  header a{color:var(--txt);text-decoration:none;font-weight:600}
+  header .nav{margin-left:auto;display:flex;gap:14px;font-size:14px}
+  header .nav a{color:var(--sub2);font-weight:500}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--card);border:.5px solid var(--line);border-radius:18px;padding:20px}
+  .thumb{width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:12px;display:block}
+  .brand{font-size:15px;font-weight:700;margin-top:14px}
+  h1{font-size:22px;line-height:1.35;margin:4px 0 0;font-weight:600;letter-spacing:-.02em}
+  .meta{color:var(--sub);font-size:13px;margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .now{font-size:32px;font-weight:700;letter-spacing:-.03em}
+  .was{color:var(--sub);text-decoration:line-through}
+  .off{color:var(--deal);background:var(--deal-soft);font-weight:600;font-size:13px;padding:3px 10px;border-radius:980px}
+  .verdict{border-radius:18px;padding:20px;border:.5px solid var(--line)}
+  .verdict.good{background:var(--good-soft);border-color:rgba(48,209,88,.35)}
+  .verdict.mid{background:var(--deal-soft);border-color:rgba(255,159,10,.35)}
+  .verdict.bad{background:var(--bad-soft);border-color:rgba(255,69,58,.35)}
+  .verdict .lbl{font-size:12px;color:var(--sub2);font-weight:600}
+  .verdict .head{font-size:21px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+  .verdict ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--sub2)}
+  .verdict li{margin:3px 0}
+  h2{font-size:15px;margin:0 0 12px;font-weight:600}
+  .rows{display:flex;flex-direction:column}
+  .r{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:.5px solid var(--line);font-size:14px}
+  .r:last-child{border-bottom:none}
+  .r span{color:var(--sub2)}
+  .r b{font-weight:600;text-align:right}
+  .ok{color:var(--good)}.warn{color:var(--deal)}.ng{color:var(--bad)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{flex:1 1 180px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;padding:12px 16px;border-radius:980px;
+    background:var(--track);color:var(--txt)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .note{font-size:11.5px;color:var(--sub);line-height:1.55}
+  svg text{fill:var(--sub);font-size:11px}
+  .empty{text-align:center;color:var(--sub);padding:60px 20px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .chip{font-size:12px;background:var(--track);color:var(--sub2);padding:4px 10px;border-radius:980px}
+  /* 배송비 포함 도착가 (2026-12-03) */
+  .arr-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .arr-big .now{font-size:30px}
+  .arr-sub{font-size:13px;color:var(--sub);margin-top:2px}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .pills .lb{font-size:12px;color:var(--sub);margin-right:2px}
+  .pill{font:inherit;font-size:13px;font-weight:500;min-height:36px;padding:7px 14px;border-radius:980px;border:none;cursor:pointer;
+    background:var(--track);color:var(--sub2)}
+  .pill.on{background:var(--accent);color:#fff;font-weight:600}
+  /* 댓글 (2026-11-30) */
+  .cm-head{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+  .cm-head h2{margin:0}
+  .cm-me{font-size:12.5px;color:var(--sub)}
+  .cm-me button{background:none;border:none;color:var(--accent);font-size:12.5px;cursor:pointer;padding:0 0 0 6px}
+  .cm-item{padding:12px 0;border-bottom:.5px solid var(--line)}
+  .cm-item:last-child{border-bottom:none}
+  .cm-reply{margin:8px 0 0 14px;padding:8px 0 0 12px;border-left:2px solid var(--line-s)}
+  .cm-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+  .tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:980px;background:var(--track);color:var(--sub2)}
+  .tag.arrival{background:var(--good-soft);color:var(--good)}
+  .tag.return{background:var(--deal-soft);color:var(--deal)}
+  .tag.kr_price{background:rgba(41,151,255,.14);color:var(--accent)}
+  .cm-body{font-size:14.5px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+  .cm-acts{display:flex;gap:12px;margin-top:6px;font-size:12px}
+  .cm-acts button{background:none;border:none;color:var(--sub);cursor:pointer;padding:0;font-size:12px}
+  .cm-acts button.on{color:var(--accent);font-weight:600}
+  .cm-form{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .cm-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .cm-tags button{font-size:13px;padding:6px 12px;border-radius:980px;border:.5px solid var(--line-s);background:none;color:var(--txt);cursor:pointer}
+  .cm-tags button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+  .cm-form input,.cm-form select,.cm-form textarea{width:100%;font:inherit;font-size:14px;color:var(--txt);background:var(--track);
+    border:.5px solid var(--line-s);border-radius:10px;padding:9px 10px}
+  .cm-form textarea{min-height:70px;resize:vertical}
+  .cm-form label{font-size:11.5px;color:var(--sub);display:block;margin-bottom:2px}
+  .cm-err{font-size:13px;color:var(--bad);min-height:1em}
+  .cm-login{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cm-login button{flex:1 1 160px;font-size:14px;font-weight:600;padding:11px 14px;border-radius:980px;border:none;cursor:pointer}
+  .cm-login .kakao{background:#FEE500;color:#191919}
+  .cm-login .google{background:var(--track);color:var(--txt);border:.5px solid var(--line-s)}
+  .cm-send{align-self:flex-end;background:var(--accent);color:#fff;border:none;border-radius:980px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
+  .cm-send:disabled{opacity:.5}
+  .cm-report{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px}
+  .cm-report select{font-size:12px;padding:3px;border-radius:6px;background:var(--track);color:var(--txt);border:.5px solid var(--line-s)}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← 딜온도</a>
+  <div class="nav"><a href="./">딜보드</a><a href="calc.html">도착가 계산기</a></div>
+</header>
+<div class="wrap" id="app"><div class="empty">불러오는 중…</div></div>
+
+<script src="sb-config.js"></script>
+<script>
+const $app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+function safeUrl(u){u=String(u||'');return /^https?:\/\//i.test(u)?u:'';}
+function imgUrl(u){u=String(u||'').trim();if(!u||/null$|undefined$/i.test(u))return '';if(u.startsWith('//'))u='https:'+u;return safeUrl(u);}
+function usd(v){if(v==null)return '—';const n=+v;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});}
+function krw(v){return v==null?'—':'₩'+Math.round(v).toLocaleString('ko-KR');}
+function ago(iso){const t=Date.parse(iso||0);if(!t)return '';const m=Math.max(0,Math.floor((Date.now()-t)/60000));
+  if(m<1)return '방금';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';return Math.floor(h/24)+'일 전';}
+// 무선 통신 기능이 있는 기기는 미국발이어도 면세한도 $150, 그 외 $200 (목록통관 기준)
+const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipads?|tablets?|kindle|macbooks?|laptops?|speakers?|echo dot|echo show|homepod)\b/i;   // 12/03: 복수형(Speakers 등)도 잡도록
+const STORES={'nordstromrack.com':'Nordstrom Rack','nordstrom.com':'Nordstrom','zappos.com':'Zappos','6pm.com':'6pm','amazon.com':'Amazon',
+  'woot.com':'Woot','bestbuy.com':'Best Buy','macys.com':"Macy's",'ebay.com':'eBay','walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford'};
+function store(d){const s=String(d.source||'');const k=s.split(':').pop();
+  const n=STORES[k]||k||'';return /(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i.test(n)?'':n;}   // 출처(딜 커뮤니티)는 표시하지 않는다(11/25)
+const CATS={premium_fashion:'clothes',sports_outdoor:'clothes',kids:'clothes',watch_misc:'bags',electronics:'elec'};
+
+function chart(h){
+  if(!h||h.length<2)return '';
+  const W=360,H=170,P=26, ys=h.map(p=>p[1]);
+  const mn=Math.min(...ys), mx=Math.max(...ys), span=(mx-mn)||1;
+  const X=i=>P+(W-P*2)*i/(h.length-1), Y=v=>H-P-(H-P*2)*(v-mn)/span;
+  const pts=h.map((p,i)=>`${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+  const iMin=ys.indexOf(mn);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="최근 가격 기록">
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${h.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="${i===iMin?4.5:2.5}" fill="${i===iMin?'var(--good)':'var(--accent)'}"><title>${esc(p[0])} ${usd(p[1])}</title></circle>`).join('')}
+    <text x="${Math.min(Math.max(X(iMin),P+30),W-P-30)}" y="${Y(mn)-10}" text-anchor="middle" style="fill:var(--good);font-weight:600">최저 ${usd(mn)}</text>
+    <text x="${P}" y="${P-10}">${usd(mx)}</text>
+    <text x="${P}" y="${H-6}">${esc(h[0][0].slice(5))}</text><text x="${W-P}" y="${H-6}" text-anchor="end">${esc(h[h.length-1][0].slice(5))}</text>
+  </svg>`;
+}
+
+function isKrw(d){return String(d.currency||'USD').toUpperCase()==='KRW';}
+// 표시용 가격: 원화로 수집된 딜(eBay 한국 접속)은 원화로, 나머지는 달러로
+function money(d,v){return isKrw(d)?krw(v):usd(v);}
+function judge(d,fx){
+  const p=d.price_current, pct=d.discount_pct||0, sig=d.signals||{};
+  // 12/03: 면세 판정은 달러 기준. 원화 딜은 환율로 달러 환산(환율이 없으면 면세로 단정하지 않는다)
+  const pUsd=p==null?null:(isKrw(d)?(fx?p/fx:null):p);
+  const limit=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;
+  const dutyFree=pUsd!=null&&pUsd<=limit;
+  const hist=(d.history||[]).map(x=>x[1]); const histLow=hist.length?Math.min(...hist):null;
+  const atLow=(d.price_alltime_low!=null&&p<=d.price_alltime_low)||(histLow!=null&&hist.length>=3&&p<=histLow);
+  const kr=d.kr_lowest_price, eff=d.krw_effective;
+  const save=(kr&&eff)?Math.round((1-eff/kr)*100):null;
+  const points=[]; let cls='mid', head;
+  if(save!=null){
+    head= save>=30?`국내보다 ${save}% 싸요`: save>=15?`국내보다 ${save}% 싸요`: save>0?`국내와 ${save}% 차이 — 크지 않아요`:'국내가 더 싸거나 비슷해요';
+    cls= save>=15?'good':(save>0?'mid':'bad');
+  }else if(atLow){head='딜온도 기록 중 최저가예요';cls='good';}
+  else if(pct>=70){head=`정가 대비 ${Math.round(pct)}% — 할인 폭이 매우 커요`;cls='good';}
+  else if(pct>=50){head=`정가 대비 ${Math.round(pct)}% — 괜찮은 할인이에요`;cls='mid';}
+  else if(pct>0){head=`정가 대비 ${Math.round(pct)}% — 무난한 가격이에요`;cls='mid';}
+  else{head='할인 폭을 확인할 수 없는 딜이에요';cls='mid';}
+  points.push(dutyFree?`미국발 면세한도($${limit}) 안이라 관부가세가 없어요`:`면세한도 $${limit}을 넘어 관부가세가 붙어요`);
+  if(save==null)points.push('국내 최저가는 아래 버튼으로 직접 확인해 보세요');
+  if(atLow&&save!=null)points.push('딜온도가 기록한 가격 중 가장 낮아요');
+  if(/\b(power bank|portable charger|battery pack|jump starter|power station|lithium|perfume|fragrance|cologne|eau de (?:parfum|toilette)|aerosol)\b|\d{4,6}\s?mah/i.test(d.title||''))
+    points.push('리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요 — 결제 전 배대지 금지 품목을 확인하세요');
+  if(sig.reddit_low){points.push(p<=sig.reddit_low*1.02?`미국 커뮤니티 과거 기록(최저 ${usd(sig.reddit_low)})보다 싸거나 같아요`
+                                                         :`과거엔 ${usd(sig.reddit_low)}까지 내려간 기록이 있어요`);}
+  if(sig.sd_hot_origin&&sig.sd_votes!=null)points.push(`미국 딜 커뮤니티에 ${sig.sd_age_min}분 전 올라와 추천 ${sig.sd_votes}개`);
+  if(d.frontpage)points.push('미국 딜 커뮤니티에서 인기 딜로 뽑힌 딜이에요');
+  const seenH=d.last_seen?(Date.now()-Date.parse(d.last_seen))/3600000:null;
+  if(seenH!=null&&seenH>6)points.push(`마지막 확인이 ${ago(d.last_seen)}라 품절됐을 수 있어요`);
+  return {head,cls,points,limit,dutyFree,save,histLow};
+}
+
+const DUTY={premium_fashion:.13,sports_outdoor:.13,kids:.13,watch_misc:.08,electronics:0,etc:.08};
+function arrival(d,fx,limit){
+  // 12/03: 원화 딜의 krw_effective 는 수집 단계에서 이미 세금 포함 원화가 → 그대로 쓴다(예전엔 원화를 달러처럼 다시 환산했다)
+  if(isKrw(d))return d.krw_effective??d.price_current;
+  if(!fx||d.price_current==null)return d.krw_effective;
+  const g=d.price_current*fx; if(d.price_current<=limit)return g;
+  const r=DUTY[d.category]??.08, duty=g*r; return g+duty+(g+duty)*.10;
+}
+
+// ---------------------------------------------------------------------------
+// 배대지 배송비 추정 (2026-12-03) — 운영자 실측 기반, 몰테일 기준.
+//   단독 배송: 2026년 몰테일 9상자 회귀 → $12.16 + 1lb당 $1.42
+//   합배송:   몰테일 합배송 상품 19개의 1개당 배송비 중간값 $8.28
+//   기본 무게: 분류별 가정값(사용자가 버튼으로 바꿀 수 있음). 부피무게·요금 등급은 반영 안 함 → '추정'으로 표기.
+// ---------------------------------------------------------------------------
+const FWD={base:12.16,perLb:1.42,combo:8.28,name:'몰테일'};
+const DEF_LB={premium_fashion:2,sports_outdoor:3,kids:2,watch_misc:1,electronics:2,home:2,etc:2};
+const LB_OPTS=[1,2,3,5];
+let ARR={mode:'solo',lb:null};
+function shipUsd(mode,lb){return mode==='combo'?FWD.combo:FWD.base+FWD.perLb*lb;}
+function arrCard(d,fx,j,calc){
+  const base=arrival(d,fx,j.limit);
+  const isUsd=String(d.currency||'USD').toUpperCase()==='USD';
+  const krRow=`<div class="r"><span>국내 최저가</span><b>${d.kr_lowest_price?krw(d.kr_lowest_price)+(j.save!=null?` <span class="${j.save>=15?'ok':(j.save>0?'warn':'ng')}">(${j.save>0?j.save+'% 싸요':'국내가 더 쌈'})</span>`:''):'확인 전'}</b></div>`;
+  const usRow=`<div class="r"><span>미국 판매가</span><b>${money(d,d.price_current)}${fx&&d.price_current&&!isKrw(d)?` <small style="color:var(--sub)">≈ ${krw(d.price_current*fx)}</small>`:''}</b></div>`;
+  const dutyRow=`<div class="r"><span>면세 여부 (미국발 $${j.limit} 기준)</span><b class="${j.dutyFree?'ok':'warn'}">${j.dutyFree?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`;
+  // 환율·가격이 없거나 원화 가격 딜이면 예전 카드 그대로
+  if(!fx||!base||!isUsd){
+    return `<h2>한국 도착가</h2><div class="rows">${usRow}${dutyRow}
+      <div class="r"><span>관부가세 포함 예상가</span><b>${krw(base)}</b></div>
+      <div class="r"><span>배대지 배송비</span><b>별도 <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">계산하기 →</a></b></div>${krRow}</div>`;
+  }
+  const lb=ARR.lb??(DEF_LB[d.category]??2), solo=ARR.mode==='solo';
+  const su=shipUsd(ARR.mode,lb), ship=su*fx, total=base+ship, pct=Math.round(ship/base*100);
+  return `<h2 style="margin-bottom:4px">한국 도착가 (추정)</h2>
+    <div class="arr-big"><span class="now">${krw(total)}</span><span class="off">배송비 포함 · 관부가세만 넣은 값보다 +${pct}%</span></div>
+    <div class="arr-sub">${solo?`${FWD.name}로 이 상품만 받을 때 · 상자 ${lb}lb 기준`:'여러 물건을 한 상자로 받을 때 1개당 몫 기준'}</div>
+    <div class="pills">
+      <button type="button" class="pill${solo?' on':''}" data-mode="solo" aria-pressed="${solo}">이 상품만 받을 때</button>
+      <button type="button" class="pill${solo?'':' on'}" data-mode="combo" aria-pressed="${!solo}">다른 물건과 합배송</button>
+    </div>
+    ${solo?`<div class="pills"><span class="lb">상자 무게</span>${LB_OPTS.map(w=>`<button type="button" class="pill${w===lb?' on':''}" data-lb="${w}" aria-pressed="${w===lb}">${w}lb</button>`).join('')}</div>`:''}
+    <div class="rows" style="margin-top:12px">${usRow}${dutyRow}
+      <div class="r"><span>관부가세 포함 예상가</span><b>${krw(base)}</b></div>
+      <div class="r"><span>배대지 배송비 (${solo?`${FWD.name} 단독 · ${lb}lb 추정`:'합배송 시 1개 몫'})</span><b>+${krw(ship)} <small style="color:var(--sub)">(${usd(Math.round(su*100)/100)})</small></b></div>
+      ${krRow}</div>
+    <div class="note" style="margin-top:10px">배송비는 딜온도 운영자의 ${FWD.name} 실제 배송 기록으로 만든 추정치예요. 실제 요금은 배대지·회원 등급·부피무게에 따라 달라요. <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">직접 계산하기 →</a></div>`;
+}
+function bindArr(d,fx,j,calc){
+  const box=document.getElementById('arr'); if(!box)return;
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mode],button[data-lb]'); if(!b)return;
+    if(b.dataset.mode)ARR.mode=b.dataset.mode;
+    if(b.dataset.lb)ARR.lb=+b.dataset.lb;
+    box.innerHTML=arrCard(d,fx,j,calc);
+  });
+}
+function render(d, fx){
+  const j=judge(d,fx); const sig=d.signals||{};
+  const img=imgUrl(d.image), buy=safeUrl(d.buy_url)||safeUrl(d.url);
+  const q=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
+  const calc=`calc.html?p=${encodeURIComponent(d.price_current||'')}&c=${CATS[d.category]||'etc'}${WIRELESS.test(`${d.brand||''} ${d.title||''}`)?'&w=1':''}`;
+  document.title=`${d.title_kr||((d.brand?d.brand+' ':'')+d.title)} — 딜온도`;
+  const buyLbl='구매하기 →';   // 11/25: 판매처·출처와 상관없이 같은 문구
+  $app.innerHTML=`
+  <div class="card">
+    ${img?`<img class="thumb" src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+    ${d.brand?`<div class="brand">${esc(d.brand)}</div>`:''}
+    <h1>${esc(d.title_kr||d.title)}</h1>
+    ${d.title_kr&&d.title_kr!==d.title?`<div class="meta" style="margin-top:-4px">${esc(d.title)}</div>`:''}
+    <div class="meta">${store(d)?`<span>${esc(store(d))}</span>`:''}${d.detected_at?`<span>🕒 ${ago(d.detected_at)} 발견</span>`:''}${d.last_seen?`<span>🔄 ${ago(d.last_seen)} 확인</span>`:''}</div>
+    <div class="price"><span class="now">${money(d,d.price_current)}</span>${d.price_list?`<span class="was">${money(d,d.price_list)}</span>`:''}${d.discount_pct?`<span class="off">${Math.round(d.discount_pct)}% OFF</span>`:''}</div>
+    ${d.coupon_code?`<div class="chips"><span class="chip">결제창 코드 <b>${esc(d.coupon_code)}</b></span></div>`:''}
+  </div>
+
+  <div class="verdict ${j.cls}">
+    <div class="lbl">딜온도 판정</div>
+    <div class="head">${esc(j.head)}</div>
+    <ul>${j.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  </div>
+
+  <div class="card" id="arr">${arrCard(d,fx,j,calc)}</div>
+
+  ${(d.history||[]).length>=2?`<div class="card"><h2>최근 가격 기록</h2>${chart(d.history)}
+    <div class="note">딜온도가 수집할 때마다 기록한 날짜별 최저가예요${j.histLow!=null?` · 기간 최저 ${usd(j.histLow)}`:''}.</div></div>`:''}
+
+  <div class="btns">
+    ${buy?`<a class="btn primary" href="${esc(buy)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLbl)}</a>`:''}
+    <a class="btn" href="https://search.shopping.naver.com/search/all?query=${q}" target="_blank" rel="noopener noreferrer">네이버 국내가 확인 ↗</a>
+    <a class="btn" href="${esc(calc)}">도착가 계산기</a>
+  </div>
+  <div class="note">
+    구매 링크는 제휴 링크일 수 있으며, 구매 시 딜온도가 소정의 수수료를 받을 수 있어요(구매가는 같아요).
+    가격·재고는 수시로 바뀌니 결제 전 판매처에서 최종 가격을 확인하세요. 관부가세는 추정치로, 실제 세액은 관세청 과세환율·품목 세율에 따라 달라요.
+    <a href="privacy.html" style="color:inherit">개인정보처리방침</a>
+  </div>`;
+  bindArr(d,fx,j,calc);
+}
+
+const qs=new URLSearchParams(location.search), id=qs.get('id'), u=qs.get('u');
+fetch('deals.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+  const d=(data.deals||[]).find(x=>(id&&x.id===id)||(u&&x.url===u));
+  if(!d){$app.innerHTML='<div class="empty">이 딜은 딜보드에서 내려갔어요. 품절됐거나 가격이 바뀌었을 수 있어요.<br><br><a href="./" style="color:var(--accent)">딜보드로 →</a></div>';return;}
+  render(d, data.fx_usd_krw);
+  initComments(d);
+}).catch(()=>{$app.innerHTML='<div class="empty">딜 정보를 불러오지 못했어요.</div>';});
+
+// ---------------------------------------------------------------------------
+// 직구족 댓글 (2026-11-30) — Supabase. 설정(sb-config.js)이 비어 있으면 아무것도 표시하지 않는다.
+//   태그 4종: 도착 후기 / 반품 / 국내가 비교 / 질문. 작성은 post_comment() 한 함수로만.
+// ---------------------------------------------------------------------------
+const CM_TAGS={arrival:'도착 후기',return:'반품',kr_price:'국내가 비교',question:'질문'};
+const CM_HINT={arrival:'박스 상태, 배송 과정, 사이즈 느낌 등을 적어 주세요',return:'반품 과정과 결과를 적어 주세요',
+  kr_price:'어디서 얼마였는지 적어 주세요',question:'궁금한 점을 적어 주세요'};
+const CM_FIT={small:'작게 나옴',true:'정사이즈',large:'크게 나옴'};
+const CM_METHOD={via_forwarder:'배대지 통해 반품',store_label:'몰 반품 라벨',us_direct:'미국으로 직접 반품',not_possible:'반품 불가'};
+const CM_RESULT={refunded:'환불 완료',partial:'부분 환불',denied:'환불 거부',pending:'진행 중'};
+const CM_REPORT={spam:'도배',ad:'광고',abuse:'욕설·비방',wrong_info:'틀린 정보',etc:'기타'};
+let SB=null, CM={deal:null,user:null,tag:null,replyTo:null,list:[],voted:new Set(),fwd:[]};
+
+function cmMsg(e){const m=String((e&&(e.message||e.error_description))||e||'');
+  if(/JWT|auth|session/i.test(m)&&!/[가-힣]/.test(m))return '로그인이 만료됐어요. 다시 로그인해 주세요';
+  if(/duplicate key/i.test(m))return '이미 눌렀어요';
+  if(/[가-힣]/.test(m))return m.replace(/^.*?ERROR:\s*/,'');
+  return '잠시 후 다시 시도해 주세요';}
+
+function initComments(d){
+  try{
+    const cfg=window.DEALONDO_SUPABASE||{};
+    if(!d||!d.id||!cfg.url||!cfg.anonKey)return;
+    const box=document.createElement('div');box.className='card';box.id='cm';
+    box.innerHTML='<div class="cm-head"><h2>직구족 댓글</h2><div class="cm-me" id="cm-me"></div></div><div id="cm-list"><div class="note">불러오는 중…</div></div><div id="cm-form"></div>';
+    const anchor=$app.querySelector('.btns');
+    anchor?anchor.before(box):$app.appendChild(box);
+    CM.deal=d;
+    const s=document.createElement('script');
+    // 보안: 버전 고정 + SRI. CDN 파일이 바뀌면 브라우저가 실행을 거부한다.
+    // 버전을 올릴 땐 dist/umd/supabase.js(패키지 원본 — jsDelivr 자동 압축본 .min.js 는 쓰지 않음)의 sha384 를 다시 계산할 것.
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+    s.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+    s.crossOrigin='anonymous';
+    s.onload=async()=>{
+      SB=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+      const {data}=await SB.auth.getSession(); CM.user=data.session?data.session.user:null;
+      SB.auth.onAuthStateChange((_e,ses)=>{const u=ses?ses.user:null;if((u&&u.id)!==(CM.user&&CM.user.id)){CM.user=u;cmLoad();}});
+      const f=await SB.from('forwarders').select('id,name').order('id'); CM.fwd=f.data||[];
+      cmLoad();
+    };
+    s.onerror=()=>{document.getElementById('cm-list').innerHTML='<div class="note">댓글을 불러오지 못했어요.</div>';};
+    document.head.appendChild(s);
+  }catch(e){console.warn('댓글 초기화 실패',e);}
+}
+
+async function cmLoad(){
+  const sel='id,tag,body,created_at,helpful_count,parent_id,resolved,user_id,profiles!comments_user_id_fkey(nickname),'+
+    'comment_arrival(forwarder_id,ship_fee_usd,duty_paid_krw,days_to_arrive,size_ordered,fit),'+
+    'comment_return(method,result,cost_usd,days_to_refund),comment_kr_price(kr_price_krw,kr_shop)';
+  const r=await SB.from('comments').select(sel).eq('deal_id',CM.deal.id).order('created_at',{ascending:true}).limit(300);
+  if(r.error){document.getElementById('cm-list').innerHTML='<div class="note">댓글을 불러오지 못했어요.</div>';return;}
+  CM.list=r.data||[]; CM.voted=new Set();
+  if(CM.user&&CM.list.length){
+    const v=await SB.from('comment_votes').select('comment_id').eq('user_id',CM.user.id).in('comment_id',CM.list.map(c=>c.id));
+    (v.data||[]).forEach(x=>CM.voted.add(x.comment_id));
+  }
+  cmRenderMe(); cmRenderList(); cmRenderForm();
+}
+
+function cmRenderMe(){
+  const el=document.getElementById('cm-me');
+  if(!CM.user){el.innerHTML='';return;}
+  SB.from('profiles').select('nickname').eq('id',CM.user.id).maybeSingle().then(r=>{
+    el.innerHTML=`${esc((r.data&&r.data.nickname)||'로그인됨')}<button id="cm-out">로그아웃</button>`;
+    document.getElementById('cm-out').onclick=()=>SB.auth.signOut();
+  });
+}
+
+function cmOne(o){return Array.isArray(o)?o[0]:o;}
+function cmChips(c){
+  const out=[];
+  const a=cmOne(c.comment_arrival), r=cmOne(c.comment_return), k=cmOne(c.comment_kr_price);
+  if(c.tag==='arrival'&&a){
+    const f=CM.fwd.find(x=>x.id===a.forwarder_id); out.push(f?f.name:(a.forwarder_id==null?'직배송/미기재':''));
+    if(a.days_to_arrive)out.push(`${a.days_to_arrive}일 걸림`);
+    if(a.duty_paid_krw!=null)out.push(a.duty_paid_krw===0?'관부가세 0원':`관부가세 ₩${(+a.duty_paid_krw).toLocaleString('ko-KR')}`);
+    if(a.ship_fee_usd!=null)out.push(`배송비 ${usd(a.ship_fee_usd)}`);
+    if(a.size_ordered||a.fit)out.push(`${a.size_ordered||''} ${CM_FIT[a.fit]||''}`.trim());
+  }
+  if(c.tag==='return'&&r){out.push(CM_METHOD[r.method]||'');out.push(CM_RESULT[r.result]||'');
+    if(r.cost_usd!=null)out.push(`비용 ${usd(r.cost_usd)}`);if(r.days_to_refund)out.push(`환불까지 ${r.days_to_refund}일`);}
+  if(c.tag==='kr_price'&&k)out.push(`${k.kr_shop} ₩${(+k.kr_price_krw).toLocaleString('ko-KR')}`);
+  const xs=out.filter(Boolean);
+  return xs.length?`<div class="chips" style="margin-top:6px">${xs.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:'';
+}
+
+function cmItem(c,isReply){
+  const nick=(cmOne(c.profiles)||{}).nickname||'직구러';
+  const mine=CM.user&&c.user_id===CM.user.id, voted=CM.voted.has(c.id);
+  const tag=isReply?'':`<span class="tag ${c.tag}">${CM_TAGS[c.tag]}</span>`;
+  const solved=(!isReply&&c.tag==='question')?(c.resolved?'<span class="tag">답변 있음</span>':''):'';
+  const acts=[];
+  acts.push(`<button data-act="vote" data-id="${c.id}" class="${voted?'on':''}"${mine?' disabled title="내 댓글"':''}>도움돼요 ${c.helpful_count||0}</button>`);
+  if(!isReply&&c.tag==='question'&&CM.user)acts.push(`<button data-act="reply" data-id="${c.id}">답글</button>`);
+  if(CM.user&&!mine)acts.push(`<button data-act="report" data-id="${c.id}">신고</button>`);
+  return `<div class="${isReply?'cm-reply':'cm-item'}" id="cm-${c.id}">
+    <div class="cm-top">${tag}${solved}<span>${esc(nick)}</span><span>· ${ago(c.created_at)}</span></div>
+    <div class="cm-body">${esc(c.body)}</div>${isReply?'':cmChips(c)}
+    <div class="cm-acts">${acts.join('')}</div><div class="cm-slot"></div>`;
+}
+
+function cmRenderList(){
+  const el=document.getElementById('cm-list');
+  const roots=CM.list.filter(c=>!c.parent_id), kids={};
+  CM.list.filter(c=>c.parent_id).forEach(c=>{(kids[c.parent_id]=kids[c.parent_id]||[]).push(c);});
+  if(!roots.length){el.innerHTML='<div class="note" style="padding:6px 0">아직 댓글이 없어요. 이 딜로 사 보셨다면 도착 후기를 남겨 주세요 — 다음 사람의 판단에 큰 도움이 돼요.</div>';return;}
+  el.innerHTML=roots.map(c=>cmItem(c,false)+(kids[c.id]||[]).map(k=>cmItem(k,true)+'</div>').join('')+'</div>').join('');
+  el.onclick=cmAction;
+}
+
+async function cmAction(e){
+  const b=e.target.closest('button[data-act]'); if(!b||b.disabled)return;
+  const id=+b.dataset.id, act=b.dataset.act;
+  if(!CM.user){cmLoginHint();return;}
+  if(act==='vote'){
+    const r=CM.voted.has(id)
+      ?await SB.from('comment_votes').delete().eq('comment_id',id).eq('user_id',CM.user.id)
+      :await SB.from('comment_votes').insert({comment_id:id,user_id:CM.user.id});
+    if(r.error){alertInline(b,cmMsg(r.error));return;}
+    cmLoad();
+  }else if(act==='reply'){
+    CM.replyTo=id; CM.tag='question'; cmRenderForm();
+    document.getElementById('cm-form').scrollIntoView({behavior:'smooth',block:'center'});
+  }else if(act==='report'){
+    const slot=b.closest('.cm-item,.cm-reply').querySelector('.cm-slot');
+    slot.innerHTML=`<div class="cm-report">신고 사유 <select>${Object.entries(CM_REPORT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+      <button class="cm-send" style="padding:4px 12px;font-size:12px">신고</button><button style="background:none;border:none;color:var(--sub);cursor:pointer">취소</button></div>`;
+    const [send,cancel]=slot.querySelectorAll('button');
+    cancel.onclick=()=>{slot.innerHTML='';};
+    send.onclick=async()=>{const r=await SB.from('comment_reports').insert({comment_id:id,reporter_id:CM.user.id,reason:slot.querySelector('select').value});
+      slot.innerHTML=`<div class="note">${r.error?esc(cmMsg(r.error)):'신고했어요. 여러 명이 신고하면 자동으로 가려져요.'}</div>`;};
+  }
+}
+function alertInline(b,msg){const s=b.closest('.cm-item,.cm-reply').querySelector('.cm-slot');s.innerHTML=`<div class="cm-err">${esc(msg)}</div>`;}
+function cmLoginHint(){const f=document.getElementById('cm-form');f.scrollIntoView({behavior:'smooth',block:'center'});}
+
+function cmField(lbl,html){return `<div><label>${lbl}</label>${html}</div>`;}
+function cmFields(tag){
+  if(tag==='arrival')return `<div class="cm-grid">
+    ${cmField('배대지',`<select name="forwarder_id"><option value="">직배송/미기재</option>${CM.fwd.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>`)}
+    ${cmField('배송 기간(일)','<input name="days_to_arrive" type="number" min="1" max="120" inputmode="numeric" placeholder="9">')}
+    ${cmField('낸 관부가세(원)','<input name="duty_paid_krw" type="number" min="0" inputmode="numeric" placeholder="0">')}
+    ${cmField('배대지 배송비($)','<input name="ship_fee_usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="14">')}
+    ${cmField('주문 사이즈','<input name="size_ordered" maxlength="20" placeholder="US 9 / M">')}
+    ${cmField('사이즈 느낌',`<select name="fit"><option value="">선택 안 함</option>${Object.entries(CM_FIT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`)}
+  </div>`;
+  if(tag==='return')return `<div class="cm-grid">
+    ${cmField('반품 방법 *',`<select name="method"><option value="">선택</option>${Object.entries(CM_METHOD).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`)}
+    ${cmField('결과 *',`<select name="result"><option value="">선택</option>${Object.entries(CM_RESULT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`)}
+    ${cmField('반품 비용($)','<input name="cost_usd" type="number" min="0" step="0.01" inputmode="decimal" placeholder="12">')}
+    ${cmField('환불까지(일)','<input name="days_to_refund" type="number" min="1" max="365" inputmode="numeric">')}
+  </div>`;
+  if(tag==='kr_price')return `<div class="cm-grid">
+    ${cmField('국내 쇼핑몰 *','<input name="kr_shop" maxlength="30" placeholder="쿠팡">')}
+    ${cmField('국내 가격(원) *','<input name="kr_price_krw" type="number" min="1" inputmode="numeric" placeholder="124000">')}
+  </div>`;
+  return '';
+}
+
+function cmRenderForm(){
+  const el=document.getElementById('cm-form');
+  if(!CM.user){
+    const cfg=window.DEALONDO_SUPABASE||{}, ps=cfg.providers||[];
+    el.innerHTML=`<div class="note" style="margin-top:10px">댓글을 쓰려면 로그인하세요. 읽기는 누구나 할 수 있어요. 로그인 시 <a href="privacy.html" style="color:var(--accent)">개인정보처리방침</a>에 따라 구글 이메일·이름을 처리해요.</div>
+      <div class="cm-login">${ps.includes('kakao')?'<button class="kakao" data-p="kakao">카카오로 로그인</button>':''}${ps.includes('google')?'<button class="google" data-p="google">구글로 로그인</button>':''}</div>`;
+    el.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{
+      SB.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:location.href}});});
+    return;
+  }
+  const reply=CM.replyTo?CM.list.find(c=>c.id===CM.replyTo):null;
+  el.innerHTML=`<form class="cm-form" novalidate>
+    ${reply?`<div class="note">"${esc(reply.body.slice(0,40))}" 질문에 답글 <button type="button" id="cm-cancel" style="background:none;border:none;color:var(--accent);cursor:pointer">취소</button></div>`
+      :`<div class="cm-tags">${Object.entries(CM_TAGS).map(([k,v])=>`<button type="button" data-t="${k}" class="${CM.tag===k?'on':''}">${v}</button>`).join('')}</div>`}
+    <div id="cm-fields">${reply?'':cmFields(CM.tag)}</div>
+    <textarea name="body" maxlength="1000" placeholder="${reply?'답글을 적어 주세요':(CM.tag?CM_HINT[CM.tag]:'먼저 위에서 댓글 종류를 골라 주세요')}"></textarea>
+    <div class="cm-err" id="cm-err"></div>
+    <button class="cm-send" type="submit">${reply?'답글 남기기':'댓글 남기기'}</button>
+  </form>`;
+  const form=el.querySelector('form');
+  el.querySelectorAll('.cm-tags button').forEach(b=>b.onclick=()=>{CM.tag=b.dataset.t;cmRenderForm();});
+  const cancel=document.getElementById('cm-cancel'); if(cancel)cancel.onclick=()=>{CM.replyTo=null;CM.tag=null;cmRenderForm();};
+  form.oninput=()=>{document.getElementById('cm-err').textContent='';};
+  form.onsubmit=async ev=>{
+    ev.preventDefault();
+    const err=document.getElementById('cm-err'), btn=form.querySelector('.cm-send');
+    const tag=reply?'question':CM.tag;
+    if(!tag){err.textContent='댓글 종류(도착 후기·반품·국내가 비교·질문)를 먼저 골라 주세요';return;}
+    const body=form.body.value.trim();
+    if(body.length<2){err.textContent='내용을 2자 이상 적어 주세요';return;}
+    if(/https?:\/\/|www\./i.test(body)){err.textContent='댓글에는 링크를 넣을 수 없어요';return;}
+    const detail={};
+    form.querySelectorAll('#cm-fields [name]').forEach(i=>{if(i.value!=='')detail[i.name]=i.value;});
+    if(tag==='return'&&(!detail.method||!detail.result)){err.textContent='반품 방법과 결과를 골라 주세요';return;}
+    if(tag==='kr_price'&&(!detail.kr_shop||!detail.kr_price_krw)){err.textContent='국내 쇼핑몰과 가격을 입력해 주세요';return;}
+    btn.disabled=true;
+    const r=await SB.rpc('post_comment',{p_deal_id:CM.deal.id,p_tag:tag,p_body:body,p_parent_id:reply?reply.id:null,p_detail:detail});
+    btn.disabled=false;
+    if(r.error){err.textContent=cmMsg(r.error);return;}
+    CM.replyTo=null; CM.tag=null; await cmLoad();
+    const last=document.getElementById('cm-'+r.data); if(last)last.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+}
+</script>
+</body>
+</html>
