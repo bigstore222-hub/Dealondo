@@ -542,10 +542,12 @@ def write_board(all_deals: list) -> None:
     except (TypeError, ValueError):
         gap_min = None
     if (gap_min is not None and gap_min >= GAP_ALERT_MIN
-            and os.environ.get("GITHUB_ACTIONS") == "true"):
+            and (os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("DEALONDO_NAS") == "1")):
         try:
             notify.send(f"⚠️ 딜 수집이 {gap_min}분 동안 멈춰 있다가 다시 돌기 시작했어요.\n"
-                        f"자주 반복되면 외부 트리거(cron-job.org) 설정을 확인해 주세요.", True)
+                        + ("자주 반복되면 NAS Container Manager 에서 dealondo 컨테이너 상태를 확인해 주세요."
+                           if os.environ.get("DEALONDO_NAS") == "1"
+                           else "자주 반복되면 외부 트리거(cron-job.org) 설정을 확인해 주세요."), True)
         except Exception:
             pass
     pipe_old = (old.get("pipeline") or {}) if isinstance(old, dict) else {}

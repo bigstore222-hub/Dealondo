@@ -253,7 +253,7 @@ def weekly_lines(now: dt.datetime | None = None, days: int = 7) -> list[str]:
 
 
 def push() -> None:
-    if not os.environ.get("GITHUB_ACTIONS"):
+    if not (os.environ.get("GITHUB_ACTIONS") or os.environ.get("DEALONDO_NAS") == "1"):
         return
     subprocess.run(["bash", str(ROOT / ".github/scripts/push_files.sh"),
                     f"인스타 성과 기록 {now_kst():%m-%d %H:%M}", FILE.relative_to(ROOT).as_posix()],

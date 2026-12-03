@@ -14,6 +14,11 @@ services:
       RADAR_FETCH_BUDGET_SEC: "150"
       RADAR_SITE_BUDGET_SEC: "20"
       RADAR_DOA_ENRICH_BUDGET_SEC: "70"
+      # NAS 폴더 주인(NAS 계정) ≠ 컨테이너(root) → git "dubious ownership" 방지
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
+      DEALONDO_NAS: "1"         # 수집 공백 알림·성과 기록 푸시를 NAS 에서도 켠다
     volumes:
       - ./data:/data          # 가격 기록 DB(radar.db)와 백업 — 컨테이너를 지워도 남는다
       - ./repo-radar:/work/repo
@@ -26,7 +31,14 @@ services:
     container_name: dealondo-inbox
     command: ["/opt/dealondo/loop_inbox.sh"]
     env_file: .env
+    environment:
+      # NAS 폴더 주인(NAS 계정) ≠ 컨테이너(root) → git "dubious ownership" 방지
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
+      DEALONDO_NAS: "1"         # 수집 공백 알림·성과 기록 푸시를 NAS 에서도 켠다
     volumes:
+      - ./data:/data          # 연장된 스레드 토큰(threads_token) 보관
       - ./repo-inbox:/work/repo
     restart: unless-stopped
     logging: {driver: json-file, options: {max-size: "5m", max-file: "3"}}

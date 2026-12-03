@@ -196,8 +196,8 @@ def collect(uid: str | None = None, token: str | None = None) -> str:
 
 
 def push() -> None:
-    """GitHub Actions 안에서 metrics.json 을 커밋·푸시(접수 워크플로의 저장 단계가 이 파일을 모르므로)."""
-    if not os.environ.get("GITHUB_ACTIONS"):
+    """GitHub Actions·NAS 에서 metrics.json 을 커밋·푸시(접수 워크플로의 저장 단계가 이 파일을 모르므로)."""
+    if not (os.environ.get("GITHUB_ACTIONS") or os.environ.get("DEALONDO_NAS") == "1"):
         return
     rel = FILE.relative_to(ROOT).as_posix()
     subprocess.run(["bash", str(ROOT / ".github/scripts/push_files.sh"),

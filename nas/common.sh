@@ -6,7 +6,19 @@ REPO_DIR=/work/repo
 : "${GITHUB_REF_NAME:=main}"
 export GITHUB_REPOSITORY GITHUB_REF_NAME
 
+# .env 를 윈도우 메모장(CRLF)으로 저장했을 때 값 끝에 붙는 \r 을 걷어낸다(토큰 인증 실패 방지)
+for _v in $(compgen -e); do
+  _val="${!_v}"
+  if [[ "$_val" == *$'\r' ]]; then export "$_v=${_val%$'\r'}"; fi
+done
+unset _v _val
+
 log() { echo "[$(date '+%F %T')] $*"; }
+
+# NAS 폴더(repo-*)는 NAS 사용자 소유, 컨테이너는 root 로 실행 → git 이 "dubious ownership" 으로
+# 모든 명령(rev-parse·pull·push)을 거부한다. 컨테이너 안에서만 쓰는 설정이라 전체 허용으로 둔다.
+git config --global --get-all safe.directory 2>/dev/null | grep -qx '\*' \
+  || git config --global --add safe.directory '*'
 
 # 토큰이 로그에 찍히지 않게 가린다
 mask() { if [ -n "${GH_PUSH_TOKEN:-}" ]; then sed "s/${GH_PUSH_TOKEN}/***/g"; else cat; fi; }

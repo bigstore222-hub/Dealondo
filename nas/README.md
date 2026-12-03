@@ -24,7 +24,7 @@ GitHub Actions 가 하던 두 가지 일을 NAS 도커로 옮긴다.
 
 1. `docker` 공유 폴더 안에 `dealondo` 폴더를 만든다 → `/volume1/docker/dealondo`
 2. PC `F:\dealondo\Dealondo\nas\` 안의 파일을 모두 그 폴더에 복사한다
-   (`Dockerfile`, `docker-compose.yml`, `common.sh`, `loop_radar.sh`, `loop_inbox.sh`, `.env.example`)
+   (`Dockerfile`, `docker-compose.yml`, `common.sh`, `loop_radar.sh`, `loop_inbox.sh`, `refresh_threads.py`, `.env`)
 3. 같은 폴더에 빈 폴더 3개를 만든다: `data`, `repo-radar`, `repo-inbox`
 
 ## 2. 푸시용 토큰 만들기 (GitHub)
@@ -76,6 +76,10 @@ NAS `dealondo/data/radar.db` 로 복사한다. 없으면 새로 쌓기 시작한
 - `nas/` 안의 파일(Dockerfile·스크립트)을 고쳤을 때만: NAS 폴더에 다시 복사 → 프로젝트 **중지 → 빌드 → 시작**
 
 ## 알아둘 점
+
+- 스레드 토큰: NAS 가 주 1회 스스로 연장해 `data/threads_token` 에 저장하고, 그 값을 `.env` 보다 우선 쓴다.
+  연장이 실패하면 텔레그램으로 알린다 → `17_스레드설정.bat` 으로 새 토큰을 만들어 `.env` 를 바꾸고 `data/threads_token` 파일을 지운 뒤 프로젝트 재시작
+- 인스타 토큰은 자동 연장이 없다. 새로 발급하면 GitHub Secret 과 NAS `.env` **둘 다** 바꾸고 프로젝트 재시작
 
 - 토큰은 `repo-*/.git/config` 에도 저장된다 (NAS 안). NAS 관리자 계정 보안(2단계 인증)을 켜 둘 것
 - 슬릭딜 RSS 를 집 IP 에서 받을 때의 차단 빈도는 아직 확인 전 — 첫 1주 로그로 확인
