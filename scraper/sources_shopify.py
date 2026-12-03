@@ -1,0 +1,123 @@
+"""Shopify 공개 상품 목록(products.json)으로 아웃렛·세일 컬렉션을 읽는다.
+
+2026-12-04 추가. 첫 대상은 Shop Simon(shop.simon.com) 아웃렛 컬렉션.
+  · 기존 watchlist 경로는 /sale·/clearance 같은 기본 주소만 시도해 전부 404 → 딜 0건이었다.
+  · Shopify 스토어는 /collections/<핸들>/products.json 으로 상품·가격·정가(compare_at_price)를 공개한다.
+    robots.txt 는 /collections/ 의 정렬·필터 주소만 막고 이 주소는 막지 않는다(2026-12-04 확인).
+  · 한 컬렉션 250개씩 최대 MAX_PAGES 쪽만, 쪽 사이 1초 쉰다(서버 부담 최소화).
+
+새 스토어는 SHOPIFY_STORES 에 한 줄 추가하면 된다.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+
+from filter_engine import Deal
+
+UA = "Mozilla/5.0 (compatible; DealondoBot/1.0; +https://bigstore222-hub.github.io/Dealondo)"
+MAX_PAGES = 4
+MIN_OFF = 40          # 이 할인율 미만은 버린다(엔진에 넘길 후보 수 줄이기)
+MAX_KEEP = 20         # 스토어당 할인율 상위 N건만(딜보드가 한 스토어로 도배되지 않게)
+
+# (가게 이름, 도메인, 컬렉션 핸들 목록)
+SHOPIFY_STORES = [
+    ("Shop Simon", "shop.simon.com", ["curated-outlet"]),
+]
+
+
+def _get_json(url: str, timeout: int = 30) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _brand(tags) -> str:
+    if isinstance(tags, str):
+        tags = [t.strip(" '\"") for t in tags.strip("[]").split(",")]
+    for t in tags or []:
+        if t.startswith("brand_"):
+            b = t[6:].strip()
+            # "Coach Outlet" · "Guess Factory" → 브랜드 사전과 맞추려고 아웃렛 꼬리표를 뗀다
+            for tail in (" Outlet", " Factory"):
+                if b.endswith(tail):
+                    b = b[: -len(tail)]
+            return b
+    return ""
+
+
+def _to_deal(p: dict, store: str, domain: str) -> Deal | None:
+    best = None
+    for v in p.get("variants") or []:
+        if v.get("available") is False:
+            continue
+        try:
+            price = float(v.get("price") or 0)
+            was = float(v.get("compare_at_price") or 0)
+        except (TypeError, ValueError):
+            continue
+        if price <= 0 or was <= price:
+            continue
+        off = (1 - price / was) * 100
+        if best is None or off > best[2]:
+            best = (price, was, off)
+    if not best or best[2] < MIN_OFF:
+        return None
+    price, was, _ = best
+    img = ""
+    if p.get("images"):
+        img = p["images"][0].get("src") or ""
+    return Deal(
+        source=domain,
+        source_tier="T3",
+        url=f"https://{domain}/products/{p.get('handle')}",
+        title=(p.get("title") or "").strip(),
+        brand=_brand(p.get("tags")),
+        image=img,
+        price_current=round(price, 2),
+        price_list=round(was, 2),
+        collection_method="api",
+    )
+
+
+def fetch_shopify_deals() -> list[Deal]:
+    out: list[Deal] = []
+    for store, domain, handles in SHOPIFY_STORES:
+        n_seen = 0
+        for h in handles:
+            for page in range(1, MAX_PAGES + 1):
+                url = f"https://{domain}/collections/{h}/products.json?limit=250&page={page}"
+                try:
+                    data = _get_json(url)
+                except Exception as e:
+                    print(f"[shopify] {domain} {h} p{page} 실패: {type(e).__name__}: {e}")
+                    break
+                prods = data.get("products") or []
+                if not prods:
+                    break
+                n_seen += len(prods)
+                for p in prods:
+                    d = _to_deal(p, store, domain)
+                    if d:
+                        out.append(d)
+                if len(prods) < 250:
+                    break
+                time.sleep(1)
+        mine = [d for d in out if d.source == domain]
+        others = [d for d in out if d.source != domain]
+        # 같은 제목(색상만 다른 상품) 중복 제거 후 할인율 상위 MAX_KEEP 건
+        uniq: dict[str, Deal] = {}
+        for d in sorted(mine, key=lambda d: d.price_current / d.price_list):
+            uniq.setdefault(d.title.lower(), d)
+        keep = list(uniq.values())[:MAX_KEEP]
+        out = others + keep
+        print(f"[shopify] {store}: 상품 {n_seen}개 · {MIN_OFF}%↑ 할인 {len(mine)}건 → 상위 {len(keep)}건")
+    return out
+
+
+if __name__ == "__main__":
+    ds = fetch_shopify_deals()
+    ds.sort(key=lambda d: -(1 - d.price_current / d.price_list))
+    for d in ds[:15]:
+        print(f"{round((1 - d.price_current / d.price_list) * 100)}%  ${d.price_current} (${d.price_list})  [{d.brand}] {d.title[:50]}")

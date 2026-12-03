@@ -768,12 +768,51 @@ def direct_store_url(html_text: str, dom: str) -> str:
     return ""
 
 
+SD_IMPORT_DIR = os.environ.get("SD_IMPORT_DIR", "/data/sd-inbox")   # 노트북 ego lite 가 넣어 주는 글 상세 HTML
+SD_BLOCK_HOURS = 6       # 직접 읽기가 403 이면 이 시간 동안 다시 시도하지 않는다(차단 누적·로그 낭비 방지)
+
+
+def import_sd_inbox(con) -> int:
+    """노트북 ego lite 가 사람 확인을 거친 브라우저에서 연 슬릭딜 글 HTML(.html.gz)을 읽어 sd_meta 에 넣는다.
+    2026-12-04: 서버(GitHub·NAS)의 직접 요청은 403 이라 글 상세를 이 경로로 받는다. 읽은 파일은 지운다."""
+    import glob, gzip, json as _json
+    if con is None or not os.path.isdir(SD_IMPORT_DIR):
+        return 0
+    n = 0
+    for p in sorted(glob.glob(os.path.join(SD_IMPORT_DIR, "*.html.gz")))[:300]:
+        th = os.path.basename(p).split(".")[0]
+        try:
+            with gzip.open(p, "rt", encoding="utf-8", errors="replace") as fh:
+                meta = parse_slickdeals_page(fh.read())
+            if meta.get("price") is not None or meta.get("votes") is not None or meta.get("brand"):
+                con.execute("INSERT OR REPLACE INTO sd_meta(thread, meta, fetched_at) VALUES (?,?,?)",
+                            (th, _json.dumps(meta, ensure_ascii=False), datetime.now(timezone.utc).isoformat()))
+                n += 1
+        except Exception as e:
+            print(f"[slickdeals] 노트북 글 상세 읽기 실패 {th}: {type(e).__name__}")
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    if n:
+        con.commit()
+        print(f"[slickdeals] 노트북 ego lite 글 상세 {n}건 반영")
+    return n
+
+
 def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> int:
     """슬릭딜 딜에 글 상세 정보를 붙인다. 붙인 건수를 돌려준다."""
     import json as _json
     max_fetch = SD_ENRICH_MAX if max_fetch is None else max_fetch
+    blocked_until = 0.0
     if con is not None:
         con.execute("CREATE TABLE IF NOT EXISTS sd_meta (thread TEXT PRIMARY KEY, meta TEXT, fetched_at TEXT)")
+        con.execute("CREATE TABLE IF NOT EXISTS sd_state (k TEXT PRIMARY KEY, v TEXT)")
+        import_sd_inbox(con)
+        row = con.execute("SELECT v FROM sd_state WHERE k='blocked_until'").fetchone()
+        blocked_until = float(row[0]) if row else 0.0
+    if time.time() < blocked_until:
+        max_fetch = 0          # 차단 쉬는 중: 캐시(노트북이 넣어 준 값 포함)만 쓴다
     fetched = done = 0
     robots_ok = None
     t0 = time.time()
@@ -806,7 +845,14 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
             try:
                 meta = parse_slickdeals_page(_http_get(f"https://slickdeals.net/f/{th}", timeout=12))
             except Exception as e:
-                print(f"[slickdeals] 글 상세 실패 {th}: {getattr(e, 'code', type(e).__name__)}")
+                code = getattr(e, "code", None)
+                print(f"[slickdeals] 글 상세 실패 {th}: {code or type(e).__name__}")
+                if code in (403, 429, 503):
+                    until = time.time() + SD_BLOCK_HOURS * 3600
+                    if con is not None:
+                        con.execute("INSERT OR REPLACE INTO sd_state(k, v) VALUES ('blocked_until', ?)", (str(until),))
+                    print(f"[slickdeals] 직접 읽기 차단({code}) — {SD_BLOCK_HOURS}시간 동안 쉬고 노트북 ego lite 값만 씀")
+                    max_fetch = 0
                 continue
             fetched += 1
             time.sleep(0.4)

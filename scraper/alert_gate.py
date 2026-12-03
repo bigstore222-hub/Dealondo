@@ -105,6 +105,9 @@ def brand_ok(d) -> tuple[bool, str]:
     return False, f"무명 브랜드({brand or '미상'})"
 
 
+QUIET_SOURCES = {"shop.simon.com"}
+
+
 def worth_alert(d) -> tuple[bool, str]:
     score = _g(d, "score") or 0
     title = _g(d, "title") or ""
@@ -113,6 +116,10 @@ def worth_alert(d) -> tuple[bool, str]:
     cat = _g(d, "category") or "etc"
     if score < MIN_SCORE:
         return False, f"점수 {score} < {MIN_SCORE}"
+    # 2026-12-04: Shopify 아웃렛(Shop Simon 등)은 상시 아웃렛가가 많아 첫 수집에 80여 건이 한꺼번에 HOT 이 된다.
+    # 딜보드에만 올리고 텔레그램 알림은 끈다. 1주 지켜본 뒤 기준을 정해 켠다.
+    if str(_g(d, "source") or "") in QUIET_SOURCES:
+        return False, "알림 보류 소스(딜보드만)"
     if not price or price <= 0 or ROUNDUP.search(title):
         return False, "세일 공지(살 상품·가격이 특정되지 않음)"
     if DIGITAL.search(title):

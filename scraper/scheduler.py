@@ -170,6 +170,17 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         except Exception as e:
             print(f"[{tier}] 제휴피드 수집 오류: {type(e).__name__}: {e}")
 
+    # Shopify 공개 상품 목록(products.json) — Shop Simon 아웃렛 등. 2시간 주기(T3).
+    if tier == "T3":
+        try:
+            import sources_shopify
+            sh = sources_shopify.fetch_shopify_deals()
+            if sh:
+                print(f"[{tier}] Shopify 스토어 {len(sh)}건 추가")
+                raw = raw + sh
+        except Exception as e:
+            print(f"[{tier}] Shopify 수집 오류: {type(e).__name__}: {e}")
+
     # 이메일 뉴스레터(봇차단 사이트의 세일·코드)는 자주 안 바뀌므로 T4(6시간)에만.
     if tier == "T4":
         try:
