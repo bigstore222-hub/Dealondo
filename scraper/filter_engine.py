@@ -37,10 +37,59 @@ EXCLUDED_SD_CAT = re.compile(
     r"security camera|home security|^video games$|^ps5$|^ps4$|nintendo switch$|^xbox|video game consoles|blu-?ray|"
     r"\bdvd\b|laptops?|desktop computers?|smartphones?|\btvs?\b|television|portable power station|"
     r"3d printer|flashlight", re.I)
-# 미국 전압(120V) 가전 — 운영 기준: 전압이 맞지 않아 구매 비추천. 프리볼트 표기가 있으면 통과
+# (12/04 이후 미사용 — 아래 us_voltage() 로 대체. 참고용으로만 남김)
 US_VOLTAGE_CAT = re.compile(r"small appliances|coffee makers|espresso|tea kettle|vacuums|kitchen appliances|"
                             r"hair dryer|blender|air fryer|toaster|microwave|space heater|humidifier", re.I)
-DUAL_VOLTAGE = re.compile(r"dual[- ]voltage|100\s*-\s*240|110\s*-\s*240|universal voltage|worldwide voltage", re.I)
+DUAL_VOLTAGE = re.compile(r"dual[- ]voltage|100\s*-\s*240|110\s*-\s*240|universal voltage|worldwide voltage|free ?volt", re.I)
+
+# ---------------------------------------------------------------------------
+# 미국 전압(120V) 판정 v2 (2026-12-04) — 운영자 기준:
+#   "고전력 제품은 제외, 소형 변압기로 커버되는 건 제외하지 않는다"
+#   · 고전력(가열·모터·압축기, 보통 500W↑): 헤어드라이어·히터·커피머신·에어프라이어·전자레인지·청소기·냉장고 등 → 제외
+#   · 저전력 120V 기기(서브우퍼·턴테이블·공기청정기·가습기·선풍기·재봉틀 등) → 통과 + '변압기 필요' 표시
+#   · 제목에 와트가 적혀 있으면 그 값으로 판단(기준 TRANSFORMER_MAX_W, 기본 500W — 시중 소형 다운트랜스 용량)
+#   · 무선·충전식·USB 기기, 프리볼트 표기 제품은 전압 문제가 없으므로 판정하지 않는다
+#   예전 규칙은 슬릭딜 카테고리 이름만 봐서 '압력솥·냉장고'는 놓치고 '가습기(30W)'는 막았다.
+# ---------------------------------------------------------------------------
+TRANSFORMER_MAX_W = int(os.environ.get("RADAR_TRANSFORMER_MAX_W", "500"))
+HIGH_POWER_120V = re.compile(
+    r"hair ?dryer|blow ?dryer|space heater|\bheater\b|electric fireplace|coffee maker|espresso|coffee machine|"
+    r"keurig|nespresso|drip coffee|tea kettle|electric kettle|toaster|air fryer|microwave|countertop oven|"
+    r"convection oven|pizza oven|induction (?:cooktop|burner|hob|cooker)|hot ?plate|rice cooker|pressure cooker|instant ?pot|multi-?cooker|"
+    r"slow cooker|crock-?pot|griddle|waffle maker|panini|electric grill|smoker|sous vide|"
+    r"food processor|blender|juicer|ninja creami|ice cream maker|bread maker|popcorn maker|deep fryer|"
+    r"vacuum(?! insulated| sealer| seal| bags?| storage)|steam mop|carpet cleaner|shampooer|pressure washer|refrigerator|\bfreezer\b(?! bags?)|ice maker|mini fridge|"
+    r"air conditioner|dehumidifier|washing machine|clothes dryer|washer (?:and|&) dryer|dishwasher|treadmill|\ba/?v receiver|\breceiver\b.*\d+\.\d[- ]channel|"
+    r"small appliances|kitchen appliances|refrigerators|pressure cookers|vacuums|coffee makers", re.I)
+LOW_POWER_120V = re.compile(
+    r"powered subwoofer|\bsubwoofer\b|powered (?:bookshelf |studio |pa )?speakers?|studio monitors?|turntable|"
+    r"record player|air purifier|humidifier|\b(?:tower|desk|box|pedestal|table) fan\b|sewing machine|"
+    r"heated blanket|electric blanket|aquarium (?:pump|heater)|label maker|vacuum sealer|stand mixer", re.I)   # 스탠드믹서는 보통 250~350W
+NO_MAINS = re.compile(r"cordless|battery[- ]powered|rechargeable|\busb\b|wireless (?:charger|charging)|"
+                      r"\bsolar\b|hand ?held|handheld|robot (?:vacuum|mop)|\bmanual\b|stovetop|non-?electric|cast iron|"
+                      r"\bpods?\b|k-?cups?|\bbeans\b|\bfilters?\b|replacement|accessor|attachments?|\bparts\b|"
+                      r"\bbags?\b|insulated|tumbler|bottle|sponge|makeup|\bcover\b|\bcase\b|\bmug\b|\bcups?\b|"
+                      r"\bbtu\b|propane|\bgas\b|portable blender|thermometer|sensor|organizer|\bshelf\b|frying pan|skillet|"
+                      r"cookware|soundbar|sound bar", re.I)
+_WATTS = re.compile(r"(\d{3,4})\s?-?\s?w(?:att)?s?\b", re.I)
+
+
+def us_voltage(deal) -> str:
+    """'high'(제외) / 'low'(변압기 필요 표시) / ''(해당 없음)"""
+    title = deal.title or ""
+    sdc = (getattr(deal, "signals", None) or {}).get("sd_cat") or ""
+    if DUAL_VOLTAGE.search(title) or NO_MAINS.search(title):
+        return ""
+    high = HIGH_POWER_120V.search(title) or HIGH_POWER_120V.search(sdc)
+    low = LOW_POWER_120V.search(title)
+    if not (high or low):
+        return ""
+    w = [int(x) for x in _WATTS.findall(title)]
+    if high and not low:
+        # 와트가 적혀 있고 소형 변압기 용량 안이면 통과(예: 350W 스탠드믹서). 적혀 있지 않으면 고전력으로 본다
+        return "low" if (w and max(w) <= TRANSFORMER_MAX_W) else "high"
+    # 저전력 기기라도 제목 와트가 변압기 용량을 넘으면 제외(예: 1000W RMS 서브우퍼 앰프)
+    return "high" if (w and max(w) > TRANSFORMER_MAX_W * 2) else "low"
 EXCLUDED_TITLE = re.compile(
     r"kindle edition|\bebook\b|digital (code|download|delivery)|gift card|\bsubscription\b|"
     r"\b(dewalt|milwaukee|ryobi|makita|craftsman|husky|kobalt|bosch tools?|hart)\b|impact driver|drill bit|"
@@ -260,8 +309,15 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
         sdc = (deal.signals or {}).get("sd_cat") or ""
         if (sdc and EXCLUDED_SD_CAT.search(sdc)) or EXCLUDED_TITLE.search(deal.title or ""):
             return False, f"H9: 직구 큐레이션 제외 카테고리({sdc or '제목'})"
-        if sdc and US_VOLTAGE_CAT.search(sdc) and not DUAL_VOLTAGE.search(deal.title or ""):
-            return False, f"H9: 미국 전압(120V) 가전({sdc})"
+
+    # H12: 미국 전압(120V) 고전력 기기 — 모든 수집 경로에 적용 (12/04, 예전 H9 카테고리 규칙 대체)
+    #   저전력 120V 기기는 통과시키고 signals.volt='low' 로 '소형 변압기 필요' 표시만 붙인다
+    v = us_voltage(deal)
+    if v:
+        deal.signals = dict(deal.signals or {})
+        deal.signals["volt"] = v
+    if v == "high":
+        return False, "H12: 미국 전압(120V) 고전력 기기 — 소형 변압기로 감당 어려움"
 
     # H11: 미국 통신사 신규 개통·요금제 조건 딜(Metro·Visible 등) — 한국에서 쓸 수 없다 (12/04)
     if re.search(r"new lines?\b|\bactivation\b|metro by t-mobile|boost mobile|\bvisible\b|mint mobile|"

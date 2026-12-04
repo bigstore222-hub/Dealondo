@@ -192,6 +192,7 @@ function judge(d,fx){
   else if(pct>0){head=`정가 대비 ${Math.round(pct)}% — 무난한 가격이에요`;cls='mid';}
   else{head='정가 정보 없음 — 도착가·국내가로 판단하세요';cls='mid';}
   points.push(dutyFree?`미국발 면세한도($${limit}) 안이라 관부가세가 없어요`:`면세한도 $${limit}을 넘어 관부가세가 붙어요`);
+  if(sig.volt==='low')points.push('미국 전용(120V) 기기예요 — 한국에서는 소형 다운 변압기(300~500W)가 필요해요');
   if(sig.code_grade&&sig.code_why)points.push(`할인코드 ${d.coupon_code} — 코드딜 ${sig.code_grade}등급 (${sig.code_why})`);
   else if(d.coupon_code&&sig.code_why)points.push(`할인코드 ${d.coupon_code} — 점수 가산 없음 (${sig.code_why})`);
   if(atLow&&save!=null)points.push('딜온도가 기록한 가격 중 가장 낮아요');
