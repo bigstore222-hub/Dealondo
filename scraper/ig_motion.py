@@ -41,6 +41,12 @@ body{position:relative}
 """
 
 
+def _hook_lines(now: dt.datetime, n: int) -> str:
+    """표지 훅(ig_post.cover_hook)을 줄마다 나타나는 애니메이션 줄로 (12/04)."""
+    import ig_post
+    return "".join(f'<span class="ln">{x}</span>' for x in ig_post.cover_hook(now, n)[0].split("<br>"))
+
+
 def cover_motion_body(picks: list, now: dt.datetime) -> str:
     li = "".join(
         f'<div class="li" style="animation-delay:{2.0 + i * 0.28:.2f}s"><b>{i + 1}</b>'
@@ -49,8 +55,7 @@ def cover_motion_body(picks: list, now: dt.datetime) -> str:
         for i, (d, f) in enumerate(picks))
     return (f'<div class="temp"></div>'
             f'<div class="k">딜온도 · 오늘의 직구 판정<span>{now:%Y.%m.%d}</span></div>'
-            f'<h1><span class="ln">오늘 한국에서</span><span class="ln">사도 되는</span>'
-            f'<span class="ln"><em>미국 딜 {len(picks)}</em></span></h1>'
+            f'<h1>{_hook_lines(now, len(picks))}</h1>'
             f'<div class="sub">관부가세 없는 가격대 · 알려진 브랜드 · 40% 이상 할인만 골랐어요.</div>'
             f'<div class="list">{li}</div>')
 

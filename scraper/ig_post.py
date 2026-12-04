@@ -170,11 +170,28 @@ def deal_body(d: dict, f: dict, i: int, n: int, now: dt.datetime) -> str:
             f'<div class="note">가격·재고는 수시로 바뀌어요. 환율 반영 추정치예요.</div>')
 
 
+# 12/04 후킹 문형(100선) — 표지 큰 글씨·캡션 첫 줄. 날짜마다 돌려 쓴다. 숫자는 고른 딜 수(n)만 쓴다.
+#   (표지 h1, 캡션 첫 줄) — 표지는 <br>·<em> 만 쓴다
+COVER_HOOKS = [
+    ("아는 사람만<br>몰래 쟁이는<br><em>미국 딜 {n}</em>", "아는 사람만 몰래 쟁이는 미국 직구 딜 {n}가지"),        # 아는 사람만 몰래 쟁이는 {상품}
+    ("할인율만 보고<br>사지 마세요<br><em>진짜 살 딜 {n}</em>", "할인율만 보고 사지 마세요. 관부가세까지 따진 진짜 살 딜 {n}가지"),  # {조건}만 보고 {결정}하지 마세요
+    ("빨리 알았으면<br>좋았을<br><em>직구 딜 {n}</em>", "빨리 알았으면 좋았을 미국 직구 딜 {n}가지"),               # 빨리 알았으면 좋았을 {물건}
+    ("오늘 한국에서<br>사도 되는<br><em>미국 딜 {n}</em>", "오늘 한국에서 사도 되는 미국 딜 {n}가지"),
+    ("국내가 주고 사면<br>손해 볼 수 있는<br><em>미국 딜 {n}</em>", "설마 아직도 국내가 다 주고 사세요? 오늘의 미국 딜 {n}가지"),  # 설마 아직도 {옛날 방법}?
+]
+END_QUESTIONS = ["몇 번이 가장 베스트인가요?", "이 중에 하나만 고른다면 몇 번이에요?", "나라면 몇 번? 댓글로 번호만 남겨 주세요."]
+
+
+def cover_hook(now: dt.datetime, n: int) -> tuple[str, str]:
+    h, c = COVER_HOOKS[now.toordinal() % len(COVER_HOOKS)]
+    return h.format(n=n), c.format(n=n)
+
+
 def cover_body(picks: list, now: dt.datetime) -> str:
     li = "".join(f'<div class="li"><b>{i}</b>{esc(f["brand"] or d.get("brand"))}'
                  f'<small>{f["pct"]}% 할인</small></div>' for i, (d, f) in enumerate(picks, 1))
     return (f'<div class="k">딜온도 · 오늘의 직구 판정<span>{now:%Y.%m.%d}</span></div>'
-            f'<h1>오늘 한국에서<br>사도 되는<br><em>미국 딜 {len(picks)}</em></h1>'
+            f'<h1>{cover_hook(now, len(picks))[0]}</h1>'
             f'<div class="sub">관부가세 없는 가격대 · 알려진 브랜드 · 40% 이상 할인만 골랐어요.</div>'
             f'<div class="list">{li}</div>')
 
@@ -217,12 +234,13 @@ def render(bodies: list[str], out_dir: Path, stem: str) -> list[Path]:
 
 
 def caption(picks: list, now: dt.datetime) -> str:
-    L = [f"오늘 한국에서 사도 되는 미국 딜 {len(picks)}개 ({now:%m/%d})", ""]
+    L = [f"🇺🇸 {cover_hook(now, len(picks))[1]} ({now:%m/%d})", ""]
     for i, (d, f) in enumerate(picks, 1):
         L.append(f"{i}. {f['brand'] or d.get('brand')} {usd(f['now'])} ({f['pct']}% 할인) · 원화 {won(f.get('krw_eff') or f.get('krw_now'))}")
     L += ["", "전부 미국발 면세한도 안이라 관부가세가 없어요. 배대지 배송비만 더하면 돼요.",
           "가격·재고는 금방 바뀌니 결제 전에 한 번 더 확인하세요.",
-          "구매 링크와 최신 딜은 프로필 링크의 딜보드에 있어요.", "", TAGS]
+          "구매 링크와 최신 딜은 프로필 링크의 딜보드에 있어요.", "",
+          END_QUESTIONS[now.toordinal() % len(END_QUESTIONS)], "", TAGS]
     return "\n".join(L)
 
 

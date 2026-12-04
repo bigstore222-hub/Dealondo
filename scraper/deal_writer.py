@@ -454,39 +454,60 @@ def hook_eligible(f: dict, angle: str, has_verdict: bool) -> list[str]:
 
 
 def hook_text(h: str, f: dict, seed: str) -> str:
+    """
+    첫 줄 훅. 12/04: 후킹 문형 100선(경고·반전·비밀·질문형)을 딜 사실에 맞춰 옮겼다.
+    문형은 바꿔도 숫자·주장은 hook_eligible 조건이 보장하는 것만 쓴다(과장·없는 사실 금지).
+    """
     name, pct = f["name"], f.get("pct")
     d = f.get("kr_diff") or 0
+    kr = f.get("kr")
     # 면세 딜은 본문 원화 줄(_won_line)과 같은 환율 값으로 맞춘다(숫자가 글 안에서 달라 보이지 않게)
     eff = won(f.get("krw_now") if f["free"] else f.get("krw_eff"))
     duty = "관부가세 없이" if f["free"] else "관부가세까지 넣고"
     if h == "diff":
         return pick([f"국내 최저가보다 {won(d)} 싸요. 관부가세까지 넣고도.",
-                     f"{name}, 국내 최저가보다 {won(d)} 쌉니다. 관부가세 포함해서."], seed + "hd")
+                     f"설마 아직도 {name}, 국내 최저가 주고 사세요? 직구가 {won(d)} 싸요.",       # 설마 아직도 ~?
+                     f"이게 국내 {won(kr)}짜리랑 같은 상품이라고요? {name}, 직구로 {won(f.get('krw_eff'))}."],  # 이게 ~랑 똑같다고?
+                    seed + "hd")
     if h == "assert":
         return pick([f"지금 국내에서 {name} 사면 {won(d)} 더 내는 거예요.",
-                     f"{name}, 국내에서 사면 손해예요. 차이가 {won(d)}."], seed + "ha")
+                     f"국내 최저가만 보고 결제하지 마세요. {name}, 직구가 {won(d)} 쌉니다."],   # ~만 보고 ~하지 마세요
+                    seed + "ha")
     if h == "ratio":
-        return f"{name}, 국내 최저가의 {f['kr_ratio']}% 가격이에요({'관부가세 없음' if f['free'] else '관부가세 포함'})."
+        return pick([f"{name}, 국내 최저가의 {f['kr_ratio']}% 가격이에요({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
+                     f"사람들이 잘 모르는 {name} 진짜 가격: 국내 최저가의 {f['kr_ratio']}%."], seed + "hr")
     if h == "shipmyth":
-        return f"직구는 배송비 때문에 손해라고요? {josa(name, '은/는')} 국내보다 {won(d)} 싸서, 배대지 배송비를 내도 남아요."
+        return pick([f"직구는 배송비 때문에 손해라고요? {josa(name, '은/는')} 국내보다 {won(d)} 싸서, 배대지 배송비를 내도 남아요.",
+                     f"배송비 무서워서 직구 안 하셨죠? {josa(name, '은/는')} 배대지비를 내도 국내보다 {won(d)} 남아요."],
+                    seed + "hs")
     if h == "dutymyth":
         return pick([f"관부가세 무서워서 직구 안 하셨죠? {josa(name, '은/는')} 세금 다 내도 국내보다 {won(d)} 싸요.",
-                     f"면세한도 넘는다고 넘기지 마세요. {josa(name, '은/는')} 관부가세 내도 국내보다 싸요."], seed + "hm")
+                     f"면세한도 넘는다고 넘기지 마세요. {josa(name, '은/는')} 관부가세 내도 국내보다 싸요.",
+                     f"관부가세 붙는다고 그냥 넘기셨나요? '국내가'도 계산해 보셨나요? 세금 내도 {won(d)} 싸요."],
+                    seed + "hm")
     if h == "trap":
         how = "원화로" if f["free"] else "관부가세까지 넣고"
-        if f["krw_eff"] >= f["kr"]:
-            return f"할인율 {pct}%에 혹하지 마세요. {how} 따지면 국내 최저가가 더 싸요."
-        return f"할인율 {pct}%에 혹하지 마세요. {how} 따지면 국내 최저가랑 {won(d)} 차이예요."
+        tail = ("국내 최저가가 더 싸요." if f["krw_eff"] >= f["kr"] else f"국내 최저가랑 {won(d)} 차이예요.")
+        return pick([f"할인율 {pct}%에 혹하지 마세요. {how} 따지면 {tail}",
+                     f"'{pct}% 할인' 함부로 믿지 마세요. {how} 따지면 {tail}",                    # 함부로 믿지 마세요
+                     f"이래서 할인율만 보고 사면 안 됩니다. {pct}% 할인인데 {how} 따지면 {tail}"],   # 이래서 ~하면 안 됩니다
+                    seed + "ht")
     if h == "hot":
-        return f"미국에서 올라온 지 {f['age_min']}분 만에 추천 {f['votes']}개 붙은 딜. 한국 돈으로는 {eff}."
+        return pick([f"미국에서 올라온 지 {f['age_min']}분 만에 추천 {f['votes']}개 붙은 딜. 한국 돈으로는 {eff}.",
+                     f"미국에서 지금 난리 난 딜: {f['age_min']}분 만에 추천 {f['votes']}개. 한국 돈 {eff}."],   # 해외에서 난리 난
+                    seed + "hh")
     if h == "won":
-        return pick([f"{name}, {duty} {eff}.", f"{name}, 한국 돈으로 {eff}({'관부가세 없음' if f['free'] else '관부가세 포함'})."], seed + "hw")
+        return pick([f"{name}, {duty} {eff}.",
+                     f"{name}, 한국 돈으로 {eff}({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
+                     f"빨리 알았으면 좋았을 {name} 직구 가격, {duty} {eff}."], seed + "hw")              # 빨리 알았으면 좋았을
     if h == "pct":
         return pick([f"{pct}% 할인. 근데 진짜 볼 숫자는 한국 돈 {eff}.",
-                     f"-{pct}%. 할인율보다 중요한 건 원화 가격, {eff}."], seed + "hp")
+                     f"-{pct}%. 할인율보다 중요한 건 원화 가격, {eff}.",
+                     f"할인율만 보고 결정하지 마세요. {name} {pct}% 할인, 진짜 볼 숫자는 {eff}."], seed + "hp")
     if h == "calc":
         return pick(["관부가세·환율 계산 끝냈어요. 결론은 아래에.",
-                     f"{name}, 직구할 만한지 계산해봤어요."], seed + "hc")
+                     f"{name}, 직구할 만한지 계산해봤어요.",
+                     f"{name}, 이 가격이면 직구하는 게 맞나요? 계산해봤어요."], seed + "hc")             # 이거 이렇게 하는 거 맞나요?
     return ""
 
 
@@ -572,7 +593,8 @@ def roundup(deals: list[dict], fx: float | None = None, now: dt.datetime | None 
     label = {"shoes": "신발", "clothes": "옷", "bags": "가방·잡화", "electronics": "전자기기"}.get(next(iter(kinds)), "") \
         if len(kinds) == 1 else ""
     allfree = all(f["free"] for f in fs)
-    head = pick([f"오늘 들어온 직구 {label + ' ' if label else ''}딜 {len(fs)}개, 한 번에 볼게요.",
+    head = pick([f"아는 사람만 담아가는 직구 {label + ' ' if label else ''}딜 {len(fs)}개.",             # 아는 사람만 몰래 쟁이는
+                 f"오늘 들어온 직구 {label + ' ' if label else ''}딜 {len(fs)}개, 한 번에 볼게요.",
                  f"{'관부가세 없는 ' if allfree else ''}{label + ' ' if label else ''}딜 {len(fs)}개 모아봤어요.",
                  f"지금 살 만한 직구 {label + ' ' if label else ''}딜 {len(fs)}개."], now.strftime("%Y%m%d%H"))
     lines = [head, ""]
@@ -581,7 +603,8 @@ def roundup(deals: list[dict], fx: float | None = None, now: dt.datetime | None 
         pct = f" ({f['pct']}%)" if f["pct"] else ""
         lines.append(f"{i}. {f['name']} {price}{pct}")
     lines += ["", "모두 미국발 면세한도 안이라 관부가세 없어요." if allfree else "면세한도는 상품마다 달라요. 카드 이미지에서 확인하세요.",
-              "", pick(["이 중에 하나만 고른다면 몇 번이에요?", "다들 몇 번이 제일 끌려요?"], now.strftime("%Y%m%d"))]
+              "", pick(["이 중에 하나만 고른다면 몇 번이에요?", "다들 몇 번이 제일 끌려요?",
+                        "몇 번이 가장 베스트인가요?"], now.strftime("%Y%m%d"))]
     links = [f"{i}. {d.get('buy_url') or d.get('url')}" for i, d in enumerate(deals[:5], 1)]
     reply = "\n".join(links)
     if any(d.get("buy_url") and d.get("buy_url") != d.get("url") for d in deals[:5]):

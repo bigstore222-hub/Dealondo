@@ -693,8 +693,59 @@ def card_rows(d: dict, seen_kst) -> list[tuple[str, str]]:
     return rows
 
 
-def compose(d: dict) -> dict:
-    """스레드 '🇯🇵 일본직구' 글. 후속 약속 문구·출처 사이트 이름은 쓰지 않는다."""
+JP_HOOK_AVOID = int(os.environ.get("THREADS_HOOK_AVOID", "4"))
+
+
+def _pick(options: list, seed: str):
+    import hashlib
+    return options[int(hashlib.md5(seed.encode()).hexdigest(), 16) % len(options)]
+
+
+def hooks_for(f: dict, d: dict, name: str, price: str) -> list[tuple[str, list[str]]]:
+    """
+    일본 딜 첫 줄 후보 — (훅 이름, 문장들). 근거가 강한 순서.
+    후킹 문형 100선 중 사실로 뒷받침되는 것만 옮겼다(조건이 숫자·주장을 보장).
+    """
+    i, sig = f["info"], d.get("signals") or {}
+    krw = _won(f["krw"]) if f["krw"] else ""
+    out = []
+    if i.get("direct") and i.get("ship_jpy") == 0 and krw:
+        out.append(("jp_noforward", [
+            f"일본 직구러 한정 꿀팁! 이제 배대지 안 써도 됩니다. {name} {price}",            # {대상} 한정 개꿀팁! 이제 {수고} 안 써도
+            f"배대지 신청서 안 씀, 직배송 3~5영업일 컷. {name} {price}",                          # {귀찮은 것} 안 씀, {N} 컷
+        ]))
+    if (sig.get("likes") or 0) >= 10 or (sig.get("seen_in") or 1) >= 2:
+        out.append(("jp_buzz", [
+            f"아는 사람만 일본에서 쟁이는 {name}, 한국 도착 {krw}." if krw else f"아는 사람만 일본에서 쟁이는 {name}.",
+            f"국내 직구러들 사이에서 지금 반응 오는 일본 딜, {name}.",
+        ]))
+    if not i.get("duty_free") and krw:
+        out.append(("jp_150", [
+            f"'$150' 모르면 일본 직구 가격이 거짓말합니다. {name}, 관부가세까지 넣으면 {krw}.",   # '이거' 모르면 {도구}가 거짓말
+            f"미국처럼 $200 믿고 사면 안 됩니다. 일본발 면세한도는 $150, {name}은 세금 포함 {krw}.",
+        ]))
+    if (f["pct"] or 0) >= 20 and krw:
+        out.append(("jp_pct", [
+            f"할인율만 보고 결정하지 마세요. {name} {round(f['pct'])}% 할인, 진짜 볼 숫자는 한국 도착 {krw}.",
+            f"{round(f['pct'])}% 할인? 엔저까지 겹치면 이야기가 달라요. {name}, 한국 도착 {krw}.",
+        ]))
+    if i.get("direct") and krw:
+        out.append(("jp_still", [
+            f"일본 직구, 설마 아직도 배대지부터 찾으세요? {name}, 아마존 재팬 한국 도착 {krw}.",     # 설마 아직도 {옛날 방법}?
+            f"일본 아마존에 한국 주소 넣으면 생기는 일: 소비세가 빠진 가격. {name}, 한국 도착 {krw}.",  # {엉뚱한 행동}하면 생기는 일
+        ]))
+    if krw:
+        out.append(("jp_won", [f"{name}, 일본에서 사면 한국 도착 {krw}.",
+                               f"엔저에 이 가격이면 직구각? {name} {price}, 한국 도착 {krw}."]))
+    return out
+
+
+QUESTIONS_JP = ["이 가격이면 직구해볼 만할까요?", "여러분이라면 지금 사요, 더 기다려요?",
+                "국내가랑 비교해 보면 어때요?", "이거 사면 어디에 제일 잘 쓸 것 같아요?"]
+
+
+def compose(d: dict, recent_hooks: list[str] | None = None) -> dict:
+    """스레드 일본 딜 글 — 첫 줄 = 🇯🇵 + 훅. 후속 약속 문구·출처 사이트 이름은 쓰지 않는다."""
     import kr_names as K
     f = facts(d)
     i = f["info"]
@@ -702,28 +753,50 @@ def compose(d: dict) -> dict:
     brand = (d.get("brand") or "").strip()
     name = K.headline_name(brand, title) if brand else title
     name = re.sub(r"[¥￥]\s?[\d,]+|\d[\d,]*\s?(?:엔|円)(?![가-힣])|배송비[^/]*$|무료\s*배송|무배", " ", name)
-    name = re.sub(r"\s*[/|·,]\s*$", "", re.sub(r"\s{2,}", " ", name)).strip(" /|-·,")[:60] or title[:60]
+    name = re.sub(r"\s*[/|·,]\s*$", "", re.sub(r"\s{2,}", " ", name)).strip(" /|-·,")[:50] or title[:50]
     price = f"{yen(f['was'])} → {yen(f['p'])}" if f["was"] and f["p"] and f["was"] > f["p"] else yen(f["p"])
-    L = ["🇯🇵 일본직구", f"{name}, {price}", ""]
-    if f["pct"]:
+    seed = f"{title}{dt_day()}"
+    used = set((recent_hooks or [])[:JP_HOOK_AVOID])
+    cands = hooks_for(f, d, name, price)
+    fresh = [c for c in cands if c[0] not in used] or cands
+    hook, head = "", f"{name}, {price}"
+    if fresh:
+        top = fresh[:2]
+        hook, opts = _pick(top, seed + "k")
+        head = _pick(opts, seed + "h")
+    L = ["🇯🇵 " + head, ""]
+    if name not in head:
+        L.append(f"{name} · {f['store']} {price}")
+    elif price not in head:
+        L.append(f"{f['store']} {price}")
+    if f["pct"] and "할인" not in head:
         L.append(f"{f['store']}에서 {round(f['pct'])}% 할인 중이에요.")
-    if f["krw"]:
+    if f["krw"] and "한국 도착" not in head and "세금 포함" not in head:
         L.append(f"관부가세 없이 한국 도착 {_won(f['krw'])} 예상이에요." if i.get("duty_free")
                  else f"면세한도($150)를 넘어 관부가세까지 넣으면 한국 도착 {_won(f['krw'])} 예상이에요.")
-    if i.get("direct"):
+    elif f["krw"] and i.get("duty_free"):
+        L.append("일본발 면세한도($150) 안이라 관부가세는 없어요.")
+    if i.get("direct") and hook != "jp_noforward":
         L.append("한국 직배송 대상이면 배대지 없이 받고, 9,000엔 이상이라 무료배송 프로모션도 해당될 수 있어요."
                  if i.get("ship_jpy") == 0 else "한국 직배송 대상이면 배대지 없이 받아요(배송비는 결제 화면에서 확인).")
+    elif hook == "jp_noforward":
+        L.append("결제 화면에서 '한국 직배송·무료배송' 표시만 확인하세요.")
+    if i.get("direct"):
         L.append("엔화(JPY)로 결제해야 환전 수수료가 덜 붙어요.")
     if d.get("category") == "electronics" or ELEC.search(title):
         L.append("전자제품은 일본 전압(100V)·국내 AS 여부를 확인하세요.")
-    L += ["", "이 가격이면 직구해볼 만할까요?"]
-    text = "\n".join(x for x in L if x is not None)[:500]
+    L += ["", _pick(QUESTIONS_JP, seed + "q")]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(L)).strip()[:500]
     link = d.get("buy_url") or d.get("url") or ""
     reply = (f"상품 링크: {link}\n"
              "결제 직전 화면에서 무료배송·관부가세 표시를 꼭 확인하세요. 가격·재고는 금방 바뀌어요.")
     if d.get("buy_url") and d.get("buy_url") != d.get("url"):
         reply = "이 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.\n" + reply
-    return {"text": text, "reply": reply[:500], "angle": "jp", "hook": ""}
+    return {"text": text, "reply": reply[:500], "angle": "jp", "hook": hook}
+
+
+def dt_day() -> str:
+    return datetime.now(KST).strftime("%Y%m%d")
 
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ BF_WINDOW = ((11, 20), (12, 1))     # 이 기간엔 주제 태그를 '블랙프�
 DAY_MAX = int(os.environ.get("THREADS_DEAL_DAY_MAX", "5"))
 # 12/04 사용자 결정: 미국·일본 딜 글 상한을 따로 센다 — 미국 하루 5개 + 일본 하루 5개.
 DAY_MAX_JP = int(os.environ.get("THREADS_DEAL_DAY_MAX_JP", "5"))
-# 글 첫 줄 나라 표시(🇺🇸 미국직구 / 🇯🇵 일본직구). 끄려면 THREADS_COUNTRY_TAG=0
+# 글 첫 줄 맨 앞 나라 국기(🇺🇸 / 🇯🇵). 첫 줄은 훅 자리라 따로 줄을 쓰지 않고 국기만 붙인다(12/04). 끄려면 THREADS_COUNTRY_TAG=0
 COUNTRY_TAG = (os.environ.get("THREADS_COUNTRY_TAG") or "1").strip() not in ("0", "off", "false")
 
 
@@ -68,9 +68,10 @@ def day_max(c: str) -> int:
 
 
 def opener(text: str) -> str:
-    """글의 첫 문장(나라 표시 줄은 건너뛴다) — 첫 문장 겹침 방지·기록용."""
+    """글의 첫 문장(앞의 국기·예전 '○○직구' 표시 줄은 뺀다) — 첫 문장 겹침 방지·기록용."""
     for ln in (text or "").split("\n"):
-        if ln.strip() and not ln.startswith(("🇺🇸", "🇯🇵")):
+        ln = re.sub(r"^\s*(🇺🇸|🇯🇵)\s*", "", ln).strip()
+        if ln and ln not in ("미국직구", "일본직구"):
             return ln
     return ""
 
@@ -172,18 +173,18 @@ def compose_post(d: dict, seen_kst: dt.datetime | None = None, recent_drafts: li
     상품 특성에 맞는 각도로 글을 쓴다(deal_writer). 최근 게시글·방금 만든 미리보기와 각도·첫 문장이 겹치지 않게.
     recent_drafts: 최근 미리보기 [{'angle':…, 'text':…}] — 여러 링크를 연달아 보내도 같은 느낌이 안 나도록.
     """
-    if country(d) == "JP":
-        import jp
-        return jp.compose(d)
-    import deal_writer as W
     rd = recent_drafts or []
     rp = recent_posts()
+    if country(d) == "JP":
+        import jp
+        return jp.compose(d, recent_hooks=[x.get("hook") or "-" for x in rd] + [x.get("hook") or "-" for x in rp])
+    import deal_writer as W
     angles = [x.get("angle") for x in rd if x.get("angle")] + [x.get("angle") for x in rp if x.get("angle")]
     openers = [opener(x.get("text") or "") for x in rd] + [x.get("opener") for x in rp if x.get("opener")]
     hooks = [x.get("hook") or "-" for x in rd] + [x.get("hook") or "-" for x in rp]    # '-' = 훅 없이 쓴 글
     r = W.compose(d, board_fx(), angles, openers, recent_hooks=hooks)
     if COUNTRY_TAG and not r["text"].startswith("🇺🇸"):
-        r["text"] = ("🇺🇸 미국직구\n" + r["text"])[:500]
+        r["text"] = ("🇺🇸 " + r["text"])[:500]
     return r
 
 
