@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealondoBot 수집 정책 — 딜온도</title>
+<meta name="description" content="딜온도 수집 로봇(DealondoBot) 안내와 수집 거부 방법">
+<style>
+  :root{--bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.09);--txt:#f5f5f7;--sub:#86868b;--sub2:#a1a1a6;--accent:#2997ff;--glass:rgba(10,10,12,.72);--todo:#ffd60a}
+  @media (prefers-color-scheme: light){:root{--bg:#f5f5f7;--card:#fff;--line:rgba(0,0,0,.08);--txt:#1d1d1f;--sub:#6e6e73;--sub2:#515154;--accent:#0071e3;--glass:rgba(245,245,247,.72);--todo:#b25000}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);line-height:1.7;letter-spacing:-.01em;
+    font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:.5px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px}
+  header a{color:var(--txt);text-decoration:none;font-weight:600}
+  header .nav{margin-left:auto;display:flex;gap:14px;font-size:14px}
+  header .nav a{color:var(--sub2);font-weight:500}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 20px 60px}
+  h1{font-size:24px;margin:6px 0 4px;letter-spacing:-.02em}
+  .meta{color:var(--sub);font-size:13px}
+  .card{background:var(--card);border:.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px}
+  h2{font-size:16px;margin:0 0 8px}
+  p,li{font-size:14.5px;color:var(--sub2)}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-left:20px}
+  b{color:var(--txt);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th,td{border-bottom:.5px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;color:var(--sub2)}
+  th{color:var(--txt);font-weight:600;white-space:nowrap}
+  a{color:var(--accent)}
+  .todo{color:var(--todo);font-weight:700}
+  .toc{columns:2;font-size:13.5px}
+  @media (max-width:560px){.toc{columns:1}}
+</style>
+</head>
+<body>
+<header><a href="./">딜온도</a><div class="nav"><a href="./">딜보드</a><a href="privacy.html">개인정보처리방침</a></div></header>
+<div class="wrap">
+<h1>DealondoBot 수집 정책</h1>
+<div class="meta">User-Agent: <b>DealondoBot/1.0 (+https://bigstore222-hub.github.io/Dealondo/bot.html)</b> · 시행 2026-12-04</div>
+
+<div class="card"><h2>무엇을 하는 로봇인가요</h2>
+<p>딜온도는 해외 쇼핑몰의 공개 할인 정보를 바탕으로 한국 도착가(관부가세·배송비 추정)를 계산해 보여주는 서비스입니다.
+DealondoBot은 이를 위해 공개 페이지와 공개 RSS를 낮은 빈도로 읽습니다.</p></div>
+
+<div class="card"><h2>지키는 규칙</h2>
+<ul>
+<li>robots.txt를 확인하고, 막힌 경로는 요청하지 않습니다.</li>
+<li>실명 User-Agent만 씁니다. 브라우저로 위장하지 않습니다.</li>
+<li>같은 사이트에는 몇 초 간격을 두고 순서대로 요청합니다. 동시 요청을 하지 않습니다.</li>
+<li>403·429·503 응답이나 봇 확인 화면을 받으면 해당 사이트 요청을 6~48시간 멈춥니다. IP 변경·프록시 등 우회를 하지 않습니다.</li>
+<li>로그인이 필요한 페이지, 비공개 API(/api 등)는 요청하지 않습니다.</li>
+<li>RSS는 변경 여부만 먼저 확인합니다(ETag·Last-Modified).</li>
+</ul></div>
+
+<div class="card"><h2>공개하는 정보</h2>
+<p>판매처(쇼핑몰) 상품 주소, 상품명, 가격 같은 사실 정보와 딜온도가 직접 계산한 도착가만 공개합니다.
+다른 서비스의 글 본문·이미지·추천 수·순위는 공개하지 않으며, 판매처 상품 주소를 확인할 수 없는 정보는 게시하지 않습니다.</p></div>
+
+<div class="card"><h2>수집을 원하지 않으시면</h2>
+<p>robots.txt에 <b>User-agent: DealondoBot</b> / <b>Disallow: /</b> 를 추가하시거나, 아래 주소로 도메인을 알려 주세요.
+요청을 확인하는 즉시 해당 도메인을 수집 거부 목록에 넣어 더 이상 요청하지 않으며, 이미 게시된 관련 정보도 48시간 안에 딜보드에서 내려갑니다.</p>
+<p>연락처: <b>tennisjong2@gmail.com</b></p></div>
+</div>
+</body>
+</html>

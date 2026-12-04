@@ -29,7 +29,9 @@ socket.setdefaulttimeout(int(os.environ.get("RADAR_SOCKET_TIMEOUT", "20")))
 
 from filter_engine import Deal
 
-USER_AGENT = "HotdealRadar/0.1 (+contact: your-email@example.com)"
+# 12/04: 실명 UA + 수집 정책 페이지(bot.html). 요청 규칙(robots·수집 거부·간격·백오프)은 polite.py 한 곳에서 지킨다.
+import polite
+USER_AGENT = polite.UA
 
 
 # ---------------------------------------------------------------------------
@@ -39,6 +41,11 @@ _robots_cache: dict = {}
 
 
 def check_robots(url: str, user_agent: str = USER_AGENT) -> bool:
+    """robots.txt·수집 거부 목록 기준 허용 여부 → polite 모듈로 위임 (12/04)."""
+    return polite.allowed(url) and not polite.opted_out(url)
+
+
+def _check_robots_old(url: str, user_agent: str = USER_AGENT) -> bool:
     """대상 URL을 이 UA로 가져와도 되는지 robots.txt 기준으로 판정.
 
     주의: RobotFileParser.read()는 내부 urlopen에 **타임아웃이 없어** 응답을
@@ -66,9 +73,8 @@ def check_robots(url: str, user_agent: str = USER_AGENT) -> bool:
 
 
 def _http_get(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", errors="replace")
+    """robots·수집 거부·사이트별 간격·차단 시 물러남을 지키며 받는다(polite). 실패·차단이면 예외."""
+    return polite.text(url, timeout=timeout)
 
 
 # ---------------------------------------------------------------------------
@@ -808,7 +814,10 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
     if con is not None:
         con.execute("CREATE TABLE IF NOT EXISTS sd_meta (thread TEXT PRIMARY KEY, meta TEXT, fetched_at TEXT)")
         con.execute("CREATE TABLE IF NOT EXISTS sd_state (k TEXT PRIMARY KEY, v TEXT)")
-        import_sd_inbox(con)
+        # 12/04: 노트북 ego lite 가 받아 둔 글 상세(서버 403 이후 다른 경로로 받은 것) — 법적 분쟁 예방 기본값 '끔'.
+        #   서버가 막은 페이지를 자동 브라우저로 받아오면 '차단 우회'로 볼 여지가 있다. 켜려면 SD_IMPORT_ENABLE=1
+        if os.environ.get("SD_IMPORT_ENABLE", "0").strip() in ("1", "on", "true"):
+            import_sd_inbox(con)
         row = con.execute("SELECT v FROM sd_state WHERE k='blocked_until'").fetchone()
         blocked_until = float(row[0]) if row else 0.0
     if time.time() < blocked_until:

@@ -566,10 +566,19 @@ def write_board(all_deals: list) -> None:
             sig = r.get("signals") or {}
             return (r.get("country") == "JP" and sig.get("krw_posted")
                     and not _re.search(r"\d\s*(만|원)", r.get("title") or ""))
-        curated = [r for r in curated if not _bad_jp(r)]
+        # 12/04 사용자 결정: 판매처 상품 주소가 없는 일본 딜은 공개하지 않는다(검색·원문 링크로 대신하지 않음)
+        def _no_shop(r):
+            u = r.get("url") or ""
+            return r.get("country") == "JP" and not (jp.jp_domain(u) and _re.search(r"/dp/|item\.rakuten|/product/|/item/", u))
+        curated = [r for r in curated if not _bad_jp(r) and not _no_shop(r)]
         for r in curated:
-            if r.get("country") == "JP" and not (r.get("buy_url") or r.get("url")):
-                r["url"] = r["buy_url"] = jp.search_url(r.get("title") or "", (r.get("signals") or {}).get("store_kr") or "")
+            if r.get("country") == "JP":
+                # 공개 JSON 에서 모음 사이트 고유 정보(원문 주소·검색 링크·이미지) 제거
+                sig = r.get("signals") or {}
+                for k in ("post_url", "search_url", "no_shop_link", "krw_posted"):
+                    sig.pop(k, None)
+                if r.get("image") and not jp.jp_domain(r["image"]) and "media-amazon" not in r["image"]:
+                    r["image"] = ""
         for r in curated:
             if r.get("country") == "JP" or str(r.get("currency") or "").upper() == "JPY":
                 # 12/04: 일본 딜 — 일본어 제목은 한국어로 번역, 가격·세일 문구는 걷어낸다

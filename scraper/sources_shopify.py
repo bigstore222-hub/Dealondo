@@ -29,9 +29,12 @@ SHOPIFY_STORES = [
 
 
 def _get_json(url: str, timeout: int = 30) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    # 12/04: robots·수집 거부·간격·차단 시 물러남은 polite 가 지킨다
+    import polite
+    st, body, _ = polite.get(url, timeout=timeout, accept="application/json")
+    if st != 200:
+        raise polite.Blocked(f"{polite.host(url)} status={st}")
+    return json.loads(body)
 
 
 def _brand(tags) -> str:

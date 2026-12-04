@@ -38,7 +38,7 @@ def _known_brand(title: str) -> str:
 
 
 _CFG = os.path.join(os.path.dirname(__file__), "..", "data", "feeds.csv")
-UA = "Mozilla/5.0 (compatible; DealondoBot/0.1; affiliate feed reader)"
+UA = "DealondoBot/1.0 (+https://bigstore222-hub.github.io/Dealondo/bot.html; affiliate feed reader)"   # 제휴 피드(공식 경로)
 
 # 피드마다 헤더명이 제각각이라 유사어를 모아 매핑한다.
 _FIELD_ALIASES = {
