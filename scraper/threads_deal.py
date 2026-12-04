@@ -282,7 +282,8 @@ def render_card(d: dict, seen_kst: dt.datetime, out: Path) -> None:
     h = TEMPLATE.read_text(encoding="utf-8")
     h = (h.replace("{{KICKER}}", esc(kicker))
           .replace("{{BRAND}}", esc(d.get("brand") or ""))
-          .replace("{{NAME}}", esc(d.get("title") or ""))
+          .replace("{{NAME}}", esc((d.get("title_kr") or __import__("jp").title_kr(d.get("title") or "")) if jpd
+                                   else (d.get("title") or "")))
           .replace("{{NOW}}", esc(money(d["price_current"], cur)))
           .replace("{{WAS}}", esc(money(d["price_list"], cur)) if d.get("price_list") else "")
           .replace("{{OFF}}", esc(f"{round(d['discount_pct'])}% OFF") if d.get("discount_pct") else "")

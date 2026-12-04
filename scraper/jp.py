@@ -264,6 +264,104 @@ def score(deal):
     return deal
 
 
+# ── 3-1. 한국어 제목 · 구매 링크 (12/04 추가) ─────────────────────────────────
+# 일본어 제목(窓の杜 기사 등)은 한국어로 바꿔 보여준다. 무료 번역(구글 번역 공개 주소, 키 없음)을 쓰고
+# 결과는 파일에 저장해 같은 제목을 다시 번역하지 않는다. 번역이 막히면 원래 제목을 그대로 쓴다.
+JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")          # 히라가나·가타카나·한자
+HANGUL = re.compile(r"[가-힣]")
+TR_URL = "https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl={sl}&tl={tl}&q={q}"
+_tr: dict | None = None
+
+
+def _tr_path() -> str:
+    return os.path.join(os.path.dirname(_cache_path()), "jp_translate.json")
+
+
+def translate(text: str, sl: str = "ja", tl: str = "ko") -> str:
+    """번역(실패하면 '' ). 캐시: jp_translate.json"""
+    global _tr
+    text = (text or "").strip()
+    if not text or os.environ.get("JP_TRANSLATE", "1").strip() in ("0", "off", "false"):
+        return ""
+    if _tr is None:
+        try:
+            with open(_tr_path(), encoding="utf-8") as f:
+                _tr = json.load(f)
+        except Exception:
+            _tr = {}
+    key = f"{sl}>{tl}:{text}"
+    if key in _tr:
+        return _tr[key]
+    try:
+        req = urllib.request.Request(TR_URL.format(sl=sl, tl=tl, q=urllib.parse.quote(text)), headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            j = json.loads(r.read().decode("utf-8"))
+        out = "".join(seg[0] for seg in (j[0] or []) if seg and seg[0]).strip()
+    except Exception as e:
+        print(f"[일본] 번역 실패 {type(e).__name__}")
+        return ""
+    if out:
+        _tr[key] = out
+        if len(_tr) > 5000:
+            _tr = dict(list(_tr.items())[-4000:])
+        try:
+            with open(_tr_path() + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(_tr, f, ensure_ascii=False)
+            os.replace(_tr_path() + ".tmp", _tr_path())
+        except Exception:
+            pass
+    return out
+
+
+# 가격·세일 문구 — 제목에서 걷어내고 상품 이름만 남긴다
+_JA_NOISE = [r"【[^】]*】", r"［[^］]*］", r"\[[^\]]*\]",
+             r"(?:が|は|の)?\s*(?:最安で|最大)?\s*\d[\d,]*\s*円(?:から|に|～|~)?", r"\d{1,2}\s*[%％]\s*OFF(?:の)?",
+             r"(?:が|も)?(?:お買い得|安い|セール中|タイムセール中|値下げ中|実施中)", r"[!！?？]+",
+             r"[¥￥]\s?[\d,]+", r"\d[\d,]*\s?(?:엔|円)(?![가-힣])", r"배송비[^/]*$|무료\s*배송|무배"]
+
+
+def clean_title(t: str) -> str:
+    t = _html.unescape(t or "")
+    for pat in _JA_NOISE:
+        t = re.sub(pat, " ", t)
+    t = re.sub(r"[「」『』]", " ", t)
+    t = re.sub(r"\s*[/|·,、]\s*$", "", re.sub(r"\s{2,}", " ", t)).strip(" /|-·,、が")
+    return t
+
+
+def title_kr(title: str) -> str:
+    """딜보드·글에 보일 한국어 제목. 일본어가 섞여 있으면 번역, 아니면 가격 조각만 걷어낸다."""
+    t = clean_title(title) or (title or "")
+    if JA.search(t) and not HANGUL.search(t):
+        k = translate(t, "ja", "ko")
+        if k:
+            return k
+    return t
+
+
+def search_url(title: str, store: str = "") -> str:
+    """판매처 상품 주소를 못 찾았을 때의 구매 링크 — 그 판매처 검색 결과(일본어로 검색)."""
+    q = clean_title(title)
+    if HANGUL.search(q):
+        q = translate(q, "ko", "ja") or q
+    q = urllib.parse.quote(q[:80])
+    if re.search(r"라쿠텐|rakuten", store or "", re.I):
+        return f"https://search.rakuten.co.jp/search/mall/{q}/"
+    if re.search(r"요도바시", store or ""):
+        return f"https://www.yodobashi.com/?word={q}"
+    return f"https://www.amazon.co.jp/s?k={q}"
+
+
+def _tokens(t: str) -> set:
+    t = clean_title(t).lower()
+    return {w for w in re.findall(r"[a-z0-9]+|[가-힣]{2,}|[\u3040-\u30ff\u4e00-\u9fff]{2,}", t) if len(w) >= 2}
+
+
+def similar(a: str, b: str) -> float:
+    x, y = _tokens(a), _tokens(b)
+    return len(x & y) / max(1, min(len(x), len(y))) if x and y else 0.0
+
+
 # ── 4. 수집 ─────────────────────────────────────────────────────────────────
 BUDGET_SEC = float(os.environ.get("JP_BUDGET_SEC", "150"))
 DETAIL_MAX = int(os.environ.get("JP_DETAIL_MAX", "25"))         # 회차당 상세 페이지 최대
@@ -271,6 +369,7 @@ MAX_AGE_H = float(os.environ.get("JP_MAX_AGE_HOURS", "72"))      # 이보다 오
 KEYWORDS = [k.strip() for k in os.environ.get(
     "JP_KEYWORDS", "일마존,아마존재팬,일본아마존,아마존jp,라쿠텐,요도바시,일본직배").split(",") if k.strip()]
 STATS: dict = {}
+AMBIG: list = []          # 가격 통화가 애매해 버린 커뮤니티 글 — 같은 상품이 다른 사이트에 있으면 반응 신호로만 쓴다
 
 
 def _get(url: str, timeout: int = 15, referer: str = "") -> tuple[int, str, str]:
@@ -344,11 +443,13 @@ def _post_links(html_text: str, own: str) -> list[str]:
 
 def _make(title: str, price_jpy: float, url: str, *, via: str, posted_at: str = "", image: str = "",
           likes: int = 0, comments: int = 0, krw_posted: float | None = None, tax_included: bool = False,
-          price_list: float | None = None, post_url: str = ""):
+          price_list: float | None = None, post_url: str = "", store: str = ""):
     import filter_engine as fe
     shop_url = url if jp_domain(url) else ""
-    dom = jp_domain(shop_url) or "jp-shop"
-    d = fe.Deal(source=f"jp:{dom}", source_tier="T2", url=shop_url or post_url or url,
+    dom = jp_domain(shop_url) or ("amazon.co.jp" if re.search(r"마존|amazon", store or "", re.I) else "jp-shop")
+    # 12/04: 판매처 주소를 못 찾은 딜도 '구매하기'가 비지 않게 — 원문 글, 그것도 없으면 판매처 검색 결과
+    link = shop_url or post_url or url or search_url(title, store)
+    d = fe.Deal(source=f"jp:{dom}", source_tier="T2", url=link,
                 title=_html.unescape(title).strip()[:160], image=image or "",
                 price_current=price_jpy, price_list=price_list, currency="JPY",
                 collection_method="scrape", posted_at=posted_at)
@@ -367,6 +468,9 @@ def _make(title: str, price_jpy: float, url: str, *, via: str, posted_at: str = 
         d.signals["krw_posted"] = krw_posted
     if not shop_url:
         d.signals["no_shop_link"] = True
+        d.signals["search_url"] = search_url(title, store)
+        if store and not jp_domain(shop_url):
+            d.signals["store_kr"] = "아마존 재팬" if re.search(r"마존|amazon", store, re.I) else store
     return d
 
 
@@ -429,15 +533,18 @@ def fetch_dealbago(cache: dict, deadline: float, budget: list) -> list:
         if not yen and info.get("price") and "엔" in title:
             yen = float(info["price"])
         krw = None if yen else (float(info["price"]) if info.get("price") and info.get("cur") == "KRW" else parse_krw(title))
-        if not yen and krw:
+        # 12/04: 원화 가격은 제목에 '원'·'만'이 적혀 있을 때만 믿는다(엔 숫자를 원으로 잘못 표기한 글이 있었다)
+        if not yen and krw and re.search(r"\d\s*(만|원)", title):
             import pricing
-            yen = round(krw / pricing.jpy_krw())          # 원화만 적힌 글 → 엔으로 환산(표시용)
+            yen = round(krw / pricing.jpy_krw())
         if not yen:
+            if krw:
+                AMBIG.append({"title": title, "likes": 0})
             continue
         nums = [int(x) for x in re.findall(r"\b(\d{1,4})\b", " ".join(spans))]
         likes = nums[0] if nums else 0
         out.append(_make(title, yen, shop, via="community", posted_at=when, image=info.get("image", ""),
-                         likes=likes, krw_posted=krw, post_url=(info.get("posts") or [""])[0]))
+                         likes=likes, krw_posted=krw, post_url=(info.get("posts") or [""])[0], store=seller))
     STATS.setdefault("dealbago", {})["n"] = len(out)
     return out
 
@@ -477,10 +584,10 @@ def fetch_algumon(cache: dict, deadline: float, budget: list) -> list:
                 continue
             yen = parse_yen(price) or parse_yen(title)
             krw = parse_krw(price)
-            if not yen and krw:
-                import pricing
-                yen = round(krw / pricing.jpy_krw())
             if not yen:
+                # 12/04: '144,504원'처럼 ¥ 없이 원만 찍힌 일본 딜 — 글쓴이가 엔 숫자를 넣은 경우가 많아 가격을 믿지 않는다
+                if krw:
+                    AMBIG.append({"title": title, "likes": 0})
                 continue
             likes = int((re.search(r'원문 좋아요\s*</span>\s*(\d+)', card) or re.search(r'좋아요[^\d]{0,40}(\d+)', card)
                          or [None, "0"])[1])
@@ -502,7 +609,7 @@ def fetch_algumon(cache: dict, deadline: float, budget: list) -> list:
             info = info or {}
             out.append(_make(title, yen, (info.get("shops") or [""])[0], via="community", posted_at=when,
                              image=img.replace("?d=200x200", ""), likes=likes, krw_posted=krw,
-                             post_url=(info.get("posts") or [""])[0]))
+                             post_url=(info.get("posts") or [""])[0], store=store))
     STATS.setdefault("algumon", {})["n"] = len(out)
     return out
 
@@ -557,7 +664,7 @@ def fetch_hotdealzip(cache: dict, deadline: float, budget: list) -> list:
         if not yen:
             continue
         out.append(_make(title, yen, shop, via="community", posted_at=info.get("when", ""),
-                         image=info.get("image", ""), post_url=(info.get("posts") or [""])[0]))
+                         image=info.get("image", ""), post_url=(info.get("posts") or [""])[0], store=seller))
     STATS.setdefault("hotdealzip", {})["n"] = len(out)
     return out
 
@@ -619,6 +726,7 @@ def fetch_all() -> list:
     if os.environ.get("JP_ENABLE", "1").strip() in ("0", "off", "false"):
         return []
     STATS.clear()
+    AMBIG.clear()
     cache = _load_cache()
     deadline = time.time() + BUDGET_SEC
     budget = [DETAIL_MAX]
@@ -648,6 +756,24 @@ def fetch_all() -> list:
         else:
             by[k] = d
     out = list(by.values())
+    # 12/04: 주소가 없는 글은 제목이 비슷한(핵심 단어 70% 이상) 다른 사이트 딜에 합친다 — 판매처 주소가 있는 쪽을 남긴다
+    out.sort(key=lambda x: (not jp_domain(x.url), -(x.signals.get("likes") or 0)))
+    kept: list = []
+    for d in out:
+        twin = next((k for k in kept if similar(k.title, d.title) >= 0.7
+                     and abs((k.price_current or 0) - (d.price_current or 0)) <= 0.15 * max(k.price_current or 1, 1)), None)
+        if twin:
+            twin.signals["seen_in"] = twin.signals.get("seen_in", 1) + 1
+            twin.signals["likes"] = max(twin.signals.get("likes") or 0, d.signals.get("likes") or 0)
+            if not twin.image and d.image:
+                twin.image = d.image
+        else:
+            kept.append(d)
+    for a in AMBIG:
+        twin = next((k for k in kept if similar(k.title, a["title"]) >= 0.7), None)
+        if twin:
+            twin.signals["seen_in"] = twin.signals.get("seen_in", 1) + 1
+    out = kept
     for d in out:
         if (d.signals.get("seen_in") or 1) >= 2:
             d.signals["likes"] = (d.signals.get("likes") or 0) + 3      # 여러 커뮤니티에 동시에 = 반응 신호
@@ -749,7 +875,7 @@ def compose(d: dict, recent_hooks: list[str] | None = None) -> dict:
     import kr_names as K
     f = facts(d)
     i = f["info"]
-    title = (d.get("title_kr") or d.get("title") or "").strip()
+    title = (d.get("title_kr") or title_kr(d.get("title") or "")).strip()
     brand = (d.get("brand") or "").strip()
     name = K.headline_name(brand, title) if brand else title
     name = re.sub(r"[¥￥]\s?[\d,]+|\d[\d,]*\s?(?:엔|円)(?![가-힣])|배송비[^/]*$|무료\s*배송|무배", " ", name)

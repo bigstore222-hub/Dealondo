@@ -560,7 +560,21 @@ def write_board(all_deals: list) -> None:
     # 카드 표시용 한글 제목(영어 원제는 title 에 그대로 둔다)
     try:
         import kr_names
+        import jp, re as _re
+        # 12/04: 예전 수집분 정리 — 엔/원이 애매한 가격으로 들어간 일본 딜은 내리고, 링크가 빈 일본 딜엔 검색 링크를 단다
+        def _bad_jp(r):
+            sig = r.get("signals") or {}
+            return (r.get("country") == "JP" and sig.get("krw_posted")
+                    and not _re.search(r"\d\s*(만|원)", r.get("title") or ""))
+        curated = [r for r in curated if not _bad_jp(r)]
         for r in curated:
+            if r.get("country") == "JP" and not (r.get("buy_url") or r.get("url")):
+                r["url"] = r["buy_url"] = jp.search_url(r.get("title") or "", (r.get("signals") or {}).get("store_kr") or "")
+        for r in curated:
+            if r.get("country") == "JP" or str(r.get("currency") or "").upper() == "JPY":
+                # 12/04: 일본 딜 — 일본어 제목은 한국어로 번역, 가격·세일 문구는 걷어낸다
+                r["title_kr"] = jp.title_kr(r.get("title") or "")
+                continue
             r["title_kr"] = kr_names.board_title(r.get("brand") or "", r.get("title") or "")
     except Exception as e:
         print(f"[딜보드] 한글 제목 오류: {type(e).__name__}: {e}")
