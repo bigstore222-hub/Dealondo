@@ -32,7 +32,10 @@ STORES = {"nordstromrack.com": "Nordstrom Rack", "nordstrom.com": "Nordstrom", "
           "carhartt.com": "Carhartt", "adidas.com": "adidas", "nike.com": "Nike",
           "saksoff5th.com": "Saks OFF 5TH", "bloomingdales.com": "Bloomingdale's",
           "a.co": "Amazon", "amzn.to": "Amazon", "amzn.com": "Amazon", "ebay.io": "eBay",
-          "mcys.co": "Macy's"}
+          "mcys.co": "Macy's",
+          # 일본 직구(12/04)
+          "amazon.co.jp": "아마존 재팬", "amzn.asia": "아마존 재팬", "rakuten.co.jp": "라쿠텐",
+          "yodobashi.com": "요도바시", "biccamera.com": "빅카메라", "zozo.jp": "조조타운"}
 # 딜 글 이미지: 11/18 결정 — 카드 한 장만. 실측(11/18까지) 사진+카드(넘겨보기) 11개 조회수 중간값 3·최대 6,
 # 카드 한 장 15개 중간값 5·최대 183. 다시 넘겨보기로 올리려면 THREADS_DEAL_CAROUSEL=1
 CAROUSEL = (os.environ.get("THREADS_DEAL_CAROUSEL") or "0").strip() in ("1", "on", "true")
@@ -49,6 +52,27 @@ BF_WINDOW = ((11, 20), (12, 1))     # 이 기간엔 주제 태그를 '블랙프�
 # 근거(metrics.json 11/17~11/24): 하루 딜 글이 늘수록 글 1개당 조회가 41회 → 11회로 떨어짐.
 # 정보 글·데이터 글(info_posts)은 세지 않는다. 모아보기 글은 1개로 센다. 0 이면 상한 없음.
 DAY_MAX = int(os.environ.get("THREADS_DEAL_DAY_MAX", "5"))
+# 12/04 사용자 결정: 미국·일본 딜 글 상한을 따로 센다 — 미국 하루 5개 + 일본 하루 5개.
+DAY_MAX_JP = int(os.environ.get("THREADS_DEAL_DAY_MAX_JP", "5"))
+# 글 첫 줄 나라 표시(🇺🇸 미국직구 / 🇯🇵 일본직구). 끄려면 THREADS_COUNTRY_TAG=0
+COUNTRY_TAG = (os.environ.get("THREADS_COUNTRY_TAG") or "1").strip() not in ("0", "off", "false")
+
+
+def country(d: dict | None = None, url: str = "") -> str:
+    import jp
+    return jp.deal_country(d) if d else jp.country_of(url)
+
+
+def day_max(c: str) -> int:
+    return DAY_MAX_JP if c == "JP" else DAY_MAX
+
+
+def opener(text: str) -> str:
+    """글의 첫 문장(나라 표시 줄은 건너뛴다) — 첫 문장 겹침 방지·기록용."""
+    for ln in (text or "").split("\n"):
+        if ln.strip() and not ln.startswith(("🇺🇸", "🇯🇵")):
+            return ln
+    return ""
 
 
 def norm(u: str) -> str:
@@ -75,11 +99,18 @@ def store_name(d: dict) -> str:
     return STORES.get(src, src or "미국 쇼핑몰")
 
 
-def money(v: float) -> str:
+def money(v: float, cur: str = "USD") -> str:
+    if (cur or "USD").upper() == "JPY":
+        return f"¥{int(round(v)):,}"
     return f"${v:,.2f}".replace(".00", "")
 
 
 def duty_line(d: dict) -> str:
+    if country(d) == "JP":
+        import jp
+        i = jp.facts(d)["info"]
+        return "$150 이하라 관부가세 없음 (일본발 기준)" if i.get("duty_free") else (
+            f"관부가세 포함 예상 약 ₩{int(i['krw']):,}" if i.get("krw") else "면세한도($150) 초과 — 관부가세 확인 필요")
     p = d.get("price_current") or 0
     # 무선 통신 기능이 있는 전자기기만 미국발이어도 $150 (목록통관 배제). SSD 등 나머지는 $200.
     import product_page
@@ -120,11 +151,14 @@ def recent_posts(n: int = 6) -> list[dict]:
     return [x for x in st.get("deals", []) if x.get("result") == "게시 완료"][:n]
 
 
-def posted_today(now: dt.datetime | None = None) -> int:
-    """오늘(한국 시간) 올린 딜 글 수. 모아보기는 여러 딜이 링크 하나를 공유하므로 링크 기준으로 1개."""
+def posted_today(now: dt.datetime | None = None, country_: str | None = None) -> int:
+    """오늘(한국 시간) 올린 딜 글 수. 모아보기는 여러 딜이 링크 하나를 공유하므로 링크 기준으로 1개.
+    country_ 를 주면 그 나라 글만 센다(12/04: 미국·일본 상한 따로). 예전 기록은 주소로 나라를 추정."""
     today = (now or dt.datetime.now(KST)).astimezone(KST).date()
     keys = set()
     for x in recent_posts(50):
+        if country_ and (x.get("country") or country(url=x.get("url") or "")) != country_:
+            continue
         try:
             if dt.datetime.fromisoformat(x["at"]).astimezone(KST).date() == today:
                 keys.add(x.get("link") or norm(x.get("url", "")))
@@ -138,13 +172,19 @@ def compose_post(d: dict, seen_kst: dt.datetime | None = None, recent_drafts: li
     상품 특성에 맞는 각도로 글을 쓴다(deal_writer). 최근 게시글·방금 만든 미리보기와 각도·첫 문장이 겹치지 않게.
     recent_drafts: 최근 미리보기 [{'angle':…, 'text':…}] — 여러 링크를 연달아 보내도 같은 느낌이 안 나도록.
     """
+    if country(d) == "JP":
+        import jp
+        return jp.compose(d)
     import deal_writer as W
     rd = recent_drafts or []
     rp = recent_posts()
     angles = [x.get("angle") for x in rd if x.get("angle")] + [x.get("angle") for x in rp if x.get("angle")]
-    openers = [(x.get("text") or "").split("\n")[0] for x in rd] + [x.get("opener") for x in rp if x.get("opener")]
+    openers = [opener(x.get("text") or "") for x in rd] + [x.get("opener") for x in rp if x.get("opener")]
     hooks = [x.get("hook") or "-" for x in rd] + [x.get("hook") or "-" for x in rp]    # '-' = 훅 없이 쓴 글
-    return W.compose(d, board_fx(), angles, openers, recent_hooks=hooks)
+    r = W.compose(d, board_fx(), angles, openers, recent_hooks=hooks)
+    if COUNTRY_TAG and not r["text"].startswith("🇺🇸"):
+        r["text"] = ("🇺🇸 미국직구\n" + r["text"])[:500]
+    return r
 
 
 def build_text(d: dict, seen_kst: dt.datetime) -> tuple[str, str]:
@@ -226,16 +266,24 @@ def post_deal(uid: str, token: str, text: str, card_url: str, product_img: str |
 
 def render_card(d: dict, seen_kst: dt.datetime, out: Path) -> None:
     esc = lambda s: html.escape(str(s or ""))
-    rows = [("관부가세", duty_line(d).split(" (")[0].replace("이하라 관부가세 없음", "이하 · 없음")),
-            ("배대지 배송비", "별도"), ("확인 시각", f"{seen_kst:%m/%d %H:%M}")]
+    jpd = country(d) == "JP"
+    cur = "JPY" if jpd else "USD"
+    if jpd:
+        import jp
+        rows = jp.card_rows(d, seen_kst)
+        kicker = f"🇯🇵 일본직구 · {store_name(d)}"
+    else:
+        rows = [("관부가세", duty_line(d).split(" (")[0].replace("이하라 관부가세 없음", "이하 · 없음")),
+                ("배대지 배송비", "별도"), ("확인 시각", f"{seen_kst:%m/%d %H:%M}")]
+        kicker = f"오늘의 딜 · {store_name(d).upper()}"
     if d.get("kr_lowest_price"):
         rows.insert(1, ("국내 최저가", f"₩{int(d['kr_lowest_price']):,}"))
     h = TEMPLATE.read_text(encoding="utf-8")
-    h = (h.replace("{{KICKER}}", esc(f"오늘의 딜 · {store_name(d).upper()}"))
+    h = (h.replace("{{KICKER}}", esc(kicker))
           .replace("{{BRAND}}", esc(d.get("brand") or ""))
           .replace("{{NAME}}", esc(d.get("title") or ""))
-          .replace("{{NOW}}", esc(money(d["price_current"])))
-          .replace("{{WAS}}", esc(money(d["price_list"])) if d.get("price_list") else "")
+          .replace("{{NOW}}", esc(money(d["price_current"], cur)))
+          .replace("{{WAS}}", esc(money(d["price_list"], cur)) if d.get("price_list") else "")
           .replace("{{OFF}}", esc(f"{round(d['discount_pct'])}% OFF") if d.get("discount_pct") else "")
           .replace("{{ROWS}}", "".join(f'<div class="row"><span>{esc(a)}</span><b>{esc(b)}</b></div>' for a, b in rows)))
     tmp = out.with_suffix(".html")
@@ -298,14 +346,15 @@ def already_posted(url: str) -> bool:
 
 
 def record(url: str, result: str, detail: str, link: str = "", angle: str = "", opener: str = "",
-           hook: str = "") -> None:
+           hook: str = "", country_: str = "") -> None:
     try:
         st = json.loads(TP.STATUS_JSON.read_text(encoding="utf-8"))
     except Exception:
         st = {}
     st.setdefault("deals", []).insert(0, {"at": dt.datetime.now(KST).isoformat(timespec="seconds"),
                                           "url": url, "result": result, "detail": detail, "link": link,
-                                          "angle": angle, "opener": opener, "hook": hook})
+                                          "angle": angle, "opener": opener, "hook": hook,
+                                          "country": country_ or country(url=url)})
     st["deals"] = st["deals"][:50]
     TP.STATUS_JSON.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -334,8 +383,11 @@ def main() -> int:
         msg = "이미 스레드에 올린 딜이에요."
         print("[타임딜]", msg); TP.tg(f"ℹ️ 타임딜: {d.get('title')}\n{msg}")
         return 0
-    if DAY_MAX > 0 and posted_today() >= DAY_MAX and not a.force and not a.dry_run:
-        msg = f"오늘 딜 글 {DAY_MAX}개를 이미 올려서 올리지 않았어요. 꼭 올려야 하면 force 를 켜고 다시 실행하세요."
+    c = country(d)
+    cap = day_max(c)
+    if cap > 0 and posted_today(country_=c) >= cap and not a.force and not a.dry_run:
+        msg = (f"오늘 {'일본' if c == 'JP' else '미국'} 딜 글 {cap}개를 이미 올려서 올리지 않았어요. "
+               "꼭 올려야 하면 force 를 켜고 다시 실행하세요.")
         print("[타임딜]", msg); TP.tg(f"⏸ 타임딜: {d.get('title')}\n{msg}"); record(url, "중단", msg)
         return 0
 
@@ -365,8 +417,8 @@ def main() -> int:
         msg = f"{type(e).__name__}: {str(e)[:250]}"
         print("[타임딜] 실패:", msg); TP.tg(f"❌ 타임딜 게시 실패: {d.get('title')}\n{msg}"); record(url, "실패", msg)
         return 1
-    record(url, "게시 완료", note, link, angle=comp.get("angle", ""), opener=text.split("\n")[0],
-           hook=comp.get("hook", ""))
+    record(url, "게시 완료", note, link, angle=comp.get("angle", ""), opener=opener(text),
+           hook=comp.get("hook", ""), country_=c)
     TP.tg(f"✅ 타임딜 게시 완료: {d.get('brand','')} {d.get('title','')}\n{link}\n{note}")
     return 0
 

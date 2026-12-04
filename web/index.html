@@ -175,8 +175,11 @@
   @media (min-width:641px){
     .brk{display:block;flex-basis:100%;height:0;order:9}
     .search{order:2} #sorts{order:3} .navlink.th{order:4}
-    #cats{order:10} #filters{order:11;margin-left:auto}
+    #ctry{order:10} #cats{order:10} #filters{order:11;margin-left:auto}
   }
+  /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
+  .flag{font-size:14px;line-height:1}
+  #ctry button{white-space:nowrap}
   .krw{font-size:13px;color:var(--sub2);margin-top:-4px}
   .krw b{color:var(--txt);font-weight:600}
   .fresh.stale{color:var(--deal)}
@@ -222,6 +225,7 @@
     .toolbar::-webkit-scrollbar{display:none}
     .toolbar button{padding:6px 11px;font-size:12.5px;flex:0 0 auto}
     #sorts{flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
+    #ctry{order:5;flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
     #filters{flex:1 1 0}
     .toolbar .lbl{display:none}
   }
@@ -238,6 +242,11 @@
   <span class="spacer"></span>
   <a class="navlink th" href="https://www.threads.com/@deal_ondo" target="_blank" rel="noopener" title="딜온도 스레드">스레드 @deal_ondo</a>
   <span class="brk"></span>
+  <div class="toolbar" id="ctry" title="나라별로 보기">
+    <button data-k="ALL" class="active">🌏 모든 나라</button>
+    <button data-k="US">🇺🇸 미국</button>
+    <button data-k="JP">🇯🇵 일본</button>
+  </div>
   <div class="toolbar" id="cats">
     <button data-c="ALL" class="active">전체</button>
     <button data-c="kids">육아·키즈</button>
@@ -265,7 +274,7 @@
 </header>
 <div class="disclose">
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
-  표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세를 포함한 추정치(배대지 배송비 별도)이니 결제 전 판매처에서 최종 가격을 확인하세요.
+  표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세를 포함한 추정치(미국: 배대지 배송비 별도 · 일본: 아마존 재팬 직배송비 포함)이니 결제 전 판매처에서 최종 가격을 확인하세요.
 </div>
 <main id="board"><div class="empty">딜을 불러오는 중이에요…</div></main>
 <footer style="text-align:center;padding:28px 16px 40px;font-size:12px;color:var(--sub,#86868b)"><a href="privacy.html" style="color:inherit">개인정보처리방침</a></footer>
@@ -273,7 +282,9 @@
 <script>
 const board=document.getElementById('board');
 const meta=document.getElementById('meta');
-let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60;
+let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL';
+// 12/04 일본 직구: country 가 없던 예전 행은 미국으로 본다
+function isJP(d){return d.country==='JP'||d.currency==='JPY';}
 const PAGE=60;
 const URG_KR={FLASH:'⚡ 급처',HOT:'🔥 핫딜',STEADY:'👍 괜찮은 딜'};
 // 판매처 이름: 'slickdeals:amazon.com' → 'Amazon'. 딜을 모아 온 출처(딜 커뮤니티)는 표시하지 않는다(11/25 사용자 결정)
@@ -281,7 +292,9 @@ const STORES={'nordstromrack.com':'Nordstrom Rack','nordstrom.com':'Nordstrom','
   'amazon.com':'Amazon','woot.com':'Woot','bestbuy.com':'Best Buy','macys.com':"Macy's",'ebay.com':'eBay',
   'walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford','als.com':'Al\'s','sneakersnstuff.com':'Sneakersnstuff',
   'samsung.com':'Samsung','costco.com':'Costco','homedepot.com':'Home Depot','dickssportinggoods':"Dick's",'dickssportinggoods.com':"Dick's",
-  'techbargains:amazon':'Amazon'};
+  'techbargains:amazon':'Amazon',
+  'amazon.co.jp':'아마존 재팬','amzn.asia':'아마존 재팬','rakuten.co.jp':'라쿠텐','yodobashi.com':'요도바시',
+  'biccamera.com':'빅카메라','zozo.jp':'조조타운','jp-shop':'일본 쇼핑몰'};
 const SOURCE_HOSTS=/(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i;
 function storeName(d){const s=String(d.source||'');const k=s.split(':').pop();
   const n=STORES[k]||STORES[s]||k;
@@ -304,7 +317,9 @@ function imgUrl(u){u=String(u||'').trim();if(!u||/null$|undefined$/i.test(u))ret
 function fmtKRW(v){return v==null?'':'₩'+Math.round(v).toLocaleString('ko-KR');}
 // 마지막으로 가격을 확인한 지 이 시간이 지나면 '가격 변동 가능'으로 표시
 const STALE_HOURS=24;
-function fmtPrice(v){if(v==null)return '—';const n=Number(v);const f=Number.isInteger(n)?0:2;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:f,maximumFractionDigits:2});}
+function fmtPrice(v,d){if(v==null)return '—';const n=Number(v);
+  if(d&&isJP(d))return '¥'+Math.round(n).toLocaleString('ja-JP');
+  const f=Number.isInteger(n)?0:2;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:f,maximumFractionDigits:2});}
 function timeAgo(iso){
   const t=Date.parse(iso||0); if(!t)return '';
   const m=Math.max(0,Math.floor((Date.now()-t)/60000));
@@ -332,7 +347,7 @@ function dispCat(d){
 // 미국발 면세한도: 무선 통신 기기 $150, 그 외 $200
 const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipad|tablet|kindle|macbook|laptop|speaker)\b/i;
 const DUTY_HELP='미국발 목록통관 $200(무선기기 $150) 이하는 보통 관부가세가 없어요. 같은 날 같은 쇼핑몰에서 산 물건은 합쳐서 따지고, 배대지에서 한 박스로 묶으면 박스 합계로 봐요.';
-function dutyFree(d){const lim=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;return d.price_current!=null&&d.price_current<=lim;}
+function dutyFree(d){if(isJP(d))return !!(d.signals||{}).jp_duty_free;const lim=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;return d.price_current!=null&&d.price_current<=lim;}
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
 function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
 const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
@@ -350,6 +365,7 @@ function render(){
   const list=deals.filter(d=>
     (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':filter==='FREE'?dutyFree(d):d.urgency===filter))
     && (cat==='ALL'||dispCat(d)===cat)
+    && (ctry==='ALL'||(ctry==='JP')===isJP(d))
     && (!q||`${d.title_kr||''} ${d.title||''} ${d.brand||''} ${storeName(d)}`.toLowerCase().includes(q)));
   // 정렬: 점수순(기본) 또는 최신순(등록시각 detected_at 내림차순)
   if(sort==='recent'){
@@ -379,7 +395,7 @@ function render(){
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="row">
         <span class="badge ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
-        ${storeName(d)?`<span class="src">${esc(storeName(d))}</span>`:''}
+        <span class="flag" title="${isJP(d)?'일본 직구':'미국 직구'}">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${storeName(d)?`<span class="src">${esc(storeName(d))}</span>`:''}
         <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
       </div>
       ${d.brand?`<div class="brandrow">
@@ -392,13 +408,13 @@ function render(){
         <span class="now evt">${eventPct(d)?`최대 ${eventPct(d)}% 할인`:'세일 이벤트'}</span>
         <span class="evtsub">여러 상품 할인 · 상품별 가격은 판매처에서 확인</span>
       </div>`:`<div class="price">
-        <span class="now">${fmtPrice(d.price_current)}</span>
-        ${d.price_list?`<span class="was">${fmtPrice(d.price_list)}</span>`:''}
+        <span class="now">${fmtPrice(d.price_current,d)}</span>
+        ${d.price_list?`<span class="was">${fmtPrice(d.price_list,d)}</span>`:''}
         ${d.discount_pct?`<span class="off">${esc(d.discount_pct)}% OFF</span>`:''}
         ${dutyFree(d)?`<span class="duty free" title="${esc(DUTY_HELP)}">면세 예상</span>`:'<span class="duty tax">관부가세 있음</span>'}
       </div>`}
-      ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · 배대지비 별도</div>`:''}
-      ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current)}</button>`:''}
+      ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</div>`:''}
+      ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
       ${(tags.length||restricted||volt)?`<div class="tags">${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
@@ -426,6 +442,11 @@ document.getElementById('filters').addEventListener('click',e=>{
   document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
   e.target.classList.add('active');filter=e.target.dataset.f;shown=PAGE;render();
 });
+document.getElementById('ctry').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#ctry button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');ctry=e.target.dataset.k;shown=PAGE;render();
+});
 document.getElementById('cats').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('active'));
@@ -448,6 +469,9 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
     const c=b.dataset.c; if(c==='ALL'){b.textContent='전체 '+deals.length;return;}
     const base=b.textContent.replace(/\s+\d+$/,''); b.textContent=base+' '+(counts[c]||0);
   });
+  const nJP=deals.filter(isJP).length;
+  document.querySelectorAll('#ctry button').forEach(b=>{const k=b.dataset.k;if(k==='ALL')return;
+    const base=b.textContent.replace(/\s+\d+$/,'');b.textContent=base+' '+(k==='JP'?nJP:deals.length-nJP);});
   meta.textContent=`발행 ${data.count}건 · 갱신 ${t.toLocaleString('ko-KR')}`;
   render();
 }).catch(e=>{

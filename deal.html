@@ -148,12 +148,13 @@ function ago(iso){const t=Date.parse(iso||0);if(!t)return '';const m=Math.max(0,
 // 무선 통신 기능이 있는 기기는 미국발이어도 면세한도 $150, 그 외 $200 (목록통관 기준)
 const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipads?|tablets?|kindle|macbooks?|laptops?|speakers?|echo dot|echo show|homepod)\b/i;   // 12/03: 복수형(Speakers 등)도 잡도록
 const STORES={'nordstromrack.com':'Nordstrom Rack','nordstrom.com':'Nordstrom','zappos.com':'Zappos','6pm.com':'6pm','amazon.com':'Amazon',
-  'woot.com':'Woot','bestbuy.com':'Best Buy','macys.com':"Macy's",'ebay.com':'eBay','walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford'};
+  'woot.com':'Woot','bestbuy.com':'Best Buy','macys.com':"Macy's",'ebay.com':'eBay','walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford',
+  'amazon.co.jp':'아마존 재팬','amzn.asia':'아마존 재팬','rakuten.co.jp':'라쿠텐','yodobashi.com':'요도바시','biccamera.com':'빅카메라','zozo.jp':'조조타운','jp-shop':'일본 쇼핑몰'};
 function store(d){const s=String(d.source||'');const k=s.split(':').pop();
   const n=STORES[k]||k||'';return /(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i.test(n)?'':n;}   // 출처(딜 커뮤니티)는 표시하지 않는다(11/25)
 const CATS={premium_fashion:'clothes',sports_outdoor:'clothes',kids:'clothes',watch_misc:'bags',electronics:'elec'};
 
-function chart(h){
+function chart(h,fmt){fmt=fmt||usd;
   if(!h||h.length<2)return '';
   const W=360,H=170,P=26, ys=h.map(p=>p[1]);
   const mn=Math.min(...ys), mx=Math.max(...ys), span=(mx-mn)||1;
@@ -162,17 +163,47 @@ function chart(h){
   const iMin=ys.indexOf(mn);
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="최근 가격 기록">
     <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
-    ${h.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="${i===iMin?4.5:2.5}" fill="${i===iMin?'var(--good)':'var(--accent)'}"><title>${esc(p[0])} ${usd(p[1])}</title></circle>`).join('')}
-    <text x="${Math.min(Math.max(X(iMin),P+30),W-P-30)}" y="${Y(mn)-10}" text-anchor="middle" style="fill:var(--good);font-weight:600">최저 ${usd(mn)}</text>
-    <text x="${P}" y="${P-10}">${usd(mx)}</text>
+    ${h.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="${i===iMin?4.5:2.5}" fill="${i===iMin?'var(--good)':'var(--accent)'}"><title>${esc(p[0])} ${fmt(p[1])}</title></circle>`).join('')}
+    <text x="${Math.min(Math.max(X(iMin),P+30),W-P-30)}" y="${Y(mn)-10}" text-anchor="middle" style="fill:var(--good);font-weight:600">최저 ${fmt(mn)}</text>
+    <text x="${P}" y="${P-10}">${fmt(mx)}</text>
     <text x="${P}" y="${H-6}">${esc(h[0][0].slice(5))}</text><text x="${W-P}" y="${H-6}" text-anchor="end">${esc(h[h.length-1][0].slice(5))}</text>
   </svg>`;
 }
 
 function isKrw(d){return String(d.currency||'USD').toUpperCase()==='KRW';}
 // 표시용 가격: 원화로 수집된 딜(eBay 한국 접속)은 원화로, 나머지는 달러로
-function money(d,v){return isKrw(d)?krw(v):usd(v);}
+function isJP(d){return d.country==='JP'||String(d.currency||'').toUpperCase()==='JPY';}   // 12/04 일본 직구
+function yen(v){return v==null?'—':'¥'+Math.round(v).toLocaleString('ja-JP');}
+function money(d,v){return isJP(d)?yen(v):isKrw(d)?krw(v):usd(v);}
+let FXJ=null;   // 1엔당 원(deals.json fx_jpy_krw)
+function judgeJP(d){
+  const sig=d.signals||{}, pct=d.discount_pct||0, dutyFree=!!sig.jp_duty_free;
+  const points=[]; let head, cls='mid';
+  if(pct>=30){head=`일본 판매가 기준 ${Math.round(pct)}% 할인 중이에요`;cls='good';}
+  else if(pct>0){head=`일본 판매가 기준 ${Math.round(pct)}% 할인 — 국내가와 비교해 보세요`;}
+  else{head='국내 커뮤니티에서 고른 일본 딜 — 도착가·국내가로 판단하세요';}
+  points.push(dutyFree?'일본발 면세한도($150) 안이라 관부가세가 없어요':'일본발 면세한도 $150을 넘어 관부가세가 붙어요 (미국발 $200보다 낮아요)');
+  if(/amazon|jp-shop/.test(String(d.source||'')))points.push('아마존 재팬 한국 직배송 대상이면 배대지 없이 받아요. 결제 화면에서 무료배송·직배송 표시를 꼭 확인하세요');
+  points.push('엔화(JPY)로 결제해야 원화 결제(DCC) 수수료를 피할 수 있어요');
+  if(d.category==='electronics')points.push('전자제품은 일본 전압(100V) 여부와 국내 AS 가능 여부를 확인하세요');
+  const seenH=d.last_seen?(Date.now()-Date.parse(d.last_seen))/3600000:null;
+  if(seenH!=null&&seenH>6)points.push(`마지막 확인이 ${ago(d.last_seen)}라 품절됐을 수 있어요`);
+  return {head,cls,points,limit:150,dutyFree,save:null,histLow:null};
+}
+function arrCardJP(d){
+  const sig=d.signals||{};
+  const rows=[`<div class="r"><span>일본 판매가</span><b>${yen(d.price_current)}${FXJ&&d.price_current?` <small style="color:var(--sub)">≈ ${krw(d.price_current*FXJ)}</small>`:''}</b></div>`];
+  if(sig.jp_tax_included&&sig.jp_net)rows.push(`<div class="r"><span>직배송 시 일본 소비세 제외</span><b>${yen(sig.jp_net)}</b></div>`);
+  rows.push(`<div class="r"><span>면세 여부 (일본발 $150 기준)</span><b class="${sig.jp_duty_free?'ok':'warn'}">${sig.jp_duty_free?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`);
+  rows.push(`<div class="r"><span>배송</span><b>${esc(sig.jp_ship_note||'결제 화면에서 확인')}</b></div>`);
+  return `<h2 style="margin-bottom:4px">한국 도착가 (추정)</h2>
+    <div class="arr-big"><span class="now">${krw(d.krw_effective)}</span><span class="off">${sig.jp_duty_free?'관부가세 없음':'관부가세 포함'} · 배송비 포함</span></div>
+    <div class="rows" style="margin-top:12px">${rows.join('')}</div>
+    ${FXJ?`<div class="fx">적용 환율 100엔 = ${krw(FXJ*100)} (시장 환율 · 딜보드 갱신 시점). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:''}
+    <div class="note" style="margin-top:10px">아마존 재팬 한국 무료배송은 9,000엔 이상·대상 상품에 한한 프로모션이에요. 그 밖에는 직배송비(약 700엔+1kg당 550엔)를 넣어 추정했어요.</div>`;
+}
 function judge(d,fx){
+  if(isJP(d))return judgeJP(d);
   const p=d.price_current, pct=d.discount_pct||0, sig=d.signals||{};
   // 12/03: 면세 판정은 달러 기준. 원화 딜은 환율로 달러 환산(환율이 없으면 면세로 단정하지 않는다)
   const pUsd=p==null?null:(isKrw(d)?(fx?p/fx:null):p);
@@ -228,6 +259,7 @@ const LB_OPTS=[1,2,3,5];
 let ARR={mode:'solo',lb:null};
 function shipUsd(mode,lb){return mode==='combo'?FWD.combo:FWD.base+FWD.perLb*lb;}
 function arrCard(d,fx,j,calc){
+  if(isJP(d))return arrCardJP(d);
   const base=arrival(d,fx,j.limit);
   const isUsd=String(d.currency||'USD').toUpperCase()==='USD';
   const nq=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
@@ -317,7 +349,7 @@ function render(d, fx){
 
   <div class="card" id="arr">${arrCard(d,fx,j,calc)}</div>
 
-  ${(d.history||[]).length>=2?`<div class="card"><h2>최근 가격 기록</h2>${chart(d.history)}
+  ${(d.history||[]).length>=2?`<div class="card"><h2>최근 가격 기록</h2>${chart(d.history,v=>money(d,v))}
     <div class="note">딜온도가 수집할 때마다 기록한 날짜별 최저가예요${j.histLow!=null?` · 기간 최저 ${usd(j.histLow)}`:''}.</div></div>`:''}
 
   <div class="btns">
@@ -338,6 +370,7 @@ const qs=new URLSearchParams(location.search), id=qs.get('id'), u=qs.get('u');
 fetch('deals.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   const d=(data.deals||[]).find(x=>(id&&x.id===id)||(u&&x.url===u));
   if(!d){$app.innerHTML='<div class="empty">이 딜은 딜보드에서 내려갔어요. 품절됐거나 가격이 바뀌었을 수 있어요.<br><br><a href="./" style="color:var(--accent)">딜보드로 →</a></div>';return;}
+  FXJ=data.fx_jpy_krw||null;
   render(d, data.fx_usd_krw);
   initComments(d);
 }).catch(()=>{$app.innerHTML='<div class="empty">딜 정보를 불러오지 못했어요.</div>';});

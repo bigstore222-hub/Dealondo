@@ -94,7 +94,18 @@ def format_deal(d) -> str:
     # 실사용에서는 거의 안 잘리게 한다 — 잘려도 _trunc가 단어 경계+말줄임표로 처리.
     lines.append(brand_label(d, with_rest=True, maxlen=150))
 
-    if d.price_current is not None:
+    if d.price_current is not None and (getattr(d, "currency", "") or "").upper() == "JPY":
+        # 일본 딜 — 엔 가격 + 한국 도착 예상(원). 가격줄 형식은 미국과 다르게 '¥' 로 시작한다.
+        price = f"💰 <b>¥{d.price_current:,.0f}</b>"
+        if d.price_list:
+            price += f"  <s>¥{d.price_list:,.0f}</s>"
+        if d.discount_pct:
+            price += f"  <b>{d.discount_pct:.0f}% OFF</b>"
+        if d.krw_effective:
+            price += f"  → 한국 도착 약 {d.krw_effective:,.0f}원"
+        lines[0] = "🇯🇵 " + lines[0]
+        lines.append(price)
+    elif d.price_current is not None:
         cur = f"${d.price_current:,.2f}" if d.price_current < 100000 else f"{d.price_current:,.0f}원"
         price = f"💰 <b>{cur}</b>"
         if d.price_list:

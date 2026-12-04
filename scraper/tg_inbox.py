@@ -43,6 +43,7 @@ TOKEN = re.sub(r"\s", "", os.environ.get("TELEGRAM_BOT_TOKEN") or "")
 ALLOWED = {re.sub(r"\s", "", os.environ.get(k) or "") for k in ("TELEGRAM_CHAT_ID", "TELEGRAM_OWNER_ID")} - {""}
 URL_RE = re.compile(r"https?://[^\s<>\"')\]]+", re.I)
 PRICE_RE = re.compile(r"\$\s?([\d,]+(?:\.\d{1,2})?)")
+YEN_RE = re.compile(r"[¥￥]\s?([\d,]+)|([\d,]+)\s?(?:엔|円)(?![가-힣])")
 NUMS_ONLY = re.compile(r"^\s*\$?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:[/→>\-~ ,]+\s*\$?\s*([\d,]+(?:\.\d{1,2})?))?\s*$")
 HELP = ("딜온도 스레드 접수함이에요.\n\n"
         "· 상품 페이지 주소를 보내면 글을 써서 스레드에 바로 올려요(승인 없이).\n"
@@ -201,6 +202,10 @@ def parse_alert(msg: dict) -> dict:
     money_ln = next((ln for ln in text.splitlines() if ln.strip().startswith("💰")), "")   # 딜온도 알림의 가격줄 우선
     nums = [PP._num(x) for x in PRICE_RE.findall(money_ln or text)]
     nums = [x for x in nums if x]
+    if not nums:
+        # 일본 딜 알림·메시지(12/04): '💰 ¥6,282 ¥8,000' / '6282엔' 형식
+        nums = [PP._num(a or b) for a, b in YEN_RE.findall(money_ln or text)]
+        nums = [x for x in nums if x]
     if nums:
         out["price_current"] = nums[0]
         if len(nums) > 1 and nums[1] > nums[0]:
@@ -306,7 +311,7 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
         else:
             msg = page.get("error") or "상품명·가격을 찾지 못했어요"
         return None, [msg], now
-    if (page.get("currency") or "USD").upper() != "USD" and not hint.get("price_current"):
+    if (page.get("currency") or "USD").upper() not in ("USD", "JPY") and not hint.get("price_current"):
         notes.append(f"통화가 {page.get('currency')}예요. 가격을 확인하세요.")
     if page.get("in_stock") is False:
         notes.append("상품 페이지에 품절로 나와요.")
@@ -321,10 +326,16 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
     dom = PP.domain(url)
     key = re.sub(r"[^a-z0-9]", "", (brand or "").lower())
     store = TD.STORES.get(dom) or (brand if key and key in dom.replace(".", "") else dom.split(".")[0].capitalize())
+    import jp
+    if jp.jp_domain(url):
+        store = jp.store_kr(url)
     d = {"url": url, "source": dom, "store_name": store, "title": title, "brand": brand,
          "category": PP.category_of(f"{brand} {title}"),
          "price_current": price, "price_list": hint.get("price_list") or page.get("price_list"),
          "image": page.get("image") or hint.get("image"), "gender": page.get("gender") or hint.get("gender")}
+    if jp.jp_domain(url):
+        # 상품 페이지·직접 입력 가격은 일본 표시가(소비세 포함) → 직배송 계산 때 ÷1.1
+        d.update(country="JP", currency="JPY", signals={"country": "JP", "jp_tax_included": True})
     try:
         import affiliate
         d["buy_url"] = affiliate.wrap(url, dom)
@@ -338,6 +349,18 @@ def _recalc(d: dict, kr: bool = False) -> None:
     import pricing
     p, w = d.get("price_current"), d.get("price_list")
     d["discount_pct"] = round((1 - p / w) * 100) if p and w and w > p else None
+    if TD.country(d) == "JP":
+        # 일본 딜(12/04): 엔 가격 → 한국 도착가(소비세 제외·직배송비·$150 면세). 네이버 국내가 조회는 하지 않는다.
+        import jp
+        d["country"], d["currency"] = "JP", "JPY"
+        sig = d.get("signals") if isinstance(d.get("signals"), dict) else {}
+        if p:
+            try:
+                d["krw_effective"] = jp.landed(p, d.get("url") or "", tax_included=bool(sig.get("jp_tax_included", True)),
+                                               category=d.get("category") or "etc")["krw"]
+            except Exception:
+                pass
+        return
     try:
         d["krw_effective"] = pricing.landed_cost_krw(p, d.get("category") or "etc")
     except Exception:
@@ -662,13 +685,17 @@ def publish(st: dict, did: str, chat: str, dry: bool, force: bool = False) -> No
             return
         dr["text"], dr["reply"] = comp["text"], comp["reply"]
         dr["angle"], dr["hook"] = comp.get("angle", ""), comp.get("hook", "")
-    n_today = TD.posted_today()
-    if not force and DAY_MAX > 0 and n_today >= DAY_MAX:
+    # 12/04: 미국·일본 상한을 따로 센다(각 하루 5개)
+    ctry = TD.country(d) if d else TD.country(url=dr.get("url") or "")
+    cap = TD.day_max(ctry)
+    n_today = TD.posted_today(country_=ctry)
+    if not force and cap > 0 and n_today >= cap:
         dr["status"] = "capped"
         if dr.get("msg"):
             tg_safe("editMessageReplyMarkup", chat_id=chat, message_id=dr["msg"], reply_markup={"inline_keyboard": []})
         m = tg_safe("sendMessage", chat_id=chat, reply_to_message_id=dr.get("msg"),
-                    text=f"⏸ 오늘 딜 글 {n_today}개를 이미 올렸어요(하루 {DAY_MAX}개 제한). 이 딜은 올리지 않았어요.\n"
+                    text=f"⏸ 오늘 {'일본' if ctry == 'JP' else '미국'} 딜 글 {n_today}개를 이미 올렸어요"
+                         f"(하루 {cap}개 제한). 이 딜은 올리지 않았어요.\n"
                          f"{(d.get('brand') or '')} {(d.get('title') or '')[:60]}\n"
                          "꼭 올려야 하는 딜이면 ⚡ 를 누르세요.", reply_markup=capped_keyboard(did))
         if m:
@@ -717,7 +744,8 @@ def publish(st: dict, did: str, chat: str, dry: bool, force: bool = False) -> No
         return
     dr["status"] = "posted"
     dr["link"] = link
-    TD.record(dr["url"], "게시 완료", note, link, angle=dr.get("angle", ""), opener=dr["text"].split("\n")[0],
+    TD.record(dr["url"], "게시 완료", note, link, angle=dr.get("angle", ""), opener=TD.opener(dr["text"]),
+              country_=TD.country(d),
               hook=dr.get("hook", ""))
     say(f"✅ 스레드에 올렸어요\n{link}\n{note}\n\n— 올린 글 ({ANGLE_KR.get(dr.get('angle', ''), '기본')}) —\n{dr['text']}")
 

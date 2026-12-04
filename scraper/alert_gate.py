@@ -116,6 +116,9 @@ def worth_alert(d) -> tuple[bool, str]:
     cat = _g(d, "category") or "etc"
     if score < MIN_SCORE:
         return False, f"점수 {score} < {MIN_SCORE}"
+    # 일본 직구 딜(12/04): 사람이 고른 커뮤니티 딜이라 할인율·$ 단가 기준을 쓰지 않는다(jp.score 가 이미 걸렀다)
+    if _g(d, "country") == "JP" or str(_g(d, "currency") or "").upper() == "JPY":
+        return True, ""
     # 2026-12-04: Shopify 아웃렛(Shop Simon 등)은 상시 아웃렛가가 많아 첫 수집에 80여 건이 한꺼번에 HOT 이 된다.
     # 딜보드에만 올리고 텔레그램 알림은 끈다. 1주 지켜본 뒤 기준을 정해 켠다.
     if str(_g(d, "source") or "") in QUIET_SOURCES:

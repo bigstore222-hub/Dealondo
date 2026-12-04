@@ -161,6 +161,8 @@ class Deal:
     # 할인율은 같은 통화끼리 계산하므로 영향 없지만,
     # H2(국내가 역전) 판정은 원화로 환산해야 하므로 이 값이 필요하다.
     currency: str = "USD"
+    # 나라 — "US"(미국 직구, 기본) / "JP"(일본 직구, 12/04 추가). JP 는 jp.score() 가 따로 채점한다.
+    country: str = "US"
 
     coupon_code: str = ""
     coupon_stackable: bool = False
@@ -792,6 +794,10 @@ def sanitize_prices(deal: Deal) -> None:
 
 
 def score_deal(deal: Deal) -> Deal:
+    # 일본 직구 딜은 미국 기준(할인율·브랜드·$ 단가)과 다르게 본다 → jp.score
+    if getattr(deal, "country", "US") == "JP" or (deal.currency or "").upper() == "JPY":
+        import jp
+        return jp.score(deal)
     sanitize_prices(deal)
     deal.discount_pct = compute_discount_pct(deal)
 

@@ -162,6 +162,16 @@ def run_tier(tier: str, con) -> tuple[list, list]:
                 raw = raw + tb
         except Exception as e:
             print(f"[{tier}] TechBargains 수집 오류: {type(e).__name__}: {e}")
+        # 일본 직구 딜(12/04) — 국내 커뮤니티 모음(딜바고·알구몬·핫딜모음)의 일본 딜 + 窓の杜 기사.
+        #   사이트가 막히면 그 회차만 건너뛴다. JP_ENABLE=0 으로 끌 수 있다.
+        try:
+            import jp
+            jd = jp.fetch_all()
+            if jd:
+                print(f"[{tier}] 일본 딜 {len(jd)}건 추가")
+                raw = raw + jd
+        except Exception as e:
+            print(f"[{tier}] 일본 딜 수집 오류: {type(e).__name__}: {e}")
         try:
             import sources_feed
             feed = sources_feed.fetch_feeds()
@@ -222,7 +232,8 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     # 레딧 과거 가격(보조 지표) — 아직 알림 안 간 유력 후보만 조회하고, 결과를 반영해 다시 채점한다.
     try:
         import reddit_price
-        cands = [d for d in scored if d.passed_hard_filter and d.score >= 60 and d.price_current]
+        cands = [d for d in scored if d.passed_hard_filter and d.score >= 60 and d.price_current
+                 and getattr(d, "country", "US") != "JP"]          # 레딧 기록은 미국 달러 가격 기준
         cands = store.filter_new(con, cands)
         if cands and reddit_price.annotate(cands):
             ids = {id(d) for d in cands}
@@ -592,7 +603,12 @@ def write_board(all_deals: list) -> None:
         fx = round(pricing.usd_krw(), 1)
     except Exception:
         fx = None
+    try:
+        fxj = round(pricing.jpy_krw(), 3)              # 1엔당 원(딜보드 일본 딜 환산용)
+    except Exception:
+        fxj = None
     payload = {"generated_at": now.isoformat(), "count": len(deals), "deals": deals, "fx_usd_krw": fx,
+               "fx_jpy_krw": fxj,
                "pipeline": {"tier_last_run": tier_runs, "recent_gaps_min": gaps,
                             "naver": _naver_stats(pipe_old),
                             "reddit": _reddit_stats(pipe_old)},

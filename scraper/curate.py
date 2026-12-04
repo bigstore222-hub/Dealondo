@@ -86,6 +86,8 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
     out = []
     for d in ranked:
         brand = (d.get("brand") or "").strip().lower() or "?"
+        if brand == "?" and d.get("country") == "JP":
+            brand = "jp:" + (d.get("title") or "")[:40].lower()     # 일본 딜은 대개 브랜드 칸이 비어 있다 → 상품별로 센다
         tier = d.get("brand_tier", "")
         cap = caps.get(tier, caps.get("", 6))
         n = seen.get(brand, 0)

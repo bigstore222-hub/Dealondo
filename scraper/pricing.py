@@ -53,10 +53,41 @@ def usd_krw(force: bool = False) -> float:
     return FX_FALLBACK
 
 
+# 엔화(일본 직구, 12/04 추가) — 같은 무료 API 두 곳에서 JPY→KRW. 1엔당 원.
+JPY_SOURCES = [
+    ("https://open.er-api.com/v6/latest/JPY", lambda d: d["rates"]["KRW"]),
+    ("https://api.frankfurter.app/latest?from=JPY&to=KRW", lambda d: d["rates"]["KRW"]),
+]
+JPY_FALLBACK = 8.3            # 두 소스 모두 실패 시(2026-12 초 100엔≈829원)
+_jpy_cache: dict = {"rate": None, "at": 0.0}
+
+
+def jpy_krw(force: bool = False) -> float:
+    if not force and _jpy_cache["rate"] and time.time() - _jpy_cache["at"] < FX_TTL_SEC:
+        return _jpy_cache["rate"]
+    for url, pick in JPY_SOURCES:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                rate = float(pick(json.loads(r.read())))
+            if 3 < rate < 30:              # 상식 범위(100엔 300~3000원)
+                _jpy_cache.update(rate=rate, at=time.time())
+                return rate
+        except Exception:
+            continue
+    print(f"[pricing] 엔화 환율 조회 실패 → 기본값 {JPY_FALLBACK} 사용")
+    return JPY_FALLBACK
+
+
 def to_krw(amount: float | None, currency: str) -> float | None:
     if amount is None:
         return None
-    return amount if (currency or "USD").upper() == "KRW" else amount * usd_krw()
+    cur = (currency or "USD").upper()
+    if cur == "KRW":
+        return amount
+    if cur == "JPY":
+        return amount * jpy_krw()
+    return amount * usd_krw()
 
 
 # ---------------------------------------------------------------------------
@@ -241,6 +272,12 @@ def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
         if cur.upper() == "KRW":
             # 이미 원화로 노출된 가격(eBay 한국 접속)은 세금 포함가로 본다
             d.krw_effective = d.price_current
+        elif cur.upper() == "JPY":
+            # 일본 직구 — 소비세 제외·직배송비·$150 면세한도 기준 (jp.landed)
+            import jp
+            sig = getattr(d, "signals", None) or {}
+            d.krw_effective = jp.landed(d.price_current, d.url, tax_included=bool(sig.get("jp_tax_included")),
+                                        category=d.category or "etc")["krw"]
         else:
             d.krw_effective = landed_cost_krw(d.price_current, d.category or "etc",
                                               title=f"{getattr(d, 'brand', '') or ''} {d.title or ''}")
@@ -254,7 +291,7 @@ def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
     def _pct(x):
         base = getattr(x, "price_baseline", None) or getattr(x, "price_list", None)
         return (1 - x.price_current / base) * 100 if base and x.price_current and base > 0 else 0
-    ranked = sorted([d for d in deals if d.price_current],
+    ranked = sorted([d for d in deals if d.price_current and (getattr(d, "currency", "USD") or "USD").upper() != "JPY"],
                     key=lambda x: (bool(getattr(x, "brand", "")), _pct(x)), reverse=True)[:kr_limit]
     hit = 0
     for d in ranked:
