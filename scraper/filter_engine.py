@@ -263,6 +263,12 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
         if sdc and US_VOLTAGE_CAT.search(sdc) and not DUAL_VOLTAGE.search(deal.title or ""):
             return False, f"H9: 미국 전압(120V) 가전({sdc})"
 
+    # H11: 미국 통신사 신규 개통·요금제 조건 딜(Metro·Visible 등) — 한국에서 쓸 수 없다 (12/04)
+    if re.search(r"new lines?\b|\bactivation\b|metro by t-mobile|boost mobile|\bvisible\b|mint mobile|"
+                 r"straight talk|tracfone|cricket wireless|total wireless", deal.title or "", re.I) \
+            or re.search(r"prepaid phones", (deal.signals or {}).get("sd_cat") or "", re.I):
+        return False, "H11: 미국 통신사 개통·요금제 조건 딜"
+
     # H10: 배대지 배송비보다 싼 단품 (12/04) — 알림 게이트 G4 와 같은 기준을 딜보드에도 적용.
     #   $10 미만은 할인 80%↑, 알려진 브랜드는 60%↑만 남긴다(아디다스 헤어밴드·레고 소품 등은 통과).
     #   예) 크리스마스 포장지 $5.99(무명, 50%) → 제외
@@ -299,11 +305,80 @@ CODE_DEAL_MIN_DISCOUNT = float(os.environ.get("RADAR_CODE_DEAL_MIN_DISCOUNT", "5
 
 
 def strong_code_deal(deal: Deal) -> bool:
-    """공개 코드 + '충분한 실질 할인(기본 50%+)'인 딜만 핫딜로 인정한다."""
+    """공개 코드 + 실질 할인 50%↑ 이면서, 코드딜 등급이 B 이상인 딜만 핫딜로 인정한다(12/04)."""
+    return code_deal_grade(deal)[0] in ("A+", "A", "B")
+
+
+# ---------------------------------------------------------------------------
+# 코드딜 등급 (2026-12-04)
+#   예전: '공개코드 + 50%↑' 이면 브랜드·반응과 무관하게 75점(HOT) 하한
+#     → 무명 아마존 브랜드 코드딜(정가 부풀림 흔함: 베개·포장지·속옷 6팩)이 폴로·리바이스 위로 올라왔다.
+#   지금: 코드 적용 후 할인율 + '누가 검증했나'(브랜드 사전 / 미국 커뮤니티 추천) + 직구 적합성으로 등급을 매긴다.
+#     A+ 하한 86(급처) : 알려진 브랜드 + 커뮤니티 강한 반응 + 60%↑ + 면세 가격대($15~한도)
+#     A  하한 76(핫딜) : 알려진 브랜드 + (커뮤니티 반응 또는 65%↑)  /  무명이라도 커뮤니티 강한 반응 + 면세 가격대
+#     B  하한 62       : 알려진 브랜드 또는 커뮤니티 반응 중 하나 — 브랜드 게이트·저할인 컷은 면제
+#     C  상한 64       : 무명 + 반응 없음(정가 부풀림 의심) — 핫딜로 올리지 않는다
+#     제외 : 특정 계정·신규 회선·회원 전용 코드, 배대지 항공 제한품(점프스타터·보조배터리), 디지털 코드 — 하한 없음, 상한 64
+#   A+·A 라도 $15 미만이면 한 단계 내린다(배대지 배송비가 할인액보다 큼).
+# ---------------------------------------------------------------------------
+CODE_FLOORS = {"A+": int(os.environ.get("RADAR_CODE_FLOOR_APLUS", "86")),
+               "A": int(os.environ.get("RADAR_CODE_FLOOR_A", "76")),
+               "B": int(os.environ.get("RADAR_CODE_FLOOR_B", "62"))}
+CODE_CAP_UNVERIFIED = int(os.environ.get("RADAR_CODE_CAP_UNVERIFIED", "64"))   # C·제외 코드딜 점수 상한(괜찮은 딜까지만)
+CODE_CROWD_STRONG = int(os.environ.get("RADAR_CODE_CROWD_STRONG", "40"))   # 추천 수
+CODE_CROWD_OK = int(os.environ.get("RADAR_CODE_CROWD_OK", "15"))
+_CODE_TARGETED = re.compile(r"select acc(?:oun)?ts?|new (?:lines?|customers?|members?|subscribers?)|"
+                            r"\b(?:sam's club|costco|prime|walmart\+|plus|my best buy) members?\b|members?\s*:|"
+                            r"\bin-?store\b|prepaid|activation|student", re.I)   # [AC](=클립 쿠폰 적용가)는 누구나 쓸 수 있어 제외 대상 아님
+_CODE_NOSHIP = re.compile(r"jump starter|power ?bank|portable charger|battery pack|power station|lithium|\d{4,6}\s?mah", re.I)
+_CODE_DIGITAL = re.compile(r"\bpcdd\b|steam code|digital code|streaming service|\bsubscription\b|gift card|\be-?gift\b", re.I)
+
+
+def code_deal_grade(deal: Deal) -> tuple[str, str]:
+    """(등급, 사유). 등급: 'A+'·'A'·'B'·'C'·'' ('' = 코드딜 아님 또는 제외 대상)"""
     if not has_public_code(deal):
-        return False
+        return "", ""
     pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
-    return bool(pct and pct >= CODE_DEAL_MIN_DISCOUNT)
+    title = deal.title or ""
+    if _CODE_TARGETED.search(title):
+        return "", "특정 계정·회원 전용 코드"
+    if _CODE_NOSHIP.search(title):
+        return "", "배대지 항공 제한품(배터리)"
+    if _CODE_DIGITAL.search(title):
+        return "", "디지털·구독 코드"
+    if not (pct and pct >= CODE_DEAL_MIN_DISCOUNT):
+        return "", f"코드 적용 후 {pct or 0:.0f}%"
+    sig = deal.signals or {}
+    votes = max(deal.community_votes or 0, sig.get("sd_votes") or 0)
+    vel = sig.get("sd_velocity") or 0
+    # 추천 속도만 빠른 초기 글(예: 베개 51분에 22표)은 '강한 반응'으로 보지 않는다 — 절대 추천 수가 받쳐줘야 함
+    strong = votes >= CODE_CROWD_STRONG or (vel >= 20 and votes >= 30) or (deal.frontpage and votes >= 25)
+    crowd = strong or votes >= CODE_CROWD_OK or vel >= 10 or deal.frontpage
+    brand_ok = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {title}"))
+    p = deal.price_current or 0
+    limit = 150 if _WIRELESS_FE.search(f"{deal.brand} {title}") else 200
+    band = 15 <= p <= limit
+    if brand_ok and strong and pct >= 60 and band:
+        g = "A+"
+    elif (brand_ok and (crowd or pct >= 65)) or (strong and band):
+        g = "A"
+    elif brand_ok or crowd:
+        g = "B"
+    else:
+        g = "C"
+    if g in ("A+", "A") and p < 15:
+        g = "A" if g == "A+" else "B"
+    # 무명 브랜드의 홈·생활용품은 정가 부풀림 + 부피 큰 물건(베개·담요)이 많다 → 최대 B
+    if g in ("A+", "A") and not brand_ok and deal.category in ("home", "etc"):
+        g = "B"
+    why = [f"코드 적용 후 {pct:.0f}%", "알려진 브랜드" if brand_ok else "무명 브랜드"]
+    if votes:
+        why.append(f"미국 커뮤니티 추천 {votes}")
+    elif not crowd:
+        why.append("커뮤니티 반응 없음")
+    if not band:
+        why.append(f"${p:g} — {'배송비 비중 큼' if p < 15 else '면세한도 초과'}")
+    return g, " · ".join(why)
 
 
 # ---------------------------------------------------------------------------
@@ -703,15 +778,22 @@ def score_deal(deal: Deal) -> Deal:
         deal.score_breakdown = {"discount_depth": a, "price_history": b,
                                 "category": c, "bonus": d, "brand": e}
 
-    # 공개 결제창 코드 딜은 브랜드/점수와 무관하게 반드시 노출한다(사용자 요청).
-    # 단, 코드 할인이 실질적일 때만(20%+) — 5% 코드 잡음까지 올리지 않는다.
-    # 상한을 STEADY 하단(60)으로 둬, 유명 브랜드 정품 딜을 밀어내지 않게 한다.
-    # 12/04: 무명 브랜드 아마존 코드딜(메모리폼 베개 $18.50 81점, 크리스마스 포장지 $5.99 75점)이
-    #        이 하한 덕에 폴로·리바이스보다 위에 떴다 → 알려진 브랜드(패션 사전·테크 브랜드)일 때만 하한을 준다.
-    if strong_code_deal(deal) and (brands.tier(deal.brand) != "unknown"
-                                   or brands.tech_brand(f"{deal.brand} {deal.title}")):
-        deal.score = max(deal.score, CODE_DEAL_FLOOR)
-        deal.score_breakdown["code_deal"] = f"공개코드 {deal.coupon_code} → 하한 {CODE_DEAL_FLOOR}"
+    # 공개 결제창 코드 딜 (12/04 개편) — 예전엔 '공개코드+50%↑'면 무조건 75점 하한이었다.
+    #   무명 아마존 코드딜(메모리폼 베개 $18.50 81점, 크리스마스 포장지 $5.99 75점)이 폴로·리바이스보다 위에 떠서
+    #   등급별 하한으로 바꿨다(위 code_deal_grade 설명). 등급·사유는 딜보드·상세 페이지에 그대로 보여 준다.
+    g, why = code_deal_grade(deal)
+    if has_public_code(deal):
+        deal.signals = dict(deal.signals or {})
+        deal.signals["code_grade"] = g
+        deal.signals["code_why"] = why
+        fl = CODE_FLOORS.get(g)
+        if fl:
+            deal.score = max(deal.score, fl)
+        deal.score_breakdown["code_deal"] = (f"코드딜 {g} · {why}" + (f" → 하한 {fl}" if fl else "")) if g \
+            else f"코드 있음 · 가산 없음({why})"
+    # C(무명+반응 없음: 정가 부풀림 의심)와 제외 대상(회원 전용·배터리·디지털)은 핫딜로 올라가지 못하게 상한
+    #   → 아래 투표·프론트페이지 가점이 다 붙은 뒤 마지막에 적용
+    code_cap = has_public_code(deal) and (g == "C" or (g == "" and not why.startswith("코드 적용 후")))
 
     # 큐레이션 소스(DealNews)의 유명 브랜드 딜은 편집자 검증을 신뢰해 최소 노출 보장.
     if is_curated(deal) and deal.brand_tier in ("premium", "known"):
@@ -752,6 +834,9 @@ def score_deal(deal: Deal) -> Deal:
             deal.score = max(0, deal.score - 10)
             deal.score_breakdown["reddit"] = f"레딧 과거 ${rl} 보다 비쌈 −10"
 
+    if code_cap and deal.score > CODE_CAP_UNVERIFIED:
+        deal.score = CODE_CAP_UNVERIFIED
+        deal.score_breakdown["code_cap"] = f"코드딜 검증 부족 → 상한 {CODE_CAP_UNVERIFIED}"
     deal.urgency = classify_urgency(deal)
     return deal
 

@@ -373,10 +373,12 @@ function render(){
     const img=imgUrl(d.image);
     const seenH=d.last_seen?(Date.now()-Date.parse(d.last_seen))/3600000:null;
     const stale=seenH!=null&&seenH>STALE_HOURS;
-    return `<div class="card${d.coupon_code?' codedeal':''}${stale?' stale':''}">
+    // 12/04: 코드딜 등급(A+·A·B·C) — 엔진이 붙인 signals.code_grade. C·등급 없음은 일반 등급 배지로 보여 준다
+    const cg=d.coupon_code&&d.signals&&['A+','A','B'].includes(d.signals.code_grade)?d.signals.code_grade:'';
+    return `<div class="card${(cg==='A+'||cg==='A'||(d.coupon_code&&!cg&&!(d.signals||{}).code_why))?' codedeal':''}${stale?' stale':''}">
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="row">
-        <span class="badge ${esc(d.urgency)}">${d.coupon_code?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency)}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
+        <span class="badge ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
         ${storeName(d)?`<span class="src">${esc(storeName(d))}</span>`:''}
         <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
       </div>
