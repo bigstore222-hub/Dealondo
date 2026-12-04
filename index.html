@@ -164,7 +164,6 @@
   .evtsub{font-size:12px;color:var(--sub)}
   .promo{cursor:pointer;border:none;font-family:inherit;text-align:left}
   .promo{flex-wrap:wrap}
-  .promo .cp{font-size:11px;opacity:.8;margin-left:2px;white-space:nowrap}
   .share{background:none;border:none;color:var(--sub);font-size:12px;cursor:pointer;padding:0;font-family:inherit}
   .share:hover{color:var(--txt)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:50;
@@ -399,7 +398,7 @@ function render(){
         ${dutyFree(d)?`<span class="duty free" title="${esc(DUTY_HELP)}">면세 예상</span>`:'<span class="duty tax">관부가세 있음</span>'}
       </div>`}
       ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · 배대지비 별도</div>`:''}
-      ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current)}<span class="cp">📋 복사</span></button>`:''}
+      ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current)}</button>`:''}
       ${(tags.length||restricted||volt)?`<div class="tags">${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}

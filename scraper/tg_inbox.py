@@ -274,6 +274,17 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
         return d, notes, seen
 
     page = {} if hint.get("price_current") and hint.get("title") else PP.read(url)
+    # 12/04: 알림 메시지에 가격·상품명이 다 있으면 상품 페이지를 아예 안 열어서 사진이 늘 비었다
+    #        (메이시스·노드스트롬랙 픽 16건이 사진 없이 딜보드에 올라감) → 사진만 따로 읽어 온다.
+    #        가격·상품명은 알림 값을 그대로 쓴다. 자동 접속을 막는 사이트는 막힌 그대로 둔다.
+    if not page and not hint.get("image"):
+        try:
+            pg = PP.read(url)
+            for k in ("image", "gender"):
+                if pg.get(k) and not hint.get(k):
+                    hint[k] = pg[k]
+        except Exception as e:
+            print(f"[접수] 사진 읽기 실패 {type(e).__name__}: {e}")
     title = hint.get("title") or page.get("title") or ""
     brand = hint.get("brand") or page.get("brand") or ""
     if title and not brand:
