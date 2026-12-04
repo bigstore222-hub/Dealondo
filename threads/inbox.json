@@ -1470,8 +1470,6 @@
   }
  },
  "done_updates": [
-  303763017,
-  303763018,
   303763019,
   303763020,
   303763021,
@@ -1797,11 +1795,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-01T12:12:41+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-01T12:42:56+09:00",
    "updates": 1,
    "errors": []
@@ -1994,6 +1987,11 @@
   {
    "at": "2026-12-04T19:23:45+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-04T20:21:32+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2238,6 +2236,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DgfBe2uCZyZ",
     "error": ""
+   },
+   "2026-12-04-evening": {
+    "tries": 1,
+    "at": "2026-12-04T20:20:08+09:00",
+    "id": "L12",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DghlTrqCYdj",
+    "error": ""
    }
   },
   "log": [
@@ -2480,6 +2486,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DgfBe2uCZyZ",
     "first_line": "직구는 반품이 제일 비싸요. 사기 전에 상품 페이지에서 세 가지만 보세요."
+   },
+   {
+    "at": "2026-12-04T20:20:08+09:00",
+    "id": "L12",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DghlTrqCYdj",
+    "first_line": "이번 주에 주문 안 하면 벌어지는 일: 크리스마스 선물이 크리스마스 뒤에 올 수 있어요."
    }
   ]
  },
