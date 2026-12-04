@@ -71,6 +71,27 @@ def lookup(brand: str) -> tuple[str, str]:
     return ("unknown", "")
 
 
+def clean_title(title: str, brand: str) -> str:
+    """제목 앞에 남은 브랜드 조각을 걷어낸다 (2026-12-04).
+
+    예) 별칭 'polo ralph' 로 잘라 'Lauren Mens Classic Fit Polo' 가 남거나,
+        같은 처리가 두 번 돌아 'Lauren Lauren Mens …' 가 된 경우 → 'Mens Classic Fit Polo'.
+    브랜드 이름에 든 단어가 제목 맨 앞에 이어질 때만 지우고,
+    지운 뒤 두 단어 미만이 남으면(예: 'Polo Shirt') 손대지 않는다.
+    """
+    t = (title or "").strip()
+    words = {w for w in re.findall(r"[a-z0-9']+", (brand or "").lower())}
+    if not t or not words:
+        return t
+    toks = t.split()
+    i = 0
+    while i < len(toks) and re.sub(r"[^a-z0-9']", "", toks[i].lower()) in words:
+        i += 1
+    if i == 0 or len(toks) - i < 2:
+        return t
+    return " ".join(toks[i:]).lstrip(" -·,:")
+
+
 def tier(brand: str) -> str:
     return lookup(brand)[0]
 

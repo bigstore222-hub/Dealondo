@@ -59,6 +59,7 @@ if os.environ.get("RADAR_LOG"):
 import watchlist as wl
 import sources
 import filter_engine as fe
+import brands
 import store
 import notify
 import pricing
@@ -432,9 +433,19 @@ def _editor_picks(now) -> dict:
             raw.setdefault("source_tier", "T2")
             raw.setdefault("title", raw.get("url"))
             raw.setdefault("collection_method", "telegram_pick")
+            # 12/04: 접수 때 브랜드 조각이 제목에 남은 딜('Lauren Lauren Mens …')을 정리하고,
+            #        상품 페이지 기준 'etc' 로 접수된 딜은 엔진이 카테고리를 다시 정하게 한다(메이시스 → 패션)
+            if raw.get("brand"):
+                raw["title"] = brands.clean_title(raw["title"], raw["brand"])
+            if raw.get("category") in ("", "etc", None):
+                raw["category"] = ""
             d = fe.Deal(**{k: raw[k] for k in raw if k in names})
             d.signals = dict(d.signals) if isinstance(d.signals, dict) else {}
+            orig_cat = (v.get("deal") or {}).get("category") or "etc"
             fe.score_deal(d)
+            if not d.passed_hard_filter and not raw.get("category"):
+                d.category = orig_cat          # 새 카테고리의 브랜드·할인 문턱에 걸리면 예전 분류로 되돌려 채점
+                fe.score_deal(d)
             row = asdict(d)
             row["signals"]["editor_pick"] = True
             if not row.get("urgency"):

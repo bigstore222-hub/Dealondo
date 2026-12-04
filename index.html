@@ -93,7 +93,13 @@
   .HOT{background:rgba(255,159,10,.16);color:var(--hot)}
   .STEADY{background:rgba(255,214,10,.16);color:var(--steady)}
   .pick{background:rgba(41,151,255,.16);color:var(--accent)}
-  .score{margin-left:auto;font-size:12px;color:var(--sub)}
+  .score{margin-left:auto;font-size:12px;color:var(--sub);flex:0 0 auto;white-space:nowrap;
+    background:none;border:none;padding:0;cursor:help;font-family:inherit}
+  .score .qm{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
+    margin-left:4px;border-radius:50%;background:var(--track-h);font-size:10px;font-style:normal;color:var(--sub2);vertical-align:1px}
+  /* 12/04: 배지·판매처·점수가 한 줄에서 겹치지 않게 — 판매처만 줄어들고 말줄임 */
+  .row{min-width:0}
+  .row .src{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .score b{color:var(--txt);font-size:15px;font-weight:600}
 
   .brandrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:1px}
@@ -147,6 +153,31 @@
   /* 썸네일: 이미지가 깨지면 숨기고 카드 레이아웃은 유지 */
   .thumb{width:100%;height:180px;object-fit:contain;border-radius:12px;
     background:#fff;display:block}
+  /* 12/04: 사진이 없는 딜도 같은 높이의 자리표시 — 카드 높이가 들쭉날쭉하지 않게 */
+  .thumb.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:var(--track);color:var(--sub2);text-align:center;padding:0 16px}
+  .thumb.ph .ic{font-size:34px;line-height:1}
+  .thumb.ph .nm{font-size:15px;font-weight:700;color:var(--txt);letter-spacing:-.02em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  /* 세일 이벤트 카드: 가격 대신 최대 할인율 */
+  .now.evt{color:var(--deal)}
+  .evtsub{font-size:12px;color:var(--sub)}
+  .promo{cursor:pointer;border:none;font-family:inherit;text-align:left}
+  .promo{flex-wrap:wrap}
+  .promo .cp{font-size:11px;opacity:.8;margin-left:2px;white-space:nowrap}
+  .share{background:none;border:none;color:var(--sub);font-size:12px;cursor:pointer;padding:0;font-family:inherit}
+  .share:hover{color:var(--txt)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:50;
+    background:var(--txt);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;
+    max-width:min(92vw,420px);line-height:1.45;transition:opacity .2s,transform .2s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .brk{display:none}
+  /* 12/04: PC 헤더 2단 — 1단: 로고·갱신·계산기·검색·정렬 / 2단: 분류·딜 등급 필터 */
+  @media (min-width:641px){
+    .brk{display:block;flex-basis:100%;height:0;order:9}
+    .search{order:2} #sorts{order:3} .navlink.th{order:4}
+    #cats{order:10} #filters{order:11;margin-left:auto}
+  }
   .krw{font-size:13px;color:var(--sub2);margin-top:-4px}
   .krw b{color:var(--txt);font-weight:600}
   .fresh.stale{color:var(--deal)}
@@ -179,6 +210,7 @@
     h1{font-size:19px}
     .meta{font-size:11px;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .navlink{font-size:12px;padding:5px 10px;flex:0 0 auto}
+    .navlink.th{display:none}
     .spacer{display:none}
     .search{order:1;flex:1 1 100%;width:100%;max-width:none;height:36px;font-size:14px}
     #cats{order:2}
@@ -205,6 +237,8 @@
   <span class="meta" id="meta">불러오는 중…</span>
   <a class="navlink" href="calc.html">🧮 도착가 계산기</a>
   <span class="spacer"></span>
+  <a class="navlink th" href="https://www.threads.com/@deal_ondo" target="_blank" rel="noopener" title="딜온도 스레드">스레드 @deal_ondo</a>
+  <span class="brk"></span>
   <div class="toolbar" id="cats">
     <button data-c="ALL" class="active">전체</button>
     <button data-c="kids">육아·키즈</button>
@@ -298,7 +332,19 @@ function dispCat(d){
 
 // 미국발 면세한도: 무선 통신 기기 $150, 그 외 $200
 const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipad|tablet|kindle|macbook|laptop|speaker)\b/i;
+const DUTY_HELP='미국발 목록통관 $200(무선기기 $150) 이하는 보통 관부가세가 없어요. 같은 날 같은 쇼핑몰에서 산 물건은 합쳐서 따지고, 배대지에서 한 박스로 묶으면 박스 합계로 봐요.';
 function dutyFree(d){const lim=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;return d.price_current!=null&&d.price_current<=lim;}
+// 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
+function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
+const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
+function placeholder(d){return `<div class="thumb ph"><span class="ic">${CAT_ICON[dispCat(d)]||'🛍️'}</span>${d.brand?`<span class="nm">${esc(d.brand)}</span>`:''}</div>`;}
+const SCORE_HELP='딜온도 점수 = 할인 깊이 + 브랜드 + 직구 적합도(면세 가격대 등). 70점↑ 핫딜, 85점↑ 급처.';
+let toastT;function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200);}
+function copyText(txt,msg){const done=()=>toast(msg);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,msg));}else fallbackCopy(txt,msg);}
+function fallbackCopy(txt,msg){const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';
+  document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg);}catch(e){toast(txt);}a.remove();}
 function detailHref(d){return d.id?`deal.html?id=${encodeURIComponent(d.id)}`:`deal.html?u=${encodeURIComponent(d.url||'')}`;}
 
 function render(){
@@ -328,11 +374,11 @@ function render(){
     const seenH=d.last_seen?(Date.now()-Date.parse(d.last_seen))/3600000:null;
     const stale=seenH!=null&&seenH>STALE_HOURS;
     return `<div class="card${d.coupon_code?' codedeal':''}${stale?' stale':''}">
-      ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="row">
         <span class="badge ${esc(d.urgency)}">${d.coupon_code?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency)}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
         ${storeName(d)?`<span class="src">${esc(storeName(d))}</span>`:''}
-        <span class="score">점수 <b>${esc(d.score)}</b>/100</span>
+        <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
@@ -340,19 +386,22 @@ function render(){
       </div>`:''}
       <div class="title"${d.brand?'':' style="font-size:16px;font-weight:700"'}><a class="tlink" href="${detailHref(d)}">${esc(d.title_kr||d.title)}</a></div>
       ${d.title_kr&&d.title_kr!==d.title?`<div class="orig" title="${esc(d.title)}">${esc(d.title)}</div>`:''}
-      <div class="price">
+      ${d.price_current==null?`<div class="price">
+        <span class="now evt">${eventPct(d)?`최대 ${eventPct(d)}% 할인`:'세일 이벤트'}</span>
+        <span class="evtsub">여러 상품 할인 · 상품별 가격은 판매처에서 확인</span>
+      </div>`:`<div class="price">
         <span class="now">${fmtPrice(d.price_current)}</span>
         ${d.price_list?`<span class="was">${fmtPrice(d.price_list)}</span>`:''}
         ${d.discount_pct?`<span class="off">${esc(d.discount_pct)}% OFF</span>`:''}
-        ${d.price_current!=null?(dutyFree(d)?'<span class="duty free">면세</span>':'<span class="duty tax">관부가세 있음</span>'):''}
-      </div>
-      ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · 관부가세 포함 추정 · 배대지 배송비 별도</div>`:''}
-      ${d.coupon_code?`<div class="promo">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current)}</div>`:''}
+        ${dutyFree(d)?`<span class="duty free" title="${esc(DUTY_HELP)}">면세 예상</span>`:'<span class="duty tax">관부가세 있음</span>'}
+      </div>`}
+      ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · 배대지비 별도</div>`:''}
+      ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current)}<span class="cp">📋 복사</span></button>`:''}
       ${(tags.length||restricted)?`<div class="tags">${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
       <div class="foot">
-        <span class="src">${CAT_LABEL[dispCat(d)]||''}</span>
-        ${d.detected_at?`<span class="src">🕒 ${timeAgo(d.detected_at)} 발견</span>`:''}
-        ${d.last_seen?`<span class="src fresh${stale?' stale':''}">${stale?'⚠️ ':'🔄 '}${timeAgo(d.last_seen)} 확인${stale?' · 가격 변동 가능':''}</span>`:''}
+        ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
+        ${stale?`<span class="src fresh stale">⚠️ 가격 변동 가능</span>`:''}
+        <button class="share" data-share="${esc(detailHref(d))}" data-title="${esc(d.title_kr||d.title)}">↗ 공유</button>
         ${href?`<a class="buy" href="${esc(href)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLabel(d,href))}</a>`:''}
       </div>
     </div>`;
@@ -360,6 +409,16 @@ function render(){
   const mb=document.getElementById('more'); if(mb)mb.onclick=()=>{shown+=PAGE;render();};
 }
 
+board.addEventListener('click',e=>{
+  const pr=e.target.closest('.promo[data-code]');
+  if(pr){copyText(pr.dataset.code,`코드 ${pr.dataset.code} 복사됨`);return;}
+  const sc=e.target.closest('.score[data-help]');
+  if(sc){toast(SCORE_HELP);return;}
+  const sh=e.target.closest('.share[data-share]');
+  if(sh){const url=new URL(sh.dataset.share,location.href).href;
+    if(navigator.share){navigator.share({title:'딜온도 · '+sh.dataset.title,url}).catch(()=>{});}
+    else copyText(url,'딜 링크 복사됨');}
+});
 document.getElementById('filters').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));

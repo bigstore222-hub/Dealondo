@@ -263,6 +263,16 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
         if sdc and US_VOLTAGE_CAT.search(sdc) and not DUAL_VOLTAGE.search(deal.title or ""):
             return False, f"H9: 미국 전압(120V) 가전({sdc})"
 
+    # H10: 배대지 배송비보다 싼 단품 (12/04) — 알림 게이트 G4 와 같은 기준을 딜보드에도 적용.
+    #   $10 미만은 할인 80%↑, 알려진 브랜드는 60%↑만 남긴다(아디다스 헤어밴드·레고 소품 등은 통과).
+    #   예) 크리스마스 포장지 $5.99(무명, 50%) → 제외
+    p = deal.price_current
+    if p is not None and 0 < p < LOW_PRICE_BOARD and (deal.currency or "USD") == "USD":
+        pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
+        known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
+        if not (pct and (pct >= 80 or (known and pct >= 60))):
+            return False, f"H10: ${p:.2f} 단품 — 배대지 배송비 대비 실익 적음"
+
     # H8: 사실상 할인이 없는 딜은 '핫딜'이 아니다 — 근본 배제.
     #   사용자 방침: "이딴 허접한 할인율(5%·8%·20%)을 딜이라고 올리지 마라."
     #   원인이던 슬릭딜 '투표만 높은 저할인' 잡동사니(세제 5%, 중고 컨트롤러 8%)를
@@ -585,6 +595,7 @@ def score_brand(deal: Deal) -> tuple[int, str]:
 
 # 공개 코드 딜이 확보하는 점수 하한. 사용자가 특히 좋아하는 딜이라 HOT(70+)로 올려
 # 딜보드·알림 상단에 오게 한다(코드=실제 적용되는 추가 할인이라 행동가능성이 높다).
+LOW_PRICE_BOARD = float(os.environ.get("RADAR_LOW_PRICE", "10"))   # H10 저가 단품 기준(알림 게이트 G4 와 같은 값)
 CODE_DEAL_FLOOR = int(os.environ.get("RADAR_CODE_DEAL_FLOOR", "75"))
 
 
@@ -695,7 +706,10 @@ def score_deal(deal: Deal) -> Deal:
     # 공개 결제창 코드 딜은 브랜드/점수와 무관하게 반드시 노출한다(사용자 요청).
     # 단, 코드 할인이 실질적일 때만(20%+) — 5% 코드 잡음까지 올리지 않는다.
     # 상한을 STEADY 하단(60)으로 둬, 유명 브랜드 정품 딜을 밀어내지 않게 한다.
-    if strong_code_deal(deal):
+    # 12/04: 무명 브랜드 아마존 코드딜(메모리폼 베개 $18.50 81점, 크리스마스 포장지 $5.99 75점)이
+    #        이 하한 덕에 폴로·리바이스보다 위에 떴다 → 알려진 브랜드(패션 사전·테크 브랜드)일 때만 하한을 준다.
+    if strong_code_deal(deal) and (brands.tier(deal.brand) != "unknown"
+                                   or brands.tech_brand(f"{deal.brand} {deal.title}")):
         deal.score = max(deal.score, CODE_DEAL_FLOOR)
         deal.score_breakdown["code_deal"] = f"공개코드 {deal.coupon_code} → 하한 {CODE_DEAL_FLOOR}"
 
