@@ -372,7 +372,7 @@ def fetch_email_deals(days: int = 2, limit: int = 200) -> list[Deal]:
 #   메일 구조(2026-10 실측):
 #     본문 첫 줄: "<닉네임>, this FP deal matches your alert for "..."
 #     메인 딜: [가게명] → [제목] → [$현재가 $정가] → View Deal
-#     그 아래 "More Deals You Might Like" 추천 딜은 알림과 무관하므로 버린다.
+#     그 아래 "More Deals You Might Like" 추천 딜 — 2026-12-04 부터 parse_slickdeals_more 로 함께 수집.
 # ---------------------------------------------------------------------------
 _SDA_THREAD = re.compile(r"forums/daImageHandler\.php\?threadId=(\d+)")
 _SDA_THREAD_ANY = re.compile(r"daImageHandler\.php\?(?:size=\d+&(?:amp;)?)?threadId=(\d+)")
@@ -479,6 +479,66 @@ def _all_mail_folder(M) -> str:
     return "INBOX"
 
 
+_SDA_MONEY = re.compile(r"^\$\s?([\d,]+(?:\.\d+)?)$")
+
+
+def parse_slickdeals_more(msg) -> list[Deal]:
+    """알림 메일 아래쪽 "More Deals You Might Like" 추천 딜(보통 10건)을 읽는다.
+    2026-12-04: 서버·브라우저 모두 슬릭딜 글 상세가 막혀서, 정가·추천 수를 공식 알림 메일에서 받는다.
+    블록 구조(실측): [이미지 threadId] → 가게명 → 제목 → $현재가 → $정가 → 추천 수 → View Deal
+    추적 링크(사용자 uid 포함)는 쓰지 않고 threadId 로 공개 주소를 만든다."""
+    frm = _decode(msg.get("From", "")).lower()
+    if "slickdeals.net" not in frm:
+        return []
+    _, html = _parts(msg)
+    i = html.find("More Deals You Might Like")
+    if i < 0:
+        return []
+    out: list[Deal] = []
+    for blk in re.split(r"View Deal", html[i:]):
+        m = _SDA_THREAD.search(blk) or _SDA_THREAD_ANY.search(blk)
+        if not m:
+            continue
+        txt = htmlmod.unescape(re.sub(r"<[^>]+>", "\n", blk))
+        lines = [re.sub(r"\s+", " ", l).strip() for l in txt.split("\n")]
+        lines = [l for l in lines if l and l != "More Deals You Might Like"]
+        # 끝에서부터: 추천 수(정수) · 정가 · 현재가 · 제목 · 가게명
+        votes = None
+        if lines and re.fullmatch(r"-?\d+", lines[-1]):
+            votes = int(lines.pop())
+        money = []
+        while lines and _SDA_MONEY.match(lines[-1]) and len(money) < 2:
+            money.insert(0, float(_SDA_MONEY.match(lines.pop()).group(1).replace(",", "")))
+        if not money or not lines:
+            continue
+        title = lines.pop()
+        store_name = (lines[-1] if lines else "").strip().lower()
+        cur = money[0]
+        lst = money[1] if len(money) > 1 and money[1] > cur else None
+        tid = m.group(1)
+        url = f"https://slickdeals.net/f/{tid}"
+        try:
+            import sources as _src
+            d = _src.parse_slickdeals_item(title, url, "", "", False)
+        except Exception:
+            continue
+        if not d.coupon_code:
+            d.price_current = cur
+        if lst is not None:
+            d.price_list = lst
+        if votes is not None:
+            d.community_votes = votes
+        if not d.brand and store_name in ("nike", "adidas", "new balance", "the north face", "coach", "levi's", "columbia", "under armour", "puma", "reebok"):
+            d.brand = "Nike" if store_name == "nike" else store_name.title()   # "Jordan ..." 제목은 가게(Nike)로 브랜드 보완
+        d.url = url
+        dom = _STORE_DOMAIN.get(store_name) or (re.sub(r"[^a-z0-9]+", "", store_name) or "slickdeals.net")
+        d.source = f"slickdeals:{dom}"
+        d.collection_method = "email"
+        d.image = d.image or f"https://slickdeals.net/forums/daImageHandler.php?threadId={tid}&t=15"
+        out.append(d)
+    return out
+
+
 def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
     user = os.environ.get("RADAR_IMAP_USER")
     pw = os.environ.get("RADAR_IMAP_PASS")
@@ -496,6 +556,7 @@ def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
     deals: list[Deal] = []
     seen: set[str] = set()
     ids: list = []
+    n_more = 0
     state = "정상"
     try:
         M.select(_all_mail_folder(M), readonly=True)       # 읽음 표시를 바꾸지 않는다
@@ -506,10 +567,16 @@ def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
             typ, msg_data = M.fetch(i, "(BODY.PEEK[])")
             if typ != "OK" or not msg_data or not msg_data[0]:
                 continue
-            d = parse_slickdeals_alert(email.message_from_bytes(msg_data[0][1]))
+            mobj = email.message_from_bytes(msg_data[0][1])
+            d = parse_slickdeals_alert(mobj)
             if d and d.url not in seen:
                 seen.add(d.url)
                 deals.append(d)
+            for x in parse_slickdeals_more(mobj):           # 2026-12-04: 추천 딜(정가·추천 수 포함)도 수집
+                if x.url not in seen:
+                    seen.add(x.url)
+                    deals.append(x)
+                    n_more += 1
     except Exception as e:
         print(f"[sd-alert] 읽기 오류: {type(e).__name__}: {str(e)[:120]}")
         state = "읽기 오류"
@@ -518,7 +585,7 @@ def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
             M.logout()
         except Exception:
             pass
-    print(f"[sd-alert] 슬릭딜 알림 메일 {len(ids)}통 → 딜 {len(deals)}건")
+    print(f"[sd-alert] 슬릭딜 알림 메일 {len(ids)}통 → 딜 {len(deals)}건 (추천 딜 {n_more}건 포함)")
     _status("sd_alert", state, len(ids), len(deals))
     return deals
 

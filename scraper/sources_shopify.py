@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.request
 
@@ -81,10 +82,36 @@ def _to_deal(p: dict, store: str, domain: str) -> Deal | None:
     )
 
 
+INBOX_DIR = os.environ.get("SHOPIFY_IMPORT_DIR", "/data/shopify-inbox")
+INBOX_MAX_AGE_H = 3
+
+
+def _from_inbox(domain: str) -> list | None:
+    """노트북 ego lite(사람이 쓰는 브라우저)가 읽어 넘긴 상품 목록. 3시간 안의 것만 쓴다.
+    2026-12-04: 서버에서 바로 읽으면 "Verifying your connection" 으로 막혀서 이 경로를 기본으로 한다."""
+    p = os.path.join(INBOX_DIR, f"{domain}.json")
+    try:
+        if time.time() - os.path.getmtime(p) > INBOX_MAX_AGE_H * 3600:
+            return None
+        with open(p, encoding="utf-8") as fh:
+            return (json.load(fh) or {}).get("products") or None
+    except (OSError, ValueError):
+        return None
+
+
 def fetch_shopify_deals() -> list[Deal]:
     out: list[Deal] = []
     for store, domain, handles in SHOPIFY_STORES:
         n_seen = 0
+        inbox = _from_inbox(domain)
+        if inbox:
+            n_seen = len(inbox)
+            for p in inbox:
+                d = _to_deal(p, store, domain)
+                if d:
+                    out.append(d)
+            print(f"[shopify] {store}: 노트북 ego lite 가 넘긴 목록 사용 ({n_seen}개)")
+            handles = []                     # 서버에서 직접 읽지 않는다
         for h in handles:
             for page in range(1, MAX_PAGES + 1):
                 url = f"https://{domain}/collections/{h}/products.json?limit=250&page={page}"
