@@ -1164,15 +1164,6 @@
   }
  },
  "done_updates": [
-  303763065,
-  303763067,
-  303763068,
-  303763069,
-  303763070,
-  303763071,
-  303763072,
-  303763073,
-  303763074,
   303763075,
   303763076,
   303763077,
@@ -1506,11 +1497,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-04T23:33:41+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-05T02:33:51+09:00",
    "updates": 0,
    "errors": []
@@ -1703,6 +1689,11 @@
   {
    "at": "2026-12-06T18:53:50+09:00",
    "updates": 9,
+   "errors": []
+  },
+  {
+   "at": "2026-12-06T20:21:43+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -1963,6 +1954,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DgkKGJ0CX5R",
     "error": ""
+   },
+   "2026-12-06-evening": {
+    "tries": 1,
+    "at": "2026-12-06T20:20:16+09:00",
+    "id": "Q01",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dgmu6aZiXdt",
+    "error": ""
    }
   },
   "log": [
@@ -2221,6 +2220,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DgkKGJ0CX5R",
     "first_line": "3kg 패딩을 큰 상자로 보내면 생기는 일: 12kg 요금이 나와요."
+   },
+   {
+    "at": "2026-12-06T20:20:16+09:00",
+    "id": "Q01",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/Dgmu6aZiXdt",
+    "first_line": "블프 직구 결산, 이번에 제일 잘 산 거 하나만 자랑해 주세요."
    }
   ]
  },
