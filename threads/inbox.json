@@ -1636,7 +1636,6 @@
   }
  },
  "done_updates": [
-  303763109,
   303763110,
   303763111,
   303763112,
@@ -1974,11 +1973,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-06T11:49:01+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-06T12:08:58+09:00",
    "updates": 1,
    "errors": []
@@ -2171,6 +2165,11 @@
   {
    "at": "2026-12-07T19:48:22+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-07T20:21:39+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2439,6 +2438,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dgmu6aZiXdt",
     "error": ""
+   },
+   "2026-12-07-evening": {
+    "tries": 1,
+    "at": "2026-12-07T20:20:16+09:00",
+    "id": "L14",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DgpTtM-CVqR",
+    "error": ""
    }
   },
   "log": [
@@ -2705,6 +2712,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dgmu6aZiXdt",
     "first_line": "블프 직구 결산, 이번에 제일 잘 산 거 하나만 자랑해 주세요."
+   },
+   {
+    "at": "2026-12-07T20:20:16+09:00",
+    "id": "L14",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DgpTtM-CVqR",
+    "first_line": "이래서 통관부호 빌려 쓰면 안 됩니다. 통관이 멈췄다면 이름·번호부터 확인하세요."
    }
   ]
  },
