@@ -1,89 +1,5 @@
 {
  "drafts": {
-  "a2f870ae": {
-   "created": "2026-12-05T18:30:34+09:00",
-   "url": "https://www.6pm.com/product/10005064",
-   "deal": {
-    "source": "6pm.com",
-    "source_tier": "T3",
-    "url": "https://www.6pm.com/product/10005064",
-    "title": "Dayna Demi Wedge",
-    "brand": "Stuart Weitzman",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/81T9n7imGqL._AC_SR255,340_.jpg",
-    "price_current": 142.5,
-    "price_list": 475,
-    "price_baseline": 495.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 187916,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.6pm.com/product/10005064",
-    "discount_pct": 70,
-    "score": 87,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": null,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-03T07:50:12.819360+00:00",
-    "last_seen": "2026-12-05T07:26:40.831492+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "스튜어트 와이츠먼 웨지힐",
-    "id": "cbd902c946",
-    "history": [
-     [
-      "2026-12-03",
-      99.0
-     ],
-     [
-      "2026-12-04",
-      99.0
-     ],
-     [
-      "2026-12-05",
-      99.0
-     ]
-    ]
-   },
-   "seen": "2026-12-05T18:30:23.701604+09:00",
-   "text": "🇺🇸 할인율만 보고 결정하지 마세요. 스튜어트 와이츠먼 웨지힐 70% 할인, 진짜 볼 숫자는 약 18만 8천 원.\n\n6pm · 정가 $475 → $142.50 (70% 할인)\n$200 아래라 관부가세 없이 받아요.\n후기에 'runs small/large'가 있는지 먼저 보면 실패가 줄어요.\n\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n미국 사이즈, 평소보다 반 치수 작게 사세요 크게 사세요?",
-   "reply": "상품 링크: https://www.6pm.com/product/10005064\n다른 사이즈·색상은 링크에서 확인하세요.",
-   "notes": [
-    "가격이 바뀌었어요: $99 → $142.50 (상품 페이지 기준)"
-   ],
-   "angle": "size",
-   "hook": "pct",
-   "already": false,
-   "photo_msg": 6039,
-   "msg": 6040,
-   "status": "posted",
-   "link": "https://www.threads.com/@deal_ondo/post/Dgj_uS7Ce_W"
-  },
   "4feb3582": {
    "created": "2026-12-06T09:09:26+09:00",
    "url": "https://www.zappos.com/product/10056221",
@@ -1714,8 +1630,8 @@
    "hook": "calc",
    "already": false,
    "photo_msg": 6259,
-   "msg": 6260,
-   "status": "waiting"
+   "msg": 6262,
+   "status": "capped"
   }
  },
  "done_updates": [
@@ -1918,7 +1834,8 @@
   303763367,
   303763368,
   303763369,
-  303763370
+  303763370,
+  303763371
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2055,11 +1972,6 @@
   "6pm.com/product/10048700"
  ],
  "runs": [
-  {
-   "at": "2026-12-06T11:36:16+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-06T11:39:12+09:00",
    "updates": 0,
@@ -2253,6 +2165,11 @@
   {
    "at": "2026-12-07T18:39:15+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-07T19:36:51+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
