@@ -1691,7 +1691,7 @@
    "already": false,
    "photo_msg": 6304,
    "msg": 6305,
-   "status": "waiting"
+   "status": "replaced"
   },
   "cfa58275": {
    "created": "2026-12-08T11:44:50+09:00",
@@ -1782,8 +1782,43 @@
    "hook": "",
    "already": false,
    "photo_msg": 6308,
-   "msg": 6309,
-   "status": "waiting"
+   "msg": 6313,
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/Dgq_C-0CT3r"
+  },
+  "0c65aef3": {
+   "created": "2026-12-08T11:57:09+09:00",
+   "url": "https://www.nordstrom.com/s/cotton-trapeze-shirtdress/9059258?color=44444GKUUF&size=6",
+   "deal": {
+    "url": "https://www.nordstrom.com/s/cotton-trapeze-shirtdress/9059258?color=44444GKUUF&size=6",
+    "source": "nordstrom.com",
+    "store_name": "Nordstrom",
+    "title": "Cotton Trapeze Shirtdress",
+    "brand": "",
+    "category": "etc",
+    "price_current": 74.5,
+    "price_list": 298.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.nordstrom.com/s/cotton-trapeze-shirtdress/9059258?color=44444GKUUF&size=6",
+    "discount_pct": 75,
+    "krw_effective": 97803,
+    "kr_lowest_price": null
+   },
+   "seen": "2026-12-08T11:36:50.697833+09:00",
+   "text": "Polo Ralph Lauren\nCotton Trapeze Shirtdress",
+   "reply": "상품 링크: https://www.nordstrom.com/s/cotton-trapeze-shirtdress/9059258?color=44444GKUUF&size=6\n이런 딜을 매일 골라서 계속 올려요.",
+   "notes": [
+    "직접 알려주신 가격으로 썼어요.",
+    "[품질] 무슨 상품인지 제목만으로 알기 어려워요. 본문을 직접 고쳐주세요.",
+    "[품질] 브랜드를 몰라요. 무슨 제품인지 첫 줄에서 안 보이는 글이 돼요."
+   ],
+   "angle": "practical",
+   "hook": "pct",
+   "already": false,
+   "msg": 6310,
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/Dgq-7Y-CTaP"
   }
  },
  "done_updates": [
@@ -1986,7 +2021,10 @@
   303763376,
   303763377,
   303763378,
-  303763379
+  303763379,
+  303763380,
+  303763381,
+  303763382
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2125,11 +2163,6 @@
   "nordstromrack.com/s/kate-spade-new-york-phoebe-spotted-leopard-print-top-handle-bag/9119674"
  ],
  "runs": [
-  {
-   "at": "2026-12-06T20:39:21+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-06T21:02:39+09:00",
    "updates": 0,
@@ -2325,6 +2358,11 @@
   {
    "at": "2026-12-08T11:53:14+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-08T12:00:26+09:00",
+   "updates": 3,
    "errors": []
   }
  ],
