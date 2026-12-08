@@ -1664,8 +1664,6 @@
   }
  },
  "done_updates": [
-  303763149,
-  303763151,
   303763152,
   303763153,
   303763154,
@@ -2007,11 +2005,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-07T11:40:49+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-07T11:44:27+09:00",
    "updates": 1,
    "errors": []
@@ -2206,6 +2199,11 @@
   {
    "at": "2026-12-08T19:38:59+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-08T20:21:19+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2482,6 +2480,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DgpTtM-CVqR",
     "error": ""
+   },
+   "2026-12-08-evening": {
+    "tries": 1,
+    "at": "2026-12-08T20:20:03+09:00",
+    "id": "R06",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dgr4d4oieUn",
+    "error": ""
    }
   },
   "log": [
@@ -2756,6 +2762,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DgpTtM-CVqR",
     "first_line": "이래서 통관부호 빌려 쓰면 안 됩니다. 통관이 멈췄다면 이름·번호부터 확인하세요."
+   },
+   {
+    "at": "2026-12-08T20:20:03+09:00",
+    "id": "R06",
+    "type": "repost",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/Dgr4d4oieUn",
+    "first_line": "배대지 주소 고를 때 '판매세 없는 주'를 보는 이유."
    }
   ]
  },
