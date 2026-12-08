@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T06:17:51.149057+00:00",
-  "count": 205,
+  "generated_at": "2026-12-08T06:23:51.908913+00:00",
+  "count": 203,
   "deals": [
     {
       "source": "6pm.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:50:12.819360+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -128,7 +128,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T20:44:35.097059+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -750,7 +750,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-08T06:17:50.778422+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1274,23 +1274,23 @@
         "bonus": 0,
         "brand": 0,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 24표/35분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 24표/45분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-05T15:03:53.175227+00:00",
-      "last_seen": "2026-12-08T06:14:06.623235+00:00",
+      "last_seen": "2026-12-08T06:23:51.863998+00:00",
       "posted_at": "2026-12-08T05:38:58+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 35,
+        "sd_age_min": 45,
         "sd_votes": 24,
-        "sd_velocity": 41.0,
+        "sd_velocity": 32.1,
         "sd_fp_min": 25
       },
       "title_kr": "3-Pc WORKPRO Adjustable Wrench Set w/…",
@@ -2974,6 +2974,136 @@
     {
       "source": "nordstromrack.com",
       "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ferragamo-gancini-55mm-gradient-rectangle-sunglasses/8811990",
+      "title": "Gancini 55mm Gradient Rectangle Sunglasses",
+      "brand": "Ferragamo",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/d0ed9b5e-e8ef-4271-a937-ec1b03a0e373.jpeg?h=368&w=240&dpr=2",
+      "price_current": 47.98,
+      "price_list": 359.0,
+      "price_baseline": 359.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 63272,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ferragamo-gancini-55mm-gradient-rectangle-sunglasses/8811990",
+      "discount_pct": 86.6,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-05T07:38:17.548440+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "페라가모 선글라스",
+      "id": "9f10c1b3b1",
+      "history": [
+        [
+          "2026-12-05",
+          47.98
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-goldenglow-slingback-sandal-women/7672413",
+      "title": "Goldenglow Slingback Sandal",
+      "brand": "Ugg",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/2aa51ebc-f99f-40fd-b27e-844bf7520410.jpeg?h=368&w=240&dpr=2",
+      "price_current": 19.49,
+      "price_list": 100.0,
+      "price_baseline": 100.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 25704,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-goldenglow-slingback-sandal-women/7672413",
+      "discount_pct": 80.5,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-06T10:17:55.236611+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "어그 샌들",
+      "id": "691e2f727c",
+      "history": [
+        [
+          "2026-12-06",
+          19.49
+        ],
+        [
+          "2026-12-07",
+          19.49
+        ],
+        [
+          "2026-12-08",
+          19.49
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/birkenstock-kyoto-corduroy-suede-indigo-r/9090180",
       "title": "Kyoto Corduroy Suede Slide Sandal",
       "brand": "Birkenstock Kyoto Corduroy",
@@ -3046,75 +3176,6 @@
         [
           "2026-12-08",
           64.98
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-goldenglow-slingback-sandal-women/7672413",
-      "title": "Goldenglow Slingback Sandal",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/2aa51ebc-f99f-40fd-b27e-844bf7520410.jpeg?h=368&w=240&dpr=2",
-      "price_current": 19.49,
-      "price_list": 100.0,
-      "price_baseline": 100.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 25586,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-goldenglow-slingback-sandal-women/7672413",
-      "discount_pct": 80.5,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-06T10:17:55.236611+00:00",
-      "last_seen": "2026-12-08T06:17:50.778422+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "어그 샌들",
-      "id": "691e2f727c",
-      "history": [
-        [
-          "2026-12-06",
-          19.49
-        ],
-        [
-          "2026-12-07",
-          19.49
-        ],
-        [
-          "2026-12-08",
-          19.49
         ]
       ]
     },
@@ -3345,67 +3406,6 @@
         [
           "2026-12-08",
           19.99
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ferragamo-gancini-55mm-gradient-rectangle-sunglasses/8811990",
-      "title": "Gancini 55mm Gradient Rectangle Sunglasses",
-      "brand": "Ferragamo",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/d0ed9b5e-e8ef-4271-a937-ec1b03a0e373.jpeg?h=368&w=240&dpr=2",
-      "price_current": 47.98,
-      "price_list": 359.0,
-      "price_baseline": 359.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 63272,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ferragamo-gancini-55mm-gradient-rectangle-sunglasses/8811990",
-      "discount_pct": 86.6,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-05T07:38:17.548440+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "페라가모 선글라스",
-      "id": "9f10c1b3b1",
-      "history": [
-        [
-          "2026-12-05",
-          47.98
         ]
       ]
     },
@@ -3788,7 +3788,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T18:26:33.303249+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4074,7 +4074,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T18:17:54.078906+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4394,6 +4394,148 @@
       ]
     },
     {
+      "source": "6pm.com",
+      "source_tier": "T3",
+      "url": "https://www.6pm.com/product/10005064",
+      "title": "Dayna Demi Wedge",
+      "brand": "Stuart Weitzman",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/81T9n7imGqL._AC_SR255,340_.jpg",
+      "price_current": 142.5,
+      "price_list": 475,
+      "price_baseline": 495.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 187916,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.6pm.com/product/10005064",
+      "discount_pct": 71.2,
+      "score": 82,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T07:50:12.819360+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "스튜어트 와이츠먼 웨지힐",
+      "id": "cbd902c946",
+      "history": [
+        [
+          "2026-12-03",
+          99.0
+        ],
+        [
+          "2026-12-04",
+          99.0
+        ],
+        [
+          "2026-12-05",
+          99.0
+        ],
+        [
+          "2026-12-06",
+          99.0
+        ],
+        [
+          "2026-12-07",
+          99.0
+        ],
+        [
+          "2026-12-08",
+          99.0
+        ]
+      ]
+    },
+    {
+      "source": "zappos.com",
+      "source_tier": "T2",
+      "url": "https://www.zappos.com/product/10060599",
+      "title": "Yvette Check Dress (Infant/Toddler)",
+      "brand": "Burberry",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/81fblJFdSmL._AC_SR255,340_.jpg",
+      "price_current": 124.5,
+      "price_list": 415.0,
+      "price_baseline": 415.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 163443,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.zappos.com/product/10060599",
+      "discount_pct": 70.0,
+      "score": 82,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-08T00:17:40.760512+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "버버리 아동용 원피스",
+      "id": "c1ec0419d4",
+      "history": [
+        [
+          "2026-12-08",
+          124.5
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/kenneth-cole-reaction-lawstin-oxford-shoes/839759.htm",
@@ -4546,148 +4688,6 @@
         [
           "2026-12-08",
           39.99
-        ]
-      ]
-    },
-    {
-      "source": "6pm.com",
-      "source_tier": "T3",
-      "url": "https://www.6pm.com/product/10005064",
-      "title": "Dayna Demi Wedge",
-      "brand": "Stuart Weitzman",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/81T9n7imGqL._AC_SR255,340_.jpg",
-      "price_current": 142.5,
-      "price_list": 475,
-      "price_baseline": 495.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 187916,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.6pm.com/product/10005064",
-      "discount_pct": 71.2,
-      "score": 82,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-03T07:50:12.819360+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "스튜어트 와이츠먼 웨지힐",
-      "id": "cbd902c946",
-      "history": [
-        [
-          "2026-12-03",
-          99.0
-        ],
-        [
-          "2026-12-04",
-          99.0
-        ],
-        [
-          "2026-12-05",
-          99.0
-        ],
-        [
-          "2026-12-06",
-          99.0
-        ],
-        [
-          "2026-12-07",
-          99.0
-        ],
-        [
-          "2026-12-08",
-          99.0
-        ]
-      ]
-    },
-    {
-      "source": "zappos.com",
-      "source_tier": "T2",
-      "url": "https://www.zappos.com/product/10060599",
-      "title": "Yvette Check Dress (Infant/Toddler)",
-      "brand": "Burberry",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/81fblJFdSmL._AC_SR255,340_.jpg",
-      "price_current": 124.5,
-      "price_list": 415.0,
-      "price_baseline": 415.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 163443,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.zappos.com/product/10060599",
-      "discount_pct": 70.0,
-      "score": 82,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-08T00:17:40.760512+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "버버리 아동용 원피스",
-      "id": "c1ec0419d4",
-      "history": [
-        [
-          "2026-12-08",
-          124.5
         ]
       ]
     },
@@ -7047,6 +7047,67 @@
       ]
     },
     {
+      "source": "zappos.com",
+      "source_tier": "T2",
+      "url": "https://www.zappos.com/product/10014056",
+      "title": "Tinstone Chelsea Boots",
+      "brand": "Barbour",
+      "category": "sports_outdoor",
+      "image": "https://m.media-amazon.com/images/I/7190WrK+YTL._AC_SR255,340_.jpg",
+      "price_current": 73.5,
+      "price_list": 245.0,
+      "price_baseline": 245.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 96490,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.zappos.com/product/10014056",
+      "discount_pct": 70.0,
+      "score": 78,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 17,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-08T04:57:38.763688+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "바버 부츠",
+      "id": "2a375c5291",
+      "history": [
+        [
+          "2026-12-08",
+          73.5
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/vans-mens-sneaker-filmore-trainers/834982.htm",
@@ -7203,67 +7264,6 @@
       ]
     },
     {
-      "source": "zappos.com",
-      "source_tier": "T2",
-      "url": "https://www.zappos.com/product/10014056",
-      "title": "Tinstone Chelsea Boots",
-      "brand": "Barbour",
-      "category": "sports_outdoor",
-      "image": "https://m.media-amazon.com/images/I/7190WrK+YTL._AC_SR255,340_.jpg",
-      "price_current": 73.5,
-      "price_list": 245.0,
-      "price_baseline": 245.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 96490,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.zappos.com/product/10014056",
-      "discount_pct": 70.0,
-      "score": 78,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 17,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-08T04:57:38.763688+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "바버 부츠",
-      "id": "2a375c5291",
-      "history": [
-        [
-          "2026-12-08",
-          73.5
-        ]
-      ]
-    },
-    {
       "source": "jp:amazon.co.jp",
       "source_tier": "T2",
       "url": "https://www.amazon.co.jp/dp/B0HGH1RV1L",
@@ -7342,6 +7342,131 @@
         [
           "2026-12-07",
           144504.0
+        ]
+      ]
+    },
+    {
+      "source": "nordstrom.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstrom.com/s/polo-ralph-lauren-2-48-merino-wl-rws-long-sleeve/9179781?color=44444GYNE9&size=medium",
+      "title": "Merino Wl Rws Long Sleeve",
+      "brand": "Polo Ralph Lauren",
+      "category": "premium_fashion",
+      "image": null,
+      "price_current": 78.99,
+      "price_list": 198.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 104176,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstrom.com/s/polo-ralph-lauren-2-48-merino-wl-rws-long-sleeve/9179781?color=44444GYNE9&size=medium",
+      "discount_pct": 60.1,
+      "score": 76,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-06T17:18:10+09:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "폴로 랄프로렌 Merino Wl Rws Long Sleeve",
+      "id": "55362160b3",
+      "history": []
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/tom-ford-wyatt-56mm-gradient-cat-eye-sunglasses/5956665",
+      "title": "Wyatt 56mm Gradient Cat Eye Sunglasses",
+      "brand": "Tom Ford",
+      "category": "watch_misc",
+      "image": "https://n.nordstrommedia.com/it/ea358d9d-39e4-4452-9e86-f7254b87c98f.jpeg?h=368&w=240&dpr=2",
+      "price_current": 107.98,
+      "price_list": 490.0,
+      "price_baseline": 490.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 142410,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/tom-ford-wyatt-56mm-gradient-cat-eye-sunglasses/5956665",
+      "discount_pct": 78.0,
+      "score": 76,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-04T20:17:56.655801+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "톰포드 선글라스",
+      "id": "0ab35288a1",
+      "history": [
+        [
+          "2026-12-04",
+          107.98
+        ],
+        [
+          "2026-12-06",
+          107.98
+        ],
+        [
+          "2026-12-07",
+          107.98
         ]
       ]
     },
@@ -7658,131 +7783,6 @@
       ]
     },
     {
-      "source": "nordstrom.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstrom.com/s/polo-ralph-lauren-2-48-merino-wl-rws-long-sleeve/9179781?color=44444GYNE9&size=medium",
-      "title": "Merino Wl Rws Long Sleeve",
-      "brand": "Polo Ralph Lauren",
-      "category": "premium_fashion",
-      "image": null,
-      "price_current": 78.99,
-      "price_list": 198.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 104176,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "telegram_pick",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstrom.com/s/polo-ralph-lauren-2-48-merino-wl-rws-long-sleeve/9179781?color=44444GYNE9&size=medium",
-      "discount_pct": 60.1,
-      "score": 76,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-06T17:18:10+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "폴로 랄프로렌 Merino Wl Rws Long Sleeve",
-      "id": "55362160b3",
-      "history": []
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/tom-ford-wyatt-56mm-gradient-cat-eye-sunglasses/5956665",
-      "title": "Wyatt 56mm Gradient Cat Eye Sunglasses",
-      "brand": "Tom Ford",
-      "category": "watch_misc",
-      "image": "https://n.nordstrommedia.com/it/ea358d9d-39e4-4452-9e86-f7254b87c98f.jpeg?h=368&w=240&dpr=2",
-      "price_current": 107.98,
-      "price_list": 490.0,
-      "price_baseline": 490.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 142410,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/tom-ford-wyatt-56mm-gradient-cat-eye-sunglasses/5956665",
-      "discount_pct": 78.0,
-      "score": 76,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-04T20:17:56.655801+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "톰포드 선글라스",
-      "id": "0ab35288a1",
-      "history": [
-        [
-          "2026-12-04",
-          107.98
-        ],
-        [
-          "2026-12-06",
-          107.98
-        ],
-        [
-          "2026-12-07",
-          107.98
-        ]
-      ]
-    },
-    {
       "source": "ruelala.com",
       "source_tier": "T2",
       "url": "https://www.ruelala.com/p/theory-theory-stand-coat-1050901604?dsi=DIR--457e23f1-b467-463e-87ba-c414afb38521&lsi=c8a5d821-751a-4f98-8c4b-587984848eb5",
@@ -7969,75 +7969,6 @@
           109.83
         ]
       ]
-    },
-    {
-      "source": "slickdeals:ebay.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20465580",
-      "title": "Refurbished- Citizen Eco-Drive Men's Carson Chronograph GMT Date Silver Watch 43MM CA4540-54E $164.99",
-      "brand": "Citizen",
-      "category": "watch_misc",
-      "image": "https://static.slickdealscdn.com/attachment/6/2/0/0/0/9/300x300/22755942.thumb",
-      "price_current": 164.99,
-      "price_list": 675.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "OWDCYBER25",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 0,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 218904,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "public",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20465580",
-      "discount_pct": 75.6,
-      "score": 76,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "code_deal": "코드딜 A · 코드 적용 후 76% · 알려진 브랜드 · 커뮤니티 반응 없음 → 하한 76"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-03T05:51:37.410014+00:00",
-      "last_seen": "2026-12-06T06:18:08.357622+00:00",
-      "posted_at": "2026-12-03T05:25:07+00:00",
-      "signals": {
-        "sd_feeds": [
-          "hotdeals"
-        ],
-        "sd_cat": "Men's Watches",
-        "sd_store": "eBay",
-        "sd_brand": "Citizen",
-        "sd_hot_origin": true,
-        "sd_age_min": 45,
-        "sd_votes": 0,
-        "sd_velocity": 0.0,
-        "code_grade": "A",
-        "code_why": "코드 적용 후 76% · 알려진 브랜드 · 커뮤니티 반응 없음",
-        "editor_pick": true
-      },
-      "title_kr": "시티즌 남성용 시계",
-      "id": "03fef12696",
-      "history": []
     },
     {
       "source": "macys.com",
@@ -8924,7 +8855,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T09:11:14+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9003,73 +8934,6 @@
       ]
     },
     {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-moxy-genuine-shearling-trim-pull-on-boot-women/8481812",
-      "title": "Moxy Genuine Shearling Trim Pull-On Boot",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/738301ed-c447-4ab7-ad11-6a2944731530.jpeg?h=368&w=240&dpr=2",
-      "price_current": 80.38,
-      "price_list": 170.0,
-      "price_baseline": 170.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 105522,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-moxy-genuine-shearling-trim-pull-on-boot-women/8481812",
-      "discount_pct": 52.7,
-      "score": 71,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-06T08:18:02.616843+00:00",
-      "last_seen": "2026-12-08T06:17:50.778422+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "어그 부츠",
-      "id": "29fe92c651",
-      "history": [
-        [
-          "2026-12-06",
-          80.38
-        ],
-        [
-          "2026-12-07",
-          80.38
-        ],
-        [
-          "2026-12-08",
-          80.38
-        ]
-      ]
-    },
-    {
       "source": "zappos.com",
       "source_tier": "T2",
       "url": "https://www.zappos.com/product/10056221",
@@ -9116,7 +8980,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-05T23:37:41.699614+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9185,13 +9049,69 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T09:44:02+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
       },
       "title_kr": "폴로 랄프로렌 남성용 코트",
       "id": "9e6adb0e2d",
+      "history": []
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-classic-single-u-sheepskin-ear/9265102",
+      "title": "Genuine Shearling Earmuffs",
+      "brand": "UGG",
+      "category": "premium_fashion",
+      "image": null,
+      "price_current": 39.97,
+      "price_list": 85.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 52715,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-classic-single-u-sheepskin-ear/9265102",
+      "discount_pct": 53.0,
+      "score": 71,
+      "score_breakdown": {
+        "discount_depth": 26,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-06T14:25:13+09:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "어그 Genuine Shearling Earmuffs",
+      "id": "1e9ef2bc03",
       "history": []
     },
     {
@@ -9241,7 +9161,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T15:29:37+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9296,7 +9216,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-03T07:50:12.819360+00:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9703,62 +9623,6 @@
       ]
     },
     {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-classic-single-u-sheepskin-ear/9265102",
-      "title": "Genuine Shearling Earmuffs",
-      "brand": "UGG",
-      "category": "premium_fashion",
-      "image": null,
-      "price_current": 39.97,
-      "price_list": 85.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 52715,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "telegram_pick",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-classic-single-u-sheepskin-ear/9265102",
-      "discount_pct": 53.0,
-      "score": 71,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-06T14:25:13+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "어그 Genuine Shearling Earmuffs",
-      "id": "1e9ef2bc03",
-      "history": []
-    },
-    {
       "source": "macys.com",
       "source_tier": "T2",
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-plaid-v-neck-wool-cardigan?ID=26219303",
@@ -9805,7 +9669,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T15:58:58+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9861,7 +9725,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T22:26:08+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10553,7 +10417,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T15:29:54+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10609,7 +10473,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T18:46:07+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10665,7 +10529,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:20:22+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10856,7 +10720,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T10:08:04+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10978,7 +10842,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T16:03:07+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11034,7 +10898,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:36:57+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11090,7 +10954,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T14:33:45+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11362,75 +11226,6 @@
       ]
     },
     {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943",
-      "title": "Highmel Lace-Up Boot",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/356deeee-00fc-44ce-bbbe-388587b9ee44.jpeg?h=368&w=240&dpr=2",
-      "price_current": 80.38,
-      "price_list": 160.0,
-      "price_baseline": 160.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 105522,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943",
-      "discount_pct": 49.8,
-      "score": 62,
-      "score_breakdown": {
-        "discount_depth": 18,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-06T18:18:07.305828+00:00",
-      "last_seen": "2026-12-08T06:17:50.778422+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "title_kr": "어그 부츠",
-      "id": "c487ddc252",
-      "history": [
-        [
-          "2026-12-06",
-          80.38
-        ],
-        [
-          "2026-12-07",
-          80.38
-        ],
-        [
-          "2026-12-08",
-          80.38
-        ]
-      ]
-    },
-    {
       "source": "macys.com",
       "source_tier": "T2",
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-big-boys-cable-knit-crewneck-sweater?ID=14794670&cm_mmc=SMS-_-MAPP_pdpshare-_-n-_-n",
@@ -11477,7 +11272,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T22:25:57+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11533,7 +11328,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T23:23:27+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11541,6 +11336,75 @@
       "title_kr": "폴로 랄프로렌 아동용 재킷",
       "id": "00beaa64e5",
       "history": []
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943",
+      "title": "Highmel Lace-Up Boot",
+      "brand": "Ugg",
+      "category": "premium_fashion",
+      "image": null,
+      "price_current": 80.38,
+      "price_list": 160.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 105912,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943",
+      "discount_pct": 49.8,
+      "score": 62,
+      "score_breakdown": {
+        "discount_depth": 18,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-07T13:27:26+09:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "title_kr": "어그 부츠",
+      "id": "c487ddc252",
+      "history": [
+        [
+          "2026-12-06",
+          80.38
+        ],
+        [
+          "2026-12-07",
+          80.38
+        ],
+        [
+          "2026-12-08",
+          80.38
+        ]
+      ]
     },
     {
       "source": "nordstrom.com",
@@ -11589,7 +11453,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T14:53:59+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11701,7 +11565,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T10:44:00+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11974,7 +11838,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T23:03:53+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12030,7 +11894,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T13:52:27+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13659,7 +13523,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T15:32:54+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13830,7 +13694,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T15:33:11+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13886,7 +13750,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T18:50:59+09:00",
-      "last_seen": "2026-12-08T06:17:51.149057+00:00",
+      "last_seen": "2026-12-08T06:23:51.908913+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13900,13 +13764,12 @@
   "fx_jpy_krw": 8.186,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-08T06:13:31+00:00",
+      "T1": "2026-12-08T06:23:31+00:00",
       "T2": "2026-12-08T06:14:11+00:00",
       "T3": "2026-12-08T04:44:01+00:00",
       "T4": "2026-12-08T04:57:45+00:00"
     },
     "recent_gaps_min": [
-      7,
       10,
       4,
       6,
@@ -13935,14 +13798,15 @@
       10,
       10,
       10,
-      4
+      4,
+      6
     ],
     "naver": {
       "keys": false,
       "queried": 25,
       "matched": 0,
       "errors": 0,
-      "at": "2026-12-08T06:17:48+00:00"
+      "at": "2026-12-08T06:23:51+00:00"
     },
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -13950,13 +13814,13 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-08T06:17:50+00:00"
+      "at": "2026-12-08T06:23:51+00:00"
     }
   },
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-08T06:14:04+00:00",
+        "at": "2026-12-08T06:23:50+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
