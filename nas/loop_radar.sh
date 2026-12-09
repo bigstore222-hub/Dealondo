@@ -8,6 +8,15 @@ export RADAR_DB=/data/radar.db
 export RADAR_WEB_JSON="$REPO_DIR/deals.json"
 INTERVAL="${RADAR_INTERVAL_SEC:-600}"
 
+# 딜 로그(deal_log) 과거분 채우기 — 처음 한 번만. 깃 이력의 deals.json 전부를 읽어 radar.db 에 쌓는다.
+# 수집 루프를 막지 않도록 백그라운드로 돌리고, 끝나면 표시 파일을 남겨 다시 돌지 않게 한다.
+if [ ! -f /data/.deal_log_backfilled ]; then
+  ( cd "$REPO_DIR" && git fetch -q origin 2>/dev/null; cd scraper \
+    && timeout 7200 python deal_log.py --backfill --db /data/radar.db \
+    && touch /data/.deal_log_backfilled && log "딜 로그 과거분 채우기 완료" \
+    || log "딜 로그 과거분 채우기 실패/중단 — 다음 시작 때 다시" ) &
+fi
+
 while true; do
   start=$(date +%s)
   now() { date -u +%Y-%m-%dT%H:%M:%SZ; }

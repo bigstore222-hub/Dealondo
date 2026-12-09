@@ -276,6 +276,10 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     except Exception as e:
         print(f"[제휴] 링크 변환 오류: {type(e).__name__}: {e}")
 
+    # 딜 로그: 발행 여부와 무관하게 점수 매긴 모든 딜을 deal_log 에 쌓는다(판정 통계·낙타류 서비스용 자산)
+    import deal_log
+    deal_log.log_deals(con, scored)
+
     publishable = [d for d in scored if fe.should_publish(d)]
     fresh = store.filter_new(con, publishable)
 
