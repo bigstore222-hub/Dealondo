@@ -1794,7 +1794,6 @@
   }
  },
  "done_updates": [
-  303763193,
   303763194,
   303763195,
   303763196,
@@ -2140,11 +2139,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-08T11:43:21+09:00",
-   "updates": 2,
-   "errors": []
-  },
-  {
    "at": "2026-12-08T11:53:14+09:00",
    "updates": 0,
    "errors": []
@@ -2337,6 +2331,11 @@
   {
    "at": "2026-12-09T18:43:11+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-09T20:21:25+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2621,6 +2620,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dgr4d4oieUn",
     "error": ""
+   },
+   "2026-12-09-evening": {
+    "tries": 1,
+    "at": "2026-12-09T20:20:04+09:00",
+    "id": "L15",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DgudRe-ibla",
+    "error": ""
    }
   },
   "log": [
@@ -2903,6 +2910,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dgr4d4oieUn",
     "first_line": "배대지 주소 고를 때 '판매세 없는 주'를 보는 이유."
+   },
+   {
+    "at": "2026-12-09T20:20:04+09:00",
+    "id": "L15",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DgudRe-ibla",
+    "first_line": "아마존 직구, 설마 아직도 무조건 배대지 쓰세요?"
    }
   ]
  },
