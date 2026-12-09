@@ -17,7 +17,7 @@ CJ Affiliate의 클릭추적(cjevent)과 스마트링크(slink_id)로 감싸여 
    - 승인된 머천트가 없을 때의 안전망. 환경변수로 ID만 넣으면 된다.
 
 **원본 url 은 절대 바꾸지 않는다**(중복제거 키로 쓰므로). 표시·발송용
-`buy_url` 만 새로 만든다.
+`buy_url` 만 새로 만든다. 만들기 전에 남의 제휴 래퍼·추적 파라미터(CJ 등)와 남의 아마존 tag 를 벗긴다(strip_foreign).
 
 환경변수:
     RADAR_SKIMLINKS_ID   Skimlinks 퍼블리셔 ID (스마트링크)
@@ -63,6 +63,29 @@ def _enc(url: str) -> str:
     return urllib.parse.quote(url, safe="")
 
 
+# 남의 제휴 래퍼(호스트 → 안쪽 URL 이 든 쿼리 파라미터)와 남의 추적 파라미터. 그대로 두면 수익이 남에게 가거나 이중 래핑된다.
+_WRAPPER_HOSTS = {
+    "anrdoezrs.net": "url", "dpbolvw.net": "url", "jdoqocy.com": "url", "tkqlhce.com": "url", "kqzyfj.com": "url",
+    "go.skimresources.com": "url", "redirect.viglink.com": "u", "click.linksynergy.com": "murl",
+}
+_FOREIGN_PARAMS = re.compile(r"^(cjevent|cjdata|irclickid|ranmid|raneaid|ransiteid|awc|utm_[a-z]+)$", re.I)
+
+
+def strip_foreign(url: str) -> str:
+    """남의 제휴 래퍼를 벗기고 남의 추적 파라미터를 지운다. 안쪽 URL 을 못 찾으면 래퍼 그대로 둔다(CJ 단축링크 등)."""
+    for _ in range(3):
+        u = urllib.parse.urlsplit(url)
+        host = (u.hostname or "").lower()
+        key = next((k for h, k in _WRAPPER_HOSTS.items() if host == h or host.endswith("." + h)), None)
+        inner = urllib.parse.parse_qs(u.query).get(key, [""])[0] if key else ""
+        if not inner.startswith("http"):
+            break
+        url = inner
+    u = urllib.parse.urlsplit(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True) if not _FOREIGN_PARAMS.match(k)]
+    return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
+
+
 def _skimlinks(url: str) -> str | None:
     sid = os.environ.get("RADAR_SKIMLINKS_ID")
     if not sid:
@@ -85,11 +108,11 @@ def _amazon_tag(url: str, dom: str) -> str | None:
     tag = os.environ.get("RADAR_AMAZON_TAG")
     if not tag or "amazon." not in dom:
         return None
-    sep = "&" if "?" in url else "?"
-    # 이미 tag가 있으면 덮어쓰지 않는다(원 게시자 태그 존중은 아니지만 중복 방지)
-    if "tag=" in url:
-        return url
-    return f"{url}{sep}tag={tag}"
+    # 남의 tag 는 딜온도 태그로 교체한다(수익이 남에게 가지 않게)
+    u = urllib.parse.urlsplit(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True) if k.lower() != "tag"]
+    q.append(("tag", tag))
+    return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
 
 
 def wrap(url: str, source: str = "") -> str:
@@ -100,6 +123,7 @@ def wrap(url: str, source: str = "") -> str:
     """
     if not url or not url.startswith("http"):
         return url
+    url = strip_foreign(url)
     dom = _domain(url) or (source or "").lower()
     amz = _amazon_tag(url, dom)
     if amz:
