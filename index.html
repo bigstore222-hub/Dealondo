@@ -21,6 +21,7 @@
     --accent:#2997ff; --accent-h:#0a84ff;
     --deal:#ff9f0a; --deal-soft:rgba(255,159,10,.14);
     --flash:#ff453a; --hot:#ff9f0a; --steady:#ffd60a;
+    --ok:#30d158; --on-deal:#1a1000;
     --track:rgba(255,255,255,.06); --track-h:rgba(255,255,255,.12);
     --glass:rgba(10,10,12,.72);
     --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.28);
@@ -34,6 +35,7 @@
       --accent:#0071e3; --accent-h:#0077ed;
       --deal:#bf5a00; --deal-soft:rgba(191,90,0,.10);
       --flash:#d70015; --hot:#bf5a00; --steady:#9a7500;
+      --ok:#1a7f37; --on-deal:#fff;
       --track:rgba(0,0,0,.05); --track-h:rgba(0,0,0,.09);
       --glass:rgba(245,245,247,.72);
       --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
@@ -89,14 +91,21 @@
   .row{display:flex;align-items:center;gap:9px}
 
   /* 상태 배지: 은은한 틴트 + 컬러 텍스트 */
-  .badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:980px;
-    letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+  /* 04/12 개편: 모든 상태 배지는 chip 하나로 통일 — 높이 24·라운드 8·11.5px/600.
+     색 역할: 출처=중립 회색 / 면세=초록 / 세금=외곽선 / 딜온도=따뜻한 틴트(FLASH·HOT·STEADY) / 픽=파랑.
+     채운(solid) 색은 '국내최저 대비 할인율' 하나만 쓴다. */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:8px;
+    font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+    background:var(--track);color:var(--sub2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .chip.ok{background:rgba(48,209,88,.14);color:var(--ok)}
+  .chip.tax{background:none;box-shadow:inset 0 0 0 1px var(--line-s);color:var(--sub2)}
   .FLASH{background:rgba(255,69,58,.16);color:var(--flash)}
   .HOT{background:rgba(255,159,10,.16);color:var(--hot)}
   .STEADY{background:rgba(255,214,10,.16);color:var(--steady)}
   .pick{background:rgba(41,151,255,.16);color:var(--accent)}
-  .score{margin-left:auto;font-size:12px;color:var(--sub);flex:0 0 auto;white-space:nowrap;
-    background:none;border:none;padding:0;cursor:help;font-family:inherit}
+  .score{font-size:12px;color:var(--sub);flex:0 0 auto;white-space:nowrap;min-height:44px;
+    background:none;border:none;padding:0 4px;cursor:help;font-family:inherit}
   .score .qm{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
     margin-left:4px;border-radius:50%;background:var(--track-h);font-size:10px;font-style:normal;color:var(--sub2);vertical-align:1px}
   /* 12/04: 배지·판매처·점수가 한 줄에서 겹치지 않게 — 판매처만 줄어들고 말줄임 */
@@ -113,11 +122,16 @@
 
   .title{font-size:15px;font-weight:500;line-height:1.4;color:var(--txt);letter-spacing:-.01em}
 
+  /* 가격 위계: ① 원화 체감가 28/800 ② 국내최저 대비 할인율(채운 pill) ③ 현지가·정가 12px 보조 */
+  .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
+  .krwmain{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--deal);color:var(--on-deal);
+    padding:4px 9px;border-radius:8px;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .save small{font-size:11px;font-weight:600;opacity:.9}
+  .local{font-size:12px;color:var(--sub);line-height:1.45}
+  .local s{margin-left:4px}
   .price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:1px}
   .now{font-size:23px;font-weight:700;letter-spacing:-.03em}
-  .was{color:var(--sub);text-decoration:line-through;font-size:13px}
-  .off{color:var(--deal);font-weight:600;font-size:12px;
-    background:var(--deal-soft);padding:3px 9px;border-radius:980px}
 
   /* 코드딜 강조: 절제된 오렌지 링 */
   .promo{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;
@@ -132,20 +146,21 @@
   .tag{font-size:11px;color:var(--sub);background:var(--track);
     padding:3px 9px;border-radius:980px}
 
-  .foot{display:flex;align-items:center;gap:10px;margin-top:2px;flex-wrap:wrap}
+  .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+  .foot .acts{margin-left:auto;display:flex;align-items:center;gap:4px}
   .src{font-size:11px;color:var(--sub)}
   a.go{margin-left:auto;background:var(--accent);color:#fff;text-decoration:none;
     font-size:13px;font-weight:600;padding:8px 16px;border-radius:980px;
     letter-spacing:-.01em;transition:background .18s,transform .12s}
   a.go:hover{background:var(--accent-h)}
-  a.buy{margin-left:auto;font-size:12px;color:var(--sub);text-decoration:none}
-  a.buy:hover{color:var(--txt)}
+  a.buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
+    border-radius:12px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+    text-decoration:none;white-space:nowrap;transition:background .18s,transform .12s}
+  a.buy:hover{background:var(--accent-h)}
+  a.buy:active{transform:scale(.97)}
   a.tlink{color:inherit;text-decoration:none}
   a.tlink:hover{text-decoration:underline}
   .card.read a.tlink{color:var(--sub2)}
-  .duty{font-size:11px;font-weight:600;padding:3px 9px;border-radius:980px}
-  .duty.free{background:rgba(48,209,88,.15);color:#30d158}
-  .duty.tax{background:var(--track);color:var(--sub)}
   .navlink{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;
     background:var(--track);padding:8px 14px;border-radius:980px;white-space:nowrap}
   a.go:active{transform:scale(.96)}
@@ -167,7 +182,7 @@
   .evtsub{font-size:12px;color:var(--sub)}
   .promo{cursor:pointer;border:none;font-family:inherit;text-align:left}
   .promo{flex-wrap:wrap}
-  .share{background:none;border:none;color:var(--sub);font-size:12px;cursor:pointer;padding:0;font-family:inherit}
+  .share{background:none;border:none;color:var(--sub);font-size:13px;cursor:pointer;padding:0 10px;min-height:44px;font-family:inherit}
   .share:hover{color:var(--txt)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:50;
     background:var(--txt);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;
@@ -183,10 +198,10 @@
   /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
   .flag{font-size:14px;line-height:1}
   #ctry button{white-space:nowrap}
-  .krw{font-size:13px;color:var(--sub2);margin-top:-4px}
-  .krw b{color:var(--txt);font-weight:600}
   .fresh.stale{color:var(--deal)}
-  .card.stale .price .now{opacity:.55}
+  .card.stale .krwmain,.card.stale .price .now{opacity:.55}
+  .body,.extra{display:flex;flex-direction:column;gap:9px;min-width:0}
+  .extra:empty{display:none}
 
   .orig{font-size:12px;color:var(--sub);line-height:1.35;margin-top:-6px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -203,8 +218,18 @@
 
   @media (max-width:640px){
     header{padding:14px 18px;gap:12px}
-    main{padding:18px 18px 48px;gap:14px;grid-template-columns:minmax(0,1fr)}
+    main{padding:14px 12px 48px;gap:10px;grid-template-columns:minmax(0,1fr)}
     .disclose{padding:10px 18px 0}
+    /* 컴팩트 리스트형: 좌 96px 썸네일 + 우 본문, 보조줄·푸터는 전체 폭 */
+    .card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;row-gap:10px;padding:14px;border-radius:16px}
+    .card:hover{transform:none}
+    .card .thumb{grid-column:1;grid-row:1;width:96px;height:96px;align-self:start}
+    .thumb.ph{padding:0 6px}.thumb.ph .ic{font-size:28px}.thumb.ph .nm{font-size:12px}
+    .card .body{grid-column:2;grid-row:1}
+    .card .extra,.card .foot{grid-column:1/-1}
+    .krwmain{font-size:26px}
+    .foot .src{flex:1 1 auto}
+    a.buy{flex:1 1 auto}
   }
 
   /* ── 휴대폰 화면 (2026-11-30) ──
@@ -433,7 +458,10 @@ function render(){
     if(d.coupon_stackable)tags.push('🎟️ 쿠폰중복');
     if(d.off_season)tags.push('❄️ 역시즌');
     if(d.free_gift)tags.push('🎁 사은품');
-    if(d.price_alltime_low!=null && d.price_current!=null && d.price_current<=d.price_alltime_low && (d.history||[]).length>=3)tags.push('📉 딜온도 기록 최저');
+    const recLow=d.price_alltime_low!=null && d.price_current!=null && d.price_current<=d.price_alltime_low && (d.history||[]).length>=3;
+    // 할인율 기준: 국내최저가가 있고 체감가가 더 싸면 그 대비, 아니면 정가 대비
+    const domPct=d.krw_effective&&d.kr_lowest_price>d.krw_effective?Math.round((1-d.krw_effective/d.kr_lowest_price)*100):0;
+    const savePct=domPct||(d.discount_pct?Math.round(d.discount_pct):0), saveLbl=domPct?'국내최저 대비':'정가 대비';
     const restricted=RESTRICT.test(d.title||'')||RESTRICT2.test(d.title||'');
     const volt=(d.signals||{}).volt==='low';   // 12/04: 엔진이 판정한 저전력 120V 기기
     const b=d.score_breakdown||{};
@@ -445,34 +473,39 @@ function render(){
     const cg=d.coupon_code&&d.signals&&['A+','A','B'].includes(d.signals.code_grade)?d.signals.code_grade:'';
     return `<div class="card${(cg==='A+'||cg==='A'||(d.coupon_code&&!cg&&!(d.signals||{}).code_why))?' codedeal':''}${stale?' stale':''}${readIds.has(dealKey(d))?' read':''}" data-k="${esc(dealKey(d))}">
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
-      <div class="row">
-        <span class="badge ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
-        <span class="flag" title="${isJP(d)?'일본 직구':'미국 직구'}">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${storeName(d)?`<span class="src">${esc(storeName(d))}</span>`:''}
-        <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
+      <div class="body">
+      <div class="chips">
+        <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?` · ${esc(storeName(d))}`:''}</span>
+        ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
+        <span class="chip ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
-        ${d.brand_tier?`<span class="btier ${d.brand_tier}">${({premium:'⭐ 프리미엄',known:'✓ 유명',unknown:'· 무명'})[d.brand_tier]||''}</span>`:''}
+        ${d.brand_tier?`<span class="chip${d.brand_tier==='premium'?' HOT':''}">${({premium:'⭐ 프리미엄',known:'✓ 유명',unknown:'· 무명'})[d.brand_tier]||''}</span>`:''}
       </div>`:''}
       <div class="title"${d.brand?'':' style="font-size:16px;font-weight:700"'}><a class="tlink" href="${detailHref(d)}">${esc(d.title_kr||d.title)}</a></div>
       ${d.title_kr&&d.title_kr!==d.title?`<div class="orig" title="${esc(d.title)}">${esc(d.title)}</div>`:''}
       ${d.price_current==null?`<div class="price">
         <span class="now evt">${eventPct(d)?`최대 ${eventPct(d)}% 할인`:'세일 이벤트'}</span>
         <span class="evtsub">여러 상품 할인 · 상품별 가격은 판매처에서 확인</span>
-      </div>`:`<div class="price">
-        <span class="now">${fmtPrice(d.price_current,d)}</span>
-        ${d.price_list?`<span class="was">${fmtPrice(d.price_list,d)}</span>`:''}
-        ${d.discount_pct?`<span class="off">${esc(d.discount_pct)}% OFF</span>`:''}
-        ${dutyFree(d)?`<span class="duty free" title="${esc(DUTY_HELP)}">면세 예상</span>`:'<span class="duty tax">관부가세 있음</span>'}
-      </div>`}
-      ${d.krw_effective?`<div class="krw"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</div>`:''}
+      </div>`:`<div class="hero">
+        <span class="krwmain"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>${d.krw_effective?fmtKRW(d.krw_effective):fmtPrice(d.price_current,d)}</span>
+        ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
+      </div>
+      <div class="local">${d.krw_effective?'예상 체감가 · 현지가 ':'현지가 '}${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?` · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}`:''}</div>`}
+      </div>
+      <div class="extra">
       ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
       ${(tags.length||restricted||volt||CUR_LABEL[curOf(d)])?`<div class="tags">${CUR_LABEL[curOf(d)]?`<span class="tag warn" title="표시 가격은 해당 국가 사이트 기준이에요. 링크는 접속 지역에 따라 다른 통화(달러·유로 등)로 보일 수 있으니 결제 통화·금액을 꼭 확인하세요. 원화는 결제 통화 기준 환산 추정이에요.">${CUR_LABEL[curOf(d)]}</span>`:''}${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+      </div>
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
         ${stale?`<span class="src fresh stale">⚠️ 가격 변동 가능</span>`:''}
-        <button class="share" data-share="${esc(detailHref(d))}" data-title="${esc(d.title_kr||d.title)}">↗ 공유</button>
-        ${href?`<a class="buy" href="${esc(href)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLabel(d,href))}</a>`:''}
+        <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
+        <span class="acts">
+          <button class="share" data-share="${esc(detailHref(d))}" data-title="${esc(d.title_kr||d.title)}">↗ 공유</button>
+          ${href?`<a class="buy" href="${esc(href)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLabel(d,href))}</a>`:''}
+        </span>
       </div>
     </div>`;
   }).join('')+(total>shown?`<button class="more" id="more">더 보기 (${total-shown}건 남음)</button>`:'');
