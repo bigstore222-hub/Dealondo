@@ -5,7 +5,7 @@ radar.yml 의 "딜보드 반영 (전체)" 다음에 돈다. 시크릿이 없으�
 하는 일
   1) 판매처 판정  source / buy_url / 슬릭딜 sd_store 에서 쇼핑몰 도메인을 찾는다
                   (dealnews 처럼 판매처를 알 수 없으면 store_id 를 비워 둔다)
-  2) 브랜드 판정  brands.py 사전(data/brands.csv)으로 정식 이름을 찾는다
+  2) 브랜드 판정  brands.py 사전(config/curation_rules.json 의 brands)으로 정식 이름을 찾는다
                   사전에 없는 무명 브랜드는 연결하지 않는다 (위키에 GOOLOO 같은 페이지가 생기지 않게)
   3) 가격 이상치  판매가가 정가의 5% 미만이면 정가를 버린다 ("1TB" → $1 같은 파싱 오류가 평균 할인율을 망치지 않게)
   4) stores · brands · deals 를 upsert, deals.json 에서 사라진 딜은 status=expired
@@ -29,7 +29,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import brands as brand_dict  # noqa: E402  (data/brands.csv 사전)
+import brands as brand_dict  # noqa: E402  (config/curation_rules.json 사전)
 
 # ---------------------------------------------------------------------------
 # 판매처 사전 — 필요하면 여기에 추가
@@ -53,7 +53,7 @@ SD_STORE_DOMAIN.update({"woot!": "woot.com", "amazon": "amazon.com", "adidas": "
                         "nike": "nike.com", "under armour": "underarmour.com", "lululemon": "lululemon.com"})
 # 판매처가 아닌 곳 (딜 모음 사이트)
 AGGREGATORS = {"slickdeals.net", "dealnews.com", "dealsofamerica.com", "techbargains.com"}
-# 브랜드 공식몰 — brands.csv 정식 이름(소문자 slug) → 도메인
+# 브랜드 공식몰 — curation_rules.json 의 brands 정식 이름(소문자 slug) → 도메인
 OFFICIAL_STORES = {
     "adidas": "adidas.com", "nike": "nike.com", "crocs": "crocs.com", "under-armour": "underarmour.com",
     "lululemon": "lululemon.com", "the-north-face": "thenorthface.com", "new-balance": "newbalance.com",
@@ -110,7 +110,7 @@ TECH_CANON = {
 
 
 def resolve_brand(d: dict) -> str | None:
-    """딜 → 정식 브랜드 이름 (무명이면 None). 패션은 brands.csv, 전자·생활은 brands.TECH_BRANDS."""
+    """딜 → 정식 브랜드 이름 (무명이면 None). 패션은 rules 의 brands, 전자·생활은 brands.TECH_BRANDS."""
     for text in (d.get("brand") or "", (d.get("signals") or {}).get("sd_brand") or ""):
         tier, canon = brand_dict.lookup(text)
         if tier != "unknown" and canon:

@@ -1,0 +1,2118 @@
+{
+ "schema_version": "1.0",
+ "updated_at": "2026-12-09",
+ "_doc": "딜온도 큐레이션 기준의 유일한 원본. Python(scraper/rules.py)과 JS(dealondo-ops/scripts/ego/curation.mjs)가 둘 다 이 파일을 읽는다. 숫자·사전은 여기서만 고친다.",
+ "thresholds": {
+  "known_min_discount": 50.0,
+  "premium_min_discount": 40.0,
+  "toy_min_discount": 50,
+  "crowd_min_discount": 40.0,
+  "crowd_votes": 15,
+  "min_publish_discount": 25.0,
+  "curated_floor": 55,
+  "vote_floor_min": 30,
+  "low_price_usd": 10.0,
+  "low_price_full_discount": 80,
+  "low_price_known_discount": 60,
+  "unknown_brand_min_discount": 85.0,
+  "transformer_max_w": 500,
+  "dutyfree_band_min_usd": 15,
+  "dutyfree_limit_usd": 200,
+  "dutyfree_limit_wireless_usd": 150,
+  "dutyfree_band_bonus": 4,
+  "alert_min_score": 60,
+  "alert_tech_min_discount": 40.0,
+  "alert_etc_min_discount": 40.0,
+  "alert_kr_saving_min": 15.0,
+  "alert_max_per_run": 8,
+  "alert_per_brand": 3,
+  "alert_low_price_usd": 10.0,
+  "alert_high_score_bypass": 85
+ },
+ "tier_bonus": {
+  "premium": 12,
+  "known": 6,
+  "unknown": 0
+ },
+ "brand_gated_categories": [
+  "kids",
+  "premium_fashion",
+  "sports_outdoor",
+  "watch_misc"
+ ],
+ "aggregator_sources": [
+  "slickdeals",
+  "dealnews",
+  "dealsofamerica",
+  "techbargains",
+  "woot"
+ ],
+ "curated_sources": [
+  "dealnews",
+  "techbargains"
+ ],
+ "depth_tiers": {
+  "gated": [
+   [
+    80,
+    40
+   ],
+   [
+    70,
+    35
+   ],
+   [
+    60,
+    30
+   ],
+   [
+    50,
+    26
+   ],
+   [
+    40,
+    18
+   ],
+   [
+    25,
+    8
+   ]
+  ],
+  "other": [
+   [
+    70,
+    40
+   ],
+   [
+    60,
+    36
+   ],
+   [
+    45,
+    30
+   ],
+   [
+    30,
+    20
+   ],
+   [
+    20,
+    8
+   ]
+  ]
+ },
+ "category_scores": {
+  "premium_fashion": 20,
+  "sports_outdoor": 17,
+  "electronics": 15,
+  "kids": 15,
+  "watch_misc": 15,
+  "home": 8,
+  "etc": 5
+ },
+ "category_keywords": {
+  "premium_fashion": [
+   "polo",
+   "ralph lauren",
+   "burberry",
+   "theory",
+   "tommy",
+   "ugg",
+   "north face",
+   "the row",
+   "maison margiela",
+   "margiela",
+   "lemaire",
+   "max mara",
+   "thom browne",
+   "zadig",
+   "kate spade",
+   "michael kors",
+   "coach",
+   "marc jacobs",
+   "vince camuto",
+   "versace",
+   "versus versace",
+   "steve madden",
+   "sam edelman",
+   "cole haan",
+   "calvin klein",
+   "hugo boss",
+   "lacoste",
+   "diesel",
+   "dkny",
+   "club monaco",
+   "j.crew",
+   "jcrew",
+   "madewell",
+   "banana republic",
+   "everlane",
+   "acne studios",
+   "ganni",
+   "sandro",
+   "maje",
+   "reiss",
+   "allsaints",
+   "ted baker",
+   "brooks brothers",
+   "eileen fisher",
+   "vince",
+   "rag & bone",
+   "rag-bone",
+   "helmut lang",
+   "alexander wang",
+   "self-portrait",
+   "stuart weitzman",
+   "jimmy choo",
+   "salvatore ferragamo",
+   "ferragamo",
+   "tory burch",
+   "longchamp",
+   "furla",
+   "mulberry",
+   "bally",
+   "paul smith",
+   "aquatalia",
+   "naot",
+   "ecco",
+   "clarks",
+   "birkenstock",
+   "dr. martens",
+   "frye",
+   "loeffler randall",
+   "free people",
+   "7 for all mankind",
+   "blanknyc",
+   "boss",
+   "alexia admor",
+   "mia",
+   "vince",
+   "joe's jeans",
+   "paige",
+   "ag jeans",
+   "citizens of humanity",
+   "lucky brand",
+   "levi's",
+   "wrangler",
+   "guess",
+   "bcbg",
+   "french connection",
+   "karen kane",
+   "nic+zoe",
+   "chaus",
+   "tahari",
+   "adrianna papell",
+   "eliza j",
+   "dkny",
+   "anne klein",
+   "jones new york",
+   "nine west",
+   "naturalizer",
+   "franco sarto",
+   "lucky",
+   "sanctuary",
+   "bobeau",
+   "gibsonlook",
+   "wit & wisdom",
+   "kut from the kloth",
+   "democracy",
+   "hudson",
+   "j brand",
+   "rag and bone",
+   "splendid",
+   "velvet",
+   "michael stars",
+   "three dots",
+   "z supply"
+  ],
+  "sports_outdoor": [
+   "nike",
+   "adidas",
+   "new balance",
+   "columbia",
+   "oakley",
+   "rei",
+   "asics",
+   "on cloud",
+   "on running",
+   "arc'teryx",
+   "arcteryx",
+   "reebok",
+   "hoka",
+   "under armour",
+   "puma",
+   "brooks",
+   "saucony",
+   "salomon",
+   "merrell",
+   "patagonia",
+   "the north face",
+   "marmot",
+   "mammut",
+   "keen",
+   "teva",
+   "skechers",
+   "converse",
+   "vans",
+   "new era",
+   "champion",
+   "fila",
+   "lululemon",
+   "athleta",
+   "gymshark",
+   "carhartt",
+   "timberland",
+   "danner",
+   "smartwool",
+   "darn tough",
+   "osprey",
+   "black diamond",
+   "garmin"
+  ],
+  "electronics": [
+   "ssd",
+   "earbuds",
+   "headphone",
+   "headphones",
+   "tablet",
+   "ipad",
+   "monitor",
+   "laptop",
+   "gpu",
+   "nvme",
+   "airpods",
+   "samsung",
+   "sony",
+   "bose",
+   "anker",
+   "logitech",
+   "lenovo",
+   "dell",
+   "hp ",
+   "asus",
+   "acer",
+   "seagate",
+   "crucial",
+   "sandisk",
+   "western digital",
+   "jbl",
+   "harman kardon",
+   "beats",
+   "roku",
+   "kindle",
+   "echo dot",
+   "nintendo",
+   "playstation",
+   "xbox",
+   "webcam",
+   "keyboard",
+   "mouse",
+   "router",
+   "soundbar",
+   "projector",
+   "다이슨",
+   "삼성",
+   "엘지",
+   "소니",
+   "보스",
+   "앤커",
+   "로지텍",
+   "레노버",
+   "이어폰",
+   "헤드폰",
+   "무선이어폰",
+   "태블릿",
+   "노트북",
+   "모니터",
+   "충전기",
+   "보안 카메라",
+   "카메라",
+   "청소기",
+   "에어컨",
+   "공기청정기",
+   "티비",
+   "tv 스틱",
+   "스피커",
+   "키보드",
+   "마우스",
+   "공유기",
+   "계산기",
+   "그래핑",
+   "gaming monitor",
+   "robot vacuum",
+   "air purifier",
+   "power station",
+   "solar generator",
+   "dash cam",
+   "smart watch",
+   "smartwatch",
+   "bluetooth",
+   "wireless charger",
+   "power bank",
+   "ssd drive",
+   "mechanical keyboard",
+   "gaming mouse",
+   "microphone",
+   "streaming",
+   "security camera",
+   "video doorbell",
+   "smart bulb",
+   "smart plug",
+   "vacuum cleaner",
+   "air fryer",
+   "espresso machine",
+   "blender",
+   "electric toothbrush",
+   "hair dryer",
+   "flosser",
+   "massager",
+   "humidifier",
+   "dehumidifier",
+   "space heater",
+   "tower fan"
+  ],
+  "kids": [
+   "kids",
+   "boys",
+   "girls",
+   "baby",
+   "toddler",
+   "junior",
+   "little kid",
+   "big kid",
+   "infant",
+   "youth",
+   "gymboree",
+   "carter's",
+   "hanna andersson",
+   "childrens place",
+   "children's place",
+   "stroller",
+   "car seat",
+   "diaper",
+   "pottery barn kids",
+   "melissa & doug",
+   "lego",
+   "playmobil",
+   "유아",
+   "아기",
+   "어린이",
+   "키즈",
+   "아동",
+   "주니어",
+   "유모차",
+   "카시트",
+   "기저귀",
+   "레고",
+   "장난감",
+   "피규어",
+   "미니피규어",
+   "완구",
+   "toy",
+   "toys",
+   "play-doh",
+   "playset",
+   "play set",
+   "dollhouse",
+   "doll",
+   "train set",
+   "building set",
+   "magnetic tiles",
+   "magna-tiles",
+   "pretend play",
+   "kidkraft",
+   "fisher-price",
+   "hasbro",
+   "mattel",
+   "barbie",
+   "hot wheels",
+   "graco",
+   "chicco"
+  ],
+  "watch_misc": [
+   "jomashop",
+   "seiko",
+   "citizen",
+   "watch",
+   "tissot",
+   "casio",
+   "g-shock",
+   "fossil",
+   "movado",
+   "bulova",
+   "hamilton",
+   "orient",
+   "swarovski",
+   "pandora",
+   "adornia",
+   "sunglasses",
+   "ray-ban",
+   "rayban",
+   "maui jim",
+   "samsonite",
+   "tumi",
+   "luggage",
+   "backpack"
+  ]
+ },
+ "site_default_category": {
+  "nordstromrack.com": "premium_fashion",
+  "nordstrom.com": "premium_fashion",
+  "saksoff5th.com": "premium_fashion",
+  "saksfifthavenue.com": "premium_fashion",
+  "bloomingdales.com": "premium_fashion",
+  "macys.com": "premium_fashion",
+  "theoutnet.com": "premium_fashion",
+  "mytheresa.com": "premium_fashion",
+  "ssense.com": "premium_fashion",
+  "shopbop.com": "premium_fashion",
+  "zappos.com": "sports_outdoor",
+  "6pm.com": "sports_outdoor",
+  "rei.com": "sports_outdoor",
+  "backcountry.com": "sports_outdoor",
+  "columbia.com": "sports_outdoor",
+  "jomashop.com": "watch_misc",
+  "jcrew.com": "premium_fashion",
+  "madewell.com": "premium_fashion",
+  "ae.com": "premium_fashion",
+  "aeropostale.com": "premium_fashion",
+  "arcteryx.com": "sports_outdoor",
+  "asics.com": "sports_outdoor",
+  "huckberry.com": "sports_outdoor",
+  "carhartt.com": "sports_outdoor",
+  "bestbuy.com": "electronics",
+  "shoebacca.com": "sports_outdoor",
+  "eddiebauer.com": "sports_outdoor",
+  "endclothing.com": "premium_fashion",
+  "yoox.com": "premium_fashion",
+  "victoriassecret.com": "premium_fashion"
+ },
+ "site_fallback_penalty": 4,
+ "sd_category_map": [
+  [
+   "toy|kids|baby|toddler|car seat|stroller",
+   "kids"
+  ],
+  [
+   "computer accessor|phone accessor|camera accessor|tablet accessor|video game accessor|gaming",
+   "electronics"
+  ],
+  [
+   "watch|jewelry|sunglass|eyewear|luggage|backpack|bag|wallet|accessor",
+   "watch_misc"
+  ],
+  [
+   "shoe|sneaker|boot|sandal|activewear|athletic|outdoor",
+   "sports_outdoor"
+  ],
+  [
+   "outerwear|clothing|apparel|dress|shirt|sweater|pants|jeans|coat|jacket|hoodie|men's|women's",
+   "premium_fashion"
+  ],
+  [
+   "headphone|earbud|speaker|computer|laptop|monitor|tv|television|video game|gaming|phone|tablet|camera|mice|mouse|keyboard|charger|power bank|storage|memory|sd card|router|networking|audio|wearable|smart home|drive|printer|electronics|microphone",
+   "electronics"
+  ],
+  [
+   "kitchen|home|furniture|bedding|decor|appliance|lighting|christmas|holiday",
+   "home"
+  ]
+ ],
+ "product_type_first": [
+  [
+   "\\b(jump starter|tire inflator|air compressor|dash ?cam|car charger|car mount|impact (?:driver|wrench)|drill|socket set|tool set|tool kit|motor oil|wiper blades?)\\b",
+   "etc"
+  ],
+  [
+   "\\b(power bank|portable charger|battery pack|power station|charging station|wireless charger|usb-?c (?:hub|cable)|docking station|projector|monitor|soundbar|earbuds|headphones|smart ?watch|tablet|laptop(?! (?:case|bag|sleeve|backpack|stand|tote))|ssd|router|webcam)\\b",
+   "electronics"
+  ],
+  [
+   "\\b(air fryer|pressure cooker|multi-?cooker|countertop oven|toaster oven|cookware|skillet|dutch oven|knife set|tumbler|water bottle|insulated bottle|travel bottle|coffee maker|espresso machine|blender|vacuum cleaner|robot vacuum|stick vacuum|air purifier|humidifier|mattress|comforter|sheet set|pillows?)\\b",
+   "home"
+  ]
+ ],
+ "excluded": {
+  "sd_category": "(?<!kitchen )\\btools?\\b|automotive|car care|\\btires\\b|motor oil|home improvement|plumbing|lawn|\\bgarden|grocer|\\bfood\\b(?! processor)|snacks?\\b|beverages?|candy|soups|sauces|pantry|household|cleaning|laundry|paper (products|towels)|toilet paper|health care|vitamins?|supplements?|personal care|beauty|skin ?care|makeup|cosmetic|hair care|oral care|pharmacy|medicine|\\bpets?\\b|\\bdogs?\\b|\\bcats?\\b|\\bbooks?\\b|\\bebooks?|magazines?|movies|\\bmusic\\b|software|gift cards?|digital (games?|downloads?|content)|\\bapps?\\b|office supplies|shooting|hunting|ammunition|firearm|security camera|home security|^video games$|^ps5$|^ps4$|nintendo switch$|^xbox|video game consoles|blu-?ray|\\bdvd\\b|laptops?|desktop computers?|smartphones?|\\btvs?\\b|television|portable power station|3d printer|flashlight",
+  "title": "kindle edition|\\bebook\\b|digital (code|download|delivery)|gift card|\\bsubscription\\b|\\b(dewalt|milwaukee|ryobi|makita|craftsman|husky|kobalt|bosch tools?|hart)\\b|impact driver|drill bit|socket set|\\bsander\\b|circular saw|motor oil|wiper blade|\\btires?\\b|dog food|cat litter|cat food|toilet paper|paper towels?|laundry detergent|dish soap|protein (bar|powder)|vitamin|supplement"
+ },
+ "voltage": {
+  "high_power": "hair ?dryer|blow ?dryer|space heater|\\bheater\\b|electric fireplace|coffee maker|espresso|coffee machine|keurig|nespresso|drip coffee|tea kettle|electric kettle|toaster|air fryer|microwave|countertop oven|convection oven|pizza oven|induction (?:cooktop|burner|hob|cooker)|hot ?plate|rice cooker|pressure cooker|instant ?pot|multi-?cooker|slow cooker|crock-?pot|griddle|waffle maker|panini|electric grill|smoker|sous vide|food processor|blender|juicer|ninja creami|ice cream maker|bread maker|popcorn maker|deep fryer|vacuum(?! insulated| sealer| seal| bags?| storage)|steam mop|carpet cleaner|shampooer|pressure washer|refrigerator|\\bfreezer\\b(?! bags?)|ice maker|mini fridge|air conditioner|dehumidifier|washing machine|clothes dryer|washer (?:and|&) dryer|dishwasher|treadmill|\\ba/?v receiver|\\breceiver\\b.*\\d+\\.\\d[- ]channel|small appliances|kitchen appliances|refrigerators|pressure cookers|vacuums|coffee makers",
+  "low_power": "powered subwoofer|\\bsubwoofer\\b|powered (?:bookshelf |studio |pa )?speakers?|studio monitors?|turntable|record player|air purifier|humidifier|\\b(?:tower|desk|box|pedestal|table) fan\\b|sewing machine|heated blanket|electric blanket|aquarium (?:pump|heater)|label maker|vacuum sealer|stand mixer",
+  "no_mains": "cordless|battery[- ]powered|rechargeable|\\busb\\b|wireless (?:charger|charging)|\\bsolar\\b|hand ?held|handheld|robot (?:vacuum|mop)|\\bmanual\\b|stovetop|non-?electric|cast iron|\\bpods?\\b|k-?cups?|\\bbeans\\b|\\bfilters?\\b|replacement|accessor|attachments?|\\bparts\\b|\\bbags?\\b|insulated|tumbler|bottle|sponge|makeup|\\bcover\\b|\\bcase\\b|\\bmug\\b|\\bcups?\\b|\\bbtu\\b|propane|\\bgas\\b|portable blender|thermometer|sensor|organizer|\\bshelf\\b|frying pan|skillet|cookware|soundbar|sound bar",
+  "dual": "dual[- ]voltage|100\\s*-\\s*240|110\\s*-\\s*240|universal voltage|worldwide voltage|free ?volt",
+  "fashion_no_volt": "\\b(?:shoes?|sneakers?|boots?|sandals?|footwear|loafers?|apparel|clothing|jackets?|hoodies?|sweatshirts?|t-?shirts?)\\b"
+ },
+ "wireless": "\\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipads?|tablets?|kindle|macbooks?|laptops?|speakers?|echo dot|echo show|homepod)\\b",
+ "brands": [
+  {
+   "canonical": "Gucci",
+   "tier": "premium",
+   "match_terms": [
+    "gucci"
+   ],
+   "hits": 22
+  },
+  {
+   "canonical": "Prada",
+   "tier": "premium",
+   "match_terms": [
+    "prada"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Balenciaga",
+   "tier": "premium",
+   "match_terms": [
+    "balenciaga"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Burberry",
+   "tier": "premium",
+   "match_terms": [
+    "burberry"
+   ],
+   "hits": 170
+  },
+  {
+   "canonical": "Saint Laurent",
+   "tier": "premium",
+   "match_terms": [
+    "saint laurent",
+    "ysl"
+   ],
+   "hits": 22
+  },
+  {
+   "canonical": "Bottega Veneta",
+   "tier": "premium",
+   "match_terms": [
+    "bottega"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Moncler",
+   "tier": "premium",
+   "match_terms": [
+    "moncler"
+   ],
+   "hits": 18
+  },
+  {
+   "canonical": "Loewe",
+   "tier": "premium",
+   "match_terms": [
+    "loewe"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Celine",
+   "tier": "premium",
+   "match_terms": [
+    "celine"
+   ],
+   "hits": 14
+  },
+  {
+   "canonical": "Givenchy",
+   "tier": "premium",
+   "match_terms": [
+    "givenchy"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Valentino",
+   "tier": "premium",
+   "match_terms": [
+    "valentino"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Ferragamo",
+   "tier": "premium",
+   "match_terms": [
+    "ferragamo"
+   ],
+   "hits": 60
+  },
+  {
+   "canonical": "Maison Margiela",
+   "tier": "premium",
+   "match_terms": [
+    "margiela"
+   ],
+   "hits": 12
+  },
+  {
+   "canonical": "Acne Studios",
+   "tier": "premium",
+   "match_terms": [
+    "acne studios",
+    "acne"
+   ],
+   "hits": 28
+  },
+  {
+   "canonical": "Thom Browne",
+   "tier": "premium",
+   "match_terms": [
+    "thom browne"
+   ],
+   "hits": 20
+  },
+  {
+   "canonical": "Stone Island",
+   "tier": "premium",
+   "match_terms": [
+    "stone island"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Canada Goose",
+   "tier": "premium",
+   "match_terms": [
+    "canada goose"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Montblanc",
+   "tier": "premium",
+   "match_terms": [
+    "montblanc"
+   ],
+   "hits": 10
+  },
+  {
+   "canonical": "Tumi",
+   "tier": "premium",
+   "match_terms": [
+    "tumi"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Rimowa",
+   "tier": "premium",
+   "match_terms": [
+    "rimowa"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Polo Ralph Lauren",
+   "tier": "premium",
+   "match_terms": [
+    "polo ralph lauren",
+    "ralph lauren",
+    "polo ralph"
+   ],
+   "hits": 830
+  },
+  {
+   "canonical": "Lauren Ralph Lauren",
+   "tier": "known",
+   "match_terms": [
+    "lauren ralph lauren",
+    "lauren by ralph lauren"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Theory",
+   "tier": "premium",
+   "match_terms": [
+    "theory"
+   ],
+   "hits": 168
+  },
+  {
+   "canonical": "AllSaints",
+   "tier": "premium",
+   "match_terms": [
+    "allsaints",
+    "all saints"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Vince",
+   "tier": "premium",
+   "match_terms": [
+    "vince"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Reiss",
+   "tier": "premium",
+   "match_terms": [
+    "reiss"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Ganni",
+   "tier": "premium",
+   "match_terms": [
+    "ganni"
+   ],
+   "hits": 30
+  },
+  {
+   "canonical": "A.P.C.",
+   "tier": "premium",
+   "match_terms": [
+    "a.p.c",
+    "apc"
+   ],
+   "hits": 10
+  },
+  {
+   "canonical": "Coach",
+   "tier": "premium",
+   "match_terms": [
+    "coach"
+   ],
+   "hits": 22
+  },
+  {
+   "canonical": "Kate Spade",
+   "tier": "premium",
+   "match_terms": [
+    "kate spade"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Tory Burch",
+   "tier": "premium",
+   "match_terms": [
+    "tory burch"
+   ],
+   "hits": 34
+  },
+  {
+   "canonical": "Michael Kors",
+   "tier": "premium",
+   "match_terms": [
+    "michael kors"
+   ],
+   "hits": 12
+  },
+  {
+   "canonical": "Marc Jacobs",
+   "tier": "premium",
+   "match_terms": [
+    "marc jacobs"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Longchamp",
+   "tier": "premium",
+   "match_terms": [
+    "longchamp"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Stuart Weitzman",
+   "tier": "premium",
+   "match_terms": [
+    "stuart weitzman"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Cole Haan",
+   "tier": "premium",
+   "match_terms": [
+    "cole haan"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Sandro",
+   "tier": "premium",
+   "match_terms": [
+    "sandro"
+   ],
+   "hits": 22
+  },
+  {
+   "canonical": "Maje",
+   "tier": "premium",
+   "match_terms": [
+    "maje"
+   ],
+   "hits": 16
+  },
+  {
+   "canonical": "Veja",
+   "tier": "premium",
+   "match_terms": [
+    "veja"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Arc'teryx",
+   "tier": "premium",
+   "match_terms": [
+    "arc'teryx",
+    "arcteryx"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Patagonia",
+   "tier": "premium",
+   "match_terms": [
+    "patagonia"
+   ],
+   "hits": 52
+  },
+  {
+   "canonical": "The North Face",
+   "tier": "premium",
+   "match_terms": [
+    "north face"
+   ],
+   "hits": 88
+  },
+  {
+   "canonical": "Hoka",
+   "tier": "premium",
+   "match_terms": [
+    "hoka"
+   ],
+   "hits": 93
+  },
+  {
+   "canonical": "On Running",
+   "tier": "premium",
+   "match_terms": [
+    "on running",
+    "on cloud"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Salomon",
+   "tier": "premium",
+   "match_terms": [
+    "salomon"
+   ],
+   "hits": 16
+  },
+  {
+   "canonical": "Dr. Martens",
+   "tier": "premium",
+   "match_terms": [
+    "dr. martens",
+    "dr martens"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Birkenstock",
+   "tier": "premium",
+   "match_terms": [
+    "birkenstock"
+   ],
+   "hits": 14
+  },
+  {
+   "canonical": "UGG",
+   "tier": "premium",
+   "match_terms": [
+    "ugg"
+   ],
+   "hits": 194
+  },
+  {
+   "canonical": "Herschel",
+   "tier": "premium",
+   "match_terms": [
+    "herschel"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Nike",
+   "tier": "known",
+   "match_terms": [
+    "nike"
+   ],
+   "hits": 204
+  },
+  {
+   "canonical": "Adidas",
+   "tier": "known",
+   "match_terms": [
+    "adidas"
+   ],
+   "hits": 194
+  },
+  {
+   "canonical": "New Balance",
+   "tier": "known",
+   "match_terms": [
+    "new balance"
+   ],
+   "hits": 66
+  },
+  {
+   "canonical": "Asics",
+   "tier": "known",
+   "match_terms": [
+    "asics"
+   ],
+   "hits": 12
+  },
+  {
+   "canonical": "Brooks",
+   "tier": "known",
+   "match_terms": [
+    "brooks running"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Saucony",
+   "tier": "known",
+   "match_terms": [
+    "saucony"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Puma",
+   "tier": "known",
+   "match_terms": [
+    "puma"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Reebok",
+   "tier": "known",
+   "match_terms": [
+    "reebok"
+   ],
+   "hits": 10
+  },
+  {
+   "canonical": "Under Armour",
+   "tier": "known",
+   "match_terms": [
+    "under armour"
+   ],
+   "hits": 14
+  },
+  {
+   "canonical": "Columbia",
+   "tier": "known",
+   "match_terms": [
+    "columbia sportswear"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Merrell",
+   "tier": "known",
+   "match_terms": [
+    "merrell"
+   ],
+   "hits": 38
+  },
+  {
+   "canonical": "Keen",
+   "tier": "known",
+   "match_terms": [
+    "keen footwear"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Timberland",
+   "tier": "known",
+   "match_terms": [
+    "timberland"
+   ],
+   "hits": 18
+  },
+  {
+   "canonical": "Crocs",
+   "tier": "known",
+   "match_terms": [
+    "crocs"
+   ],
+   "hits": 34
+  },
+  {
+   "canonical": "Vans",
+   "tier": "known",
+   "match_terms": [
+    "vans"
+   ],
+   "hits": 3
+  },
+  {
+   "canonical": "Converse",
+   "tier": "known",
+   "match_terms": [
+    "converse"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Clarks",
+   "tier": "known",
+   "match_terms": [
+    "clarks"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Ecco",
+   "tier": "known",
+   "match_terms": [
+    "ecco"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Sperry",
+   "tier": "known",
+   "match_terms": [
+    "sperry"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Gore-Tex",
+   "tier": "known",
+   "match_terms": [
+    "gore-tex",
+    "gore tex"
+   ],
+   "hits": 28
+  },
+  {
+   "canonical": "Marmot",
+   "tier": "known",
+   "match_terms": [
+    "marmot"
+   ],
+   "hits": 6
+  },
+  {
+   "canonical": "Fjallraven",
+   "tier": "known",
+   "match_terms": [
+    "fjallraven",
+    "fjällräven"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Carhartt",
+   "tier": "known",
+   "match_terms": [
+    "carhartt"
+   ],
+   "hits": 9
+  },
+  {
+   "canonical": "Levi's",
+   "tier": "known",
+   "match_terms": [
+    "levi's",
+    "levis"
+   ],
+   "hits": 68
+  },
+  {
+   "canonical": "Champion",
+   "tier": "known",
+   "match_terms": [
+    "champion"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Fila",
+   "tier": "known",
+   "match_terms": [
+    "fila"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Skechers",
+   "tier": "known",
+   "match_terms": [
+    "skechers"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Vionic",
+   "tier": "known",
+   "match_terms": [
+    "vionic"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Tommy Hilfiger",
+   "tier": "known",
+   "match_terms": [
+    "tommy hilfiger"
+   ],
+   "hits": 60
+  },
+  {
+   "canonical": "Calvin Klein",
+   "tier": "known",
+   "match_terms": [
+    "calvin klein"
+   ],
+   "hits": 8
+  },
+  {
+   "canonical": "Lacoste",
+   "tier": "known",
+   "match_terms": [
+    "lacoste"
+   ],
+   "hits": 54
+  },
+  {
+   "canonical": "Diesel",
+   "tier": "known",
+   "match_terms": [
+    "diesel"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Guess",
+   "tier": "known",
+   "match_terms": [
+    "guess"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Ted Baker",
+   "tier": "known",
+   "match_terms": [
+    "ted baker"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Paul Smith",
+   "tier": "known",
+   "match_terms": [
+    "paul smith"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Free People",
+   "tier": "known",
+   "match_terms": [
+    "free people"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Vince Camuto",
+   "tier": "known",
+   "match_terms": [
+    "vince camuto"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Steve Madden",
+   "tier": "known",
+   "match_terms": [
+    "steve madden"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Sam Edelman",
+   "tier": "known",
+   "match_terms": [
+    "sam edelman"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Samsonite",
+   "tier": "known",
+   "match_terms": [
+    "samsonite"
+   ],
+   "hits": 56
+  },
+  {
+   "canonical": "Jansport",
+   "tier": "known",
+   "match_terms": [
+    "jansport"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Osprey",
+   "tier": "known",
+   "match_terms": [
+    "osprey"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Eastpak",
+   "tier": "known",
+   "match_terms": [
+    "eastpak"
+   ],
+   "hits": 5
+  },
+  {
+   "canonical": "Seiko",
+   "tier": "known",
+   "match_terms": [
+    "seiko"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Citizen",
+   "tier": "known",
+   "match_terms": [
+    "citizen"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Casio",
+   "tier": "known",
+   "match_terms": [
+    "casio",
+    "g-shock"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Tissot",
+   "tier": "known",
+   "match_terms": [
+    "tissot"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Hamilton",
+   "tier": "known",
+   "match_terms": [
+    "hamilton watch"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Movado",
+   "tier": "known",
+   "match_terms": [
+    "movado"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Fossil",
+   "tier": "known",
+   "match_terms": [
+    "fossil"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Bulova",
+   "tier": "known",
+   "match_terms": [
+    "bulova"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Orient",
+   "tier": "known",
+   "match_terms": [
+    "orient watch"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Swarovski",
+   "tier": "known",
+   "match_terms": [
+    "swarovski"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Pandora",
+   "tier": "known",
+   "match_terms": [
+    "pandora jewel",
+    "pandora charm"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Lululemon",
+   "tier": "premium",
+   "match_terms": [
+    "lululemon"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Nautica",
+   "tier": "known",
+   "match_terms": [
+    "nautica"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Jimmy Choo",
+   "tier": "premium",
+   "match_terms": [
+    "jimmy choo"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Ray-Ban",
+   "tier": "known",
+   "match_terms": [
+    "ray-ban",
+    "rayban"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Oakley",
+   "tier": "known",
+   "match_terms": [
+    "oakley"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Kenneth Cole",
+   "tier": "known",
+   "match_terms": [
+    "kenneth cole"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Vera Bradley",
+   "tier": "known",
+   "match_terms": [
+    "vera bradley"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "DKNY",
+   "tier": "known",
+   "match_terms": [
+    "dkny"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Anne Klein",
+   "tier": "known",
+   "match_terms": [
+    "anne klein"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Cole Haan",
+   "tier": "known",
+   "match_terms": [
+    "cole haan"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Skechers",
+   "tier": "known",
+   "match_terms": [
+    "skechers"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Reef",
+   "tier": "known",
+   "match_terms": [
+    "reef"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Merrell",
+   "tier": "known",
+   "match_terms": [
+    "merrell"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Maison Kitsune",
+   "tier": "premium",
+   "match_terms": [
+    "maison kitsune",
+    "maison kitsuné",
+    "kitsune"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Isabel Marant",
+   "tier": "premium",
+   "match_terms": [
+    "isabel marant"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Max Mara",
+   "tier": "premium",
+   "match_terms": [
+    "max mara",
+    "maxmara"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Palm Angels",
+   "tier": "premium",
+   "match_terms": [
+    "palm angels"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Tom Ford",
+   "tier": "premium",
+   "match_terms": [
+    "tom ford"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Versace",
+   "tier": "premium",
+   "match_terms": [
+    "versace",
+    "versus versace"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "AllSaints",
+   "tier": "premium",
+   "match_terms": [
+    "allsaints",
+    "all saints"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Mango",
+   "tier": "known",
+   "match_terms": [
+    "mango"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Carhartt WIP",
+   "tier": "premium",
+   "match_terms": [
+    "carhartt wip"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "PJ Salvage",
+   "tier": "known",
+   "match_terms": [
+    "p.j. salvage",
+    "pj salvage"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Villeroy & Boch",
+   "tier": "premium",
+   "match_terms": [
+    "villeroy & boch",
+    "villeroy and boch",
+    "villeroy"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Lenox",
+   "tier": "known",
+   "match_terms": [
+    "lenox"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Rockport",
+   "tier": "known",
+   "match_terms": [
+    "rockport"
+   ],
+   "hits": 3
+  },
+  {
+   "canonical": "Barbour",
+   "tier": "premium",
+   "match_terms": [
+    "barbour"
+   ],
+   "hits": 3
+  },
+  {
+   "canonical": "Hunter",
+   "tier": "known",
+   "match_terms": [
+    "hunter"
+   ],
+   "hits": 5
+  },
+  {
+   "canonical": "Camper",
+   "tier": "known",
+   "match_terms": [
+    "camper"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Toms",
+   "tier": "known",
+   "match_terms": [
+    "toms"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Post Archive Faction",
+   "tier": "premium",
+   "match_terms": [
+    "post archive faction"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Gobi Cashmere",
+   "tier": "known",
+   "match_terms": [
+    "gobi cashmere"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "LEGO",
+   "tier": "known",
+   "match_terms": [
+    "lego"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Melissa & Doug",
+   "tier": "known",
+   "match_terms": [
+    "melissa & doug",
+    "melissa and doug"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Play-Doh",
+   "tier": "known",
+   "match_terms": [
+    "play-doh",
+    "play doh"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "Hasbro",
+   "tier": "known",
+   "match_terms": [
+    "hasbro"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Mattel",
+   "tier": "known",
+   "match_terms": [
+    "mattel",
+    "barbie",
+    "hot wheels"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Fisher-Price",
+   "tier": "known",
+   "match_terms": [
+    "fisher-price",
+    "fisher price"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Disney",
+   "tier": "known",
+   "match_terms": [
+    "disney"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Just Play",
+   "tier": "known",
+   "match_terms": [
+    "just play"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "KidKraft",
+   "tier": "known",
+   "match_terms": [
+    "kidkraft"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Magna-Tiles",
+   "tier": "known",
+   "match_terms": [
+    "magna-tiles",
+    "magnatiles"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Graco",
+   "tier": "known",
+   "match_terms": [
+    "graco"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Chicco",
+   "tier": "known",
+   "match_terms": [
+    "chicco"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Carter's",
+   "tier": "known",
+   "match_terms": [
+    "carter's",
+    "carters"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "American Tourister",
+   "tier": "known",
+   "match_terms": [
+    "american tourister"
+   ],
+   "hits": 4
+  },
+  {
+   "canonical": "SwissGear",
+   "tier": "known",
+   "match_terms": [
+    "swissgear",
+    "swiss gear"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Travelpro",
+   "tier": "known",
+   "match_terms": [
+    "travelpro"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Delsey",
+   "tier": "known",
+   "match_terms": [
+    "delsey"
+   ],
+   "hits": 0
+  },
+  {
+   "canonical": "Pelican",
+   "tier": "known",
+   "match_terms": [
+    "pelican"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Cotopaxi",
+   "tier": "known",
+   "match_terms": [
+    "cotopaxi"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Peak Design",
+   "tier": "known",
+   "match_terms": [
+    "peak design"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Timex",
+   "tier": "known",
+   "match_terms": [
+    "timex"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Mido",
+   "tier": "known",
+   "match_terms": [
+    "mido"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "YETI",
+   "tier": "known",
+   "match_terms": [
+    "yeti"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Gentle Souls",
+   "tier": "known",
+   "match_terms": [
+    "gentle souls"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Eddie Bauer",
+   "tier": "known",
+   "match_terms": [
+    "eddie bauer"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "Billabong",
+   "tier": "known",
+   "match_terms": [
+    "billabong"
+   ],
+   "hits": 2
+  },
+  {
+   "canonical": "Coleman",
+   "tier": "known",
+   "match_terms": [
+    "coleman"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "FAO Schwarz",
+   "tier": "known",
+   "match_terms": [
+    "fao schwarz"
+   ],
+   "hits": 1
+  },
+  {
+   "canonical": "PicassoTiles",
+   "tier": "known",
+   "match_terms": [
+    "picassotiles"
+   ],
+   "hits": 1
+  }
+ ],
+ "tech_brands": [
+  "apple",
+  "airpods",
+  "ipad",
+  "macbook",
+  "samsung",
+  "galaxy",
+  "sony",
+  "bose",
+  "beats",
+  "jbl",
+  "anker",
+  "soundcore",
+  "eufy",
+  "garmin",
+  "logitech",
+  "dyson",
+  "nintendo",
+  "playstation",
+  "xbox",
+  "lg",
+  "dell",
+  "lenovo",
+  "hp",
+  "asus",
+  "acer",
+  "microsoft",
+  "google",
+  "pixel",
+  "kindle",
+  "amazon echo",
+  "echo",
+  "fire tv",
+  "gopro",
+  "dji",
+  "canon",
+  "nikon",
+  "fujifilm",
+  "sandisk",
+  "western digital",
+  "wd",
+  "seagate",
+  "crucial",
+  "kingston",
+  "razer",
+  "steelseries",
+  "corsair",
+  "philips",
+  "sonicare",
+  "braun",
+  "panasonic",
+  "oral-b",
+  "shark",
+  "ninja",
+  "instant pot",
+  "kitchenaid",
+  "le creuset",
+  "staub",
+  "zwilling",
+  "yeti",
+  "stanley",
+  "hydro flask",
+  "theragun",
+  "therabody",
+  "oura",
+  "fitbit",
+  "sennheiser",
+  "audio-technica",
+  "marshall",
+  "sonos",
+  "ugreen",
+  "belkin",
+  "roborock",
+  "irobot",
+  "roomba",
+  "tp-link",
+  "netgear",
+  "nespresso",
+  "breville",
+  "keurig",
+  "vitamix",
+  "cuisinart",
+  "lodge",
+  "ember",
+  "whoop",
+  "coros",
+  "suunto",
+  "polar",
+  "bowers & wilkins",
+  "bang & olufsen",
+  "shokz",
+  "nothing",
+  "osprey",
+  "mountain hardwear",
+  "arc'teryx",
+  "patagonia",
+  "the north face",
+  "rei co-op",
+  "hyperx",
+  "turtle beach",
+  "powera",
+  "8bitdo",
+  "thrustmaster",
+  "elgato",
+  "blue yeti",
+  "rode",
+  "shure",
+  "skullcandy",
+  "jabra",
+  "jlab",
+  "edifier",
+  "klipsch",
+  "energy speaker",
+  "polk",
+  "denon",
+  "yamaha",
+  "govee",
+  "nanoleaf",
+  "philips hue",
+  "wyze",
+  "ring",
+  "arlo",
+  "blink",
+  "ecovacs",
+  "tineco",
+  "levoit",
+  "peak design",
+  "pelican",
+  "samsonite",
+  "tumi",
+  "victorinox",
+  "swissgear",
+  "leatherman",
+  "benchmade",
+  "zojirushi",
+  "fellow",
+  "timemore",
+  "hario",
+  "baratza",
+  "de'longhi",
+  "delonghi",
+  "smeg",
+  "ooni",
+  "msi",
+  "gigabyte",
+  "nvidia",
+  "amd",
+  "intel",
+  "viewsonic",
+  "benq",
+  "aoc",
+  "alienware",
+  "framework",
+  "kodak",
+  "insta360",
+  "ricoh",
+  "olympus",
+  "om system",
+  "sigma",
+  "tamron",
+  "manfrotto",
+  "frameo",
+  "aura frame",
+  "brother",
+  "epson",
+  "remarkable",
+  "boox",
+  "kobo",
+  "harman kardon",
+  "keychron",
+  "technics",
+  "atomos",
+  "kensington",
+  "energy",
+  "audioengine",
+  "fender",
+  "oura",
+  "garmin",
+  "nanoleaf",
+  "coleman"
+ ],
+ "generic_brands": [
+  "amd",
+  "apple",
+  "aura frame",
+  "blink",
+  "brother",
+  "echo",
+  "ember",
+  "energy",
+  "energy speaker",
+  "fellow",
+  "fire tv",
+  "framework",
+  "galaxy",
+  "google",
+  "hp",
+  "intel",
+  "kindle",
+  "lg",
+  "lodge",
+  "ninja",
+  "nothing",
+  "pixel",
+  "polar",
+  "polk",
+  "ring",
+  "rode",
+  "shark",
+  "sigma",
+  "stanley",
+  "wd",
+  "whoop"
+ ],
+ "prefilter": {
+  "_doc": "ego lite(JS) 1차 거름 전용 — 파이썬 엔진에는 없는 단계",
+  "pass_off": 50,
+  "brand_or_votes_off": 40,
+  "electronics_off": 30,
+  "electronics_votes": 3,
+  "unverified_thumb": 10,
+  "unverified_brand_thumb": 3,
+  "e_bonus_off": 50,
+  "e_bonus_points": 7
+ }
+}

@@ -6,7 +6,7 @@ brands.py — 브랜드 가치 판정
 반면 전자제품은 브랜드 무관 — 가격·할인·활용도로만 본다.
 
 이 모듈은 운영자가 수년간 공유한 딜 이력에서 실제로 등장한 브랜드를
-근거로 만든 사전(data/brands.csv)을 로드해, 임의의 brand 문자열을
+근거로 만든 사전(config/curation_rules.json 의 brands)을 로드해, 임의의 brand 문자열을
     premium / known / unknown
 세 단계로 판정한다.
 
@@ -14,14 +14,13 @@ brands.py — 브랜드 가치 판정
   - known   : 대중적으로 인지도 있는 정품 브랜드 (통과, 소폭 가산)
   - unknown : 사전에 없는 무명 브랜드 (패션/잡화면 초고할인일 때만 통과)
 
-사전은 CSV라 사용자가 직접 열어 브랜드를 추가/삭제/승격할 수 있다.
+사전은 config/curation_rules.json 의 brands·tech_brands 에서 고친다(JS 엔진과 공유).
 """
 from __future__ import annotations
-import csv
 import os
 import re
 
-_CSV = os.path.join(os.path.dirname(__file__), "..", "data", "brands.csv")
+import rules
 
 # (match_term, tier, canonical) 목록. 긴 term 우선 매칭을 위해 길이 내림차순 정렬해 둔다.
 _TERMS: list[tuple[str, str, str]] = []
@@ -38,17 +37,11 @@ def _load() -> None:
     if _loaded:
         return
     _loaded = True
-    try:
-        with open(_CSV, encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                tier = (row.get("tier") or "known").strip()
-                canon = (row.get("canonical") or "").strip()
-                for term in (row.get("match_terms") or "").split("|"):
-                    term = _norm(term)
-                    if term:
-                        _TERMS.append((term, tier, canon))
-    except FileNotFoundError:
-        pass
+    for row in rules.R["brands"]:
+        for term in row["match_terms"]:
+            term = _norm(term)
+            if term:
+                _TERMS.append((term, row["tier"], row["canonical"]))
     # 긴 별칭이 먼저 매칭되도록(예: "polo ralph"가 "polo"보다 우선)
     _TERMS.sort(key=lambda t: len(t[0]), reverse=True)
 
@@ -102,52 +95,27 @@ def is_valued(brand: str) -> bool:
 
 
 # 필터/스코어가 바로 쓰는 상수
-TIER_BONUS = {"premium": 12, "known": 6, "unknown": 0}
+TIER_BONUS = rules.R["tier_bonus"]
 
 # 브랜드 게이트를 적용할 카테고리(패션·잡화·시계).
 # 전자제품(electronics)과 기타(etc)는 브랜드 무관 — 게이트 예외.
-BRAND_GATED_CATEGORIES = {"premium_fashion", "sports_outdoor", "kids", "watch_misc"}
+BRAND_GATED_CATEGORIES = set(rules.R["brand_gated_categories"])
 
 # 무명 브랜드라도 통과시키는 '초고할인' 기준(%).
-UNKNOWN_BRAND_MIN_DISCOUNT = float(os.environ.get("RADAR_UNKNOWN_BRAND_MIN_DISCOUNT", "85"))
+UNKNOWN_BRAND_MIN_DISCOUNT = float(os.environ.get("RADAR_UNKNOWN_BRAND_MIN_DISCOUNT", rules.T["unknown_brand_min_discount"]))
 
 
 # ---------------------------------------------------------------------------
-# 테크·생활·게임 브랜드 (패션 브랜드는 data/brands.csv). 전자제품 등 '브랜드 무관' 카테고리에서
+# 테크·생활·게임 브랜드 (패션 브랜드는 rules 의 brands). 전자제품 등 '브랜드 무관' 카테고리에서
 # 브랜드가 확실한지(알림 게이트), 알려진 브랜드 가산점(스코어링)에 쓴다.
 # 2026-11-20: 운영자 선별 슬릭딜 252건에서 반복된 브랜드 추가(게이밍·오디오·조명·카메라 가방 등).
 # ---------------------------------------------------------------------------
-TECH_BRANDS = [
-    "apple", "airpods", "ipad", "macbook", "samsung", "galaxy", "sony", "bose", "beats", "jbl", "anker",
-    "soundcore", "eufy", "garmin", "logitech", "dyson", "nintendo", "playstation", "xbox", "lg", "dell",
-    "lenovo", "hp", "asus", "acer", "microsoft", "google", "pixel", "kindle", "amazon echo", "echo",
-    "fire tv", "gopro", "dji", "canon", "nikon", "fujifilm", "sandisk", "western digital", "wd",
-    "seagate", "crucial", "kingston", "razer", "steelseries", "corsair", "philips", "sonicare", "braun",
-    "panasonic", "oral-b", "shark", "ninja", "instant pot", "kitchenaid", "le creuset", "staub", "zwilling",
-    "yeti", "stanley", "hydro flask", "theragun", "therabody", "oura", "fitbit", "sennheiser",
-    "audio-technica", "marshall", "sonos", "ugreen", "belkin", "roborock", "irobot", "roomba", "tp-link",
-    "netgear", "nespresso", "breville", "keurig", "vitamix", "cuisinart", "lodge", "ember", "whoop",
-    "coros", "suunto", "polar", "bowers & wilkins", "bang & olufsen", "shokz", "nothing", "osprey",
-    "mountain hardwear", "arc'teryx", "patagonia", "the north face", "rei co-op",
-    # 2026-11-20 추가
-    "hyperx", "turtle beach", "powera", "8bitdo", "thrustmaster", "elgato", "blue yeti", "rode", "shure",
-    "skullcandy", "jabra", "jlab", "edifier", "klipsch", "energy speaker", "polk", "denon", "yamaha",
-    "govee", "nanoleaf", "philips hue", "wyze", "ring", "arlo", "blink", "ecovacs", "tineco", "levoit",
-    "peak design", "pelican", "samsonite", "tumi", "victorinox", "swissgear", "leatherman", "benchmade",
-    "zojirushi", "fellow", "timemore", "hario", "baratza", "de'longhi", "delonghi", "smeg", "ooni",
-    "msi", "gigabyte", "nvidia", "amd", "intel", "viewsonic", "benq", "aoc", "alienware", "framework",
-    "kodak", "insta360", "ricoh", "olympus", "om system", "sigma", "tamron", "manfrotto",
-    "frameo", "aura frame", "brother", "epson", "remarkable", "boox", "kobo",
-    "harman kardon", "keychron", "technics", "atomos", "kensington", "energy", "audioengine", "fender",
-    "oura", "garmin", "nanoleaf", "coleman",
-]
+TECH_BRANDS = rules.R["tech_brands"]
 _TECH = sorted(TECH_BRANDS, key=len, reverse=True)
 
 
 # 일반 단어와 겹치는 이름은 문자열 맨 앞에 올 때만 브랜드로 본다(예: 'Ring Light', 'polar fleece')
-_GENERIC = {"ring", "blink", "fellow", "framework", "polar", "nothing", "echo", "shark", "ninja", "stanley",
-            "lodge", "rode", "sigma", "galaxy", "ember", "whoop", "pixel", "google", "apple", "lg", "hp", "wd",
-            "polk", "fire tv", "kindle", "amd", "intel", "brother", "aura frame", "energy speaker", "energy"}
+_GENERIC = set(rules.R["generic_brands"])
 
 
 def tech_brand(text: str) -> str:

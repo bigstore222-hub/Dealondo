@@ -13,34 +13,25 @@ import os
 import re
 
 import brands
+import rules
+from rules import R, T
 
 # 유명 브랜드 의류·잡화의 최소 할인 문턱(사용자 방침: 80%+에만 의존하지 말고 60%대도 편입).
 # 프리미엄(명품)은 더 귀하므로 50%부터, 대중 유명 브랜드는 60%부터.
 # 2026-11-20 운영자 큐레이션 기준으로 하향: 운영자가 고른 패션 딜의 할인율 분포가 40%대 18 · 50%대 21 · 60%대 43 ·
 # 70%+ 25건 — 유명 브랜드 50%대가 한 축이었다. 프리미엄은 40%부터. 커뮤니티 검증(추천 15+·프론트페이지)이면 40%부터.
-KNOWN_MIN_DISCOUNT = float(os.environ.get("RADAR_KNOWN_MIN_DISCOUNT", "50"))
-PREMIUM_MIN_DISCOUNT = float(os.environ.get("RADAR_PREMIUM_MIN_DISCOUNT", "40"))
-CROWD_MIN_DISCOUNT = float(os.environ.get("RADAR_CROWD_MIN_DISCOUNT", "40"))
-CROWD_VOTES = int(os.environ.get("RADAR_CROWD_VOTES", "15"))
+KNOWN_MIN_DISCOUNT = float(os.environ.get("RADAR_KNOWN_MIN_DISCOUNT", T["known_min_discount"]))
+PREMIUM_MIN_DISCOUNT = float(os.environ.get("RADAR_PREMIUM_MIN_DISCOUNT", T["premium_min_discount"]))
+CROWD_MIN_DISCOUNT = float(os.environ.get("RADAR_CROWD_MIN_DISCOUNT", T["crowd_min_discount"]))
+CROWD_VOTES = int(os.environ.get("RADAR_CROWD_VOTES", T["crowd_votes"]))
 
 # H9: 운영자가 4주 동안 슬릭딜에서 한 번도 고르지 않은 카테고리(공구·자동차·식품·생필품·뷰티·디지털·반려동물).
 #   같은 기간 슬릭딜 전체 표본에선 이런 글이 약 20%였다 → 애그리게이터 딜에서만 제외(리테일러 직접 수집은 이미 선별됨).
-EXCLUDED_SD_CAT = re.compile(
-    r"(?<!kitchen )\btools?\b|automotive|car care|\btires\b|motor oil|home improvement|plumbing|lawn|\bgarden|"
-    r"grocer|\bfood\b(?! processor)|snacks?\b|beverages?|candy|soups|sauces|pantry|household|cleaning|laundry|"
-    r"paper (products|towels)|toilet paper|health care|vitamins?|supplements?|personal care|beauty|skin ?care|"
-    r"makeup|cosmetic|hair care|oral care|pharmacy|medicine|\bpets?\b|\bdogs?\b|\bcats?\b|\bbooks?\b|"
-    r"\bebooks?|magazines?|movies|\bmusic\b|software|gift cards?|digital (games?|downloads?|content)|"
-    r"\bapps?\b|office supplies|shooting|hunting|ammunition|firearm|"
-    # 2026-11-20 표본 비교: 운영자는 안 고르는데 슬릭딜엔 많은 것 — 보안카메라·게임 타이틀·디스크·노트북/PC·폰·TV·
-    # 파워스테이션·3D프린터·손전등
-    r"security camera|home security|^video games$|^ps5$|^ps4$|nintendo switch$|^xbox|video game consoles|blu-?ray|"
-    r"\bdvd\b|laptops?|desktop computers?|smartphones?|\btvs?\b|television|portable power station|"
-    r"3d printer|flashlight", re.I)
+EXCLUDED_SD_CAT = rules.rx(R["excluded"]["sd_category"])
 # (12/04 이후 미사용 — 아래 us_voltage() 로 대체. 참고용으로만 남김)
 US_VOLTAGE_CAT = re.compile(r"small appliances|coffee makers|espresso|tea kettle|vacuums|kitchen appliances|"
                             r"hair dryer|blender|air fryer|toaster|microwave|space heater|humidifier", re.I)
-DUAL_VOLTAGE = re.compile(r"dual[- ]voltage|100\s*-\s*240|110\s*-\s*240|universal voltage|worldwide voltage|free ?volt", re.I)
+DUAL_VOLTAGE = rules.rx(R["voltage"]["dual"])
 
 # ---------------------------------------------------------------------------
 # 미국 전압(120V) 판정 v2 (2026-12-04) — 운영자 기준:
@@ -51,27 +42,11 @@ DUAL_VOLTAGE = re.compile(r"dual[- ]voltage|100\s*-\s*240|110\s*-\s*240|universa
 #   · 무선·충전식·USB 기기, 프리볼트 표기 제품은 전압 문제가 없으므로 판정하지 않는다
 #   예전 규칙은 슬릭딜 카테고리 이름만 봐서 '압력솥·냉장고'는 놓치고 '가습기(30W)'는 막았다.
 # ---------------------------------------------------------------------------
-TRANSFORMER_MAX_W = int(os.environ.get("RADAR_TRANSFORMER_MAX_W", "500"))
-HIGH_POWER_120V = re.compile(
-    r"hair ?dryer|blow ?dryer|space heater|\bheater\b|electric fireplace|coffee maker|espresso|coffee machine|"
-    r"keurig|nespresso|drip coffee|tea kettle|electric kettle|toaster|air fryer|microwave|countertop oven|"
-    r"convection oven|pizza oven|induction (?:cooktop|burner|hob|cooker)|hot ?plate|rice cooker|pressure cooker|instant ?pot|multi-?cooker|"
-    r"slow cooker|crock-?pot|griddle|waffle maker|panini|electric grill|smoker|sous vide|"
-    r"food processor|blender|juicer|ninja creami|ice cream maker|bread maker|popcorn maker|deep fryer|"
-    r"vacuum(?! insulated| sealer| seal| bags?| storage)|steam mop|carpet cleaner|shampooer|pressure washer|refrigerator|\bfreezer\b(?! bags?)|ice maker|mini fridge|"
-    r"air conditioner|dehumidifier|washing machine|clothes dryer|washer (?:and|&) dryer|dishwasher|treadmill|\ba/?v receiver|\breceiver\b.*\d+\.\d[- ]channel|"
-    r"small appliances|kitchen appliances|refrigerators|pressure cookers|vacuums|coffee makers", re.I)
-LOW_POWER_120V = re.compile(
-    r"powered subwoofer|\bsubwoofer\b|powered (?:bookshelf |studio |pa )?speakers?|studio monitors?|turntable|"
-    r"record player|air purifier|humidifier|\b(?:tower|desk|box|pedestal|table) fan\b|sewing machine|"
-    r"heated blanket|electric blanket|aquarium (?:pump|heater)|label maker|vacuum sealer|stand mixer", re.I)   # 스탠드믹서는 보통 250~350W
-NO_MAINS = re.compile(r"cordless|battery[- ]powered|rechargeable|\busb\b|wireless (?:charger|charging)|"
-                      r"\bsolar\b|hand ?held|handheld|robot (?:vacuum|mop)|\bmanual\b|stovetop|non-?electric|cast iron|"
-                      r"\bpods?\b|k-?cups?|\bbeans\b|\bfilters?\b|replacement|accessor|attachments?|\bparts\b|"
-                      r"\bbags?\b|insulated|tumbler|bottle|sponge|makeup|\bcover\b|\bcase\b|\bmug\b|\bcups?\b|"
-                      r"\bbtu\b|propane|\bgas\b|portable blender|thermometer|sensor|organizer|\bshelf\b|frying pan|skillet|"
-                      r"cookware|soundbar|sound bar", re.I)
-FASHION_NO_VOLT = re.compile(r"\b(?:shoes?|sneakers?|boots?|sandals?|footwear|loafers?|apparel|clothing|jackets?|hoodies?|sweatshirts?|t-?shirts?)\b", re.I)
+TRANSFORMER_MAX_W = int(os.environ.get("RADAR_TRANSFORMER_MAX_W", T["transformer_max_w"]))
+HIGH_POWER_120V = rules.rx(R["voltage"]["high_power"])
+LOW_POWER_120V = rules.rx(R["voltage"]["low_power"])
+NO_MAINS = rules.rx(R["voltage"]["no_mains"])
+FASHION_NO_VOLT = rules.rx(R["voltage"]["fashion_no_volt"])
 _WATTS = re.compile(r"(\d{3,4})\s?-?\s?w(?:att)?s?\b", re.I)
 
 
@@ -94,26 +69,22 @@ def us_voltage(deal) -> str:
         return "low" if (w and max(w) <= TRANSFORMER_MAX_W) else "high"
     # 저전력 기기라도 제목 와트가 변압기 용량을 넘으면 제외(예: 1000W RMS 서브우퍼 앰프)
     return "high" if (w and max(w) > TRANSFORMER_MAX_W * 2) else "low"
-EXCLUDED_TITLE = re.compile(
-    r"kindle edition|\bebook\b|digital (code|download|delivery)|gift card|\bsubscription\b|"
-    r"\b(dewalt|milwaukee|ryobi|makita|craftsman|husky|kobalt|bosch tools?|hart)\b|impact driver|drill bit|"
-    r"socket set|\bsander\b|circular saw|motor oil|wiper blade|\btires?\b|dog food|cat litter|cat food|"
-    r"toilet paper|paper towels?|laundry detergent|dish soap|protein (bar|powder)|vitamin|supplement", re.I)
-AGGREGATOR_SOURCES = ("slickdeals", "dealnews", "dealsofamerica", "techbargains", "woot")
+EXCLUDED_TITLE = rules.rx(R["excluded"]["title"])
+AGGREGATOR_SOURCES = tuple(R["aggregator_sources"])
 
 # 발행 최소 실질 할인(H8). 이 미만은 카테고리 불문 '핫딜'이 아니다.
 # 예외: 강한 코드딜(50%+)·큐레이션 유명브랜드·역대최저가.
 # 사용자 방침: 5~20%대 저할인 잡음을 근본 차단.
-MIN_PUBLISH_DISCOUNT = float(os.environ.get("RADAR_MIN_PUBLISH_DISCOUNT", "25"))
+MIN_PUBLISH_DISCOUNT = float(os.environ.get("RADAR_MIN_PUBLISH_DISCOUNT", T["min_publish_discount"]))
 
 # 편집자가 딜을 엄선하는 '큐레이션 애그리게이터'. 이런 곳의 유명 브랜드 딜은
 # 할인율 표기가 없어도(제목이 "for $X" 형태) 신뢰할 만하므로 할인 문턱을 면제하고
 # 최소 점수를 보장한다. 단 유명 브랜드 요건은 유지(패션은 여전히 유명 브랜드만).
-CURATED_SOURCES = {"dealnews", "techbargains"}
-CURATED_FLOOR = int(os.environ.get("RADAR_CURATED_FLOOR", "55"))
+CURATED_SOURCES = set(R["curated_sources"])
+CURATED_FLOOR = int(os.environ.get("RADAR_CURATED_FLOOR", T["curated_floor"]))
 
 # 커뮤니티 투표(슬릭딜 Thumb Score)가 이 값 이상이면 crowd-검증 핫딜로 보고 점수 하한 부여.
-VOTE_FLOOR_MIN = int(os.environ.get("RADAR_VOTE_FLOOR_MIN", "30"))
+VOTE_FLOOR_MIN = int(os.environ.get("RADAR_VOTE_FLOOR_MIN", T["vote_floor_min"]))
 
 
 # 슬릭딜 Hot Deals 초기 반응 기준(시간당 추천 증가). 처음 값은 경험치 — deals.json 의 signals 로 보정해 간다.
@@ -294,11 +265,11 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
         if t == "unknown" and deal.category == "kids" and re.search(r"toy|lego|puzzle|game", _sdc + " " + (deal.title or ""), re.I):
             # 2026-11-20: 운영자는 무명이라도 50%+ 아마존 장난감(자석 블록·기차 세트·그림판)을 자주 골랐다
             pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
-            if pct and pct >= 50:
+            if pct and pct >= T["toy_min_discount"]:
                 t = "toy"
         if t == "unknown":
             return False, f"H7: 무명 브랜드({deal.brand or '미상'}) — 의류·잡화는 유명 브랜드만"
-        floor = PREMIUM_MIN_DISCOUNT if t == "premium" else (50 if t == "toy" else KNOWN_MIN_DISCOUNT)
+        floor = PREMIUM_MIN_DISCOUNT if t == "premium" else (T["toy_min_discount"] if t == "toy" else KNOWN_MIN_DISCOUNT)
         if (deal.community_votes or 0) >= CROWD_VOTES or deal.frontpage:
             floor = min(floor, CROWD_MIN_DISCOUNT)
         # '강한 코드딜'(공개코드+50%↑) 과 큐레이션 소스(DealNews)만 할인 문턱 면제.
@@ -338,7 +309,7 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
     if p is not None and 0 < p < LOW_PRICE_BOARD and (deal.currency or "USD") == "USD":
         pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
         known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
-        if not (pct and (pct >= 80 or (known and pct >= 60))):
+        if not (pct and (pct >= T["low_price_full_discount"] or (known and pct >= T["low_price_known_discount"]))):
             return False, f"H10: ${p:.2f} 단품 — 배대지 배송비 대비 실익 적음"
 
     # H8: 사실상 할인이 없는 딜은 '핫딜'이 아니다 — 근본 배제.
@@ -448,97 +419,9 @@ def code_deal_grade(deal: Deal) -> tuple[str, str]:
 # ---------------------------------------------------------------------------
 
 # 3-C 카테고리 가중치 — 브랜드 키워드로 카테고리 자동 추정할 때도 사용
-CATEGORY_SCORES = {
-    "premium_fashion": 20,   # Polo RL, Burberry, Theory, Tommy, UGG, North Face ...
-    "sports_outdoor": 17,    # Nike, Adidas, NB, Columbia, Oakley, REI ...
-    "electronics": 15,
-    "kids": 15,
-    "watch_misc": 15,        # 2026-11-20 10→15: 운영자 선별 딜의 18%가 가방·시계·잡화(시티즌·샘소나이트·펠리컨)
-    "home": 8,               # 주방·홈·가구 (해외직구 인기 분야, 브랜드 무관)
-    "etc": 5,
-}
+CATEGORY_SCORES = R["category_scores"]
 
-CATEGORY_KEYWORDS = {
-    # 프리미엄 패션(20점) — 4년 실측 최다 카테고리 + 리테일러에서 실제 관측된 브랜드
-    "premium_fashion": [
-        "polo", "ralph lauren", "burberry", "theory", "tommy", "ugg",
-        "north face", "the row", "maison margiela", "margiela", "lemaire", "max mara",
-        "thom browne", "zadig", "kate spade", "michael kors", "coach", "marc jacobs",
-        "vince camuto", "versace", "versus versace", "steve madden", "sam edelman",
-        "cole haan", "calvin klein", "hugo boss", "lacoste", "diesel", "dkny",
-        "club monaco", "j.crew", "jcrew", "madewell", "banana republic", "everlane",
-        "acne studios", "ganni", "sandro", "maje", "reiss", "allsaints", "ted baker",
-        "brooks brothers", "eileen fisher", "vince", "rag & bone", "rag-bone",
-        "helmut lang", "alexander wang", "self-portrait", "stuart weitzman",
-        "jimmy choo", "salvatore ferragamo", "ferragamo", "tory burch", "longchamp",
-        "furla", "mulberry", "bally", "paul smith", "aquatalia", "naot", "ecco",
-        "clarks", "birkenstock", "dr. martens", "frye", "loeffler randall",
-        # 실측에서 '기타'로 잘못 분류돼 탈락했던 브랜드들 (2026-07 보완)
-        "free people", "7 for all mankind", "blanknyc", "boss", "alexia admor",
-        "mia", "vince", "joe's jeans", "paige", "ag jeans", "citizens of humanity",
-        "lucky brand", "levi's", "wrangler", "guess", "bcbg", "french connection",
-        "karen kane", "nic+zoe", "chaus", "tahari", "adrianna papell", "eliza j",
-        "dkny", "anne klein", "jones new york", "nine west", "naturalizer",
-        "franco sarto", "lucky", "sanctuary", "bobeau", "gibsonlook", "wit & wisdom",
-        "kut from the kloth", "democracy", "hudson", "j brand", "rag and bone",
-        "splendid", "velvet", "michael stars", "three dots", "z supply",
-    ],
-    # 스포츠/아웃도어(17점)
-    "sports_outdoor": [
-        "nike", "adidas", "new balance", "columbia", "oakley", "rei", "asics",
-        "on cloud", "on running", "arc'teryx", "arcteryx", "reebok", "hoka",
-        "under armour", "puma", "brooks", "saucony", "salomon", "merrell",
-        "patagonia", "the north face", "marmot", "mammut", "keen", "teva",
-        "skechers", "converse", "vans", "new era", "champion", "fila",
-        "lululemon", "athleta", "gymshark", "carhartt", "timberland", "danner",
-        "smartwool", "darn tough", "osprey", "black diamond", "garmin",
-    ],
-    # 전자기기(15점)
-    "electronics": [
-        "ssd", "earbuds", "headphone", "headphones", "tablet", "ipad", "monitor",
-        "laptop", "gpu", "nvme", "airpods", "samsung", "sony", "bose", "anker",
-        "logitech", "lenovo", "dell", "hp ", "asus", "acer", "seagate", "crucial",
-        "sandisk", "western digital", "jbl", "harman kardon", "beats", "roku",
-        "kindle", "echo dot", "nintendo", "playstation", "xbox", "webcam",
-        "keyboard", "mouse", "router", "soundbar", "projector",
-        # 한국어 — eBay 등은 접속 지역에 따라 한국어 제목을 준다
-        "다이슨", "삼성", "엘지", "소니", "보스", "앤커", "로지텍", "레노버",
-        "이어폰", "헤드폰", "무선이어폰", "태블릿", "노트북", "모니터", "충전기",
-        "보안 카메라", "카메라", "청소기", "에어컨", "공기청정기", "티비", "tv 스틱",
-        "스피커", "키보드", "마우스", "공유기", "계산기", "그래핑",
-        # 상품 유형 키워드 — 아마존처럼 제목이 서술형인 사이트 대응.
-        # 브랜드 사전만으로는 신규·무명 브랜드를 계속 놓친다.
-        "gaming monitor", "robot vacuum", "air purifier", "power station",
-        "solar generator", "dash cam", "smart watch", "smartwatch",
-        "bluetooth", "wireless charger", "power bank", "ssd drive",
-        "mechanical keyboard", "gaming mouse", "microphone", "streaming",
-        "security camera", "video doorbell", "smart bulb", "smart plug",
-        "vacuum cleaner", "air fryer", "espresso machine", "blender",
-        "electric toothbrush", "hair dryer", "flosser", "massager",
-        "humidifier", "dehumidifier", "space heater", "tower fan",
-    ],
-    # 유아/키즈(15점) — 닉네임이 '유아용품'일 만큼 지속 관심
-    "kids": [
-        "kids", "boys", "girls", "baby", "toddler", "junior", "little kid",
-        "big kid", "infant", "youth", "gymboree", "carter's", "hanna andersson",
-        "childrens place", "children's place", "stroller", "car seat", "diaper",
-        "pottery barn kids", "melissa & doug", "lego", "playmobil",
-        # 한국어
-        "유아", "아기", "어린이", "키즈", "아동", "주니어", "유모차", "카시트", "기저귀",
-        "레고", "장난감", "피규어", "미니피규어", "완구",
-        # 2026-11-20 — 운영자가 고른 장난감 딜(멜리사앤더그·플레이도우·자석 블록·기차 세트 등)
-        "toy", "toys", "play-doh", "playset", "play set", "dollhouse", "doll", "train set", "building set",
-        "magnetic tiles", "magna-tiles", "pretend play", "kidkraft", "fisher-price", "hasbro", "mattel",
-        "barbie", "hot wheels", "graco", "chicco",
-    ],
-    # 시계/잡화(10점)
-    "watch_misc": [
-        "jomashop", "seiko", "citizen", "watch", "tissot", "casio", "g-shock",
-        "fossil", "movado", "bulova", "hamilton", "orient", "swarovski", "pandora",
-        "adornia", "sunglasses", "ray-ban", "rayban", "maui jim", "samsonite",
-        "tumi", "luggage", "backpack",
-    ],
-}
+CATEGORY_KEYWORDS = R["category_keywords"]
 
 
 # 리테일러별 기본 카테고리.
@@ -549,59 +432,13 @@ CATEGORY_KEYWORDS = {
 # 사전에 없는 브랜드가 무조건 '기타 5점'으로 떨어져 좋은 딜이 탈락하던 문제를 막는다.
 #
 # 단, 키워드로 확인된 것보다는 낮게 본다(아래 SITE_FALLBACK_PENALTY).
-SITE_DEFAULT_CATEGORY = {
-    "nordstromrack.com": "premium_fashion",
-    "nordstrom.com": "premium_fashion",
-    "saksoff5th.com": "premium_fashion",
-    "saksfifthavenue.com": "premium_fashion",
-    "bloomingdales.com": "premium_fashion",
-    "macys.com": "premium_fashion",
-    "theoutnet.com": "premium_fashion",
-    "mytheresa.com": "premium_fashion",
-    "ssense.com": "premium_fashion",
-    "shopbop.com": "premium_fashion",
-    "zappos.com": "sports_outdoor",     # 신발 중심
-    "6pm.com": "sports_outdoor",
-    "rei.com": "sports_outdoor",
-    "backcountry.com": "sports_outdoor",
-    "columbia.com": "sports_outdoor",
-    "jomashop.com": "watch_misc",
-    # 2026-07 재점검으로 새로 크롤 가능해진 사이트들
-    "jcrew.com": "premium_fashion",
-    "madewell.com": "premium_fashion",
-    "ae.com": "premium_fashion",            # American Eagle
-    "aeropostale.com": "premium_fashion",
-    "arcteryx.com": "sports_outdoor",
-    "asics.com": "sports_outdoor",
-    "huckberry.com": "sports_outdoor",
-    "carhartt.com": "sports_outdoor",       # 워크웨어/아웃도어
-    "bestbuy.com": "electronics",
-    # 신규로 뚫은 사이트들 (2026-07)
-    "shoebacca.com": "sports_outdoor",     # 신발 전문
-    "eddiebauer.com": "sports_outdoor",    # 아웃도어 의류
-    "endclothing.com": "premium_fashion",  # 스트리트/디자이너 편집숍
-    "ssense.com": "premium_fashion",
-    "yoox.com": "premium_fashion",       # 명품 아울렛
-    "victoriassecret.com": "premium_fashion",
-}
+SITE_DEFAULT_CATEGORY = R["site_default_category"]
 # 리테일러 추정은 키워드 확인보다 근거가 약하므로 점수를 조금 깎는다.
-SITE_FALLBACK_PENALTY = 4
+SITE_FALLBACK_PENALTY = R["site_fallback_penalty"]
 
 
 # 슬릭딜 글 상세의 카테고리(primaryCategory) → 우리 카테고리. 키워드로 못 정할 때 쓴다.
-SD_CATEGORY_MAP = [
-    (re.compile(r"toy|kids|baby|toddler|car seat|stroller", re.I), "kids"),
-    (re.compile(r"computer accessor|phone accessor|camera accessor|tablet accessor|video game accessor|gaming", re.I),
-     "electronics"),
-    (re.compile(r"watch|jewelry|sunglass|eyewear|luggage|backpack|bag|wallet|accessor", re.I), "watch_misc"),
-    (re.compile(r"shoe|sneaker|boot|sandal|activewear|athletic|outdoor", re.I), "sports_outdoor"),
-    (re.compile(r"outerwear|clothing|apparel|dress|shirt|sweater|pants|jeans|coat|jacket|hoodie|men's|women's", re.I),
-     "premium_fashion"),
-    (re.compile(r"headphone|earbud|speaker|computer|laptop|monitor|tv|television|video game|gaming|phone|tablet|"
-                r"camera|mice|mouse|keyboard|charger|power bank|storage|memory|sd card|router|networking|audio|"
-                r"wearable|smart home|drive|printer|electronics|microphone", re.I), "electronics"),
-    (re.compile(r"kitchen|home|furniture|bedding|decor|appliance|lighting|christmas|holiday", re.I), "home"),
-]
+SD_CATEGORY_MAP = [(rules.rx(p), c) for p, c in R["sd_category_map"]]
 
 
 def _kw_hit(k: str, text: str) -> bool:
@@ -616,17 +453,7 @@ def _kw_hit(k: str, text: str) -> bool:
 #   실측 오분류: 'Jump Starter … Gas & Diesel' → 'diesel' 브랜드 키워드에 걸려 프리미엄 패션,
 #   'Polo' 가 들어간 골프공·'Coach' 좌석 같은 경우도 같은 구조. 패션 키워드 표가 맨 앞이라 생긴 문제.
 #   공구·자동차는 운영자가 4년간 한 번도 고르지 않은 분야라 '기타'로 둔다(카테고리 점수 최저).
-PRODUCT_TYPE_FIRST = [
-    (re.compile(r"\b(jump starter|tire inflator|air compressor|dash ?cam|car charger|car mount|"
-                r"impact (?:driver|wrench)|drill|socket set|tool set|tool kit|motor oil|wiper blades?)\b", re.I), "etc"),
-    (re.compile(r"\b(power bank|portable charger|battery pack|power station|charging station|wireless charger|"
-                r"usb-?c (?:hub|cable)|docking station|projector|monitor|soundbar|earbuds|headphones|"
-                r"smart ?watch|tablet|laptop(?! (?:case|bag|sleeve|backpack|stand|tote))|ssd|router|webcam)\b", re.I), "electronics"),
-    (re.compile(r"\b(air fryer|pressure cooker|multi-?cooker|countertop oven|toaster oven|cookware|skillet|"
-                r"dutch oven|knife set|tumbler|water bottle|insulated bottle|travel bottle|coffee maker|"
-                r"espresso machine|blender|vacuum cleaner|robot vacuum|stick vacuum|air purifier|humidifier|"
-                r"mattress|comforter|sheet set|pillows?)\b", re.I), "home"),
-]
+PRODUCT_TYPE_FIRST = [(rules.rx(p), c) for p, c in R["product_type_first"]]
 
 
 def infer_category(deal: Deal) -> tuple[str, bool]:
@@ -659,11 +486,11 @@ def score_discount_depth(pct: Optional[float], category: str = "") -> int:
     if pct is None:
         return 0
     if category in brands.BRAND_GATED_CATEGORIES or not category:
-        for cut, pts in ((80, 40), (70, 35), (60, 30), (50, 26), (40, 18), (25, 8)):
+        for cut, pts in R["depth_tiers"]["gated"]:
             if pct >= cut:
                 return pts
         return 0
-    for cut, pts in ((70, 40), (60, 36), (45, 30), (30, 20), (20, 8)):
+    for cut, pts in R["depth_tiers"]["other"]:
         if pct >= cut:
             return pts
     return 0
@@ -695,10 +522,8 @@ def score_category(deal: Deal) -> tuple[int, str]:
 
 
 # 면세 가격대 가산: 운영자가 고른 슬릭딜 딜의 80%가 $15~$200 (전체 슬릭딜 표본은 49%)
-DUTYFREE_BAND_BONUS = int(os.environ.get("RADAR_DUTYFREE_BAND_BONUS", "4"))
-_WIRELESS_FE = re.compile(r"\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|"
-                          r"pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipads?|tablets?|kindle|macbooks?|laptops?|speakers?|"
-                          r"echo dot|echo show|homepod)\b", re.I)   # 12/03: deal.html·pricing.py 와 같은 목록(복수형 포함)
+DUTYFREE_BAND_BONUS = int(os.environ.get("RADAR_DUTYFREE_BAND_BONUS", T["dutyfree_band_bonus"]))
+_WIRELESS_FE = rules.rx(R["wireless"])   # 12/03: deal.html·pricing.py 와 같은 목록(복수형 포함)
 
 
 def score_bonus(deal: Deal) -> int:
@@ -711,8 +536,8 @@ def score_bonus(deal: Deal) -> int:
         s += 3
     p = deal.price_current
     if p and (deal.currency or "USD") == "USD":
-        limit = 150 if _WIRELESS_FE.search(f"{deal.brand} {deal.title}") else 200
-        if 15 <= p <= limit:
+        limit = T["dutyfree_limit_wireless_usd"] if _WIRELESS_FE.search(f"{deal.brand} {deal.title}") else T["dutyfree_limit_usd"]
+        if T["dutyfree_band_min_usd"] <= p <= limit:
             s += DUTYFREE_BAND_BONUS
     return s
 
@@ -732,7 +557,7 @@ def score_brand(deal: Deal) -> tuple[int, str]:
 
 # 공개 코드 딜이 확보하는 점수 하한. 사용자가 특히 좋아하는 딜이라 HOT(70+)로 올려
 # 딜보드·알림 상단에 오게 한다(코드=실제 적용되는 추가 할인이라 행동가능성이 높다).
-LOW_PRICE_BOARD = float(os.environ.get("RADAR_LOW_PRICE", "10"))   # H10 저가 단품 기준(알림 게이트 G4 와 같은 값)
+LOW_PRICE_BOARD = float(os.environ.get("RADAR_LOW_PRICE", T["low_price_usd"]))   # H10 저가 단품 기준(알림 게이트 G4 와 같은 값)
 CODE_DEAL_FLOOR = int(os.environ.get("RADAR_CODE_DEAL_FLOOR", "75"))
 
 

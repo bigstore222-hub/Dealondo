@@ -29,14 +29,15 @@ import os, re
 
 import brands
 import filter_engine as fe
+from rules import T
 
-MIN_SCORE = int(os.environ.get("RADAR_ALERT_MIN_SCORE", "60"))
-TECH_MIN = float(os.environ.get("RADAR_ALERT_TECH_MIN", "40"))  # 2026-11-20 25→40
-ETC_MIN = float(os.environ.get("RADAR_ALERT_ETC_MIN", "40"))
-KR_SAVING_MIN = float(os.environ.get("RADAR_ALERT_KR_SAVING", "15"))
-MAX_PER_RUN = int(os.environ.get("RADAR_ALERT_MAX_PER_RUN", "8"))
-PER_BRAND = int(os.environ.get("RADAR_ALERT_PER_BRAND", "3"))       # 같은 브랜드 도배 방지
-LOW_PRICE = float(os.environ.get("RADAR_ALERT_LOW_PRICE", "10"))     # 이보다 싼 단품은 배대지 요금 대비 실익이 적다
+MIN_SCORE = int(os.environ.get("RADAR_ALERT_MIN_SCORE", T["alert_min_score"]))
+TECH_MIN = float(os.environ.get("RADAR_ALERT_TECH_MIN", T["alert_tech_min_discount"]))  # 2026-11-20 25→40
+ETC_MIN = float(os.environ.get("RADAR_ALERT_ETC_MIN", T["alert_etc_min_discount"]))
+KR_SAVING_MIN = float(os.environ.get("RADAR_ALERT_KR_SAVING", T["alert_kr_saving_min"]))
+MAX_PER_RUN = int(os.environ.get("RADAR_ALERT_MAX_PER_RUN", T["alert_max_per_run"]))
+PER_BRAND = int(os.environ.get("RADAR_ALERT_PER_BRAND", T["alert_per_brand"]))       # 같은 브랜드 도배 방지
+LOW_PRICE = float(os.environ.get("RADAR_ALERT_LOW_PRICE", T["alert_low_price_usd"]))     # 이보다 싼 단품은 배대지 요금 대비 실익이 적다
 
 # 테크·생활 브랜드 목록은 brands.py 로 옮김(스코어링과 함께 쓰기 위해)
 TECH_BRANDS = brands.TECH_BRANDS
@@ -129,9 +130,9 @@ def worth_alert(d) -> tuple[bool, str]:
         return False, "디지털 상품"
     if NOT_USABLE.search(title):
         return False, "안경테 등 직구 실익 없음"
-    if price < LOW_PRICE and not (pct and pct >= 80):
+    if price < LOW_PRICE and not (pct and pct >= T["low_price_full_discount"]):
         # 2026-11-20: 알려진 브랜드 60%+ 저가 소품(아디다스 헤어밴드·플레이도우·멜리사앤더그)은 운영자 선별 딜에 꾸준히 있었음 → 통과
-        if not (pct and pct >= 60 and brand_ok(d)[0]):
+        if not (pct and pct >= T["low_price_known_discount"] and brand_ok(d)[0]):
             return False, f"${price:.2f} 단품 — 배대지 배송비 대비 실익 적음"
     strong_code = bool(_g(d, "coupon_code")) and _g(d, "code_kind") == "public"
     rising = fe.sd_rising(d) if not isinstance(d, dict) else ""
@@ -150,8 +151,8 @@ def worth_alert(d) -> tuple[bool, str]:
         if saving < KR_SAVING_MIN:
             return False, f"국내가 대비 {saving:.0f}% 절감 < {KR_SAVING_MIN:.0f}%"
     else:
-        limit = 150 if WIRELESS.search(f"{_g(d, 'brand') or ''} {title}") else 200
-        if price > limit and score < 85:
+        limit = T["dutyfree_limit_wireless_usd"] if WIRELESS.search(f"{_g(d, 'brand') or ''} {title}") else T["dutyfree_limit_usd"]
+        if price > limit and score < T["alert_high_score_bypass"]:
             return False, f"면세한도 ${limit} 초과 + 국내가 모름"
     return True, ""
 
