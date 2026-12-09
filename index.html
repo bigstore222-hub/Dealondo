@@ -140,6 +140,7 @@
   a.buy:hover{color:var(--txt)}
   a.tlink{color:inherit;text-decoration:none}
   a.tlink:hover{text-decoration:underline}
+  .card.read a.tlink{color:var(--sub2)}
   .duty{font-size:11px;font-weight:600;padding:3px 9px;border-radius:980px}
   .duty.free{background:rgba(48,209,88,.15);color:#30d158}
   .duty.tax{background:var(--track);color:var(--sub)}
@@ -282,7 +283,28 @@
 <script>
 const board=document.getElementById('board');
 const meta=document.getElementById('meta');
-let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL';
+let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL', fx={};
+// 필터·정렬·검색을 주소창(?f=&cat=&ctry=&sort=&q=)에 담아 새로고침·뒤로가기·링크 공유 때 유지한다(12/09 알구몬 방식)
+const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:''};
+function setActive(id,attr,v,def){const bs=[...document.querySelectorAll(`#${id} button`)];
+  const hit=bs.find(b=>b.dataset[attr]===v)||bs.find(b=>b.dataset[attr]===def);
+  bs.forEach(b=>b.classList.toggle('active',b===hit));return hit?hit.dataset[attr]:def;}
+function readUrl(){const p=new URLSearchParams(location.search);
+  filter=setActive('filters','f',p.get('f'),'ALL');cat=setActive('cats','c',p.get('cat'),'ALL');
+  ctry=setActive('ctry','k',p.get('ctry'),'ALL');sort=setActive('sorts','s',p.get('sort'),'score');
+  const qv=(p.get('q')||'').trim();document.getElementById('q').value=qv;q=qv.toLowerCase();}
+function writeUrl(){const p=new URLSearchParams(location.search);   // utm 등 다른 파라미터는 그대로 둔다
+  const v={f:filter,cat,ctry,sort,q:document.getElementById('q').value.trim()};
+  for(const k in v){if(v[k]&&v[k]!==URL_DEF[k])p.set(k,v[k]);else p.delete(k);}
+  const s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}
+// 열어 본 딜은 제목을 흐리게(알구몬 isRead). 이 기기에만 저장, 최근 300개
+const READ_KEY='dealondo:read';
+let readIds=new Set();try{readIds=new Set(JSON.parse(localStorage.getItem(READ_KEY)||'[]'));}catch(e){}
+function dealKey(d){return String(d.id||d.url||'');}
+function markRead(k){if(!k||readIds.has(k))return;readIds.add(k);
+  try{localStorage.setItem(READ_KEY,JSON.stringify([...readIds].slice(-300)));}catch(e){}}
+function fxNote(d){const r=isJP(d)?fx.jpy:fx.usd;if(!r)return '';
+  return isJP(d)?`환율 100엔 = ${Math.round(r*100).toLocaleString('ko-KR')}원 기준 추정`:`환율 1$ = ${Math.round(r).toLocaleString('ko-KR')}원 기준 추정`;}
 // 12/04 일본 직구: country 가 없던 예전 행은 미국으로 본다
 function isJP(d){return d.country==='JP'||d.currency==='JPY';}
 const PAGE=60;
@@ -391,7 +413,7 @@ function render(){
     const stale=seenH!=null&&seenH>STALE_HOURS;
     // 12/04: 코드딜 등급(A+·A·B·C) — 엔진이 붙인 signals.code_grade. C·등급 없음은 일반 등급 배지로 보여 준다
     const cg=d.coupon_code&&d.signals&&['A+','A','B'].includes(d.signals.code_grade)?d.signals.code_grade:'';
-    return `<div class="card${(cg==='A+'||cg==='A'||(d.coupon_code&&!cg&&!(d.signals||{}).code_why))?' codedeal':''}${stale?' stale':''}">
+    return `<div class="card${(cg==='A+'||cg==='A'||(d.coupon_code&&!cg&&!(d.signals||{}).code_why))?' codedeal':''}${stale?' stale':''}${readIds.has(dealKey(d))?' read':''}" data-k="${esc(dealKey(d))}">
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="row">
         <span class="badge ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${(d.signals&&d.signals.editor_pick)?'<span class="badge pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
@@ -413,7 +435,7 @@ function render(){
         ${d.discount_pct?`<span class="off">${esc(d.discount_pct)}% OFF</span>`:''}
         ${dutyFree(d)?`<span class="duty free" title="${esc(DUTY_HELP)}">면세 예상</span>`:'<span class="duty tax">관부가세 있음</span>'}
       </div>`}
-      ${d.krw_effective?`<div class="krw">≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</div>`:''}
+      ${d.krw_effective?`<div class="krw"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</div>`:''}
       ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
       ${(tags.length||restricted||volt)?`<div class="tags">${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
       <div class="foot">
@@ -428,6 +450,8 @@ function render(){
 }
 
 board.addEventListener('click',e=>{
+  const rd=e.target.closest('a.tlink,a.buy');
+  if(rd){const c=rd.closest('.card');markRead(c&&c.dataset.k);c&&c.classList.add('read');}
   const pr=e.target.closest('.promo[data-code]');
   if(pr){copyText(pr.dataset.code,`코드 ${pr.dataset.code} 복사됨`);return;}
   const sc=e.target.closest('.score[data-help]');
@@ -440,28 +464,29 @@ board.addEventListener('click',e=>{
 document.getElementById('filters').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');filter=e.target.dataset.f;shown=PAGE;render();
+  e.target.classList.add('active');filter=e.target.dataset.f;shown=PAGE;writeUrl();render();
 });
 document.getElementById('ctry').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#ctry button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');ctry=e.target.dataset.k;shown=PAGE;render();
+  e.target.classList.add('active');ctry=e.target.dataset.k;shown=PAGE;writeUrl();render();
 });
 document.getElementById('cats').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');cat=e.target.dataset.c;shown=PAGE;render();
+  e.target.classList.add('active');cat=e.target.dataset.c;shown=PAGE;writeUrl();render();
 });
 document.getElementById('sorts').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#sorts button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');sort=e.target.dataset.s;shown=PAGE;render();
+  e.target.classList.add('active');sort=e.target.dataset.s;shown=PAGE;writeUrl();render();
 });
 
 let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);
-  qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase();shown=PAGE;render();},150);});
+  qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase();shown=PAGE;writeUrl();render();},150);});
 fetch('deals.json').then(r=>r.json()).then(data=>{
   deals=data.deals||[];
+  fx={usd:data.fx_usd_krw,jpy:data.fx_jpy_krw};
   const t=new Date(data.generated_at);
   // 분류별 개수를 탭 라벨 옆에 표시
   const counts={};deals.forEach(d=>{const c=dispCat(d);counts[c]=(counts[c]||0)+1;});
@@ -473,7 +498,7 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
   document.querySelectorAll('#ctry button').forEach(b=>{const k=b.dataset.k;if(k==='ALL')return;
     const base=b.textContent.replace(/\s+\d+$/,'');b.textContent=base+' '+(k==='JP'?nJP:deals.length-nJP);});
   meta.textContent=`발행 ${data.count}건 · 갱신 ${t.toLocaleString('ko-KR')}`;
-  render();
+  readUrl();render();
 }).catch(e=>{
   board.innerHTML='<div class="empty">딜 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
   console.error(e);
