@@ -277,6 +277,8 @@
     <span class="lbl">정렬</span>
     <button data-s="score" class="active">점수순</button>
     <button data-s="recent">최신순</button>
+    <button data-s="price" title="관부가세 포함 원화가가 낮은 순">낮은가격순</button>
+    <button data-s="off" title="할인율이 큰 순">할인순</button>
   </div>
   <select class="pricesel" id="price" aria-label="원화 가격대">
     <option value="ALL">💰 모든 가격</option>
@@ -407,9 +409,14 @@ function render(){
     && (ctry==='ALL'||(ctry==='JP')===isJP(d))
     && inPrice(d)
     && (!q||`${d.title_kr||''} ${d.title||''} ${d.brand||''} ${storeName(d)}`.toLowerCase().includes(q)));
-  // 정렬: 점수순(기본) 또는 최신순(등록시각 detected_at 내림차순)
+  // 정렬: 점수순(기본)·최신순(detected_at 내림차순)·낮은가격순(krw_effective)·할인순(discount_pct)
   if(sort==='recent'){
     list.sort((a,b)=>(Date.parse(b.detected_at||0)||0)-(Date.parse(a.detected_at||0)||0));
+  }else if(sort==='price'){
+    // 12/09 DealNews sort=price 참고. 원화가 없는 딜·오래 확인 못 한 딜은 뒤로
+    list.sort((a,b)=>(stale(a)-stale(b))||((a.krw_effective??Infinity)-(b.krw_effective??Infinity)));
+  }else if(sort==='off'){
+    list.sort((a,b)=>(stale(a)-stale(b))||((b.discount_pct||0)-(a.discount_pct||0)));
   }else{
     // 24시간 넘게 재확인 못 한 딜은 점수와 상관없이 뒤로 보낸다(끝났을 가능성이 크다)
     list.sort((a,b)=>(stale(a)-stale(b))||((b.score||0)-(a.score||0)));
