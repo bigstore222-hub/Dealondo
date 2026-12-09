@@ -410,7 +410,8 @@ def _parts(msg) -> tuple[str, str]:
     return plain, html
 
 
-_JUNK_TITLE = re.compile(r"^(?:prime exclusive|exclusive|prime members?|lightning deal|deal of the day|today'?s deals?)\W*$", re.I)
+import rules
+_JUNK_TITLE = rules.rx(rules.R["excluded"]["junk_title"])
 
 
 def _usable(d: Deal) -> bool:
