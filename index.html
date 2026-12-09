@@ -10,6 +10,8 @@
 <meta property="og:title" content="딜온도 — 해외직구 핫딜 딜보드">
 <meta property="og:description" content="미국 직구 핫딜을 관부가세 포함 원화가·할인 점수로 골라 보는 딜보드">
 <meta property="og:locale" content="ko_KR">
+<!-- 12/09 딜바고 참고: 검색창 사이트링크용. 주소의 ?q= 를 딜보드가 읽는다 -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"딜온도","url":"https://bigstore222-hub.github.io/Dealondo/","potentialAction":{"@type":"SearchAction","target":"https://bigstore222-hub.github.io/Dealondo/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <style>
   /* ── 애플 디자인 시스템: 다크 기본 + OS 라이트모드 자동 대응 ── */
   :root{
@@ -175,7 +177,7 @@
   /* 12/04: PC 헤더 2단 — 1단: 로고·갱신·계산기·검색·정렬 / 2단: 분류·딜 등급 필터 */
   @media (min-width:641px){
     .brk{display:block;flex-basis:100%;height:0;order:9}
-    .search{order:2} #sorts{order:3} .navlink.th{order:4}
+    .search{order:2} #sorts{order:3} #price{order:3} .navlink.th{order:4}
     #ctry{order:10} #cats{order:10} #filters{order:11;margin-left:auto}
   }
   /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
@@ -192,6 +194,9 @@
   .search{background:var(--track);border:none;border-radius:980px;padding:8px 14px;color:var(--txt);
     font-size:13px;font-family:inherit;min-width:180px;outline:none}
   .search:focus{background:var(--track-h)}
+  .pricesel{background:var(--track);border:none;border-radius:980px;padding:8px 12px;color:var(--txt);
+    font-size:13px;font-family:inherit;cursor:pointer}
+  .pricesel option{color:#1d1d1f}
   .more{grid-column:1/-1;justify-self:center;background:var(--track);color:var(--txt);border:none;
     padding:12px 28px;border-radius:980px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
   .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:80px 20px;font-size:15px}
@@ -226,6 +231,7 @@
     .toolbar::-webkit-scrollbar{display:none}
     .toolbar button{padding:6px 11px;font-size:12.5px;flex:0 0 auto}
     #sorts{flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
+    #price{order:6;flex:0 0 auto;font-size:12.5px;padding:6px 11px}
     #ctry{order:5;flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
     #filters{flex:1 1 0}
     .toolbar .lbl{display:none}
@@ -272,6 +278,13 @@
     <button data-s="score" class="active">점수순</button>
     <button data-s="recent">최신순</button>
   </div>
+  <select class="pricesel" id="price" aria-label="원화 가격대">
+    <option value="ALL">💰 모든 가격</option>
+    <option value="u5">5만원 이하</option>
+    <option value="5-10">5~10만원</option>
+    <option value="10-30">10~30만원</option>
+    <option value="30p">30만원 이상</option>
+  </select>
 </header>
 <div class="disclose">
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
@@ -283,18 +296,22 @@
 <script>
 const board=document.getElementById('board');
 const meta=document.getElementById('meta');
-let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL', fx={};
+let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL', fx={}, price='ALL';
+// 원화 실질가(krw_effective) 가격대 — 딜바고 min·max 필터를 버튼 하나로 줄인 것
+const PRICE={u5:[0,5e4],'5-10':[5e4,1e5],'10-30':[1e5,3e5],'30p':[3e5,Infinity]};
+function inPrice(d){if(price==='ALL')return true;const v=d.krw_effective,r=PRICE[price];return v!=null&&v>=r[0]&&v<r[1];}
 // 필터·정렬·검색을 주소창(?f=&cat=&ctry=&sort=&q=)에 담아 새로고침·뒤로가기·링크 공유 때 유지한다(12/09 알구몬 방식)
-const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:''};
+const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:'',p:'ALL'};
 function setActive(id,attr,v,def){const bs=[...document.querySelectorAll(`#${id} button`)];
   const hit=bs.find(b=>b.dataset[attr]===v)||bs.find(b=>b.dataset[attr]===def);
   bs.forEach(b=>b.classList.toggle('active',b===hit));return hit?hit.dataset[attr]:def;}
 function readUrl(){const p=new URLSearchParams(location.search);
   filter=setActive('filters','f',p.get('f'),'ALL');cat=setActive('cats','c',p.get('cat'),'ALL');
   ctry=setActive('ctry','k',p.get('ctry'),'ALL');sort=setActive('sorts','s',p.get('sort'),'score');
+  const pv=p.get('p');price=PRICE[pv]?pv:'ALL';document.getElementById('price').value=price;
   const qv=(p.get('q')||'').trim();document.getElementById('q').value=qv;q=qv.toLowerCase();}
 function writeUrl(){const p=new URLSearchParams(location.search);   // utm 등 다른 파라미터는 그대로 둔다
-  const v={f:filter,cat,ctry,sort,q:document.getElementById('q').value.trim()};
+  const v={f:filter,cat,ctry,sort,q:document.getElementById('q').value.trim(),p:price};
   for(const k in v){if(v[k]&&v[k]!==URL_DEF[k])p.set(k,v[k]);else p.delete(k);}
   const s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}
 // 열어 본 딜은 제목을 흐리게(알구몬 isRead). 이 기기에만 저장, 최근 300개
@@ -388,6 +405,7 @@ function render(){
     (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':filter==='FREE'?dutyFree(d):d.urgency===filter))
     && (cat==='ALL'||dispCat(d)===cat)
     && (ctry==='ALL'||(ctry==='JP')===isJP(d))
+    && inPrice(d)
     && (!q||`${d.title_kr||''} ${d.title||''} ${d.brand||''} ${storeName(d)}`.toLowerCase().includes(q)));
   // 정렬: 점수순(기본) 또는 최신순(등록시각 detected_at 내림차순)
   if(sort==='recent'){
@@ -482,6 +500,7 @@ document.getElementById('sorts').addEventListener('click',e=>{
   e.target.classList.add('active');sort=e.target.dataset.s;shown=PAGE;writeUrl();render();
 });
 
+document.getElementById('price').addEventListener('change',e=>{price=e.target.value;shown=PAGE;writeUrl();render();});
 let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);
   qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase();shown=PAGE;writeUrl();render();},150);});
 fetch('deals.json').then(r=>r.json()).then(data=>{
@@ -499,6 +518,12 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
     const base=b.textContent.replace(/\s+\d+$/,'');b.textContent=base+' '+(k==='JP'?nJP:deals.length-nJP);});
   meta.textContent=`발행 ${data.count}건 · 갱신 ${t.toLocaleString('ko-KR')}`;
   readUrl();render();
+  // 점수 상위 20개를 검색엔진용 ItemList 로(딜바고 방식). textContent 라 제목 속 태그는 실행되지 않는다
+  const ld=document.createElement('script');ld.type='application/ld+json';
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'딜온도 해외직구 핫딜',
+    itemListElement:deals.filter(d=>d.id).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,20)
+      .map((d,i)=>({'@type':'ListItem',position:i+1,name:d.title_kr||d.title,url:new URL(detailHref(d),location.href).href}))});
+  document.head.appendChild(ld);
 }).catch(e=>{
   board.innerHTML='<div class="empty">딜 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
   console.error(e);
