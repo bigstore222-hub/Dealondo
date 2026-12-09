@@ -75,6 +75,10 @@
   .toolbar button.active{background:var(--accent);color:#fff;font-weight:600}
 
   /* ── 제휴 고지 ── */
+  .disclose summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}
+  .disclose summary::-webkit-details-marker{display:none}
+  .disclose summary::after{content:"▾";margin-left:auto;font-size:11px}
+  .disclose[open] summary{display:none}
   .disclose{padding:10px 28px 0;font-size:11px;color:var(--sub);
     max-width:1440px;margin:0 auto;line-height:1.5}
 
@@ -193,7 +197,8 @@
   @media (min-width:641px){
     .brk{display:block;flex-basis:100%;height:0;order:9}
     .search{order:2} #sorts{order:3} #price{order:3} .navlink.th{order:4}
-    #ctry{order:10} #cats{order:10} #filters{order:11;margin-left:auto}
+    #ctry{order:10} #duty{order:10} #cats{order:10} #filters{order:11;margin-left:auto}
+    .cnt{order:2}
   }
   /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
   .flag{font-size:14px;line-height:1}
@@ -236,30 +241,49 @@
      PC 는 그대로 두고, 폭 640px 이하에서만:
      · 필터 버튼을 한 줄로 모으고 옆으로 밀어서 보게(줄바꿈 금지) → 헤더 높이 약 416px → 약 200px
      · 아래로 스크롤하면 헤더가 위로 숨고, 위로 조금만 올리면 다시 나타남 → 상품이 화면을 거의 다 씀 */
+  /* 12/09 개편(모바일 퍼스트): 헤더 2줄(약 100px) — ① 로고·검색·결과 수·계산기 ② 가로 스크롤 칩 한 줄
+     칩 순서: 나라 | 관세 | 분류 | 등급 | 정렬 | 가격. 선택한 칩은 가운데로 스크롤된다(JS). */
+  .cnt{font-size:12px;font-weight:700;color:var(--accent);background:var(--track);padding:4px 10px;border-radius:8px;
+    white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .cnt.bump{animation:cntbump .32s cubic-bezier(.2,.7,.3,1)}
+  @keyframes cntbump{0%{transform:scale(.88);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+  .rail{display:contents}
+  .navlink .ic{font-size:14px}
+  .toolbar button:focus-visible,.search:focus-visible,.pricesel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.cnt.bump{animation:none}.toolbar button,header{transition:none}}
   @media (max-width:640px){
-    header{padding:10px 14px 8px;gap:7px;
-      transition:transform .25s ease;will-change:transform}
+    header{padding:8px 12px;gap:6px 8px;transition:transform .25s ease;will-change:transform}
     header.hide{transform:translateY(-100%)}
-    h1{font-size:19px}
-    .meta{font-size:11px;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .navlink{font-size:12px;padding:5px 10px;flex:0 0 auto}
-    .navlink.th{display:none}
-    .spacer{display:none}
-    .search{order:1;flex:1 1 100%;width:100%;max-width:none;height:36px;font-size:14px}
-    #cats{order:2}
-    #filters{order:3}
-    #sorts{order:4}
-    .toolbar{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:5px;
-      scrollbar-width:none;-webkit-overflow-scrolling:touch;
-      -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);
-      padding-right:24px}
-    .toolbar::-webkit-scrollbar{display:none}
-    .toolbar button{padding:6px 11px;font-size:12.5px;flex:0 0 auto}
-    #sorts{flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
-    #price{order:6;flex:0 0 auto;font-size:12.5px;padding:6px 11px}
-    #ctry{order:5;flex:0 0 auto;-webkit-mask-image:none;mask-image:none;padding-right:0}
-    #filters{flex:1 1 0}
+    h1{font-size:18px}
+    .brandmark{gap:7px}
+    .meta,.navlink.th,.spacer,.brk,.navlink .tx{display:none}
+    .search{order:1;flex:1 1 0;min-width:0;width:auto;height:40px;font-size:14px;padding:0 14px}
+    .cnt{order:2;height:32px;display:inline-flex;align-items:center}
+    .navlink{order:3;flex:0 0 auto;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+    .navlink .ic{font-size:18px}
+    .rail{display:flex;order:5;flex:1 1 100%;min-width:0;align-items:center;gap:6px;overflow-x:auto;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+      margin:0 -12px;padding:0 12px;
+      -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+    .rail::-webkit-scrollbar{display:none}
+    .rail>.toolbar{flex:0 0 auto;flex-wrap:nowrap;gap:6px;order:0}
+    .rail>.toolbar+.toolbar{margin-left:2px;padding-left:8px;border-left:1px solid var(--line-s)}
+    .rail>#price{margin-left:8px}
+    .toolbar button{min-height:40px;padding:0 14px;font-size:13px;flex:0 0 auto;scroll-snap-align:center}
+    .toolbar button.active{box-shadow:0 1px 6px rgba(0,113,227,.35)}
     .toolbar .lbl{display:none}
+    #price{order:0;flex:0 0 auto;min-height:40px;font-size:13px;padding:0 12px}
+    /* 첫 화면에 카드 2장이 들어오게: 보조 정보를 덜고 푸터를 한 줄로 */
+    .disclose{padding:6px 14px 0}
+    .card .orig,.card .score,.card .lx{display:none}
+    .card{row-gap:6px;padding:12px;grid-template-columns:88px minmax(0,1fr)}
+    /* 배지 줄은 카드 전체 폭, 그 아래 좌 썸네일 · 우 본문 */
+    .card .body{display:contents}
+    .card .chips{grid-column:1/-1;grid-row:1}
+    .card .thumb{width:88px;height:88px;grid-column:1;grid-row:2/span 5}
+    .card .body>:not(.chips){grid-column:2}
+    .card .extra{grid-row:auto}
+    .foot{gap:4px}
   }
 </style>
 </head>
@@ -270,14 +294,22 @@
     <h1>딜온도</h1>
   </div>
   <span class="meta" id="meta">불러오는 중…</span>
-  <a class="navlink" href="calc.html">🧮 도착가 계산기</a>
+  <a class="navlink" href="calc.html" aria-label="도착가 계산기"><span class="ic">🧮</span><span class="tx"> 도착가 계산기</span></a>
   <span class="spacer"></span>
   <a class="navlink th" href="https://www.threads.com/@deal_ondo" target="_blank" rel="noopener" title="딜온도 스레드">스레드 @deal_ondo</a>
   <span class="brk"></span>
+  <input class="search" id="q" type="search" placeholder="🔍 브랜드·상품 검색" aria-label="딜 검색">
+  <span class="cnt" id="cnt" role="status" aria-live="polite"></span>
+  <div class="rail">
   <div class="toolbar" id="ctry" title="나라별로 보기">
     <button data-k="ALL" class="active">🌏 모든 나라</button>
     <button data-k="US">🇺🇸 미국</button>
     <button data-k="JP">🇯🇵 일본</button>
+  </div>
+  <div class="toolbar" id="duty" title="관세 여부로 보기">
+    <button data-d="ALL" class="active">관세 전체</button>
+    <button data-d="FREE" title="관부가세가 붙지 않는 가격대(미국 $200·무선기기 $150·일본 $150 이하)">무관세</button>
+    <button data-d="TAX" title="면세한도를 넘어 관부가세가 붙는 딜 — 고가 브랜드 포함">관부가세 포함</button>
   </div>
   <div class="toolbar" id="cats">
     <button data-c="ALL" class="active">전체</button>
@@ -295,9 +327,7 @@
     <button data-f="HOT" title="충분히 살 만한 할인">🔥 핫딜</button>
     <button data-f="STEADY" title="괜찮은 가격 — 필요하면 사도 좋은 딜">👍 괜찮은 딜</button>
     <button data-f="PREMIUM">프리미엄</button>
-    <button data-f="FREE">무관세만</button>
   </div>
-  <input class="search" id="q" type="search" placeholder="🔍 브랜드·상품 검색" aria-label="딜 검색">
   <div class="toolbar" id="sorts">
     <span class="lbl">정렬</span>
     <button data-s="score" class="active">점수순</button>
@@ -312,33 +342,44 @@
     <option value="10-30">10~30만원</option>
     <option value="30p">30만원 이상</option>
   </select>
+  </div>
 </header>
-<div class="disclose">
+<details class="disclose" id="disclose">
+  <summary>제휴 링크 포함(구매 시 수수료를 받을 수 있어요) · 가격은 추정치예요</summary>
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
   표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세를 포함한 추정치(미국: 배대지 배송비 별도 · 일본: 아마존 재팬 직배송비 포함)이니 결제 전 판매처에서 최종 가격을 확인하세요.
-</div>
+</details>
 <main id="board"><div class="empty">딜을 불러오는 중이에요…</div></main>
 <footer style="text-align:center;padding:28px 16px 40px;font-size:12px;color:var(--sub,#86868b)"><a href="privacy.html" style="color:inherit">개인정보처리방침</a></footer>
 
 <script>
 const board=document.getElementById('board');
 const meta=document.getElementById('meta');
-let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL', fx={}, price='ALL';
+let deals=[], filter='ALL', cat='ALL', sort='score', q='', shown=60, ctry='ALL', fx={}, price='ALL', duty='ALL';
+// 현재 조건에 맞는 딜 수 — 바뀔 때만 살짝 튀어 올라 변화를 알린다
+let lastCnt=null;
+function setCount(n){const c=document.getElementById('cnt');if(!c)return;
+  c.textContent=n.toLocaleString('ko-KR')+'건';
+  if(lastCnt!==null&&lastCnt!==n){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
+  lastCnt=n;}
 // 원화 실질가(krw_effective) 가격대 — 딜바고 min·max 필터를 버튼 하나로 줄인 것
 const PRICE={u5:[0,5e4],'5-10':[5e4,1e5],'10-30':[1e5,3e5],'30p':[3e5,Infinity]};
 function inPrice(d){if(price==='ALL')return true;const v=d.krw_effective,r=PRICE[price];return v!=null&&v>=r[0]&&v<r[1];}
 // 필터·정렬·검색을 주소창(?f=&cat=&ctry=&sort=&q=)에 담아 새로고침·뒤로가기·링크 공유 때 유지한다(12/09 알구몬 방식)
-const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:'',p:'ALL'};
+const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:'',p:'ALL',duty:'ALL'};
 function setActive(id,attr,v,def){const bs=[...document.querySelectorAll(`#${id} button`)];
   const hit=bs.find(b=>b.dataset[attr]===v)||bs.find(b=>b.dataset[attr]===def);
   bs.forEach(b=>b.classList.toggle('active',b===hit));return hit?hit.dataset[attr]:def;}
 function readUrl(){const p=new URLSearchParams(location.search);
-  filter=setActive('filters','f',p.get('f'),'ALL');cat=setActive('cats','c',p.get('cat'),'ALL');
+  // 예전 링크(?f=FREE)는 관세 칩의 '무관세'로 옮긴다
+  const f0=p.get('f'), d0=f0==='FREE'?'FREE':p.get('duty');
+  duty=setActive('duty','d',d0,'ALL');
+  filter=setActive('filters','f',f0==='FREE'?'ALL':f0,'ALL');cat=setActive('cats','c',p.get('cat'),'ALL');
   ctry=setActive('ctry','k',p.get('ctry'),'ALL');sort=setActive('sorts','s',p.get('sort'),'score');
   const pv=p.get('p');price=PRICE[pv]?pv:'ALL';document.getElementById('price').value=price;
   const qv=(p.get('q')||'').trim();document.getElementById('q').value=qv;q=qv.toLowerCase();}
 function writeUrl(){const p=new URLSearchParams(location.search);   // utm 등 다른 파라미터는 그대로 둔다
-  const v={f:filter,cat,ctry,sort,q:document.getElementById('q').value.trim(),p:price};
+  const v={f:filter,cat,ctry,sort,q:document.getElementById('q').value.trim(),p:price,duty};
   for(const k in v){if(v[k]&&v[k]!==URL_DEF[k])p.set(k,v[k]);else p.delete(k);}
   const s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}
 // 열어 본 딜은 제목을 흐리게(알구몬 isRead). 이 기기에만 저장, 최근 300개
@@ -434,7 +475,8 @@ function detailHref(d){return d.id?`deal.html?id=${encodeURIComponent(d.id)}`:`d
 
 function render(){
   const list=deals.filter(d=>
-    (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':filter==='FREE'?dutyFree(d):d.urgency===filter))
+    (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':d.urgency===filter))
+    && (duty==='ALL'||(d.price_current!=null&&(duty==='FREE')===dutyFree(d)))
     && (cat==='ALL'||dispCat(d)===cat)
     && (ctry==='ALL'||(ctry==='JP')===isJP(d))
     && inPrice(d)
@@ -451,7 +493,8 @@ function render(){
     // 24시간 넘게 재확인 못 한 딜은 점수와 상관없이 뒤로 보낸다(끝났을 가능성이 크다)
     list.sort((a,b)=>(stale(a)-stale(b))||((b.score||0)-(a.score||0)));
   }
-  if(!list.length){board.innerHTML='<div class="empty">표시할 딜이 없습니다.</div>';return;}
+  setCount(list.length);
+  if(!list.length){board.innerHTML='<div class="empty">조건에 맞는 딜이 없어요.<br>필터를 하나 풀어 보세요.</div>';return;}
   const total=list.length;
   board.innerHTML=list.slice(0,shown).map(d=>{
     const tags=[];
@@ -475,7 +518,7 @@ function render(){
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="body">
       <div class="chips">
-        <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?` · ${esc(storeName(d))}`:''}</span>
+        <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}</span>`:''}</span>
         ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
         <span class="chip ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
       </div>
@@ -492,7 +535,7 @@ function render(){
         <span class="krwmain"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>${d.krw_effective?fmtKRW(d.krw_effective):fmtPrice(d.price_current,d)}</span>
         ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
       </div>
-      <div class="local">${d.krw_effective?'예상 체감가 · 현지가 ':'현지가 '}${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?` · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}`:''}</div>`}
+      <div class="local">${d.krw_effective?'<span class="lx">예상 체감가 · </span>':''}현지가 ${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?`<span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</span>`:''}</div>`}
       </div>
       <div class="extra">
       ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
@@ -529,6 +572,17 @@ document.getElementById('filters').addEventListener('click',e=>{
   document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
   e.target.classList.add('active');filter=e.target.dataset.f;shown=PAGE;writeUrl();render();
 });
+document.getElementById('duty').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#duty button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');duty=e.target.dataset.d;shown=PAGE;writeUrl();render();
+});
+// 모바일: 누른 칩을 가로 스크롤 한가운데로 — 옆 칩이 보여 계속 밀어 넘기기 쉽다
+document.querySelector('.rail').addEventListener('click',e=>{
+  const b=e.target.closest('.toolbar button');
+  if(b&&matchMedia('(max-width:640px)').matches)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+});
+{const dc=document.getElementById('disclose');if(dc&&matchMedia('(min-width:641px)').matches)dc.open=true;}
 document.getElementById('ctry').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   document.querySelectorAll('#ctry button').forEach(b=>b.classList.remove('active'));
@@ -558,6 +612,9 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
     const c=b.dataset.c; if(c==='ALL'){b.textContent='전체 '+deals.length;return;}
     const base=b.textContent.replace(/\s+\d+$/,''); b.textContent=base+' '+(counts[c]||0);
   });
+  const nFree=deals.filter(d=>d.price_current!=null&&dutyFree(d)).length, nTax=deals.filter(d=>d.price_current!=null&&!dutyFree(d)).length;
+  document.querySelectorAll('#duty button').forEach(b=>{const k=b.dataset.d;if(k==='ALL')return;
+    b.textContent=b.textContent.replace(/\s+\d+$/,'')+' '+(k==='FREE'?nFree:nTax);});
   const nJP=deals.filter(isJP).length;
   document.querySelectorAll('#ctry button').forEach(b=>{const k=b.dataset.k;if(k==='ALL')return;
     const base=b.textContent.replace(/\s+\d+$/,'');b.textContent=base+' '+(k==='JP'?nJP:deals.length-nJP);});
