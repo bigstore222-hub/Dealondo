@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:44:02.914512+00:00",
+  "generated_at": "2026-12-09T12:53:56.445787+00:00",
   "count": 228,
   "deals": [
     {
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T20:44:35.097059+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -132,7 +132,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1048,7 +1048,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1128,7 +1128,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2003,6 +2003,146 @@
         [
           "2026-12-08",
           29.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20501100",
+      "title": "13.6\" Apple MacBook Air Laptop (2026): M5 10-Core Chip, 16GB RAM, 512GB SSD from $998 + Free S&H",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/1/4/8/5/3/3/0/300x300/22849362.thumb",
+      "price_current": 998.0,
+      "price_list": null,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 55,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 1563720,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20501100",
+      "discount_pct": null,
+      "score": 92,
+      "score_breakdown": {
+        "discount_depth": 0,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 폭발 55표/41분 → 하한 86",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-09T01:03:55.208542+00:00",
+      "last_seen": "2026-12-09T12:53:55.277351+00:00",
+      "posted_at": "2026-12-09T12:12:58+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_hot_origin": true,
+        "sd_age_min": 41,
+        "sd_votes": 55,
+        "sd_velocity": 80.6,
+        "sd_fp_min": 41
+      },
+      "title_kr": "SSD",
+      "id": "57c6ba1cb8",
+      "history": [
+        [
+          "2026-12-09",
+          998.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:target.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20503032",
+      "title": "1010-Pc LEGO Star Wars Wicket the Ewok Building Toy Set $78 + Free S&H",
+      "brand": "LEGO",
+      "category": "kids",
+      "image": "https://static.slickdealscdn.com/attachment/8/6/6/3/0/300x300/22856223.thumb",
+      "price_current": 78.0,
+      "price_list": 130.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 51,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 102874,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20503032",
+      "discount_pct": 40.0,
+      "score": 92,
+      "score_breakdown": {
+        "discount_depth": 18,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 폭발 51표/88분 → 하한 86",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-09T09:03:57.153007+00:00",
+      "last_seen": "2026-12-09T12:53:55.277351+00:00",
+      "posted_at": "2026-12-09T11:25:37+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_hot_origin": true,
+        "sd_age_min": 88,
+        "sd_votes": 51,
+        "sd_velocity": 34.7,
+        "sd_fp_min": 88
+      },
+      "title_kr": "LEGO 장난감",
+      "id": "706d58e370",
+      "history": [
+        [
+          "2026-12-09",
+          77.99
         ]
       ]
     },
@@ -3605,7 +3745,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3690,7 +3830,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T00:12:51+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3746,7 +3886,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4610,88 +4750,6 @@
     {
       "source": "dealsofamerica",
       "source_tier": "T2",
-      "url": "https://www.dealsofamerica.com/dell-precision-3490-14in-laptop-ultra-5-256gb-ssd/819748.htm",
-      "title": "Dell Precision 3490 14-inch Laptop w/Ultra 5, 256GB SSD",
-      "brand": "",
-      "category": "electronics",
-      "image": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/workstations/mobile-workstations/precision/14-3490/media-gallery/workstation-precision-14-3490-nt-gy-gallery-2.psd?hei=200&wid=200&size=200,200",
-      "price_current": 647.12,
-      "price_list": 2227.12,
-      "price_baseline": null,
-      "price_alltime_low": 647.12,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 938836,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.dealsofamerica.com/dell-precision-3490-14in-laptop-ultra-5-256gb-ssd/819748.htm",
-      "discount_pct": 70.9,
-      "score": 86,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": 25,
-        "category": 15,
-        "bonus": 0,
-        "brand": 6
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-09T12:17:41.500273+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "SSD",
-      "id": "e210ec55c8",
-      "history": [
-        [
-          "2026-12-03",
-          647.12
-        ],
-        [
-          "2026-12-04",
-          647.12
-        ],
-        [
-          "2026-12-05",
-          647.12
-        ],
-        [
-          "2026-12-06",
-          647.12
-        ],
-        [
-          "2026-12-07",
-          647.12
-        ],
-        [
-          "2026-12-08",
-          647.12
-        ],
-        [
-          "2026-12-09",
-          647.12
-        ]
-      ]
-    },
-    {
-      "source": "dealsofamerica",
-      "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/vamvo-f4-selfie-monitor-screen/847480.htm",
       "title": "Vamvo 4K Magnetic MagSafe Portable Selfie Monitor Screen with Remote",
       "brand": "",
@@ -4957,7 +5015,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T18:17:54.078906+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5112,7 +5170,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T00:17:40.760512+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5173,7 +5231,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5229,7 +5287,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7042,7 +7100,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T04:57:38.763688+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7267,7 +7325,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -7408,7 +7466,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T20:17:56.655801+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7477,7 +7535,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8912,7 +8970,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-06T22:26:08+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8968,7 +9026,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:57:33.988079+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9033,7 +9091,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:51:23+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9089,7 +9147,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:52:47+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9802,7 +9860,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-03T07:50:12.819360+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9887,7 +9945,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:18:23.851534+00:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9952,7 +10010,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10176,7 +10234,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T19:35:16+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10990,7 +11048,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:20:22+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11118,7 +11176,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T10:08:04+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11312,7 +11370,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:36:57+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11976,7 +12034,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T22:25:57+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12032,7 +12090,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T23:23:27+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12088,7 +12146,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T13:27:26+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12161,7 +12219,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T14:53:59+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12217,7 +12275,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T10:44:00+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12346,7 +12404,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-06T23:03:53+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12402,7 +12460,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T13:52:27+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12458,7 +12516,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T19:15:08+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12519,7 +12577,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T22:07:38+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12575,7 +12633,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12724,61 +12782,6 @@
           59.98
         ]
       ]
-    },
-    {
-      "source": "dealnews",
-      "source_tier": "T2",
-      "url": "https://www.dealnews.com/LEGO-Building-Sets-Deals-at-Target-40-off-free-shipping-w-35/22481367.html?iref=rss",
-      "title": "LEGO Building Sets Deals at Target: 40% off + free shipping w/ $35",
-      "brand": "LEGO",
-      "category": "kids",
-      "image": "https://d.dlnws.com/64599/1796817290-guest_9dfdb95d-c6ba-4234-809a-241fa5a4b35d.avif?h=250&w=250",
-      "price_current": null,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": null,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.dealnews.com/LEGO-Building-Sets-Deals-at-Target-40-off-free-shipping-w-35/22481367.html?iref=rss",
-      "discount_pct": null,
-      "score": 55,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 15,
-        "bonus": 0,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "curated": "DealNews 엄선 → 하한 55"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-09T12:16:58.943610+00:00",
-      "last_seen": "2026-12-09T12:17:41.500273+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "LEGO Building Sets Deals at Target: 40%…",
-      "id": "773703873b",
-      "history": []
     },
     {
       "source": "dealnews",
@@ -15159,7 +15162,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T16:42:41+09:00",
-      "last_seen": "2026-12-09T12:44:02.914512+00:00",
+      "last_seen": "2026-12-09T12:53:56.445787+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15400,7 +15403,7 @@
   "fx_jpy_krw": 8.212,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-09T12:43:32+00:00",
+      "T1": "2026-12-09T12:53:32+00:00",
       "T2": "2026-12-09T12:14:00+00:00",
       "T3": "2026-12-09T11:03:58+00:00",
       "T4": "2026-12-09T11:44:01+00:00"
@@ -15434,6 +15437,7 @@
       4,
       6,
       10,
+      10,
       10
     ],
     "naver": {
@@ -15441,7 +15445,7 @@
       "queried": 25,
       "matched": 0,
       "errors": 0,
-      "at": "2026-12-09T12:43:57+00:00"
+      "at": "2026-12-09T12:53:54+00:00"
     },
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15449,13 +15453,13 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-09T12:33:59+00:00"
+      "at": "2026-12-09T12:53:55+00:00"
     }
   },
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-09T12:43:56+00:00",
+        "at": "2026-12-09T12:53:53+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
