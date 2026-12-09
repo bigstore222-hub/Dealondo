@@ -215,6 +215,14 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         print(f"[{tier}] 수집 0건")
         return [], []
 
+    # 수집 시점 정규화: 무의미 제목·가격 없음·할인 역전을 입구에서 정리한다(deal_writer 사후 게이트 부담 감소)
+    n0 = len(raw)
+    raw = [d for d in (fe.normalize_raw_deal(x) for x in raw) if d]
+    if len(raw) < n0:
+        print(f"[{tier}] 정규화: {n0 - len(raw)}건 제외(무의미 제목·가격 없음)")
+    if not raw:
+        return [], []
+
     # 이메일로 확보한 프로모션 코드를 크롤링 상품에 적용.
     # "이 사이트 30% 추가할인" 공지가 "이 상품 실구매가 $24.49" 로 구체화된다.
     n = store.apply_promos(con, raw)

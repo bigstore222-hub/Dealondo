@@ -992,6 +992,10 @@ def relevant(u: dict) -> bool:
 
 
 # ── 정보 글 · 성과 기록 · 주간 리포트 (11/18 운영 계획 1~3단계) ───────────────────────────
+# 배치(성과 측정·리포트)를 접수 워크플로에서 떼어 batch.yml 로 돌릴지(저장소 Variables 의 BATCH_SPLIT=1). 기본 꺼짐 = 예전 동작.
+BATCH_SPLIT = (os.environ.get("BATCH_SPLIT") or "0").strip() in ("1", "on", "true")
+
+
 def scheduled_work(st: dict) -> list[str]:
     """지금 할 예정 작업 이름들 — peek 에서 has_work 를 켜는 데 쓴다(가벼운 확인만)."""
     out = []
@@ -1011,6 +1015,8 @@ def scheduled_work(st: dict) -> list[str]:
             out.append("인스타 성과")
     except Exception as e:
         print("::warning::인스타 확인 실패:", e)
+    if BATCH_SPLIT:
+        return out                    # 성과 기록·리포트는 batch.yml 이 담당 — 2분 주기 접수 실행을 깨우지 않는다
     try:
         import threads_metrics as M
         m = M.load()
@@ -1044,6 +1050,14 @@ def run_scheduled(st: dict, dry: bool) -> None:
     except Exception as e:
         print("[인스타] 오류:", repr(e))
     save_state(st)
+    if not BATCH_SPLIT:
+        run_batch(st, dry)
+
+
+def run_batch(st: dict, dry: bool) -> None:
+    """성과 측정·토큰 점검·일일/주간 리포트 — 실시간 응답이 필요 없는 배치. BATCH_SPLIT=1 이면 batch.yml(3시간마다)이 돌린다."""
+    chat = re.sub(r"\s", "", os.environ.get("TELEGRAM_CHAT_ID") or "") or next(iter(ALLOWED))
+    send = lambda t: tg_safe("sendMessage", chat_id=chat, text=t[:4000], disable_web_page_preview=True)
     IGM = None
     try:
         import ig_metrics as IGM         # 인스타 성과(3시간마다) · 토큰 점검(하루 1번, 만료 10·3·1일 전 알림)
@@ -1223,7 +1237,13 @@ def main() -> int:
     ap.add_argument("--serve", action="store_true")
     ap.add_argument("--minutes", type=float, default=9)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--batch", action="store_true", help="성과 측정·리포트만 실행(batch.yml)")
     a = ap.parse_args()
+    if a.batch:
+        st = load_state()
+        run_batch(st, a.dry_run)
+        save_state(st)
+        return 0
     if a.peek:
         return peek()
     return serve(a.minutes, a.dry_run)

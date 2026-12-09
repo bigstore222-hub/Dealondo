@@ -2120,5 +2120,12 @@
   "unverified_brand_thumb": 3,
   "e_bonus_off": 50,
   "e_bonus_points": 7
+ },
+ "normalize": {
+  "require_price_sources": [
+   "dealsofamerica",
+   "slickdeals"
+  ],
+  "min_title_words": 2
  }
 }

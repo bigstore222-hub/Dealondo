@@ -36,6 +36,8 @@ SITE = "https://bigstore222-hub.github.io/Dealondo/"
 ON = (os.environ.get("INFO_POSTS") or "1").strip() not in ("0", "off", "false")
 REPOST_MIN = int(os.environ.get("INFO_REPOST_MIN", "50"))
 REPOST_DAYS = int(os.environ.get("INFO_REPOST_DAYS", "21"))
+# 안전장치: 조회수 실측이 이만큼(일) 쌓이기 전에는 자동 재게시를 하지 않는다. INFO_REPOST=0 이면 항상 끈다.
+REPOST_MIN_DATA_DAYS = float(os.environ.get("INFO_REPOST_MIN_DATA_DAYS", "7"))
 MAX_TRIES = 3
 
 SLOTS = {"lunch": ((12, 10), (13, 20)), "evening": ((20, 20), (21, 40))}
@@ -182,8 +184,25 @@ def _repost_item(no, sched: dict, reply: str | None = None) -> dict | None:
 REPLY_CALC = f"관부가세까지 넣은 한국 도착가는 여기서 바로 계산돼요.\n{SITE}calc.html"
 
 
+def _data_days(now: dt.datetime) -> float:
+    """측정된(시드 아닌) 글 중 가장 오래된 글의 게시 시각부터 지금까지 일수. 측정이 없으면 0."""
+    try:
+        import threads_metrics as M
+        ts = [M._ts(r.get("at", "")) for r in M.load()["posts"].values() if not r.get("seed")]
+        ts = [t for t in ts if t]
+        return (now - min(ts)).total_seconds() / 86400 if ts else 0.0
+    except Exception:
+        return 0.0
+
+
 def winners(st: dict, now: dt.datetime) -> list[dict]:
     """반응 좋았던 글(조회수 REPOST_MIN 이상) 중 마지막 게시가 REPOST_DAYS 이상 지난 것, 조회수 높은 순."""
+    if (os.environ.get("INFO_REPOST") or "1").strip() in ("0", "off", "false"):
+        return []
+    days = _data_days(now)
+    if days < REPOST_MIN_DATA_DAYS:
+        print(f"[정보 글] 조회수 실측 {days:.1f}일 < {REPOST_MIN_DATA_DAYS:.0f}일 - 자동 재게시 보류")
+        return []
     best = _metrics_best()
     sched = load_schedule()
     lib = {it["id"]: it for it in load_library()}

@@ -183,6 +183,36 @@ class Deal:
 # ---------------------------------------------------------------------------
 # 할인율 계산 — 스펙: 평시가(price_baseline) 대비. 없으면 표기정가로 폴백.
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 수집 시점 정규화 — 수집기가 만든 딜이 품질 게이트(deal_writer)까지 가기 전에 입구에서 걸러·고친다.
+#   · 'Prime Exclusive.' 같은 무의미한 제목 → URL 슬러그에서 상품명을 복구, 못 하면 버림
+#   · 가격 없음(가격이 있어야 의미 있는 소스만) → 버림
+#   · 정가 <= 현재가(할인 역전) → 정가를 지워 '할인율 모름'으로 둔다(가짜 할인 방지)
+# ---------------------------------------------------------------------------
+_NORM = R["normalize"]
+JUNK_TITLE = rules.rx(R["excluded"]["junk_title"])
+
+
+def normalize_raw_deal(deal: Deal) -> Optional[Deal]:
+    """정규화한 딜을 돌려준다. 버려야 하면 None."""
+    t = (deal.title or "").strip()
+    if JUNK_TITLE.match(t) or len(re.findall(r"[A-Za-z가-힣]{2,}", t)) < _NORM["min_title_words"]:
+        try:
+            import product_page
+            t = product_page.slug_title(deal.url or "")
+        except Exception:
+            t = ""
+        if JUNK_TITLE.match(t) or len(re.findall(r"[A-Za-z가-힣]{2,}", t)) < _NORM["min_title_words"]:
+            return None
+        deal.title = t
+    src = (deal.source or "").lower()
+    if not (deal.price_current and deal.price_current > 0) and any(src.startswith(s) for s in _NORM["require_price_sources"]):
+        return None
+    if deal.price_current and deal.price_list and deal.price_list <= deal.price_current:
+        deal.price_list = None
+    return deal
+
+
 def compute_discount_pct(deal: Deal) -> Optional[float]:
     base = deal.price_baseline or deal.price_list
     if not base or not deal.price_current or base <= 0:

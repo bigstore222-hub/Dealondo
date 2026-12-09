@@ -412,12 +412,39 @@ def _parts(msg) -> tuple[str, str]:
 
 import rules
 _JUNK_TITLE = rules.rx(rules.R["excluded"]["junk_title"])
+_WAS = re.compile(r"(?:was|list(?:\s+price)?|reg(?:ular)?\.?|orig(?:inal)?\.?|msrp)\s*:?\s*\$\s?([\d,]+(?:\.\d+)?)", re.I)
+_NOW = re.compile(r"(?:now|sale|only|for|deal)\s*:?\s*\$\s?([\d,]+(?:\.\d+)?)", re.I)
+_ANY_PRICE = re.compile(r"\$\s?([\d,]+(?:\.\d+)?)")
+
+
+def parse_prices(text: str) -> tuple[float | None, float | None]:
+    """메일 본문 조각에서 (현재가, 정가). 우선순위: 'was/list … now/sale …' 표기 → '$현재가 $정가' 쌍 → 첫 가격 하나.
+    정가가 현재가 이하이면 정가는 버린다(할인 역전)."""
+    f = lambda s: float(s.replace(",", ""))
+    cur = lst = None
+    w, n = _WAS.search(text), _NOW.search(text)
+    if w and n:
+        cur, lst = f(n.group(1)), f(w.group(1))
+    else:
+        pm = _SDA_PAIR.search(text)
+        if pm:
+            cur, lst = f(pm.group(1)), f(pm.group(2))
+        else:
+            one = _ANY_PRICE.search(text)
+            if one:
+                cur = f(one.group(1))
+                if w:
+                    lst = f(w.group(1))
+    if cur is not None and lst is not None and lst <= cur:
+        lst = None
+    return cur, lst
 
 
 def _usable(d: Deal) -> bool:
     """수집 단계 정규화: 가격이 없거나 제목이 'Prime Exclusive.' 같은 무의미한 딜은 버린다."""
     t = (d.title or "").strip()
-    return bool(d.price_current and d.price_current > 0) and len(re.findall(r"[A-Za-z가-힣]{2,}", t)) >= 2 and not _JUNK_TITLE.match(t)
+    import filter_engine as fe
+    return fe.normalize_raw_deal(d) is not None
 
 
 def parse_slickdeals_alert(msg) -> Deal | None:
@@ -443,16 +470,7 @@ def parse_slickdeals_alert(msg) -> Deal | None:
 
     # 제목 뒤 첫 "$현재가 $정가" 쌍
     after_title = text_noref.split(subject[:30], 1)[-1] if subject[:30] in text_noref else text_noref
-    cur = lst = None
-    pm = _SDA_PAIR.search(after_title)
-    if pm:
-        try:
-            cur = float(pm.group(1).replace(",", ""))
-            lst = float(pm.group(2).replace(",", ""))
-        except ValueError:
-            cur = lst = None
-        if lst is not None and cur is not None and lst <= cur:
-            lst = None
+    cur, lst = parse_prices(after_title[:600])
 
     # 공통 슬릭딜 파서로 브랜드·쿠폰·가격(제목 기준)을 채우고, 메일의 가격쌍으로 보정
     try:

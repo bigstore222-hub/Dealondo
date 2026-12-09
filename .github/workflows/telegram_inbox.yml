@@ -30,6 +30,7 @@ jobs:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_POSTS: ${{ vars.IG_POSTS }}
+      BATCH_SPLIT: ${{ vars.BATCH_SPLIT }}   # 1 이면 성과 측정·리포트는 batch.yml 이 담당(여기선 건너뜀). 기본 꺼짐
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: 새 메시지 확인
