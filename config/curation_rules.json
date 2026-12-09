@@ -27,7 +27,12 @@
   "alert_max_per_run": 8,
   "alert_per_brand": 3,
   "alert_low_price_usd": 10.0,
-  "alert_high_score_bypass": 85
+  "alert_high_score_bypass": 85,
+  "alert_daily_budget": 15,
+  "alert_budget_step": 2,
+  "alert_budget_step_every": 5,
+  "alert_budget_max_bump": 10,
+  "alert_digest_hour_kst": 21
  },
  "tier_bonus": {
   "premium": 12,

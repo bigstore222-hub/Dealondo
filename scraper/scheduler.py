@@ -293,7 +293,12 @@ def dispatch(fresh: list, con, pending: list, force: bool = False) -> list:
     # 70점 이상만, 같은 브랜드 2건까지, 한 번에 최대 8건 (alert_gate.py). 딜보드는 지금처럼 넓게 둔다.
     try:
         import alert_gate
-        fresh = alert_gate.select(fresh)
+        over: list = []
+        fresh = alert_gate.select(fresh, alert_gate.sent_today(con), over)
+        if over:
+            alert_gate.stash_overflow(con, over)       # 일일 예산 초과분 → 저녁 요약
+        import notify
+        alert_gate.flush_digest(con, notify.send)
     except Exception as e:
         print(f"[알림 게이트] 오류 — 이번 실행은 게이트 없이 진행: {type(e).__name__}: {e}")
 

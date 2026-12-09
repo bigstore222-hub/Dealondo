@@ -26,6 +26,7 @@ alert_gate.py — 텔레그램 알림 전용 '구매 가치' 게이트
 """
 from __future__ import annotations
 import os, re
+from datetime import datetime, timedelta, timezone
 
 import brands
 import filter_engine as fe
@@ -36,6 +37,11 @@ TECH_MIN = float(os.environ.get("RADAR_ALERT_TECH_MIN", T["alert_tech_min_discou
 ETC_MIN = float(os.environ.get("RADAR_ALERT_ETC_MIN", T["alert_etc_min_discount"]))
 KR_SAVING_MIN = float(os.environ.get("RADAR_ALERT_KR_SAVING", T["alert_kr_saving_min"]))
 MAX_PER_RUN = int(os.environ.get("RADAR_ALERT_MAX_PER_RUN", T["alert_max_per_run"]))
+BUDGET = int(os.environ.get("RADAR_ALERT_DAILY_BUDGET", T["alert_daily_budget"]))     # 하루 알림 예산(건)
+BUDGET_STEP = int(T["alert_budget_step"])            # 예산 초과 뒤 EVERY 건마다 임계 점수 += STEP
+BUDGET_EVERY = int(T["alert_budget_step_every"])
+BUDGET_MAX_BUMP = int(T["alert_budget_max_bump"])
+DIGEST_HOUR = int(T["alert_digest_hour_kst"])
 PER_BRAND = int(os.environ.get("RADAR_ALERT_PER_BRAND", T["alert_per_brand"]))       # 같은 브랜드 도배 방지
 LOW_PRICE = float(os.environ.get("RADAR_ALERT_LOW_PRICE", T["alert_low_price_usd"]))     # 이보다 싼 단품은 배대지 요금 대비 실익이 적다
 
@@ -157,8 +163,20 @@ def worth_alert(d) -> tuple[bool, str]:
     return True, ""
 
 
-def select(deals: list) -> list:
-    """알림 보낼 딜만 점수순으로, 한 번에 MAX_PER_RUN 개까지."""
+def budget_bump(sent_today: int) -> int:
+    """오늘 이미 보낸 알림이 예산을 넘으면 최소 점수를 단계적으로 올린다(0 → +2 → +4 …, 상한 BUDGET_MAX_BUMP)."""
+    if sent_today < BUDGET:
+        return 0
+    return min(BUDGET_MAX_BUMP, BUDGET_STEP * (1 + (sent_today - BUDGET) // BUDGET_EVERY))
+
+
+def _bypasses_budget(d) -> bool:
+    return _g(d, "urgency") == "FLASH" or (_g(d, "score") or 0) >= T["alert_high_score_bypass"]
+
+
+def select(deals: list, sent_today: int = 0, overflow: list | None = None) -> list:
+    """알림 보낼 딜만 점수순으로, 한 번에 MAX_PER_RUN 개까지.
+    sent_today(오늘 보낸 건수)가 예산을 넘으면 임계 점수를 올리고, 못 넘은 딜은 overflow 에 담아 돌려준다(요약용). FLASH 는 예산 우회."""
     keep, why = [], {}
     for d in deals:
         ok, r = worth_alert(d)
@@ -181,4 +199,68 @@ def select(deals: list) -> list:
         print("[알림 게이트] 제외:", ", ".join(f"{k} {v}" for k, v in sorted(why.items(), key=lambda x: -x[1])))
     if len(keep) > MAX_PER_RUN:
         print(f"[알림 게이트] {len(keep)}건 중 상위 {MAX_PER_RUN}건만 알림")
-    return keep[:MAX_PER_RUN]
+    keep = keep[:MAX_PER_RUN]
+    out, n = [], sent_today
+    for d in keep:
+        bump = budget_bump(n)
+        if bump and not _bypasses_budget(d) and (_g(d, "score") or 0) < MIN_SCORE + bump:
+            if overflow is not None:
+                overflow.append(d)
+            continue
+        out.append(d)
+        n += 1
+    if len(out) < len(keep):
+        print(f"[알림 예산] 오늘 {sent_today}건 발송(예산 {BUDGET}), 임계 +{budget_bump(sent_today)}점, {len(keep) - len(out)}건은 요약으로")
+    return out
+
+
+# ---- 예산 초과분 요약(Digest) ----
+KST = timezone(timedelta(hours=9))
+
+
+def _today() -> str:
+    return datetime.now(KST).strftime("%Y-%m-%d")
+
+
+def sent_today(con) -> int:
+    """오늘(KST) 개별 알림으로 보낸 건수. 요약으로 돌린 딜(urgency='DIGEST')은 세지 않는다."""
+    start = datetime.now(KST).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+    return con.execute("SELECT COUNT(*) FROM notified WHERE last_notified >= ? AND COALESCE(urgency,'') != 'DIGEST'",
+                       (start,)).fetchone()[0]
+
+
+def _ensure_overflow(con) -> None:
+    con.execute("CREATE TABLE IF NOT EXISTS alert_overflow (deal_key TEXT PRIMARY KEY, title TEXT, url TEXT, score INTEGER, day TEXT, sent INTEGER DEFAULT 0)")
+
+
+def stash_overflow(con, deals: list) -> None:
+    """예산에 막힌 딜을 요약 대기열에 넣고, 같은 딜이 매 회차 다시 잡히지 않게 notified 에 'DIGEST' 로 기록한다."""
+    import store
+    _ensure_overflow(con)
+    now = datetime.now(timezone.utc).isoformat()
+    for d in deals:
+        k = store.deal_key(d)
+        link = _g(d, "buy_url") or _g(d, "url")
+        con.execute("INSERT OR IGNORE INTO alert_overflow(deal_key,title,url,score,day) VALUES (?,?,?,?,?)",
+                    (k, _g(d, "title"), link, _g(d, "score") or 0, _today()))
+        con.execute("INSERT OR IGNORE INTO notified(deal_key,url,title,best_price,score,urgency,first_seen,last_notified) VALUES (?,?,?,?,?,?,?,?)",
+                    (k, _g(d, "url"), _g(d, "title"), _g(d, "price_current"), _g(d, "score") or 0, "DIGEST", now, now))
+    con.commit()
+
+
+def flush_digest(con, send, now: datetime | None = None) -> int:
+    """DIGEST_HOUR(KST) 이후 첫 호출에서 쌓인 요약 대기열을 한 통으로 보낸다. 보낸 건수를 돌려준다."""
+    _ensure_overflow(con)
+    now = now or datetime.now(KST)
+    if now.astimezone(KST).hour < DIGEST_HOUR:
+        return 0
+    rows = con.execute("SELECT deal_key,title,url,score FROM alert_overflow WHERE sent=0 ORDER BY score DESC").fetchall()
+    if not rows:
+        return 0
+    lines = [f'• <a href="{u}">{(t or "")[:90]}</a> · {sc}점' for _, t, u, sc in rows[:15]]
+    more = f"\n… 외 {len(rows) - 15}건" if len(rows) > 15 else ""
+    if not send(f"🗒 <b>오늘 알림 예산 초과로 묶은 딜 {len(rows)}건</b>\n" + "\n".join(lines) + more, True):
+        return 0
+    con.executemany("UPDATE alert_overflow SET sent=1 WHERE deal_key=?", [(r[0],) for r in rows])
+    con.commit()
+    return len(rows)

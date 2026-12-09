@@ -778,6 +778,42 @@ SD_IMPORT_DIR = os.environ.get("SD_IMPORT_DIR", "/data/sd-inbox")   # 노트북 
 SD_BLOCK_HOURS = 6       # 직접 읽기가 403 이면 이 시간 동안 다시 시도하지 않는다(차단 누적·로그 낭비 방지)
 
 
+def _sd_blocked(con) -> bool:
+    """직접 읽기 차단 쉬는 중인가(DB 에 저장된 blocked_until)."""
+    if con is None:
+        return False
+    con.execute("CREATE TABLE IF NOT EXISTS sd_state (k TEXT PRIMARY KEY, v TEXT)")
+    row = con.execute("SELECT v FROM sd_state WHERE k='blocked_until'").fetchone()
+    return bool(row) and time.time() < float(row[0])
+
+
+def _sd_mark_blocked(con, code) -> None:
+    """403/429/503 → SD_BLOCK_HOURS 동안 쉼. 새 차단 구간이 시작될 때만 텔레그램으로 알린다(재시도 누적·알림 도배 방지)."""
+    was = _sd_blocked(con)
+    if con is not None:
+        con.execute("INSERT OR REPLACE INTO sd_state(k, v) VALUES ('blocked_until', ?)",
+                    (str(time.time() + SD_BLOCK_HOURS * 3600),))
+        con.commit()
+    print(f"[slickdeals] 직접 읽기 차단({code}) - {SD_BLOCK_HOURS}시간 동안 쉼")
+    if not was:
+        try:
+            import notify
+            notify.send(f"⚠️ 슬릭딜 글 상세 읽기가 막혔어요({code}). {SD_BLOCK_HOURS}시간 동안 자동으로 쉽니다. "
+                        f"계속되면 ego lite 로 직접 확인이 필요해요.")
+        except Exception as e:
+            print(f"[slickdeals] 차단 알림 실패: {type(e).__name__}")
+
+
+def _worth_detail(d) -> bool:
+    """글 상세를 읽을 가치가 있는가 — 제목·RSS 만으로 이미 '허접 할인'이 확실하면 요청하지 않는다.
+    (하드필터 H8 이 어차피 거를 딜: 할인율이 문턱 미만이고 코드·급상승·추천 신호가 없는 것)"""
+    import filter_engine as fe
+    pct = fe.compute_discount_pct(d)
+    if pct is None or pct >= fe.MIN_PUBLISH_DISCOUNT:
+        return True
+    return bool(getattr(d, "coupon_code", "")) or bool(fe.sd_rising(d)) or (d.community_votes or 0) >= fe.VOTE_FLOOR_MIN
+
+
 def import_sd_inbox(con) -> int:
     """노트북 ego lite 가 사람 확인을 거친 브라우저에서 연 슬릭딜 글 HTML(.html.gz)을 읽어 sd_meta 에 넣는다.
     2026-12-04: 서버(GitHub·NAS)의 직접 요청은 403 이라 글 상세를 이 경로로 받는다. 읽은 파일은 지운다."""
@@ -810,7 +846,6 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
     """슬릭딜 딜에 글 상세 정보를 붙인다. 붙인 건수를 돌려준다."""
     import json as _json
     max_fetch = SD_ENRICH_MAX if max_fetch is None else max_fetch
-    blocked_until = 0.0
     if con is not None:
         con.execute("CREATE TABLE IF NOT EXISTS sd_meta (thread TEXT PRIMARY KEY, meta TEXT, fetched_at TEXT)")
         con.execute("CREATE TABLE IF NOT EXISTS sd_state (k TEXT PRIMARY KEY, v TEXT)")
@@ -818,9 +853,7 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
         #   서버가 막은 페이지를 자동 브라우저로 받아오면 '차단 우회'로 볼 여지가 있다. 켜려면 SD_IMPORT_ENABLE=1
         if os.environ.get("SD_IMPORT_ENABLE", "0").strip() in ("1", "on", "true"):
             import_sd_inbox(con)
-        row = con.execute("SELECT v FROM sd_state WHERE k='blocked_until'").fetchone()
-        blocked_until = float(row[0]) if row else 0.0
-    if time.time() < blocked_until:
+    if _sd_blocked(con):
         max_fetch = 0          # 차단 쉬는 중: 캐시(노트북이 넣어 준 값 포함)만 쓴다
     fetched = done = 0
     robots_ok = None
@@ -847,6 +880,8 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
         if meta is None:
             if fetched >= max_fetch or time.time() - t0 > SD_ENRICH_SECS:
                 continue                     # 못 읽은 글은 다음 실행에서(피드에 30분쯤 머문다)
+            if not _worth_detail(d):
+                continue                     # 제목·RSS 만으로 이미 탈락이 확실한 딜은 상세를 요청하지 않는다
             if robots_ok is None:
                 robots_ok = check_robots(f"https://slickdeals.net/f/{th}")
             if not robots_ok:
@@ -857,10 +892,7 @@ def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> in
                 code = getattr(e, "code", None)
                 print(f"[slickdeals] 글 상세 실패 {th}: {code or type(e).__name__}")
                 if code in (403, 429, 503):
-                    until = time.time() + SD_BLOCK_HOURS * 3600
-                    if con is not None:
-                        con.execute("INSERT OR REPLACE INTO sd_state(k, v) VALUES ('blocked_until', ?)", (str(until),))
-                    print(f"[slickdeals] 직접 읽기 차단({code}) — {SD_BLOCK_HOURS}시간 동안 쉬고 노트북 ego lite 값만 씀")
+                    _sd_mark_blocked(con, code)
                     max_fetch = 0
                 continue
             fetched += 1
@@ -944,6 +976,8 @@ def recheck_slickdeals_rows(rows: list, con) -> dict:
             age_h = 1e9
         if age_h >= SD_RECHECK_HOURS:
             due.append((age_h, th))
+    if _sd_blocked(con):
+        return {}                                # 차단 쉬는 중: 재확인도 요청하지 않는다
     due.sort(reverse=True)                       # 가장 오래전에 확인한 것부터
     out: dict = {}
     t0 = time.time()
@@ -953,7 +987,11 @@ def recheck_slickdeals_rows(rows: list, con) -> dict:
         try:
             meta = parse_slickdeals_page(_http_get(f"https://slickdeals.net/f/{th}", timeout=12))
         except Exception as e:
-            print(f"[slickdeals] 재확인 실패 {th}: {getattr(e, 'code', type(e).__name__)}")
+            code = getattr(e, "code", None)
+            print(f"[slickdeals] 재확인 실패 {th}: {code or type(e).__name__}")
+            if code in (403, 429, 503):
+                _sd_mark_blocked(con, code)
+                break
             continue
         con.execute("INSERT OR REPLACE INTO sd_meta(thread, meta, fetched_at) VALUES (?,?,?)",
                     (th, _json.dumps(meta, ensure_ascii=False), now.isoformat()))

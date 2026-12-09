@@ -410,6 +410,15 @@ def _parts(msg) -> tuple[str, str]:
     return plain, html
 
 
+_JUNK_TITLE = re.compile(r"^(?:prime exclusive|exclusive|prime members?|lightning deal|deal of the day|today'?s deals?)\W*$", re.I)
+
+
+def _usable(d: Deal) -> bool:
+    """수집 단계 정규화: 가격이 없거나 제목이 'Prime Exclusive.' 같은 무의미한 딜은 버린다."""
+    t = (d.title or "").strip()
+    return bool(d.price_current and d.price_current > 0) and len(re.findall(r"[A-Za-z가-힣]{2,}", t)) >= 2 and not _JUNK_TITLE.match(t)
+
+
 def parse_slickdeals_alert(msg) -> Deal | None:
     frm = _decode(msg.get("From", "")).lower()
     if "slickdeals.net" not in frm:
@@ -461,7 +470,7 @@ def parse_slickdeals_alert(msg) -> Deal | None:
     d.source = f"slickdeals:{dom}"
     d.collection_method = "email"
     d.image = d.image or f"https://slickdeals.net/forums/daImageHandler.php?threadId={tid}&t=15"
-    return d
+    return d if _usable(d) else None
 
 
 def _all_mail_folder(M) -> str:
@@ -535,7 +544,8 @@ def parse_slickdeals_more(msg) -> list[Deal]:
         d.source = f"slickdeals:{dom}"
         d.collection_method = "email"
         d.image = d.image or f"https://slickdeals.net/forums/daImageHandler.php?threadId={tid}&t=15"
-        out.append(d)
+        if _usable(d):
+            out.append(d)
     return out
 
 
