@@ -1791,6 +1791,49 @@
    "msg": 6443,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/DguR6tOCbKA"
+  },
+  "56e7a637": {
+   "created": "2026-12-09T21:15:50+09:00",
+   "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+   "hint": {
+    "at": 1796818534,
+    "title": "Leather Logo Fleece Hoodie"
+   },
+   "status": "replaced",
+   "msg": 6450
+  },
+  "67eb3f63": {
+   "created": "2026-12-09T21:20:29+09:00",
+   "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+   "deal": {
+    "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+    "source": "nordstrom.com",
+    "store_name": "Nordstrom",
+    "title": "Leather Logo Fleece Hoodie",
+    "brand": "",
+    "category": "etc",
+    "price_current": 69.3,
+    "price_list": 198.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+    "discount_pct": 65,
+    "krw_effective": 91400,
+    "kr_lowest_price": null
+   },
+   "seen": "2026-12-09T21:20:22.266318+09:00",
+   "text": "🇺🇸 -65%. 할인율보다 중요한 건 원화 가격, 약 9만 1천 원.\n\n가죽 후드티 · Nordstrom\nNordstrom · 정가 $198 → $69.30 (65% 할인)\n$200 아래라 관부가세 없이 받아요.\n배대지를 거쳐도 보통 2주 안팎이면 받아요.\n\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n다들 겨울옷은 언제 사세요?",
+   "reply": "상품 링크: https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small\n가격은 수시로 바뀌니 결제 전에 한 번 더 확인하세요.",
+   "notes": [
+    "직접 알려주신 가격으로 썼어요.",
+    "[품질] 브랜드를 몰라요. 무슨 제품인지 첫 줄에서 안 보이는 글이 돼요."
+   ],
+   "angle": "season",
+   "hook": "pct",
+   "already": false,
+   "photo_msg": 6452,
+   "msg": 6455,
+   "status": "capped"
   }
  },
  "done_updates": [
@@ -1993,7 +2036,10 @@
   303763427,
   303763428,
   303763429,
-  303763430
+  303763430,
+  303763431,
+  303763432,
+  303763433
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2138,11 +2184,6 @@
   "shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-08T14:08:27+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-08T14:43:24+09:00",
    "updates": 2,
@@ -2336,6 +2377,11 @@
   {
    "at": "2026-12-09T21:02:32+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-09T21:22:41+09:00",
+   "updates": 3,
    "errors": []
   }
  ],
@@ -6383,6 +6429,26 @@
       69.0
      ]
     ]
+   }
+  },
+  "nordstrom.com/s/leather-logo-fleece-hoodie/7942881": {
+   "created": "2026-12-09T21:20:29+09:00",
+   "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+   "deal": {
+    "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+    "source": "nordstrom.com",
+    "store_name": "Nordstrom",
+    "title": "Leather Logo Fleece Hoodie",
+    "brand": "",
+    "category": "etc",
+    "price_current": 69.3,
+    "price_list": 198.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
+    "discount_pct": 65,
+    "krw_effective": 91400,
+    "kr_lowest_price": null
    }
   }
  }
