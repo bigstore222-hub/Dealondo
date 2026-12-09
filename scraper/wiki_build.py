@@ -528,6 +528,47 @@ def render_index(ctx):
 
 
 # ---------------------------------------------------------------------------
+# sitemap
+# ---------------------------------------------------------------------------
+def last_activity(data):
+    """(store_id|brand_id, id) → 마지막 딜·후기 시각. 페이지 내용이 바뀌는 시점."""
+    last = {}
+    for rows, col in ((data["deals"], "posted_at"), (data["comments"], "created_at")):
+        for r in rows:
+            if not r.get(col):
+                continue
+            t = parse_time(r[col])
+            for k in ("store_id", "brand_id"):
+                if r.get(k) is not None and ((k, r[k]) not in last or t > last[(k, r[k])]):
+                    last[(k, r[k])] = t
+    return last
+
+
+def sitemap_tier(last, now):
+    """새 활동이 있는 페이지로 크롤을 몰아준다: 3일 이내 hourly, 14일 이내 daily, 그 뒤 weekly."""
+    if last is None:
+        return "weekly", "0.4"
+    age = now - last
+    if age <= timedelta(days=3):
+        return "hourly", "0.8"
+    if age <= timedelta(days=14):
+        return "daily", "0.6"
+    return "weekly", "0.4"
+
+
+def sitemap_xml(entries, now):
+    """entries: [(url, 마지막 활동 시각 또는 None, priority 덮어쓰기 또는 None)]"""
+    out = []
+    for url, last, prio in entries:
+        cf, pr = sitemap_tier(last, now)
+        lm = "<lastmod>%s</lastmod>" % last.date().isoformat() if last else ""
+        out.append("<url><loc>%s</loc>%s<changefreq>%s</changefreq><priority>%s</priority></url>"
+                   % (esc(url), lm, cf, prio or pr))
+    return ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(out) + "</urlset>")
+
+
+# ---------------------------------------------------------------------------
 # 파일 쓰기
 # ---------------------------------------------------------------------------
 def strip_time(text):
@@ -590,12 +631,14 @@ def main():
             removed += 1
 
     if ctx.base:
-        urls = ["%s/wiki/index.html" % ctx.base]
-        urls += ["%s/wiki/brands/%s.html" % (ctx.base, ctx.brand[i]["slug"]) for i in sorted(made_brands)]
-        urls += ["%s/wiki/stores/%s.html" % (ctx.base, ctx.store[i]["slug"]) for i in sorted(made_stores)]
-        write(os.path.join(args.out, "sitemap.xml"),
-              '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-              + "".join("<url><loc>%s</loc></url>" % esc(u) for u in urls) + "</urlset>")
+        last = last_activity(data)
+        entries = [("%s/wiki/brands/%s.html" % (ctx.base, ctx.brand[i]["slug"]), last.get(("brand_id", i)), None)
+                   for i in sorted(made_brands)]
+        entries += [("%s/wiki/stores/%s.html" % (ctx.base, ctx.store[i]["slug"]), last.get(("store_id", i)), None)
+                    for i in sorted(made_stores)]
+        newest = max((e[1] for e in entries if e[1]), default=None)
+        entries.insert(0, ("%s/wiki/index.html" % ctx.base, newest, "1.0"))
+        write(os.path.join(args.out, "sitemap.xml"), sitemap_xml(entries, datetime.now(timezone.utc)))
 
     print("브랜드 페이지 %d · 몰 페이지 %d · 바뀐 파일 %d · 지운 파일 %d"
           % (len(made_brands), len(made_stores), changed, removed))
