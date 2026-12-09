@@ -12,41 +12,12 @@
 <meta property="og:locale" content="ko_KR">
 <!-- 12/09 딜바고 참고: 검색창 사이트링크용. 주소의 ?q= 를 딜보드가 읽는다 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"딜온도","url":"https://bigstore222-hub.github.io/Dealondo/","potentialAction":{"@type":"SearchAction","target":"https://bigstore222-hub.github.io/Dealondo/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<link rel="stylesheet" href="tokens.css">
 <style>
-  /* ── 애플 디자인 시스템: 다크 기본 + OS 라이트모드 자동 대응 ── */
-  :root{
-    --bg:#000000; --bg2:#0a0a0c; --card:#1c1c1e; --card-h:#2c2c2e;
-    --line:rgba(255,255,255,.09); --line-s:rgba(255,255,255,.16);
-    --txt:#f5f5f7; --sub:#86868b; --sub2:#a1a1a6;
-    --accent:#2997ff; --accent-h:#0a84ff;
-    --deal:#ff9f0a; --deal-soft:rgba(255,159,10,.14);
-    --flash:#ff453a; --hot:#ff9f0a; --steady:#ffd60a;
-    --ok:#30d158; --on-deal:#1a1000;
-    --track:rgba(255,255,255,.06); --track-h:rgba(255,255,255,.12);
-    --glass:rgba(10,10,12,.72);
-    --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.28);
-    --shadow-h:0 4px 12px rgba(0,0,0,.55),0 18px 48px rgba(0,0,0,.4);
-  }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f5f5f7; --bg2:#ffffff; --card:#ffffff; --card-h:#ffffff;
-      --line:rgba(0,0,0,.08); --line-s:rgba(0,0,0,.14);
-      --txt:#1d1d1f; --sub:#6e6e73; --sub2:#515154;
-      --accent:#0071e3; --accent-h:#0077ed;
-      --deal:#bf5a00; --deal-soft:rgba(191,90,0,.10);
-      --flash:#d70015; --hot:#bf5a00; --steady:#9a7500;
-      --ok:#1a7f37; --on-deal:#fff;
-      --track:rgba(0,0,0,.05); --track-h:rgba(0,0,0,.09);
-      --glass:rgba(245,245,247,.72);
-      --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
-      --shadow-h:0 4px 10px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.12);
-    }
-  }
+  /* 색·모양·타이포 토큰은 tokens.css (모든 페이지 공유). 포인트색(--heat*)은 온도 게이지와 할인 정보에만 쓴다. */
   *{box-sizing:border-box}
   html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,
-      "Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);
     letter-spacing:-.01em;line-height:1.5}
 
   /* ── 프로스티드 글래스 헤더 ── */
@@ -57,8 +28,8 @@
     padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .brandmark{display:flex;align-items:center;gap:9px}
   .dot{width:11px;height:11px;border-radius:50%;
-    background:radial-gradient(circle at 30% 30%,#ffd60a,var(--deal));
-    box-shadow:0 0 12px var(--deal-soft)}
+    background:radial-gradient(circle at 30% 30%,var(--heat-lo),var(--heat));
+    box-shadow:0 0 12px var(--heat-soft)}
   h1{font-size:21px;margin:0;font-weight:600;letter-spacing:-.03em}
   .meta{color:var(--sub);font-size:13px;font-weight:400}
   .spacer{flex:1 1 auto}
@@ -72,7 +43,7 @@
     font-family:inherit;white-space:nowrap}
   .toolbar button:hover{background:var(--track-h);color:var(--txt)}
   .toolbar button:active{transform:scale(.96)}
-  .toolbar button.active{background:var(--accent);color:#fff;font-weight:600}
+  .toolbar button.active{background:var(--action);color:var(--on-action);font-weight:600}
 
   /* ── 제휴 고지 ── */
   .disclose summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}
@@ -87,8 +58,8 @@
     grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));
     align-items:start;
     max-width:1440px;margin:0 auto}
-  .card{background:var(--card);border:.5px solid var(--line);border-radius:18px;
-    padding:20px;display:flex;flex-direction:column;gap:11px;min-width:0;
+  .card{background:var(--card);border:.5px solid var(--line);border-radius:var(--r-card);
+    padding:var(--pad-card);display:flex;flex-direction:column;gap:11px;min-width:0;
     box-shadow:var(--shadow);
     transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s}
   .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:var(--line-s)}
@@ -99,15 +70,19 @@
      색 역할: 출처=중립 회색 / 면세=초록 / 세금=외곽선 / 딜온도=따뜻한 틴트(FLASH·HOT·STEADY) / 픽=파랑.
      채운(solid) 색은 '국내최저 대비 할인율' 하나만 쓴다. */
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:8px;
+  .chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:var(--r-chip);
     font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
     background:var(--track);color:var(--sub2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-  .chip.ok{background:rgba(48,209,88,.14);color:var(--ok)}
+  .chip.ok{background:var(--track-h);color:var(--txt)}
   .chip.tax{background:none;box-shadow:inset 0 0 0 1px var(--line-s);color:var(--sub2)}
-  .FLASH{background:rgba(255,69,58,.16);color:var(--flash)}
-  .HOT{background:rgba(255,159,10,.16);color:var(--hot)}
-  .STEADY{background:rgba(255,214,10,.16);color:var(--steady)}
-  .pick{background:rgba(41,151,255,.16);color:var(--accent)}
+  /* 온도 게이지: 딜온도 점수만큼 칩 배경이 차오른다(--p). 숫자는 도(°) */
+  .chip.temp{background:linear-gradient(90deg,var(--g,var(--heat-soft)) var(--p,0%),var(--track) var(--p,0%));color:var(--heat)}
+  .chip.temp.FLASH{color:var(--heat-hi)}.chip.temp.STEADY{color:var(--heat-lo)}
+  .chip.temp .deg{font-weight:800;margin-left:2px}
+  .FLASH{background:var(--heat-hi-soft);color:var(--heat-hi);--g:var(--heat-hi-soft)}
+  .HOT{background:var(--heat-soft);color:var(--heat);--g:var(--heat-soft)}
+  .STEADY{background:var(--heat-lo-soft);color:var(--heat-lo);--g:var(--heat-lo-soft)}
+  .pick{background:var(--track-h);color:var(--txt)}
   .score{font-size:12px;color:var(--sub);flex:0 0 auto;white-space:nowrap;min-height:44px;
     background:none;border:none;padding:0 4px;cursor:help;font-family:inherit}
   .score .qm{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
@@ -128,9 +103,9 @@
 
   /* 가격 위계: ① 원화 체감가 28/800 ② 국내최저 대비 할인율(채운 pill) ③ 현지가·정가 12px 보조 */
   .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
-  .krwmain{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .krwmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
   .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--deal);color:var(--on-deal);
-    padding:4px 9px;border-radius:8px;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+    padding:4px 9px;border-radius:var(--r-chip);font-size:15px;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums;line-height:1.2}
   .save small{font-size:11px;font-weight:600;opacity:.9}
   .local{font-size:12px;color:var(--sub);line-height:1.45}
   .local s{margin-left:4px}
@@ -141,7 +116,7 @@
   .promo{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;
     background:var(--deal-soft);color:var(--deal);border-radius:12px;padding:8px 12px;line-height:1.4}
   .promo code{font-family:"SF Mono",ui-monospace,Menlo,monospace;
-    background:rgba(255,159,10,.18);color:var(--deal);
+    background:var(--heat-soft);color:var(--heat);
     padding:2px 7px;border-radius:6px;letter-spacing:.3px;font-weight:600}
   .card.codedeal{border-color:rgba(255,159,10,.5)}
   .card.codedeal:hover{border-color:var(--deal)}
@@ -153,19 +128,19 @@
   .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
   .foot .acts{margin-left:auto;display:flex;align-items:center;gap:4px}
   .src{font-size:11px;color:var(--sub)}
-  a.go{margin-left:auto;background:var(--accent);color:#fff;text-decoration:none;
+  a.go{margin-left:auto;background:var(--action);color:var(--on-action);text-decoration:none;
     font-size:13px;font-weight:600;padding:8px 16px;border-radius:980px;
     letter-spacing:-.01em;transition:background .18s,transform .12s}
-  a.go:hover{background:var(--accent-h)}
+  a.go:hover{background:var(--action-h)}
   a.buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
-    border-radius:12px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+    border-radius:var(--r-btn);background:var(--action);color:var(--on-action);font-size:14px;font-weight:600;
     text-decoration:none;white-space:nowrap;transition:background .18s,transform .12s}
-  a.buy:hover{background:var(--accent-h)}
+  a.buy:hover{background:var(--action-h)}
   a.buy:active{transform:scale(.97)}
   a.tlink{color:inherit;text-decoration:none}
   a.tlink:hover{text-decoration:underline}
   .card.read a.tlink{color:var(--sub2)}
-  .navlink{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;
+  .navlink{color:var(--txt);text-decoration:none;font-size:13px;font-weight:600;
     background:var(--track);padding:8px 14px;border-radius:980px;white-space:nowrap}
   a.go:active{transform:scale(.96)}
 
@@ -203,14 +178,14 @@
   /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
   .flag{font-size:14px;line-height:1}
   #ctry button{white-space:nowrap}
-  .fresh.stale{color:var(--deal)}
+  .fresh.stale{color:var(--txt)}
   .card.stale .krwmain,.card.stale .price .now{opacity:.55}
   .body,.extra{display:flex;flex-direction:column;gap:9px;min-width:0}
   .extra:empty{display:none}
 
   .orig{font-size:12px;color:var(--sub);line-height:1.35;margin-top:-6px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tag.warn{background:rgba(255,69,58,.14);color:var(--flash)}
+  .tag.warn{background:var(--bad-soft);color:var(--bad)}
   .search{background:var(--track);border:none;border-radius:980px;padding:8px 14px;color:var(--txt);
     font-size:13px;font-family:inherit;min-width:180px;outline:none}
   .search:focus{background:var(--track-h)}
@@ -226,7 +201,7 @@
     main{padding:14px 12px 48px;gap:10px;grid-template-columns:minmax(0,1fr)}
     .disclose{padding:10px 18px 0}
     /* 컴팩트 리스트형: 좌 96px 썸네일 + 우 본문, 보조줄·푸터는 전체 폭 */
-    .card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;row-gap:10px;padding:14px;border-radius:16px}
+    .card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;row-gap:10px;padding:14px;border-radius:var(--r-card-sm)}
     .card:hover{transform:none}
     .card .thumb{grid-column:1;grid-row:1;width:96px;height:96px;align-self:start}
     .thumb.ph{padding:0 6px}.thumb.ph .ic{font-size:28px}.thumb.ph .nm{font-size:12px}
@@ -243,7 +218,7 @@
      · 아래로 스크롤하면 헤더가 위로 숨고, 위로 조금만 올리면 다시 나타남 → 상품이 화면을 거의 다 씀 */
   /* 12/09 개편(모바일 퍼스트): 헤더 2줄(약 100px) — ① 로고·검색·결과 수·계산기 ② 가로 스크롤 칩 한 줄
      칩 순서: 나라 | 관세 | 분류 | 등급 | 정렬 | 가격. 선택한 칩은 가운데로 스크롤된다(JS). */
-  .cnt{font-size:12px;font-weight:700;color:var(--accent);background:var(--track);padding:4px 10px;border-radius:8px;
+  .cnt{font-size:12px;font-weight:700;color:var(--txt);background:var(--track);padding:4px 10px;border-radius:var(--r-chip);
     white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
   .cnt.bump{animation:cntbump .32s cubic-bezier(.2,.7,.3,1)}
   @keyframes cntbump{0%{transform:scale(.88);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
@@ -270,7 +245,6 @@
     .rail>.toolbar+.toolbar{margin-left:2px;padding-left:8px;border-left:1px solid var(--line-s)}
     .rail>#price{margin-left:8px}
     .toolbar button{min-height:40px;padding:0 14px;font-size:13px;flex:0 0 auto;scroll-snap-align:center}
-    .toolbar button.active{box-shadow:0 1px 6px rgba(0,113,227,.35)}
     .toolbar .lbl{display:none}
     #price{order:0;flex:0 0 auto;min-height:40px;font-size:13px;padding:0 12px}
     /* 첫 화면에 카드 2장이 들어오게: 보조 정보를 덜고 푸터를 한 줄로 */
@@ -519,12 +493,12 @@ function render(){
       <div class="body">
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}</span>`:''}</span>
-        ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
-        <span class="chip ${esc(d.urgency)}"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:''}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}</span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
+        ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
+        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
-        ${d.brand_tier?`<span class="chip${d.brand_tier==='premium'?' HOT':''}">${({premium:'⭐ 프리미엄',known:'✓ 유명',unknown:'· 무명'})[d.brand_tier]||''}</span>`:''}
+        ${d.brand_tier?`<span class="chip">${({premium:'⭐ 프리미엄',known:'✓ 유명',unknown:'· 무명'})[d.brand_tier]||''}</span>`:''}
       </div>`:''}
       <div class="title"${d.brand?'':' style="font-size:16px;font-weight:700"'}><a class="tlink" href="${detailHref(d)}">${esc(d.title_kr||d.title)}</a></div>
       ${d.title_kr&&d.title_kr!==d.title?`<div class="orig" title="${esc(d.title)}">${esc(d.title)}</div>`:''}

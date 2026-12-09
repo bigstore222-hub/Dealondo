@@ -1,0 +1,62 @@
+/* 딜온도 디자인 토큰 — 모든 페이지가 이 파일 하나를 공유한다 (2026-12-09)
+   색 역할
+   · 뉴트럴(--bg~--sub2): 배경·글자·선. 눈이 편한 고대비 회색조.
+   · 행동(--action): 구매·활성 칩 같은 채운 버튼. 포인트색이 아니라 뉴트럴 반전.
+   · 포인트(--heat*): 온도 게이지와 핵심 할인 정보에만. 다른 곳에 쓰지 않는다.
+   · 링크(--accent): 글자 링크·포커스 링에만.
+   · 상태(--good/--bad): 경고·성공 표기에만. 장식으로 쓰지 않는다. */
+:root{
+  /* 뉴트럴 */
+  --bg:#000; --bg2:#0a0a0c; --card:#1c1c1e; --card-h:#2c2c2e; --field:#2c2c2e;
+  --line:rgba(255,255,255,.09); --line-s:rgba(255,255,255,.16);
+  --txt:#f5f5f7; --sub:#8e8e93; --sub2:#aeaeb2;
+  --track:rgba(255,255,255,.06); --track-h:rgba(255,255,255,.12); --glass:rgba(10,10,12,.72);
+  /* 행동 */
+  --action:#f5f5f7; --action-h:#e5e5ea; --on-action:#000;
+  /* 링크 */
+  --accent:#2997ff; --accent-h:#0a84ff;
+  /* 포인트: 온도(낮음→보통→높음) = heat-lo → heat → heat-hi */
+  --heat:#ff9f0a; --heat-soft:rgba(255,159,10,.16);
+  --heat-hi:#ff6b4a; --heat-hi-soft:rgba(255,107,74,.18);
+  --heat-lo:#ffcc4d; --heat-lo-soft:rgba(255,204,77,.16);
+  --on-heat:#1a1000;
+  /* 상태 */
+  --good:#30d158; --good-soft:rgba(48,209,88,.14);
+  --bad:#ff453a; --bad-soft:rgba(255,69,58,.14);
+  --todo:#ffd60a;
+  /* 예전 이름(deal.html·calc.html이 아직 씀) */
+  --deal:var(--heat); --deal-soft:var(--heat-soft); --on-deal:var(--on-heat);
+
+  /* 카드·모양 */
+  --r-card:18px; --r-card-sm:16px; --r-btn:12px; --r-chip:8px; --r-pill:980px;
+  --pad-card:20px; --gap-card:18px;
+  --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.28);
+  --shadow-h:0 4px 12px rgba(0,0,0,.55),0 18px 48px rgba(0,0,0,.4);
+
+  /* 타이포 */
+  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
+  --fs-xs:11.5px; --fs-sm:13px; --fs-md:15px; --fs-lg:21px; --fs-price:28px; --fs-price-lg:32px;
+  --num-track:-.03em;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f5f7; --bg2:#fff; --card:#fff; --card-h:#fff; --field:#f2f2f4;
+    --line:rgba(0,0,0,.08); --line-s:rgba(0,0,0,.14);
+    --txt:#1d1d1f; --sub:#6e6e73; --sub2:#515154;
+    --track:rgba(0,0,0,.05); --track-h:rgba(0,0,0,.09); --glass:rgba(245,245,247,.72);
+    --action:#1d1d1f; --action-h:#3a3a3c; --on-action:#fff;
+    --accent:#0071e3; --accent-h:#0077ed;
+    --heat:#bf5a00; --heat-soft:rgba(191,90,0,.10);
+    --heat-hi:#c2321a; --heat-hi-soft:rgba(194,50,26,.10);
+    --heat-lo:#946200; --heat-lo-soft:rgba(148,98,0,.10);
+    --on-heat:#fff;
+    --good:#248a3d; --good-soft:rgba(36,138,61,.10);
+    --bad:#d70015; --bad-soft:rgba(215,0,21,.08);
+    --todo:#b25000;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
+    --shadow-h:0 4px 10px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.12);
+  }
+}
+/* 숫자(가격·할인율·온도·개수)는 모든 곳에서 같은 폭 숫자 — 카드를 위아래로 훑을 때 자릿수가 맞는다 */
+body{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums;letter-spacing:var(--num-track)}

@@ -8,19 +8,12 @@
 <meta property="og:site_name" content="딜온도">
 <meta property="og:title" content="직구 도착가 계산기 — 딜온도">
 <meta property="og:description" content="달러 가격만 넣으면 관부가세·배송비 포함 한국 도착가와 면세 여부를 계산해요">
+<link rel="stylesheet" href="tokens.css">
 <style>
-  :root{
-    --bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.09);--txt:#f5f5f7;--sub:#86868b;--sub2:#a1a1a6;
-    --accent:#2997ff;--deal:#ff9f0a;--deal-soft:rgba(255,159,10,.14);--good:#30d158;--good-soft:rgba(48,209,88,.14);
-    --bad:#ff453a;--bad-soft:rgba(255,69,58,.14);--track:rgba(255,255,255,.06);--field:#2c2c2e;--glass:rgba(10,10,12,.72);
-  }
-  @media (prefers-color-scheme: light){:root{
-    --bg:#f5f5f7;--card:#fff;--line:rgba(0,0,0,.08);--txt:#1d1d1f;--sub:#6e6e73;--sub2:#515154;--accent:#0071e3;
-    --deal:#bf5a00;--deal-soft:rgba(191,90,0,.10);--good:#248a3d;--good-soft:rgba(36,138,61,.10);--bad:#d70015;
-    --bad-soft:rgba(215,0,21,.08);--track:rgba(0,0,0,.05);--field:#f2f2f4;--glass:rgba(245,245,247,.72);}}
+  /* 색·모양·타이포 토큰은 tokens.css (모든 페이지 공유) */
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.5;letter-spacing:-.01em;
-    font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+    font-family:var(--font);-webkit-font-smoothing:antialiased}
   header{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
     -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px}
   header a{color:var(--txt);text-decoration:none;font-weight:600}

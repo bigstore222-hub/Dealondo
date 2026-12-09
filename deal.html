@@ -8,22 +8,12 @@
 <title>딜 판정 — 딜온도</title>
 <meta name="description" content="해외직구 딜의 한국 도착가, 면세 여부, 가격 기록으로 지금 사도 되는지 판정합니다.">
 <meta property="og:site_name" content="딜온도">
+<link rel="stylesheet" href="tokens.css">
 <style>
-  :root{
-    --bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.09);--line-s:rgba(255,255,255,.16);
-    --txt:#f5f5f7;--sub:#86868b;--sub2:#a1a1a6;--accent:#2997ff;--accent-h:#0a84ff;
-    --deal:#ff9f0a;--deal-soft:rgba(255,159,10,.14);--good:#30d158;--good-soft:rgba(48,209,88,.14);
-    --bad:#ff453a;--bad-soft:rgba(255,69,58,.14);--track:rgba(255,255,255,.06);--glass:rgba(10,10,12,.72);
-  }
-  @media (prefers-color-scheme: light){:root{
-    --bg:#f5f5f7;--card:#fff;--line:rgba(0,0,0,.08);--line-s:rgba(0,0,0,.14);
-    --txt:#1d1d1f;--sub:#6e6e73;--sub2:#515154;--accent:#0071e3;--accent-h:#0077ed;
-    --deal:#bf5a00;--deal-soft:rgba(191,90,0,.10);--good:#248a3d;--good-soft:rgba(36,138,61,.10);
-    --bad:#d70015;--bad-soft:rgba(215,0,21,.08);--track:rgba(0,0,0,.05);--glass:rgba(245,245,247,.72);}}
+  /* 색·모양·타이포 토큰은 tokens.css (모든 페이지 공유) */
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);line-height:1.5;letter-spacing:-.01em;
-    font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
-    -webkit-font-smoothing:antialiased}
+    font-family:var(--font);-webkit-font-smoothing:antialiased}
   header{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
     -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);
     padding:14px 20px;display:flex;align-items:center;gap:14px}
@@ -31,7 +21,7 @@
   header .nav{margin-left:auto;display:flex;gap:14px;font-size:14px}
   header .nav a{color:var(--sub2);font-weight:500}
   .wrap{max-width:760px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-direction:column;gap:16px}
-  .card{background:var(--card);border:.5px solid var(--line);border-radius:18px;padding:20px}
+  .card{background:var(--card);border:.5px solid var(--line);border-radius:var(--r-card);padding:var(--pad-card)}
   .thumb{width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:12px;display:block}
   .brand{font-size:15px;font-weight:700;margin-top:14px}
   h1{font-size:22px;line-height:1.35;margin:4px 0 0;font-weight:600;letter-spacing:-.02em}
@@ -58,12 +48,12 @@
   .btns{display:flex;gap:10px;flex-wrap:wrap}
   .btn{flex:1 1 180px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;padding:12px 16px;border-radius:980px;
     background:var(--track);color:var(--txt)}
-  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary{background:var(--action);color:var(--on-action)}
   .note{font-size:11.5px;color:var(--sub);line-height:1.55}
   svg text{fill:var(--sub);font-size:11px}
   .empty{text-align:center;color:var(--sub);padding:60px 20px}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-  .chip{font-size:12px;background:var(--track);color:var(--sub2);padding:4px 10px;border-radius:980px}
+  .chip{font-size:12px;background:var(--track);color:var(--sub2);padding:4px 10px;border-radius:var(--r-chip)}
   /* 배송비 포함 도착가 (2026-12-03) */
   .arr-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .arr-big .now{font-size:30px}
@@ -72,12 +62,12 @@
   .pills .lb{font-size:12px;color:var(--sub);margin-right:2px}
   .pill{font:inherit;font-size:13px;font-weight:500;min-height:36px;padding:7px 14px;border-radius:980px;border:none;cursor:pointer;
     background:var(--track);color:var(--sub2)}
-  .pill.on{background:var(--accent);color:#fff;font-weight:600}
+  .pill.on{background:var(--action);color:var(--on-action);font-weight:600}
   /* 12/04: 첫 화면 구매 버튼 · 공유 · 무료배송 칩 · 코드딜 등급 · PC 2단 */
   .cta{display:flex;gap:8px;margin-top:16px}
   .cta .btn{flex:1 1 auto}
   .cta .btn.share{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;border:none;cursor:pointer}
-  .chip.ship{background:rgba(48,209,88,.14);color:var(--good)}
+  .chip.ship{background:var(--track-h);color:var(--txt)}
   .chip.code{background:var(--deal-soft);color:var(--deal);cursor:pointer;border:none;font:inherit;font-size:12px}
   .grade{font-weight:700}
   .fx{font-size:11.5px;color:var(--sub);margin-top:8px}
@@ -102,7 +92,7 @@
   .bar{height:12px;border-radius:6px;background:var(--line);margin-top:5px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:6px}
   .bar i.k{width:100%;background:var(--sub)}
-  .bar i.d{background:var(--accent)}.bar i.d.ng{background:var(--bad)}
+  .bar i.d{background:var(--heat)}.bar i.d.ng{background:var(--bad)}
   .vsave{margin-top:12px;font-size:15px;font-weight:800;letter-spacing:-.02em}
   .wrap{padding-bottom:110px}
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
@@ -114,7 +104,7 @@
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sticky .copy code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.3px}
   .sticky .go{flex:1 1 auto;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;
-    background:var(--accent);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+    background:var(--action);color:var(--on-action);font-size:16px;font-weight:700;text-decoration:none}
   .sticky .go:active,.sticky .copy:active{transform:scale(.98)}
   .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--txt);color:var(--bg);
     font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -136,7 +126,7 @@
   .tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:980px;background:var(--track);color:var(--sub2)}
   .tag.arrival{background:var(--good-soft);color:var(--good)}
   .tag.return{background:var(--deal-soft);color:var(--deal)}
-  .tag.kr_price{background:rgba(41,151,255,.14);color:var(--accent)}
+  .tag.kr_price{background:var(--track-h);color:var(--txt)}
   .cm-body{font-size:14.5px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
   .cm-acts{display:flex;gap:12px;margin-top:6px;font-size:12px}
   .cm-acts button{background:none;border:none;color:var(--sub);cursor:pointer;padding:0;font-size:12px}
@@ -144,7 +134,7 @@
   .cm-form{margin-top:14px;display:flex;flex-direction:column;gap:8px}
   .cm-tags{display:flex;gap:6px;flex-wrap:wrap}
   .cm-tags button{font-size:13px;padding:6px 12px;border-radius:980px;border:.5px solid var(--line-s);background:none;color:var(--txt);cursor:pointer}
-  .cm-tags button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cm-tags button.on{background:var(--action);border-color:var(--action);color:var(--on-action)}
   .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
   .cm-form input,.cm-form select,.cm-form textarea{width:100%;font:inherit;font-size:14px;color:var(--txt);background:var(--track);
     border:.5px solid var(--line-s);border-radius:10px;padding:9px 10px}
@@ -155,7 +145,7 @@
   .cm-login button{flex:1 1 160px;font-size:14px;font-weight:600;padding:11px 14px;border-radius:980px;border:none;cursor:pointer}
   .cm-login .kakao{background:#FEE500;color:#191919}
   .cm-login .google{background:var(--track);color:var(--txt);border:.5px solid var(--line-s)}
-  .cm-send{align-self:flex-end;background:var(--accent);color:#fff;border:none;border-radius:980px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
+  .cm-send{align-self:flex-end;background:var(--action);color:var(--on-action);border:none;border-radius:980px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
   .cm-send:disabled{opacity:.5}
   .cm-report{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px}
   .cm-report select{font-size:12px;padding:3px;border-radius:6px;background:var(--track);color:var(--txt);border:.5px solid var(--line-s)}
@@ -195,8 +185,8 @@ function chart(h,fmt){fmt=fmt||usd;
   const pts=h.map((p,i)=>`${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
   const iMin=ys.indexOf(mn);
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="최근 가격 기록">
-    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
-    ${h.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="${i===iMin?4.5:2.5}" fill="${i===iMin?'var(--good)':'var(--accent)'}"><title>${esc(p[0])} ${fmt(p[1])}</title></circle>`).join('')}
+    <polyline points="${pts}" fill="none" stroke="var(--sub2)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${h.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="${i===iMin?4.5:2.5}" fill="${i===iMin?'var(--heat)':'var(--sub2)'}"><title>${esc(p[0])} ${fmt(p[1])}</title></circle>`).join('')}
     <text x="${Math.min(Math.max(X(iMin),P+30),W-P-30)}" y="${Y(mn)-10}" text-anchor="middle" style="fill:var(--good);font-weight:600">최저 ${fmt(mn)}</text>
     <text x="${P}" y="${P-10}">${fmt(mx)}</text>
     <text x="${P}" y="${H-6}">${esc(h[0][0].slice(5))}</text><text x="${W-P}" y="${H-6}" text-anchor="end">${esc(h[h.length-1][0].slice(5))}</text>
