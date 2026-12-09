@@ -174,7 +174,10 @@ function isKrw(d){return String(d.currency||'USD').toUpperCase()==='KRW';}
 // 표시용 가격: 원화로 수집된 딜(eBay 한국 접속)은 원화로, 나머지는 달러로
 function isJP(d){return d.country==='JP'||String(d.currency||'').toUpperCase()==='JPY';}   // 12/04 일본 직구
 function yen(v){return v==null?'—':'¥'+Math.round(v).toLocaleString('ja-JP');}
-function money(d,v){return isJP(d)?yen(v):isKrw(d)?krw(v):usd(v);}
+const CUR_SYM={GBP:'£',EUR:'€',CAD:'C$',AUD:'A$'};   // 12/09: £·€ 를 $로 잘못 표기하던 오류
+function cur(d){return String(d.currency||'USD').toUpperCase();}
+function other(v,s){if(v==null)return '—';const n=+v;return s+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});}
+function money(d,v){return isJP(d)?yen(v):isKrw(d)?krw(v):CUR_SYM[cur(d)]?other(v,CUR_SYM[cur(d)]):usd(v);}
 let FXJ=null;   // 1엔당 원(deals.json fx_jpy_krw)
 function judgeJP(d){
   const sig=d.signals||{}, pct=d.discount_pct||0, dutyFree=!!sig.jp_duty_free;
@@ -266,7 +269,7 @@ function arrCard(d,fx,j,calc){
   const krRow=`<div class="r"><span>국내 최저가</span><b>${d.kr_lowest_price?krw(d.kr_lowest_price)+(j.save!=null?` <span class="${j.save>=15?'ok':(j.save>0?'warn':'ng')}">(${j.save>0?j.save+'% 싸요':'국내가 더 쌈'})</span>`:''):`<a class="inl" href="https://search.shopping.naver.com/search/all?query=${nq}" target="_blank" rel="noopener noreferrer">네이버에서 비교 ↗</a>`}</b></div>`;
   const fxNote=fx&&isUsd?`<div class="fx">적용 환율 $1 = ${krw(fx)} (시장 환율 · 딜보드 갱신 시점). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:'';
   const taxRow=j.dutyFree?'':`<div class="r"><span>관부가세 포함 예상가</span><b>${krw(base)}</b></div>`;
-  const usRow=`<div class="r"><span>미국 판매가</span><b>${money(d,d.price_current)}${fx&&d.price_current&&!isKrw(d)?` <small style="color:var(--sub)">≈ ${krw(d.price_current*fx)}</small>`:''}</b></div>`;
+  const usRow=`<div class="r"><span>${CUR_SYM[cur(d)]?'해외 사이트 판매가('+cur(d)+')':'미국 판매가'}</span><b>${money(d,d.price_current)}${fx&&d.price_current&&!isKrw(d)&&!CUR_SYM[cur(d)]?` <small style="color:var(--sub)">≈ ${krw(d.price_current*fx)}</small>`:''}</b></div>`;
   const dutyRow=`<div class="r"><span>면세 여부 (미국발 $${j.limit} 기준)</span><b class="${j.dutyFree?'ok':'warn'}">${j.dutyFree?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`;
   // 환율·가격이 없거나 원화 가격 딜이면 예전 카드 그대로
   if(!fx||!base||!isUsd){

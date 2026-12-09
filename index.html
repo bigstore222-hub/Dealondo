@@ -322,10 +322,14 @@ let readIds=new Set();try{readIds=new Set(JSON.parse(localStorage.getItem(READ_K
 function dealKey(d){return String(d.id||d.url||'');}
 function markRead(k){if(!k||readIds.has(k))return;readIds.add(k);
   try{localStorage.setItem(READ_KEY,JSON.stringify([...readIds].slice(-300)));}catch(e){}}
-function fxNote(d){const r=isJP(d)?fx.jpy:fx.usd;if(!r)return '';
+function fxNote(d){if(curOf(d)!=='USD'&&!isJP(d))return '';const r=isJP(d)?fx.jpy:fx.usd;if(!r)return '';
   return isJP(d)?`환율 100엔 = ${Math.round(r*100).toLocaleString('ko-KR')}원 기준 추정`:`환율 1$ = ${Math.round(r).toLocaleString('ko-KR')}원 기준 추정`;}
 // 12/04 일본 직구: country 가 없던 예전 행은 미국으로 본다
 function isJP(d){return d.country==='JP'||d.currency==='JPY';}
+// 12/09: 달러가 아닌 해외 사이트(영국 END. 등)는 통화 기호를 그대로 보여준다 — £를 $로 잘못 표기하던 오류
+const CUR_SYM={GBP:'£',EUR:'€',CAD:'C$',AUD:'A$'};
+const CUR_LABEL={GBP:'🇬🇧 영국 사이트 가격(£)',EUR:'🇪🇺 유럽 사이트 가격(€)',CAD:'🇨🇦 캐나다 사이트 가격(C$)',AUD:'🇦🇺 호주 사이트 가격(A$)'};
+function curOf(d){return String((d&&d.currency)||'USD').toUpperCase();}
 const PAGE=60;
 const URG_KR={FLASH:'⚡ 급처',HOT:'🔥 핫딜',STEADY:'👍 괜찮은 딜'};
 // 판매처 이름: 'slickdeals:amazon.com' → 'Amazon'. 딜을 모아 온 출처(딜 커뮤니티)는 표시하지 않는다(11/25 사용자 결정)
@@ -360,6 +364,7 @@ function fmtKRW(v){return v==null?'':'₩'+Math.round(v).toLocaleString('ko-KR')
 const STALE_HOURS=24;
 function fmtPrice(v,d){if(v==null)return '—';const n=Number(v);
   if(d&&isJP(d))return '¥'+Math.round(n).toLocaleString('ja-JP');
+  if(d&&CUR_SYM[curOf(d)])return CUR_SYM[curOf(d)]+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
   const f=Number.isInteger(n)?0:2;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:f,maximumFractionDigits:2});}
 function timeAgo(iso){
   const t=Date.parse(iso||0); if(!t)return '';
@@ -462,7 +467,7 @@ function render(){
       </div>`}
       ${d.krw_effective?`<div class="krw"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</div>`:''}
       ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
-      ${(tags.length||restricted||volt)?`<div class="tags">${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+      ${(tags.length||restricted||volt||CUR_LABEL[curOf(d)])?`<div class="tags">${CUR_LABEL[curOf(d)]?`<span class="tag warn" title="표시 가격은 해당 국가 사이트 기준이에요. 링크는 접속 지역에 따라 다른 통화(달러·유로 등)로 보일 수 있으니 결제 통화·금액을 꼭 확인하세요. 원화는 결제 통화 기준 환산 추정이에요.">${CUR_LABEL[curOf(d)]}</span>`:''}${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
         ${stale?`<span class="src fresh stale">⚠️ 가격 변동 가능</span>`:''}

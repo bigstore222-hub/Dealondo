@@ -71,12 +71,16 @@ NO_MAINS = re.compile(r"cordless|battery[- ]powered|rechargeable|\busb\b|wireles
                       r"\bbags?\b|insulated|tumbler|bottle|sponge|makeup|\bcover\b|\bcase\b|\bmug\b|\bcups?\b|"
                       r"\bbtu\b|propane|\bgas\b|portable blender|thermometer|sensor|organizer|\bshelf\b|frying pan|skillet|"
                       r"cookware|soundbar|sound bar", re.I)
+FASHION_NO_VOLT = re.compile(r"\b(?:shoes?|sneakers?|boots?|sandals?|footwear|loafers?|apparel|clothing|jackets?|hoodies?|sweatshirts?|t-?shirts?)\b", re.I)
 _WATTS = re.compile(r"(\d{3,4})\s?-?\s?w(?:att)?s?\b", re.I)
 
 
 def us_voltage(deal) -> str:
     """'high'(제외) / 'low'(변압기 필요 표시) / ''(해당 없음)"""
     title = deal.title or ""
+    # 12/09: 신발·의류는 전압과 무관 (호카 러닝화 세일 묶음글에 '변압기 필요'가 붙던 오류)
+    if FASHION_NO_VOLT.search(title) or (deal.category or "") == "premium_fashion":
+        return ""
     sdc = (getattr(deal, "signals", None) or {}).get("sd_cat") or ""
     if DUAL_VOLTAGE.search(title) or NO_MAINS.search(title):
         return ""

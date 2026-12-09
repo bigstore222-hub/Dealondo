@@ -32,6 +32,7 @@ SHOPIFY_STORES = [
 ]
 # 스토어 기본 통화(없으면 USD). products.json 에는 통화가 없어 /meta.json 으로 확인해 적는다.
 STORE_CURRENCY = {"www.endclothing.com": "GBP"}
+STORE_COUNTRY = {"www.endclothing.com": "GB"}
 # vendor 필드가 곧 브랜드인 스토어(Shop Simon 은 vendor 가 매장명이라 제외)
 VENDOR_IS_BRAND = {"www.endclothing.com"}
 # 상품 태그 → 딜온도 카테고리(관세율 결정용). 모르면 비워 두고 채점 단계 추론에 맡긴다.
@@ -95,6 +96,7 @@ def _to_deal(p: dict, store: str, domain: str) -> Deal | None:
         image=img,
         category=category,
         currency=STORE_CURRENCY.get(domain, "USD"),
+        country=STORE_COUNTRY.get(domain, "US"),   # 12/09: END. 는 영국 사이트(GBP)
         price_current=round(price, 2),
         price_list=round(was, 2),
         collection_method="api",
