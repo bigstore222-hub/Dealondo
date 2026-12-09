@@ -83,7 +83,40 @@
   .fx{font-size:11.5px;color:var(--sub);margin-top:8px}
   .r a.inl{color:var(--accent);text-decoration:none;font-weight:600}
   .col-l,.col-r{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--txt);color:var(--bg);
+  /* 12/09 영수증형 도착가 · 비교 바 · 하단 고정 CTA */
+  .rcpt{margin-top:12px;font-variant-numeric:tabular-nums}
+  .rl{display:flex;align-items:baseline;gap:8px;padding:10px 0;font-size:14px}
+  .rl .k{color:var(--txt);flex:0 1 auto;min-width:0}
+  .rl .k small{display:block;font-size:11.5px;color:var(--sub);line-height:1.4}
+  .rl .dots{flex:1 1 12px;min-width:12px;border-bottom:1px dotted var(--line-s);transform:translateY(-4px)}
+  .rl .v{font-weight:600;text-align:right;white-space:nowrap}
+  .rl.ref .k,.rl.ref .v{color:var(--sub);font-weight:500;font-size:12.5px}
+  .rl.tot{margin-top:6px;padding-top:14px;border-top:1.5px solid var(--txt)}
+  .rl.tot .k{font-weight:700;font-size:15px}
+  .rl.tot .v{font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .vs{margin-top:16px;padding:14px;border-radius:14px;background:var(--track)}
+  .vs .vsh{font-size:12px;font-weight:600;color:var(--sub2);margin-bottom:10px}
+  .vsl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;margin-top:8px}
+  .vsl span{color:var(--sub2)}.vsl span small{color:var(--sub);font-size:11px;margin-left:4px}
+  .vsl b{font-size:15px;font-variant-numeric:tabular-nums}
+  .bar{height:12px;border-radius:6px;background:var(--line);margin-top:5px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .bar i.k{width:100%;background:var(--sub)}
+  .bar i.d{background:var(--accent)}.bar i.d.ng{background:var(--bad)}
+  .vsave{margin-top:12px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .wrap{padding-bottom:110px}
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sticky .in{display:flex;gap:10px;max-width:760px;margin:0 auto}
+  .sticky .copy{flex:0 0 auto;min-height:52px;max-width:46%;padding:0 14px;border-radius:14px;border:1.5px dashed var(--deal);
+    background:var(--deal-soft);color:var(--deal);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sticky .copy code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.3px}
+  .sticky .go{flex:1 1 auto;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;
+    background:var(--accent);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+  .sticky .go:active,.sticky .copy:active{transform:scale(.98)}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--txt);color:var(--bg);
     font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;transition:opacity .2s,transform .2s;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   @media (min-width:1024px){
@@ -193,17 +226,32 @@ function judgeJP(d){
   if(seenH!=null&&seenH>6)points.push(`마지막 확인이 ${ago(d.last_seen)}라 품절됐을 수 있어요`);
   return {head,cls,points,limit:150,dutyFree,save:null,histLow:null};
 }
+// 영수증 한 줄: 라벨(+보조설명) ···· 금액
+function rl(k,sub,v,cls){return `<div class="rl${cls?' '+cls:''}"><span class="k">${k}${sub?`<small>${sub}</small>`:''}</span><span class="dots"></span><span class="v">${v}</span></div>`;}
+// 국내 최저가 vs 체감가 비교 바. 국내가가 없으면 네이버 비교 링크
+function vsBar(d,total){
+  const kr=d.kr_lowest_price;
+  if(!kr){const nq=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
+    return `<div class="vs"><a class="inl" style="color:var(--accent);text-decoration:none;font-weight:600" href="https://search.shopping.naver.com/search/all?query=${nq}" target="_blank" rel="noopener noreferrer">국내 최저가는 네이버에서 비교 ↗</a></div>`;}
+  const diff=kr-total, pct=Math.round(diff/kr*100), cheap=diff>0, w=Math.max(4,Math.min(100,Math.round(total/kr*100)));
+  return `<div class="vs" role="group" aria-label="국내 최저가와 체감가 비교">
+    <div class="vsh">국내 최저가 vs 딜온도 체감가</div>
+    <div class="vsl"><span>국내 최저가</span><b>${krw(kr)}</b></div><div class="bar"><i class="k"></i></div>
+    <div class="vsl"><span>딜온도 체감가<small>배송비·관부가세 포함</small></span><b>${krw(total)}</b></div><div class="bar"><i class="d${cheap?'':' ng'}" style="width:${w}%"></i></div>
+    <div class="vsave ${cheap?(pct>=15?'ok':'warn'):'ng'}">${cheap?`${krw(diff)} 아껴요 · ${pct}% 저렴`:`국내가 ${krw(-diff)} 더 싸요`}</div></div>`;
+}
 function arrCardJP(d){
   const sig=d.signals||{};
-  const rows=[`<div class="r"><span>일본 판매가</span><b>${yen(d.price_current)}${FXJ&&d.price_current?` <small style="color:var(--sub)">≈ ${krw(d.price_current*FXJ)}</small>`:''}</b></div>`];
-  if(sig.jp_tax_included&&sig.jp_net)rows.push(`<div class="r"><span>직배송 시 일본 소비세 제외</span><b>${yen(sig.jp_net)}</b></div>`);
-  rows.push(`<div class="r"><span>면세 여부 (일본발 $150 기준)</span><b class="${sig.jp_duty_free?'ok':'warn'}">${sig.jp_duty_free?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`);
-  rows.push(`<div class="r"><span>배송</span><b>${esc(sig.jp_ship_note||'결제 화면에서 확인')}</b></div>`);
-  return `<h2 style="margin-bottom:4px">한국 도착가 (추정)</h2>
-    <div class="arr-big"><span class="now">${krw(d.krw_effective)}</span><span class="off">${sig.jp_duty_free?'관부가세 없음':'관부가세 포함'} · 배송비 포함</span></div>
-    <div class="rows" style="margin-top:12px">${rows.join('')}</div>
-    ${FXJ?`<div class="fx">적용 환율 100엔 = ${krw(FXJ*100)} (시장 환율 · 딜보드 갱신 시점). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:''}
-    <div class="note" style="margin-top:10px">아마존 재팬 한국 무료배송은 9,000엔 이상·대상 상품에 한한 프로모션이에요. 그 밖에는 직배송비(약 700엔+1kg당 550엔)를 넣어 추정했어요.</div>`;
+  const g=FXJ&&d.price_current?d.price_current*FXJ:null, eff=d.krw_effective, rest=g!=null&&eff!=null?Math.max(0,eff-g):null;
+  const rows=[rl('일본 판매가',sig.jp_tax_included&&sig.jp_net?`직배송 시 일본 소비세 제외 ${yen(sig.jp_net)}`:'',`${yen(d.price_current)}${g!=null?` <small style="color:var(--sub)">≈ ${krw(g)}</small>`:''}`)];
+  if(rest!=null)rows.push(rl('직배송비·관부가세(추정)',`${esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인')} · ${sig.jp_duty_free?'일본발 $150 이하 면세':'일본발 $150 초과 과세'}`,rest>0?'+'+krw(rest):`<span class="ok">₩0</span>`));
+  else rows.push(rl('관부가세',esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인'),`<span class="${sig.jp_duty_free?'ok':'warn'}">${sig.jp_duty_free?'면세':'과세'}</span>`));
+  if(FXJ)rows.push(rl('적용 환율','시장 환율 · 갱신 시점 기준',`100엔 = ${krw(FXJ*100)}`,'ref'));
+  rows.push(rl('최종 체감가',`${sig.jp_duty_free?'관부가세 없음':'관부가세 포함'} · 배송비 포함`,krw(eff),'tot'));
+  return `<h2 style="margin-bottom:0">한국 도착가 (추정)</h2>
+    <div class="rcpt">${rows.join('')}</div>
+    ${eff?vsBar(d,eff):''}
+    <div class="note" style="margin-top:10px">실제 관부가세는 관세청 과세환율로 계산돼요. 아마존 재팬 한국 무료배송은 9,000엔 이상·대상 상품에 한한 프로모션이에요. 그 밖에는 직배송비(약 700엔+1kg당 550엔)를 넣어 추정했어요.</div>`;
 }
 function judge(d,fx){
   if(isJP(d))return judgeJP(d);
@@ -281,19 +329,23 @@ function arrCard(d,fx,j,calc){
   const su=shipUsd(ARR.mode,lb), ship=su*fx, total=base+ship, share=Math.round(ship/total*100);
   const comboSave=solo?Math.max(0,(su-FWD.combo)*fx):0;
   const heavy=solo&&ship>=base*.5;
+  const g=d.price_current*fx, tax=Math.max(0,base-g);
   return `<h2 style="margin-bottom:4px">한국 도착가 (추정)</h2>
-    <div class="arr-big"><span class="now">${krw(total)}</span><span class="off">${heavy?`배송비 비중 높음 · 합배송하면 약 ${krw(comboSave)} 절약`:`배송비 포함 · 배송비가 도착가의 ${share}%`}</span></div>
     <div class="arr-sub">${solo?`${FWD.name}로 이 상품만 받을 때 · 상자 ${lb}lb 기준`:'여러 물건을 한 상자로 받을 때 1개당 몫 기준'}</div>
     <div class="pills">
       <button type="button" class="pill${solo?' on':''}" data-mode="solo" aria-pressed="${solo}">이 상품만 받을 때</button>
       <button type="button" class="pill${solo?'':' on'}" data-mode="combo" aria-pressed="${!solo}">다른 물건과 합배송</button>
     </div>
     ${solo?`<div class="pills"><span class="lb">상자 무게</span>${LB_OPTS.map(w=>`<button type="button" class="pill${w===lb?' on':''}" data-lb="${w}" aria-pressed="${w===lb}">${w}lb</button>`).join('')}</div>`:''}
-    <div class="rows" style="margin-top:12px">${usRow}${dutyRow}
-      ${taxRow}
-      <div class="r"><span>배대지 배송비 (${solo?`${FWD.name} 단독 · ${lb}lb 추정`:'합배송 시 1개 몫'})</span><b>+${krw(ship)} <small style="color:var(--sub)">(${usd(Math.round(su*100)/100)})</small></b></div>
-      ${krRow}</div>${fxNote}
-    <div class="note" style="margin-top:10px">배송비는 딜온도 운영자의 ${FWD.name} 실제 배송 기록으로 만든 추정치예요. 실제 요금은 배대지·회원 등급·부피무게에 따라 달라요. <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">직접 계산하기 →</a></div>`;
+    <div class="rcpt">
+      ${rl('상품가',money(d,d.price_current),krw(g))}
+      ${rl('배대지 배송비',`${solo?`${FWD.name} 단독 · ${lb}lb 추정`:'합배송 1개 몫'} · ${usd(Math.round(su*100)/100)}`,'+'+krw(ship))}
+      ${rl('예상 관부가세',`미국발 면세한도 $${j.limit} ${j.dutyFree?'이하':'초과'}`,tax>0?'+'+krw(tax):'<span class="ok">₩0 · 면세</span>')}
+      ${rl('적용 환율','시장 환율 · 갱신 시점 기준',`$1 = ${krw(fx)}`,'ref')}
+      ${rl('최종 체감가',heavy?`배송비 비중 높음 · 합배송하면 약 ${krw(comboSave)} 절약`:`배송비가 도착가의 ${share}%`,krw(total),'tot')}
+    </div>
+    ${vsBar(d,total)}
+    <div class="note" style="margin-top:10px">실제 관부가세는 관세청 과세환율로 계산돼요. 배송비는 딜온도 운영자의 ${FWD.name} 실제 배송 기록으로 만든 추정치예요. 실제 요금은 배대지·회원 등급·부피무게에 따라 달라요. <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">직접 계산하기 →</a></div>`;
 }
 function bindArr(d,fx,j,calc){
   const box=document.getElementById('arr'); if(!box)return;
@@ -313,7 +365,7 @@ function bindTop(d){
   const sh=document.getElementById('share');
   if(sh)sh.onclick=()=>{const url=location.href;
     if(navigator.share)navigator.share({title:'딜온도 · '+(d.title_kr||d.title),url}).catch(()=>{});else copyText(url,'딜 링크 복사됨');};
-  $app.querySelectorAll('.chip.code[data-code]').forEach(b=>b.onclick=()=>copyText(b.dataset.code,`코드 ${b.dataset.code} 복사됨`));
+  $app.querySelectorAll('.chip.code[data-code],.sticky .copy[data-code]').forEach(b=>b.onclick=()=>copyText(b.dataset.code,`코드 ${b.dataset.code} 복사됨`));
 }
 function render(d, fx){
   const j=judge(d,fx); const sig=d.signals||{};
@@ -337,7 +389,6 @@ function render(d, fx){
     <div class="price"><span class="now">${money(d,d.price_current)}</span>${d.price_list?`<span class="was">${money(d,d.price_list)}</span>`:''}${d.discount_pct?`<span class="off">${Math.round(d.discount_pct)}% OFF</span>`:''}</div>
     ${(codeChip||shipChip)?`<div class="chips">${codeChip}${shipChip}</div>`:''}
     <div class="cta">
-      ${buy?`<a class="btn primary" href="${esc(buy)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLbl)}</a>`:''}
       <button type="button" class="btn share" id="share">↗ 공유</button>
     </div>
   </div>
@@ -364,7 +415,11 @@ function render(d, fx){
     가격·재고는 수시로 바뀌니 결제 전 판매처에서 최종 가격을 확인하세요. 관부가세는 추정치로, 실제 세액은 관세청 과세환율·품목 세율에 따라 달라요.
     <a href="privacy.html" style="color:inherit">개인정보처리방침</a>
   </div>
-  </div>`;
+  </div>
+  ${buy?`<div class="sticky"><div class="in">
+    ${d.coupon_code?`<button type="button" class="copy" data-code="${esc(d.coupon_code)}" aria-label="할인코드 ${esc(d.coupon_code)} 복사">🎟️ <code>${esc(d.coupon_code)}</code> 복사</button>`:''}
+    <a class="go" href="${esc(buy)}" target="_blank" rel="noopener noreferrer sponsored">${/amazon/i.test(`${d.source||''} ${buy}`)?'아마존':'쇼핑몰'} 바로가기 →</a>
+  </div></div>`:''}`;
   bindArr(d,fx,j,calc);
   bindTop(d);
 }
