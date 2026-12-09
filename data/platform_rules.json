@@ -1,0 +1,217 @@
+{
+  "_comment": [
+    "플랫폼별 직구 결제·통관 규칙 — scraper/landed_cost.py 가 읽는다.",
+    "free_shipping_threshold_usd: 사이트 무료배송 기준을 USD 환산값으로 적은 근사치. null 이면 무료배송 없음.",
+    "  직배송(direct_shipping=true)일 때만 의미가 있다. 배대지 경유 사이트의 '미국 내 무료배송'은 배대지 운임을 없애주지 않는다.",
+    "base_shipping_krw: 직배송이면 사이트 국제배송비, 배대지 경유면 배대지 운임 기본값(0이면 카테고리 기본 운임 사용).",
+    "auto_cart_discount / typical_promo_discount: '참고값'이다. 엔진은 호출자가 켜지 않으면 적용하지 않는다(확인되지 않은 할인으로 가격을 부풀리지 않기 위해).",
+    "domains: 딜 URL 호스트 → 플랫폼 매칭. 서브도메인 포함 접미사 매칭(sport.woot.com → woot.com).",
+    "ssense_kr: 2026-12-09 SSENSE 배송 안내 확인 — 한국은 결제 시 관부가세 포함(해당될 때만), 세일 상품은 무료배송 기준 없음, 배송비 $27."
+  ],
+  "platforms": {
+    "cettire": {
+      "name": "세타이어 (Cettire)",
+      "domains": [
+        "cettire.com"
+      ],
+      "tier": 1,
+      "origin_region": "EU_AU",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDP_CHECKOUT",
+      "checkout_tax_multiplier": 1.18,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": 300,
+      "base_shipping_krw": 35000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.1
+    },
+    "ssense_kr": {
+      "name": "에센스 (SSENSE - 한국 직배송)",
+      "domains": [
+        "ssense.com"
+      ],
+      "tier": 1,
+      "origin_region": "CA_EU",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDP_CALCULATED",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": null,
+      "base_shipping_krw": 40000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.0
+    },
+    "ssense_ca_proxy": {
+      "name": "에센스 (SSENSE - 캐나다 배대지)",
+      "domains": [],
+      "tier": 3,
+      "origin_region": "CA",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": false,
+      "free_shipping_threshold_usd": 100,
+      "base_shipping_krw": 22000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.0
+    },
+    "slamjam": {
+      "name": "슬램잼 (Slam Jam)",
+      "domains": [
+        "slamjam.com"
+      ],
+      "tier": 1,
+      "origin_region": "EU",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": 300,
+      "base_shipping_krw": 30000,
+      "fta_eligible": true,
+      "auto_cart_discount": 0.25,
+      "typical_promo_discount": 0.0
+    },
+    "cultizm": {
+      "name": "컬티즘 (Cultizm)",
+      "domains": [
+        "cultizm.com"
+      ],
+      "tier": 2,
+      "origin_region": "EU",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": 1000,
+      "base_shipping_krw": 25000,
+      "fta_eligible": true,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.25
+    },
+    "endclothing": {
+      "name": "엔드클로딩 (End Clothing)",
+      "domains": [
+        "endclothing.com"
+      ],
+      "tier": 2,
+      "origin_region": "UK",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": 250,
+      "base_shipping_krw": 22000,
+      "fta_eligible": true,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.2
+    },
+    "flannels": {
+      "name": "플라넬스 (Flannels)",
+      "domains": [
+        "flannels.com"
+      ],
+      "tier": 2,
+      "origin_region": "UK",
+      "duty_free_threshold_usd": 150,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": null,
+      "base_shipping_krw": 28000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.2
+    },
+    "fwrd": {
+      "name": "포워드 (FWRD)",
+      "domains": [
+        "fwrd.com"
+      ],
+      "tier": 1,
+      "origin_region": "US",
+      "duty_free_threshold_usd": 200,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": true,
+      "free_shipping_threshold_usd": 100,
+      "base_shipping_krw": 0,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.15
+    },
+    "amazon_us": {
+      "name": "아마존 미국 (Amazon US)",
+      "domains": [
+        "amazon.com",
+        "a.co",
+        "amzn.to"
+      ],
+      "tier": 1,
+      "origin_region": "US",
+      "duty_free_threshold_usd": 200,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": false,
+      "free_shipping_threshold_usd": 49,
+      "base_shipping_krw": 18000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.0
+    },
+    "woot": {
+      "name": "우트 (Woot)",
+      "domains": [
+        "woot.com"
+      ],
+      "tier": 2,
+      "origin_region": "US",
+      "duty_free_threshold_usd": 200,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": false,
+      "free_shipping_threshold_usd": 0,
+      "base_shipping_krw": 18000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.0
+    },
+    "joesnewbalance": {
+      "name": "조씨네 뉴발란스 (Joe's NB)",
+      "domains": [
+        "joesnewbalanceoutlet.com"
+      ],
+      "tier": 2,
+      "origin_region": "US",
+      "duty_free_threshold_usd": 200,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": false,
+      "free_shipping_threshold_usd": 99,
+      "base_shipping_krw": 19000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.4
+    },
+    "macys": {
+      "name": "메이시스 (Macy's)",
+      "domains": [
+        "macys.com"
+      ],
+      "tier": 3,
+      "origin_region": "US",
+      "duty_free_threshold_usd": 200,
+      "tax_model": "DDU",
+      "checkout_tax_multiplier": 1.0,
+      "direct_shipping": false,
+      "free_shipping_threshold_usd": 49,
+      "base_shipping_krw": 18000,
+      "fta_eligible": false,
+      "auto_cart_discount": 0.0,
+      "typical_promo_discount": 0.25
+    }
+  }
+}

@@ -56,7 +56,19 @@ _FIELD_ALIASES = {
     "category": ["category", "product_type", "google_product_category",
                  "merchant_category", "primary_category"],
     "in_stock": ["availability", "in_stock", "stock_status", "instock"],
+    "currency": ["currency", "currency_code", "price_currency"],
 }
+
+# 12/09: 유럽 사이트(세타이어 등) 피드는 EUR·GBP·AUD 로 온다. 열이 없으면 가격 문자열("120.00 EUR")에서, 그것도 없으면 feeds.csv 의 currency 칸, 기본 USD.
+_CUR_IN_PRICE = re.compile(r"\b(USD|EUR|GBP|CAD|AUD|JPY|KRW)\b")
+
+
+def _currency(r: dict, cfg: dict) -> str:
+    for v in (r.get("currency"), r.get("sale_price"), r.get("price")):
+        m = _CUR_IN_PRICE.search(str(v or "").upper())
+        if m:
+            return m.group(1)
+    return (cfg.get("currency") or "USD").strip().upper() or "USD"
 
 
 def _norm_key(k: str) -> str:
@@ -208,6 +220,7 @@ def fetch_feeds(max_per_feed: int = 400) -> list[Deal]:
                 image=(r.get("image") or "").strip(),
                 category=cat_default,
                 price_current=cur, price_list=lst,
+                currency=_currency(r, cfg),
                 collection_method="affiliate_feed",
             ))
             got += 1

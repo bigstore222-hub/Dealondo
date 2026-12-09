@@ -25,7 +25,17 @@ MAX_KEEP = 20         # 스토어당 할인율 상위 N건만(딜보드가 한 �
 # (가게 이름, 도메인, 컬렉션 핸들 목록)
 SHOPIFY_STORES = [
     ("Shop Simon", "shop.simon.com", ["curated-outlet"]),
+    # 12/09 추가: 영국 END.(한국 직배송, 통관 시 관부가세 별도 — data/platform_rules.json 'endclothing').
+    #   robots.txt 가 상품·컬렉션 크롤링을 허용하고 /meta.json 기준 통화는 GBP(2026-12-09 확인).
+    #   GBP 표시가는 영국 부가세(20%) 포함가라 한국 결제가는 이보다 낮을 수 있다 → 도착가는 보수적으로(높게) 잡힌다.
+    ("END.", "www.endclothing.com", ["sale"]),
 ]
+# 스토어 기본 통화(없으면 USD). products.json 에는 통화가 없어 /meta.json 으로 확인해 적는다.
+STORE_CURRENCY = {"www.endclothing.com": "GBP"}
+# vendor 필드가 곧 브랜드인 스토어(Shop Simon 은 vendor 가 매장명이라 제외)
+VENDOR_IS_BRAND = {"www.endclothing.com"}
+# 상품 태그 → 딜온도 카테고리(관세율 결정용). 모르면 비워 두고 채점 단계 추론에 맡긴다.
+_TAG_CATEGORY = {"cat_high:Apparel": "premium_fashion", "cat_high:Footwear": "premium_fashion"}
 
 
 def _get_json(url: str, timeout: int = 30) -> dict:
@@ -69,6 +79,10 @@ def _to_deal(p: dict, store: str, domain: str) -> Deal | None:
     if not best or best[2] < MIN_OFF:
         return None
     price, was, _ = best
+    tags = p.get("tags") or []
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",")]
+    category = next((_TAG_CATEGORY[t] for t in tags if t in _TAG_CATEGORY), "")
     img = ""
     if p.get("images"):
         img = p["images"][0].get("src") or ""
@@ -77,8 +91,10 @@ def _to_deal(p: dict, store: str, domain: str) -> Deal | None:
         source_tier="T3",
         url=f"https://{domain}/products/{p.get('handle')}",
         title=(p.get("title") or "").strip(),
-        brand=_brand(p.get("tags")),
+        brand=_brand(p.get("tags")) or ((p.get("vendor") or "").strip() if domain in VENDOR_IS_BRAND else ""),
         image=img,
+        category=category,
+        currency=STORE_CURRENCY.get(domain, "USD"),
         price_current=round(price, 2),
         price_list=round(was, 2),
         collection_method="api",

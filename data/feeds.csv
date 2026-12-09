@@ -1,4 +1,4 @@
-name,retailer,url,format,category
+name,retailer,url,format,category,currency
 # 승인받은 제휴 상품피드를 여기에 한 줄씩 추가하세요.
 # - name: 표시용 이름 (예: Macys-Rakuten)
 # - retailer: 딜보드에 뜰 소스명 (예: macys.com)
@@ -10,3 +10,6 @@ name,retailer,url,format,category
 # Macys-Rakuten,macys.com,https://feeds.rakutenmarketing.com/.../macys_sale.csv,auto,premium_fashion
 # TheOutnet-Impact,theoutnet.com,https://products.impact.com/.../outnet.xml,xml,premium_fashion
 # Columbia-CJ,columbia.com,https://datatransfer.cj.com/.../columbia.csv,csv,sports_outdoor
+# - currency: 피드 통화(USD/EUR/GBP/AUD, 비우면 USD). 피드에 통화 열이나 '120.00 EUR' 표기가 있으면 그것이 우선.
+# 세타이어는 봇 차단(403)이라 직접 수집하지 않는다 — 제휴 승인 후 상품피드로만 받는다:
+# Cettire-Feed,cettire.com,https://(제휴 네트워크 피드 주소),auto,premium_fashion,USD

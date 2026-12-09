@@ -34,6 +34,7 @@ FX_SOURCES = [
 FX_FALLBACK = 1400.0          # 두 소스 모두 실패 시 보수적 기본값
 _fx_cache: dict = {"rate": None, "at": 0.0}
 FX_TTL_SEC = 6 * 3600         # 6시간 캐시 (환율은 자주 안 변한다)
+FX_FAIL_RETRY_SEC = 300       # 조회 실패 시 5분간 재시도하지 않음(10분 루프가 딜마다 8초씩 막히지 않게)
 
 
 def usd_krw(force: bool = False) -> float:
@@ -50,6 +51,8 @@ def usd_krw(force: bool = False) -> float:
         except Exception:
             continue
     print(f"[pricing] 환율 조회 실패 → 기본값 {FX_FALLBACK} 사용")
+    # 실패도 잠깐 캐시(5분) — 예전엔 실패 시 호출마다 두 소스를 다시 기다렸다
+    _fx_cache.update(rate=FX_FALLBACK, at=time.time() - FX_TTL_SEC + FX_FAIL_RETRY_SEC)
     return FX_FALLBACK
 
 
@@ -79,15 +82,52 @@ def jpy_krw(force: bool = False) -> float:
     return JPY_FALLBACK
 
 
+# 유럽·영국·캐나다 직구(12/09, landed_cost 플랫폼 규칙 도입과 함께) — USD 기준 환율표 한 번으로 교차환율 계산.
+OTHER_FX_FALLBACK = {"EUR": 1500.0, "GBP": 1750.0, "CAD": 1000.0, "AUD": 900.0}
+_usd_table_cache: dict = {"rates": None, "at": 0.0, "failed_at": 0.0}
+
+
+def _usd_rate_table() -> dict | None:
+    if _usd_table_cache["rates"] and time.time() - _usd_table_cache["at"] < FX_TTL_SEC:
+        return _usd_table_cache["rates"]
+    if time.time() - _usd_table_cache["failed_at"] < FX_FAIL_RETRY_SEC:
+        return None
+    try:
+        req = urllib.request.Request(FX_SOURCES[0][0], headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            rates = json.loads(r.read())["rates"]
+        _usd_table_cache.update(rates=rates, at=time.time())
+        return rates
+    except Exception:
+        _usd_table_cache["failed_at"] = time.time()
+        return None
+
+
+def fx_krw(currency: str) -> float:
+    """외화 1단위 → 원. USD·JPY 는 기존 함수, 그 외(EUR·GBP·CAD·AUD)는 USD 환율표로 교차 계산."""
+    cur = (currency or "USD").upper()
+    if cur == "KRW":
+        return 1.0
+    if cur == "USD":
+        return usd_krw()
+    if cur == "JPY":
+        return jpy_krw()
+    rates = _usd_rate_table()
+    if rates and rates.get("KRW") and rates.get(cur):
+        rate = float(rates["KRW"]) / float(rates[cur])
+        if 100 < rate < 5000:              # 상식 범위 검증
+            return rate
+    if cur in OTHER_FX_FALLBACK:
+        print(f"[pricing] {cur} 환율 조회 실패 → 기본값 {OTHER_FX_FALLBACK[cur]} 사용")
+        return OTHER_FX_FALLBACK[cur]
+    # 모르는 통화는 예전처럼 USD로 본다(파서는 현재 USD/KRW/JPY만 낸다)
+    return usd_krw()
+
+
 def to_krw(amount: float | None, currency: str) -> float | None:
     if amount is None:
         return None
-    cur = (currency or "USD").upper()
-    if cur == "KRW":
-        return amount
-    if cur == "JPY":
-        return amount * jpy_krw()
-    return amount * usd_krw()
+    return amount * fx_krw(currency)
 
 
 # ---------------------------------------------------------------------------
@@ -255,6 +295,46 @@ def kr_lowest_price(brand: str, title: str, display: int = 10) -> float | None:
 # ---------------------------------------------------------------------------
 # 딜에 적용
 # ---------------------------------------------------------------------------
+def _platform_landed(d, cur: str) -> float | None:
+    """
+    플랫폼 규칙으로 krw_effective 를 계산한다. 규칙이 없는 사이트면 None(기존 식 사용).
+
+    krw_effective 의 뜻은 그대로 지킨다: '관부가세 포함 · 배대지 배송비 제외'(deal_writer 405행 참고).
+    그래서 직배송 사이트의 국제배송비(사이트에 내는 돈)는 넣고, 배대지 운임은 signals.landed 에만 적는다.
+    """
+    try:
+        import landed_cost as LC
+        pid = LC.platform_for_url(getattr(d, "url", "") or "")
+        if not pid:
+            return None
+        rate, usd = fx_krw(cur), usd_krw()
+        name = f"{getattr(d, 'brand', '') or ''} {d.title or ''}"
+        cat = d.category
+        if not cat:
+            # 채점 전이라 카테고리가 비어 있다 → 기타(8%)로 계산되지 않게 미리 추론(값은 d 에 쓰지 않는다)
+            from filter_engine import infer_category
+            cat = infer_category(d)[0]
+        a = LC.calculate_landed_cost(LC.DealInput(
+            platform_id=pid, category=LC.tax_category(cat or "etc"),
+            base_price_foreign=float(d.price_current), currency=cur.upper(),
+            card_fx_rate=rate, customs_usd_fx_rate=usd, foreign_to_usd_rate=rate / usd,
+            is_wireless=bool(WIRELESS.search(name))))
+    except Exception as e:  # 10분 수집 루프를 절대 멈추지 않게 — 어떤 오류든 기존 식으로 폴백
+        print(f"[pricing] 플랫폼 규칙 계산 실패 → 기존 식 사용: {type(e).__name__}: {e}")
+        return None
+    b = a["breakdown"]
+    if not isinstance(getattr(d, "signals", None), dict):
+        d.signals = {}
+    d.signals["landed"] = {
+        "platform": pid, "tax_model": a["tax_model"], "direct": a["direct_shipping"],
+        "ship_krw": b["shipping_krw"], "tax_krw": b["estimated_customs_tax_krw"],
+        "total_krw": b["total_landed_krw"], "duty_free": a["is_duty_free"],
+        "warn": a["warnings"][:2],
+    }
+    return float(b["checkout_paid_krw"] + b["estimated_customs_tax_krw"]
+                 + (b["shipping_krw"] if a["direct_shipping"] else 0))
+
+
 def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
     """
     각 딜에 krw_effective(관부가세 포함 실질 원화가)와
@@ -279,8 +359,10 @@ def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
             d.krw_effective = jp.landed(d.price_current, d.url, tax_included=bool(sig.get("jp_tax_included")),
                                         category=d.category or "etc")["krw"]
         else:
-            d.krw_effective = landed_cost_krw(d.price_current, d.category or "etc",
-                                              title=f"{getattr(d, 'brand', '') or ''} {d.title or ''}")
+            # 규칙이 있는 플랫폼(data/platform_rules.json)은 사이트별 결제·통관 구조로, 나머지는 기존 미국 근사식으로.
+            plat = _platform_landed(d, cur)
+            d.krw_effective = plat if plat is not None else landed_cost_krw(
+                d.price_current, d.category or "etc", title=f"{getattr(d, 'brand', '') or ''} {d.title or ''}")
 
     if not lookup_kr:
         return deals

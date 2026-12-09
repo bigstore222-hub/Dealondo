@@ -191,6 +191,15 @@ def run_tier(tier: str, con) -> tuple[list, list]:
                 raw = raw + sh
         except Exception as e:
             print(f"[{tier}] Shopify 수집 오류: {type(e).__name__}: {e}")
+        # SSENSE 한국 세일 첫 페이지(12/09) — 유럽·캐나다 명품 직구. END.는 위 Shopify 목록에 포함.
+        try:
+            import sources_ssense
+            ss = sources_ssense.fetch_ssense_deals()
+            if ss:
+                print(f"[{tier}] SSENSE {len(ss)}건 추가")
+                raw = raw + ss
+        except Exception as e:
+            print(f"[{tier}] SSENSE 수집 오류: {type(e).__name__}: {e}")
 
     # 이메일 뉴스레터(봇차단 사이트의 세일·코드)는 자주 안 바뀌므로 T4(6시간)에만.
     if tier == "T4":
