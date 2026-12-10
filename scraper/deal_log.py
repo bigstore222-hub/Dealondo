@@ -174,11 +174,14 @@ BADGE_SHORT = "이력 부족"
 def badge_for(con: sqlite3.Connection, deal_key: str, current_price, now: datetime | None = None) -> tuple:
     """(badge, n). 지난 회차까지의 deal_log 로 판정한다(이번 회차 기록 전에 부른다).
     N≥3·D≥14·실수집(live) 관측 1개 이상·현재가 ≤ 관측 최저가 → '관측 최저 (YYYY-MM-DD 이후, n회)'
+    단, 관측 기간 내내 가격이 같았던 딜(price_max ≤ price_min)은 현재가가 그보다 내려갔을 때만 단다 —
+    몇 달째 같은 값인 상시 딜이 '최저'로 보이지 않게(2026-12-10 작성자 결정).
     N·D·실수집 중 하나라도 모자라면 '이력 부족', 이력은 충분한데 최저가가 아니면 ''."""
-    r = con.execute("SELECT seen_count, first_seen, price_min FROM deal_log WHERE deal_key=?", (deal_key,)).fetchone()
+    r = con.execute("SELECT seen_count, first_seen, price_min, price_max FROM deal_log WHERE deal_key=?",
+                    (deal_key,)).fetchone()
     if not r:
         return BADGE_SHORT, 0
-    n, first, pmin = int(r[0] or 0), r[1], r[2]
+    n, first, pmin, pmax = int(r[0] or 0), r[1], r[2], r[3]
     try:
         first_kst = datetime.fromisoformat(first).astimezone(KST)
     except (TypeError, ValueError):
@@ -187,7 +190,8 @@ def badge_for(con: sqlite3.Connection, deal_key: str, current_price, now: dateti
     live = con.execute("SELECT 1 FROM deal_obs WHERE deal_key=? AND origin='live' LIMIT 1", (deal_key,)).fetchone()
     if n < BADGE_MIN_OBS or days < BADGE_MIN_DAYS or not live:
         return BADGE_SHORT, n
-    if current_price is not None and pmin is not None and current_price <= pmin:
+    varied = pmin is not None and pmax is not None and pmax > pmin
+    if current_price is not None and pmin is not None and (current_price < pmin or (current_price <= pmin and varied)):
         return f"관측 최저 ({first_kst:%Y-%m-%d} 이후, {n}회)", n
     return "", n
 

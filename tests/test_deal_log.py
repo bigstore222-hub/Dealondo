@@ -49,11 +49,11 @@ from datetime import datetime, timezone, timedelta
 NOW = datetime(2026, 12, 20, 3, 0, tzinfo=timezone.utc)          # KST 12-20 12:00
 
 
-def _seed(c, days_ago, n, price_min=40.0, origins=("git", "live")):
+def _seed(c, days_ago, n, price_min=40.0, origins=("git", "live"), price_max=60.0):
     """deal_log 1행 + deal_obs 행(origin 별 1개)을 직접 만든다."""
     first = (NOW - timedelta(days=days_ago)).isoformat()
-    c.execute("INSERT INTO deal_log(deal_key, first_seen, last_seen, seen_count, price_min) VALUES ('k',?,?,?,?)",
-              (first, NOW.isoformat(), n, price_min))
+    c.execute("INSERT INTO deal_log(deal_key, first_seen, last_seen, seen_count, price_min, price_max) VALUES ('k',?,?,?,?,?)",
+              (first, NOW.isoformat(), n, price_min, price_max))
     for o in origins:
         c.execute("INSERT INTO deal_obs(deal_key, at, price, origin) VALUES ('k', ?, 40.0, ?)", (first, o))
 
@@ -78,9 +78,17 @@ def test_badge_empty_when_not_lowest_and_unknown_deal():
 
 def test_badge_text_uses_first_seen_kst_date():
     c = con()
-    c.execute("INSERT INTO deal_log(deal_key, first_seen, seen_count, price_min) VALUES ('k','2026-11-30T16:00:00+00:00',4,40)")
+    c.execute("INSERT INTO deal_log(deal_key, first_seen, seen_count, price_min, price_max) VALUES ('k','2026-11-30T16:00:00+00:00',4,40,55)")
     c.execute("INSERT INTO deal_obs(deal_key, at, origin) VALUES ('k','2026-12-01','live')")
     assert DL.badge_for(c, "k", 40.0, now=NOW)[0] == "관측 최저 (2026-12-01 이후, 4회)"   # UTC 11-30 16시 = KST 12-01
+
+
+def test_badge_needs_price_change():
+    c = con(); _seed(c, 140, 1858, price_min=2.56, price_max=2.56)       # 몇 달째 같은 값인 상시 딜
+    assert DL.badge_for(c, "k", 2.56, now=NOW) == ("", 1858)
+    assert DL.badge_for(c, "k", 2.0, now=NOW)[0].startswith("관측 최저")  # 그보다 내려가면 단다
+    c = con(); _seed(c, 140, 10, price_max=None)
+    assert DL.badge_for(c, "k", 40.0, now=NOW) == ("", 10)
 
 
 def test_first_live_sighting_after_backfill_writes_live_row():
