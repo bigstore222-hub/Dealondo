@@ -744,6 +744,11 @@ def main() -> None:
     con = store.connect()
     if "--health" in sys.argv:          # 감시만 하고 끝낸다(NAS 루프가 T1 앞에 부른다)
         check_health(con)
+        try:                            # 월요일 아침 1번: 딜 수집 주간 리포트·영상 주제 후보
+            import weekly_ops
+            weekly_ops.maybe_send(con)
+        except Exception as e:
+            print(f"[주간 리포트] 오류: {type(e).__name__}: {e}")
         return
     print(wl.summary())
     print(store.stats(con))
