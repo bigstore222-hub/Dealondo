@@ -15,6 +15,19 @@ unset _v _val
 
 log() { echo "[$(date '+%F %T')] $*"; }
 
+# 출력을 도커 로그와 함께 /data/logs/<이름>-YYYYMMDD.log 에도 남긴다(컨테이너를 다시 빌드해도 남음).
+# 회차마다 부르면 날짜가 바뀐 때만 새 파일로 갈아 끼우고, 7일 지난 파일은 지운다.
+LOG_DIR=/data/logs
+log_to_file() {
+  local f="$LOG_DIR/$1-$(date +%Y%m%d).log"
+  [ "${_LOG_FILE:-}" = "$f" ] && return 0
+  mkdir -p "$LOG_DIR" || return 0
+  exec > >(tee -a "$f") 2>&1
+  _LOG_FILE="$f"
+  find "$LOG_DIR" -name "$1-*.log" -mtime +6 -delete 2>/dev/null
+  return 0
+}
+
 # NAS 폴더(repo-*)는 NAS 사용자 소유, 컨테이너는 root 로 실행 → git 이 "dubious ownership" 으로
 # 모든 명령(rev-parse·pull·push)을 거부한다. 컨테이너 안에서만 쓰는 설정이라 전체 허용으로 둔다.
 git config --global --get-all safe.directory 2>/dev/null | grep -qx '\*' \

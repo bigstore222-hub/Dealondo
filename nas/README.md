@@ -11,7 +11,8 @@ GitHub Actions 가 하던 두 가지 일을 NAS 도커로 옮긴다.
 
 **좋아지는 점**
 - 텔레그램 링크 처리: 최대 2~10분 → 20초 안팎
-- 가격 기록 DB(`radar.db`)가 NAS `data/` 에 계속 쌓인다 (Actions 캐시처럼 지워지지 않음). 매일 백업 14일치.
+- 가격 기록 DB(`radar.db`)가 NAS `data/` 에 계속 쌓인다 (Actions 캐시처럼 지워지지 않음). 매일 백업 14일치, 주 1번 무결성 검사한 사본을 `data/backup/weekly/` 에 8주치(결과는 텔레그램 🗄/🔴).
+  NAS 밖 사본: DSM **Cloud Sync**(구글드라이브, 단방향 업로드) 또는 **Hyper Backup** 으로 `dealondo/data/backup/weekly` 폴더를 올린다.
 - 수집이 GitHub 예약 지연에 영향받지 않는다.
 
 **바뀌지 않는 점**
@@ -127,4 +128,5 @@ NAS `dealondo/data/radar.db` 로 복사한다. 없으면 새로 쌓기 시작한
 
 - 토큰은 `repo-*/.git/config` 에도 저장된다 (NAS 안). NAS 관리자 계정 보안(2단계 인증)을 켜 둘 것
 - 슬릭딜 RSS 를 집 IP 에서 받을 때의 차단 빈도는 아직 확인 전 — 첫 1주 로그로 확인
-- 로그는 컨테이너당 최대 15MB 까지만 보관
+- 도커 로그는 컨테이너당 최대 15MB. 같은 내용이 `data/logs/radar-YYYYMMDD.log`·`inbox-YYYYMMDD.log` 에도 7일치 남는다(재빌드해도 유지)
+- NAS 가 멈췄는지는 GitHub Actions `watchdog.yml` 이 NAS 밖에서 감시한다(딜보드 60분 무갱신 → 🔴, 하루 2번 생존 요약)

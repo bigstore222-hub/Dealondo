@@ -22,6 +22,7 @@ if [ ! -f /data/.deal_log_backfilled ]; then
 fi
 
 while true; do
+  log_to_file radar
   start=$(date +%s)
   now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
   sync_repo
@@ -51,6 +52,8 @@ src.backup(dst); dst.close(); src.close()
 PY
     ls -1t /data/backup/radar-*.db 2>/dev/null | tail -n +15 | xargs -r rm -f
   fi
+  # 주 1번: 최신 일일 백업을 무결성 검사 후 weekly/ 에 8주치 보관, 결과 텔레그램(이번 주 끝났으면 바로 끝남)
+  (cd scraper && timeout 300 python backup_weekly.py --backup-dir /data/backup) || log "주간 백업 오류 — 다음 회차에 다시"
 
   spent=$(( $(date +%s) - start ))
   wait=$(( INTERVAL - spent )); [ "$wait" -lt 30 ] && wait=30

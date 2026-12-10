@@ -8,6 +8,7 @@ PEEK_SEC="${INBOX_PEEK_SEC:-20}"
 OUT=/tmp/peek.out
 
 while true; do
+  log_to_file inbox
   # 스레드 토큰: 주 1회 연장하고(파일 저장), 연장된 토큰이 있으면 .env 값보다 우선 사용
   python /opt/dealondo/refresh_threads.py || true
   if [ -s /data/threads_token ]; then
