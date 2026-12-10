@@ -1,0 +1,54 @@
+name: Dealondo 생존 감시
+
+# NAS 밖에서 딜보드(deals.json)가 계속 갱신되는지 본다(scraper/watchdog.py).
+#  · 60분 넘게 갱신이 없으면 🔴 텔레그램(6시간에 1번), 갱신이 돌아오면 ✅ 1번
+#  · 09시·21시(KST) 이후 첫 실행에 생존 요약 — 문제가 없어도 보낸다. 이 요약이 안 오면 감시자가 멈춘 것
+# 수집처별 실패·0건 연속은 NAS 안의 scheduler.check_health 가 따로 알린다(여기서는 요약에만 표시).
+# GitHub 예약 실행은 수십 분 밀릴 수 있다 — 갱신 끊김 감지가 그만큼 늦어질 수 있다.
+on:
+  schedule:
+    - cron: '13,43 * * * *'          # 30분마다(정각 혼잡 회피)
+  workflow_dispatch: {}
+
+concurrency:
+  group: dealondo-watchdog
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: '1'
+      WATCHDOG_STALE_MIN: ${{ vars.WATCHDOG_STALE_MIN || '60' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            deals.json
+            scraper/watchdog.py
+            scraper/notify.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: 이전 상태 불러오기
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}
+          restore-keys: watchdog-state-
+      - name: 감시
+        working-directory: scraper
+        run: python watchdog.py --deals ../deals.json --state ../.watchdog/state.json
+      - name: 상태 저장
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .watchdog
+          key: watchdog-state-${{ github.run_id }}
