@@ -126,6 +126,7 @@ SENDER_MAP = {d: d for d in [
     "yoox.com", "victoriassecret.com",   # 2026-07-22 신규
     "bestsecret.com", "shoepalace.com",  # 2026-12-10 네이버 메일 구독처
 ]}
+SENDER_MAP["saks.com"] = "saksfifthavenue.com"   # Saks 뉴스레터는 e.saks.com 에서 온다
 
 # 제목/본문에서 할인 정보 뽑기
 # '추가 할인'은 extra/additional 이 명시된 것만 인정한다.
@@ -367,6 +368,8 @@ def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
     listed = [n.strip().lower() for n in os.environ.get("RADAR_IMAP_ACCOUNTS", "").split(",") if n.strip()]
     if not listed:
         states.append("목록없음(RADAR_IMAP_ACCOUNTS 비어 있음)")
+        # 값은 빼고 변수 이름만. repr 로 이름 앞뒤의 BOM·공백까지 보이게 한다
+        STATUS["imap_env_names"] = sorted(repr(k) for k in os.environ if "IMAP" in k.upper())
     for n in listed:
         if n not in {a[0] for a in accounts}:
             _log_run(con, n, False, 0, "USER/PASS 미설정")

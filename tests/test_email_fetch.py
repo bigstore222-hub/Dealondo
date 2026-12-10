@@ -60,6 +60,10 @@ def test_fetch_records_config_problems(monkeypatch):
     monkeypatch.setenv("RADAR_IMAP_USER", "u"); monkeypatch.setenv("RADAR_IMAP_PASS", "p")
     SE.fetch_email_deals()
     assert "목록없음" in SE.STATUS["newsletter"]["state"]
+    monkeypatch.setenv("\ufeffRADAR_IMAP_ACCOUNTS", "gmail,naver")
+    SE.fetch_email_deals()
+    assert "'\\ufeffRADAR_IMAP_ACCOUNTS'" in SE.STATUS["imap_env_names"]
+    assert not any("p" == n.strip("'") for n in SE.STATUS["imap_env_names"])   # 값은 싣지 않는다
 
 
 def _mail(frm, subj):
@@ -69,7 +73,7 @@ def _mail(frm, subj):
 def test_naver_subscriptions_are_known_senders():
     for frm in ["BestSecret <news@mail.bestsecret.com>", "Shoe Palace <hello@email.shoepalace.com>",
                 "Nordstrom Rack <x@eml.nordstromrack.com>", "Nordstrom <x@e.nordstrom.com>",
-                "Jomashop <deals@jomashop.com>", "Ashford <x@email.ashford.com>", "Eddie Bauer <x@e.eddiebauer.com>"]:
+                "Jomashop <deals@jomashop.com>", "Saks <x@e.saks.com>", "Ashford <x@email.ashford.com>", "Eddie Bauer <x@e.eddiebauer.com>"]:
         assert SE._sender_domain(_mail(frm, "s")), frm
 
 
