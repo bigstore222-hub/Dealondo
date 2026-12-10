@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:51:13.191994+00:00",
+  "generated_at": "2026-12-10T00:01:10.243314+00:00",
   "count": 227,
   "deals": [
     {
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T20:44:35.097059+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -132,7 +132,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1126,7 +1126,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1210,7 +1210,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2200,23 +2200,23 @@
         "bonus": 4,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 36표/14분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 36표/24분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T01:03:55.208542+00:00",
-      "last_seen": "2026-12-09T23:51:08.110407+00:00",
+      "last_seen": "2026-12-10T00:01:10.025974+00:00",
       "posted_at": "2026-12-09T23:37:17+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 14,
+        "sd_age_min": 24,
         "sd_votes": 36,
-        "sd_velocity": 156.2,
+        "sd_velocity": 90.5,
         "sd_fp_min": 14
       },
       "title_kr": "충전 스테이션",
@@ -2225,6 +2225,10 @@
         [
           "2026-12-09",
           23.99
+        ],
+        [
+          "2026-12-10",
+          24.0
         ]
       ]
     },
@@ -2270,23 +2274,23 @@
         "bonus": 4,
         "brand": 0,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 48표/48분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 48표/58분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-07T10:03:52.320137+00:00",
-      "last_seen": "2026-12-09T23:51:08.110407+00:00",
+      "last_seen": "2026-12-10T00:01:10.025974+00:00",
       "posted_at": "2026-12-09T23:03:36+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 48,
+        "sd_age_min": 58,
         "sd_votes": 48,
-        "sd_velocity": 60.6,
+        "sd_velocity": 50.1,
         "sd_fp_min": 48
       },
       "title_kr": "TC Electronic Guitar Pedal Polytune 3…",
@@ -2299,80 +2303,10 @@
         [
           "2026-12-09",
           53.9
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:slickdeals.net",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20490474",
-      "title": "Steely Dan: Aja (Vinyl LP Album) $21",
-      "brand": "",
-      "category": "etc",
-      "image": "https://static.slickdealscdn.com/attachment/1/5/5/7/3/6/2/300x300/22818897.thumb",
-      "price_current": 21.0,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 26,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 27697,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
-      "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://slickdeals.net/f/20490474",
-      "discount_pct": null,
-      "score": 92,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 5,
-        "bonus": 4,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 26표/49분 → 하한 86",
-        "frontpage": "+6"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-07T10:03:52.320137+00:00",
-      "last_seen": "2026-12-09T23:51:08.110407+00:00",
-      "posted_at": "2026-12-09T23:02:16+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_hot_origin": true,
-        "sd_age_min": 49,
-        "sd_votes": 26,
-        "sd_velocity": 31.9,
-        "sd_fp_min": 49
-      },
-      "title_kr": "Steely Dan: Aja (Vinyl LP Album)",
-      "id": "8e6c13e1fe",
-      "history": [
-        [
-          "2026-12-07",
-          21.0
         ],
         [
-          "2026-12-09",
-          21.0
+          "2026-12-10",
+          53.9
         ]
       ]
     },
@@ -2419,23 +2353,23 @@
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
         "code_deal": "코드 있음 · 가산 없음(코드 적용 후 0%)",
-        "slickdeals": "Hot Deals 폭발 61표/61분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 61표/71분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-08T18:24:28.094425+00:00",
-      "last_seen": "2026-12-09T23:51:08.110407+00:00",
+      "last_seen": "2026-12-10T00:01:10.025974+00:00",
       "posted_at": "2026-12-09T22:49:55+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 61,
+        "sd_age_min": 71,
         "sd_votes": 61,
-        "sd_velocity": 59.8,
+        "sd_velocity": 51.4,
         "sd_fp_min": 21,
         "code_grade": "",
         "code_why": "코드 적용 후 0%"
@@ -2449,6 +2383,10 @@
         ],
         [
           "2026-12-09",
+          36.0
+        ],
+        [
+          "2026-12-10",
           36.0
         ]
       ]
@@ -3968,7 +3906,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4053,7 +3991,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T00:12:51+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4109,7 +4047,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -5178,7 +5116,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T18:17:54.078906+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5333,7 +5271,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T00:17:40.760512+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5394,7 +5332,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5450,7 +5388,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6356,6 +6294,84 @@
       ]
     },
     {
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20490474",
+      "title": "Steely Dan: Aja (Vinyl LP Album) $21",
+      "brand": "",
+      "category": "etc",
+      "image": "https://static.slickdealscdn.com/attachment/1/5/5/7/3/6/2/300x300/22818897.thumb",
+      "price_current": 21.0,
+      "price_list": null,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 26,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 27697,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20490474",
+      "discount_pct": null,
+      "score": 80,
+      "score_breakdown": {
+        "discount_depth": 0,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 급상승 26표/59분 → 하한 74",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-07T10:03:52.320137+00:00",
+      "last_seen": "2026-12-10T00:01:10.025974+00:00",
+      "posted_at": "2026-12-09T23:02:16+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_hot_origin": true,
+        "sd_age_min": 59,
+        "sd_votes": 26,
+        "sd_velocity": 26.5,
+        "sd_fp_min": 49
+      },
+      "title_kr": "Steely Dan: Aja (Vinyl LP Album)",
+      "id": "8e6c13e1fe",
+      "history": [
+        [
+          "2026-12-07",
+          21.0
+        ],
+        [
+          "2026-12-09",
+          21.0
+        ],
+        [
+          "2026-12-10",
+          21.0
+        ]
+      ]
+    },
+    {
       "source": "slickdeals:target.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20503041",
@@ -6397,23 +6413,23 @@
         "bonus": 4,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 24표/88분 → 하한 74",
+        "slickdeals": "Hot Deals 급상승 24표/98분 → 하한 74",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T09:03:57.153007+00:00",
-      "last_seen": "2026-12-09T23:51:08.110407+00:00",
+      "last_seen": "2026-12-10T00:01:10.025974+00:00",
       "posted_at": "2026-12-09T22:23:30+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 88,
+        "sd_age_min": 98,
         "sd_votes": 24,
-        "sd_velocity": 16.4,
+        "sd_velocity": 14.7,
         "sd_fp_min": 48
       },
       "title_kr": "LEGO Wicked Glinda & Elphaba Bookends",
@@ -6422,6 +6438,10 @@
         [
           "2026-12-09",
           77.99
+        ],
+        [
+          "2026-12-10",
+          78.0
         ]
       ]
     },
@@ -7067,7 +7087,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T04:57:38.763688+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7292,7 +7312,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -7433,7 +7453,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7494,7 +7514,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7550,7 +7570,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8934,7 +8954,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:57:33.988079+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8999,7 +9019,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:51:23+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9529,7 +9549,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-03T07:50:12.819360+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9614,7 +9634,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:18:23.851534+00:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9679,7 +9699,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:52:47+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9735,7 +9755,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9791,7 +9811,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10071,7 +10091,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T19:35:16+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10810,7 +10830,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:20:22+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10938,7 +10958,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T10:08:04+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11066,7 +11086,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:36:57+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11659,7 +11679,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T13:27:26+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11732,7 +11752,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T14:53:59+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11900,7 +11920,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T10:44:00+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12029,7 +12049,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T13:52:27+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12085,7 +12105,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T19:15:08+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12146,7 +12166,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T22:07:38+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12202,7 +12222,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12258,7 +12278,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15055,7 +15075,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T16:42:41+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15111,7 +15131,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-09T23:51:13.191994+00:00",
+      "last_seen": "2026-12-10T00:01:10.243314+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15293,7 +15313,7 @@
   "fx_jpy_krw": 8.212,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-09T23:50:45+00:00",
+      "T1": "2026-12-10T00:00:45+00:00",
       "T2": "2026-12-09T23:31:13+00:00",
       "T3": "2026-12-09T21:51:14+00:00",
       "T4": "2026-12-09T17:51:14+00:00"
@@ -15327,6 +15347,7 @@
       10,
       4,
       6,
+      10,
       10
     ],
     "naver": {
@@ -15334,7 +15355,7 @@
       "queried": 25,
       "matched": 0,
       "errors": 0,
-      "at": "2026-12-09T23:51:07+00:00"
+      "at": "2026-12-10T00:01:09+00:00"
     },
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15342,13 +15363,13 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-09T23:51:07+00:00"
+      "at": "2026-12-10T00:01:09+00:00"
     }
   },
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-09T23:51:06+00:00",
+        "at": "2026-12-10T00:01:08+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
