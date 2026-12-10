@@ -101,6 +101,20 @@ def _recent_runs(con, now: datetime) -> dict:
                            "ORDER BY started_at DESC, rowid DESC LIMIT 3", (s,)).fetchall() for s in srcs}
 
 
+def _weekly_backup(backup_dir: str = "/data/backup") -> dict:
+    """NAS 주간 백업 상태(backup_weekly.py) — NAS 밖에서 deals.json 으로 확인한다. 폴더가 없으면(PC·Actions) 빈 값."""
+    weekly = os.path.join(backup_dir, "weekly")
+    if not os.path.isdir(weekly):
+        return {}
+    out: dict = {"files": sorted(f for f in os.listdir(weekly) if f.endswith(".db"))[-3:]}
+    try:
+        with open(os.path.join(weekly, "status.json"), encoding="utf-8") as f:
+            out["status"] = json.load(f)
+    except (OSError, ValueError):
+        pass
+    return out
+
+
 def health_banner(con, now: datetime | None = None) -> str:
     """deals.json 의 banner 값. 정상이면 빈 문자열."""
     runs = _recent_runs(con, now or datetime.now(timezone.utc))
@@ -721,7 +735,8 @@ def write_board(all_deals: list) -> None:
                "banner": banner,
                "fx_jpy_krw": fxj,
                "pipeline": {"tier_last_run": tier_runs, "recent_gaps_min": gaps,
-                            "reddit": _reddit_stats(pipe_old), "sources": src_sum},
+                            "reddit": _reddit_stats(pipe_old), "sources": src_sum,
+                            "weekly_backup": _weekly_backup()},
                "email_monitor": _email_monitor(all_deals, old if isinstance(old, dict) else {}, now)}
     os.makedirs(os.path.dirname(WEB_JSON), exist_ok=True)
     tmp = WEB_JSON + ".tmp"

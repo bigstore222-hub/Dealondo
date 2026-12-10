@@ -42,3 +42,20 @@ def test_corrupt_backup_alerts_once_a_day_and_copies_nothing():
 
 def test_no_daily_backup():
     assert "일일 백업 파일이 없어요" in bw.run(tempfile.mkdtemp(), NOW)
+
+
+def test_send_failure_is_retried_and_status_visible():
+    import json, scheduler
+    d = tempfile.mkdtemp()
+    make_db(os.path.join(d, "radar-20261209.db"))
+    args = ["--backup-dir", d]
+    tries = []
+    bw.main(args, NOW, send=lambda t: tries.append(t) and False)          # 텔레그램 실패
+    st = json.load(open(bw.status_path(d), encoding="utf-8"))
+    assert st["sent"] is False and st["week"] == "2026-W50" and "🗄" in st["msg"]
+    bw.main(args, NOW + timedelta(minutes=10), send=lambda t: tries.append(t) or True)   # 다음 회차에 다시
+    bw.main(args, NOW + timedelta(minutes=20), send=lambda t: tries.append(t) or True)   # 보냈으면 끝
+    assert len(tries) == 2
+    vis = scheduler._weekly_backup(d)
+    assert vis["files"] == ["radar-2026-W50.db"] and vis["status"]["sent"] is True
+    assert scheduler._weekly_backup(os.path.join(d, "없음")) == {}

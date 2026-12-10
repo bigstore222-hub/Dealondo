@@ -12,7 +12,7 @@ NAS 밖 사본(구글드라이브 등)은 DSM Cloud Sync·Hyper Backup 으로 ba
 실행: python backup_weekly.py --backup-dir /data/backup
 """
 from __future__ import annotations
-import argparse, glob, os, shutil, sqlite3
+import argparse, glob, json, os, shutil, sqlite3
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -77,15 +77,41 @@ def run(backup_dir: str, now: datetime) -> str | None:
     return f"🗄 [딜온도 주간 백업] {week_name(now)[6:-3]} 완료 — {os.path.basename(src)} 검사 통과, {info}, {mb:.1f}MB"
 
 
-def main() -> int:
+def status_path(backup_dir: str) -> str:
+    return os.path.join(backup_dir, "weekly", "status.json")
+
+
+def main(argv=None, now: datetime | None = None, send=None) -> int:
+    """결과를 weekly/status.json 에 남긴다(scheduler 가 deals.json 에 실어 NAS 밖에서 확인).
+    텔레그램이 실패하면 sent=False 로 남겨 다음 회차에 다시 보낸다."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--backup-dir", default="/data/backup")
-    a = ap.parse_args()
-    msg = run(a.backup_dir, datetime.now(timezone.utc))
-    if msg:
-        print(msg)
+    a = ap.parse_args(argv)
+    now = now or datetime.now(timezone.utc)
+    if send is None:
         import notify
-        notify.send(msg, True)
+        send = lambda t: notify.send(t, True)                       # noqa: E731
+    sp = status_path(a.backup_dir)
+    try:
+        with open(sp, encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        st = {}
+    try:
+        msg = run(a.backup_dir, now)
+    except Exception as e:                                          # 예외도 남겨야 밖에서 보인다
+        msg = f"🔴 [딜온도 주간 백업] 오류 — {type(e).__name__}: {str(e)[:120]}"
+    if msg:
+        st = {"week": week_name(now)[6:-3], "msg": msg, "sent": False}
+    elif not st or st.get("sent"):
+        return 0                                                    # 할 일도, 못 보낸 알림도 없음
+    print(st["msg"])
+    st["sent"] = bool(send(st["msg"]))
+    st["at"] = now.isoformat(timespec="seconds")
+    os.makedirs(os.path.dirname(sp), exist_ok=True)
+    with open(sp + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False)
+    os.replace(sp + ".tmp", sp)
     return 0
 
 
