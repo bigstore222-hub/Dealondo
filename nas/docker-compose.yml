@@ -19,10 +19,8 @@ services:
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: "*"
       DEALONDO_NAS: "1"         # 수집 공백 알림·성과 기록 푸시를 NAS 에서도 켠다
-      # 아래 값은 .env 에서 받는다(.env 는 git 에 올리지 않는다). 비어 있으면 코드 기본값.
-      JUDGE_V2: ${JUDGE_V2:-0}
-      KR_PRICE_MAX_PER_RUN: ${KR_PRICE_MAX_PER_RUN:-10}
-      RADAR_IMAP_ACCOUNTS: ${RADAR_IMAP_ACCOUNTS:-}
+      # JUDGE_V2·KR_PRICE_MAX_PER_RUN·RADAR_IMAP_ACCOUNTS 는 env_file(.env)로만 받는다.
+      # 여기에 ${VAR:-} 로 다시 적으면, 시놀로지에서 치환이 비면 .env 값을 빈 값으로 덮어쓴다.
     volumes:
       - ./data:/data          # 가격 기록 DB(radar.db)와 백업 — 컨테이너를 지워도 남는다
       - ./repo-radar:/work/repo
