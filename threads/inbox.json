@@ -1824,8 +1824,8 @@
    "hook": "pct",
    "already": false,
    "photo_msg": 6507,
-   "msg": 6508,
-   "status": "waiting"
+   "msg": 6510,
+   "status": "capped"
   }
  },
  "done_updates": [
@@ -2028,7 +2028,8 @@
   303763448,
   303763449,
   303763450,
-  303763451
+  303763451,
+  303763452
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2175,11 +2176,6 @@
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-passcase"
  ],
  "runs": [
-  {
-   "at": "2026-12-08T20:47:24+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-08T20:56:04+09:00",
    "updates": 7,
@@ -2373,6 +2369,11 @@
   {
    "at": "2026-12-10T11:52:01+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-10T11:57:42+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
