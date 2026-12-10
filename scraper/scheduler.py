@@ -135,7 +135,9 @@ def health_problems(con, now: datetime | None = None, inbox: str | None = None) 
             out.append((f"fail:{src}", f"수집처 {src} 가 {FAIL_STREAK_K}회 연속 실패했어요. 마지막 오류: {rs[0][2] or '-'}"))
         elif (len(rs) >= ZERO_STREAK and not src.startswith(store.EXPECTED_ZERO_OK)
               and all(ok and not n for ok, n, _ in rs[:ZERO_STREAK])):
-            out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. 페이지 구조가 바뀌었을 수 있어요."))
+            why = ("페이지는 열렸는데(차단 아님) 상품을 못 읽었어요. 노트북에서 collect_blocked.py --probe 로 확인해 주세요."
+                   if src.startswith("laptop:") else "페이지 구조가 바뀌었을 수 있어요.")
+            out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. {why}"))
     for host, hb in sources.laptop_heartbeats(inbox).items():
         age = (now - datetime.fromisoformat(hb["mtime"])).total_seconds() / 60
         if age > LAPTOP_STALE_MIN:

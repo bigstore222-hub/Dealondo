@@ -26,11 +26,13 @@ def test_fail_and_zero_streaks_with_dedupe():
     runs(c, "dealnews", [(0, 0)] * 3)
     runs(c, "woot_api", [(1, 0)] * 3)
     runs(c, "email:naver", [(1, 0)] * 3)          # 메일은 0건이 정상
+    runs(c, "laptop:macys_sale", [(1, 0)] * 3)    # 노트북: 열렸는데 0건 → 추출 고장
     runs(c, "techbargains", [(0, 0), (0, 0), (1, 5)])  # 마지막이 성공 → 문제 아님
     runs(c, "old_src", [(0, 0)] * 3, start=NOW - timedelta(days=3))   # 24시간 밖 = 비활성
     sent = []
     keys = scheduler.check_health(c, NOW, send=sent.append)
-    assert keys == ["fail:dealnews", "zero:woot_api"] and "503" in sent[0]
+    assert keys == ["fail:dealnews", "zero:laptop:macys_sale", "zero:woot_api"] and "503" in sent[0]
+    assert "--probe" in sent[1] and "--probe" not in sent[2]
     assert scheduler.check_health(c, NOW + timedelta(hours=1), send=sent.append) == []      # 6시간 안 재알림 없음
     assert scheduler.check_health(c, NOW + timedelta(hours=7), send=sent.append) == keys   # 지나면 다시
 

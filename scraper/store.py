@@ -111,7 +111,8 @@ CREATE INDEX IF NOT EXISTS idx_kpc_time ON kr_price_cache(fetched_at);
 """
 
 # source_run 출처 중 0건이 정상인 것(감시가 '연속 0건'으로 경보하지 않는다). 접두어로 맞춘다.
-EXPECTED_ZERO_OK = ("email:", "laptop:")
+# laptop: 은 넣지 않는다 — 노트북 수집기는 차단이면 blocked(실패)로 남기므로, '열렸는데 0건' 이 이어지면 추출 고장이다.
+EXPECTED_ZERO_OK = ("email:",)
 
 
 def log_run(con, source: str, ok: bool, n: int, error: str = "") -> None:
