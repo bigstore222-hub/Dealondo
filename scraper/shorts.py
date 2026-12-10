@@ -1,0 +1,408 @@
+"""
+shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들기 → 비공개 업로드 → 텔레그램 검토 요청.
+
+역할 나눔(제안서 P2): 딜 고르기·문장·숫자는 코드, 음성은 Google Cloud TTS, 받아쓰기 대조는 Whisper,
+합성은 ffmpeg, 업로드는 YouTube Data API. 사람은 스튜디오에서 보고 '공개'로 바꾼다.
+
+안전장치
+  · 숫자 게이트: 대본·자막·제목·설명의 숫자가 전부 딜 원본(facts·도착가·상품명)에서 나온 값인지 검사. 하나라도 어긋나면 폐기.
+  · 받아쓰기 대조: TTS 음성을 Whisper 로 다시 받아 적어, 대본의 숫자가 모두 들렸는지 확인. 빠지면 폐기.
+  · 업로드는 항상 비공개(private). 공개 전환은 사람이 한다(API 감사 전에는 어차피 비공개로 고정된다).
+  · 같은 딜은 30일 안에 다시 만들지 않는다. 조건 맞는 딜이 없으면 만들지 않는다.
+
+필요한 비밀값(없으면 그 단계를 건너뛴다 — 시험 실행)
+  GCP_TTS_KEY            Google Cloud 서비스 계정 JSON(Text-to-Speech API 사용 설정). 없으면 무음 미리보기만
+  YT_CLIENT_ID · YT_CLIENT_SECRET · YT_REFRESH_TOKEN   tools/youtube_auth.py 로 받는다. 없으면 업로드 안 함
+  TELEGRAM_BOT_TOKEN · TELEGRAM_CHAT_ID
+
+실행: python shorts.py --deals ../deals.json --state ../.shorts/state.json --out ../out
+"""
+from __future__ import annotations
+import argparse, base64, datetime as dt, html, json, os, re, shutil, subprocess, tempfile, wave
+from pathlib import Path
+from urllib.parse import quote
+
+import deal_writer as W
+
+KST = W.KST
+TEMPLATE = Path(__file__).with_name("shorts_card.html")
+MIN_PCT = 30
+REPEAT_DAYS = 30
+GAP_SEC = 0.25                    # 문장 사이 쉼
+TAIL_SEC = 0.6                    # 마지막 장면 여유
+VOICE = os.environ.get("SHORTS_VOICE") or "ko-KR-Neural2-C"
+RATE = float(os.environ.get("SHORTS_RATE") or 1.1)
+UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+
+
+# ── 딜 고르기 ─────────────────────────────────────────────────────────────────
+def candidates(board: dict, made: dict, now: dt.datetime) -> list[tuple[dict, dict]]:
+    fx = board.get("fx_usd_krw")
+    out = []
+    for d in board.get("deals") or []:
+        if not d.get("v2_publish") or not d.get("image") or d.get("id") in made:
+            continue
+        f = W.facts(d, fx, now)
+        if W.problems(f) or (f["pct"] or 0) < MIN_PCT:
+            continue
+        if not (d.get("total_krw_min") or f["krw_eff"]):
+            continue
+        out.append((d, f))
+    out.sort(key=lambda x: (x[0].get("score") or 0, x[1]["pct"] or 0), reverse=True)
+    return out
+
+
+# ── 대본 (숫자는 facts 값만) ────────────────────────────────────────────────────
+def usd_spoken(v: float) -> str:
+    return f"{v:,.2f}".replace(".00", "") + "달러"
+
+
+def won_plain(v: float) -> str:
+    return W.won(v).removeprefix("약 ")
+
+
+def landed(d: dict, f: dict) -> tuple[float | None, float | None]:
+    lo, hi = d.get("total_krw_min"), d.get("total_krw_max")
+    if lo:
+        return lo, (hi if hi and won_plain(hi) != won_plain(lo) else None)
+    return None, None
+
+
+def script(d: dict, f: dict) -> list[str]:
+    name = " ".join(x for x in (f["brand"], f["item"]) if x)
+    s = [f"{name}, 지금 {f['pct']}% 할인이에요."]
+    s.append(f"정가 {usd_spoken(f['was'])}에서 {usd_spoken(f['now'])}로 내려왔어요." if f["was"]
+             else f"지금 가격은 {usd_spoken(f['now'])}예요.")
+    s.append(f"{f['limit']}달러 이하라 관부가세가 없어요." if f["free"]
+             else f"{f['limit']}달러를 넘어서 관부가세가 붙어요.")
+    lo, hi = landed(d, f)
+    if lo and hi:
+        s.append(f"배대지 배송비까지 넣은 한국 도착가는 약 {won_plain(lo)}에서 {won_plain(hi)} 사이예요.")
+    elif lo:
+        s.append(f"배대지 배송비까지 넣은 한국 도착가는 약 {won_plain(lo)} 정도예요.")
+    else:
+        s.append(f"관부가세까지 넣은 원화 가격은 약 {won_plain(f['krw_eff'])} 정도예요.")
+    top = hi or lo or f["krw_eff"]
+    if f["kr"] and top:
+        if f["kr"] - top >= 10_000:
+            s.append(f"국내 최저가 약 {won_plain(f['kr'])}보다 {won_plain(f['kr'] - top)} 넘게 싸요.")
+        elif (lo or top) > f["kr"]:
+            s.append(f"다만 국내 최저가가 약 {won_plain(f['kr'])} 정도라 국내 구매가 더 나아요.")
+    s.append("가격은 수시로 바뀌니까 설명란 링크에서 꼭 확인하세요.")
+    return s
+
+
+def meta(d: dict, f: dict, sents: list[str], now: dt.datetime) -> tuple[str, str]:
+    name = " ".join(x for x in (f["brand"], f["item"]) if x)
+    lo, hi = landed(d, f)
+    land = won_plain(lo or f["krw_eff"])
+    title = re.sub(r"[<>]", "", f"{name} {f['pct']}% 할인 · 한국 도착가 약 {land} #shorts")[:100]
+    link = d.get("buy_url") or d.get("url")
+    lines = [*sents, "", f"상품 링크: {link}"]
+    if d.get("buy_url") and d.get("buy_url") != d.get("url"):
+        lines.append("이 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.")
+    lines += [f"가격·재고는 {now.astimezone(KST):%m/%d %H시} 기준이며 수시로 바뀝니다. 배대지 배송비는 무게에 따라 달라집니다.",
+              "", "#해외직구 #직구 #핫딜 #딜온도"]
+    return title, re.sub(r"[<>]", "", "\n".join(lines))[:4900]
+
+
+# ── 숫자 읽기 ─────────────────────────────────────────────────────────────────
+UNIT = {"억": 10 ** 8, "만": 10 ** 4, "천": 10 ** 3, "백": 100, "십": 10}
+NUM_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(억|만|천|백)?")
+URL_RE = re.compile(r"https?://\S+")
+
+
+def numbers(text: str) -> list[float]:
+    """'14만 9천 원'→149000, '99.99달러'→99.99, '80%'→80. 이어지는 큰 단위→작은 단위는 한 수로 합친다."""
+    text = URL_RE.sub(" ", text)
+    out, cur, last_unit, last_end = [], None, None, -1
+    for m in NUM_RE.finditer(text):
+        v = float(m.group(1).replace(",", ""))
+        u = m.group(2)
+        val = v * UNIT[u] if u else v
+        if (cur is not None and last_unit and u and UNIT[u] < UNIT[last_unit]
+                and text[last_end:m.start()].strip() == ""):
+            cur += val
+        else:
+            if cur is not None:
+                out.append(round(cur, 2))
+            cur = val
+        last_unit, last_end = u, m.end()
+    if cur is not None:
+        out.append(round(cur, 2))
+    return out
+
+
+_HDIGIT = dict(zip("일이삼사오육칠팔구", range(1, 10)))
+_SUFFIX = re.compile(r"(달러|원|퍼센트|프로|에서|이에요|예요|이라|이고|보다|까지|으로|로|이|가|은|는|을|를|도|만에)$")
+
+
+def hangul_number(word: str) -> float | None:
+    """'구십구'→99, '십사만구천'→149000. 숫자 글자만으로 된 단어만 읽는다."""
+    if not word or any(c not in _HDIGIT and c not in UNIT for c in word):
+        return None
+    total = section = digit = 0
+    for c in word:
+        if c in _HDIGIT:
+            digit = _HDIGIT[c]
+        elif c in ("만", "억"):
+            total += (section + digit or 1) * UNIT[c]
+            section = digit = 0
+        else:
+            section += (digit or 1) * UNIT[c]
+            digit = 0
+    return float(total + section + digit)
+
+
+def heard_numbers(transcript: str) -> list[float]:
+    got = numbers(transcript)
+    for w in re.findall(r"[가-힣]+", transcript):
+        prev = None
+        while prev != w:                      # 조사·단위를 여러 겹 떼어 낸다
+            prev, w = w, _SUFFIX.sub("", w)
+        v = hangul_number(w) if len(w) >= 2 else None
+        if v is not None:
+            got.append(v)
+    return got
+
+
+# ── 숫자 게이트 ───────────────────────────────────────────────────────────────
+def won_value(v: float) -> float:
+    return float(round(v / 10000) * 10000 if v >= 1_000_000 else round(v / 1000) * 1000)
+
+
+def allowed_numbers(d: dict, f: dict) -> set[float]:
+    """대본과 따로, 딜 원본 값에서 허용 숫자를 다시 만든다."""
+    ok = {f["pct"], f["now"], f["was"], f["limit"]}
+    lo, hi = d.get("total_krw_min"), d.get("total_krw_max")
+    for v in (lo, hi, f["krw_eff"], f["kr"]):
+        if v:
+            ok.add(won_value(v))
+    top = hi or lo or f["krw_eff"]
+    if f["kr"] and top:
+        ok.add(won_value(f["kr"] - top))
+    for s in (d.get("title") or "", d.get("brand") or "", f["item"] or "", f["brand"] or ""):
+        ok.update(numbers(s))                 # 상품명 속 숫자(모델명·사이즈)
+    return {round(float(v), 2) for v in ok if v}
+
+
+DATE_RE = re.compile(r"\d{1,2}/\d{1,2}(?: \d{1,2}시)?")
+
+
+def gate(texts: list[str], allowed: set[float]) -> list[float]:
+    """허용되지 않은 숫자 목록(비어 있으면 통과). '12/10 23시' 같은 기준 시각 표기는 뺀다."""
+    return [n for t in texts for n in numbers(DATE_RE.sub(" ", t)) if n not in allowed]
+
+
+def missing_in_transcript(sents: list[str], transcript: str) -> list[float]:
+    heard = heard_numbers(transcript)
+    need = [n for s in sents for n in numbers(s)]
+    return [n for n in need if not any(abs(n - h) < 0.01 for h in heard)]
+
+
+# ── 음성 ─────────────────────────────────────────────────────────────────────
+def tts(text: str, out: Path) -> None:
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    cred = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["GCP_TTS_KEY"]), scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": VOICE},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": RATE}}
+    r = AuthorizedSession(cred).post("https://texttospeech.googleapis.com/v1/text:synthesize", json=body, timeout=60)
+    r.raise_for_status()
+    out.write_bytes(base64.b64decode(r.json()["audioContent"]))     # LINEAR16 은 WAV 머리글이 붙어 온다
+
+
+def join_wavs(parts: list[Path], out: Path) -> list[float]:
+    """문장 음성을 쉼을 넣어 이어 붙이고, 장면별 길이(초)를 돌려준다."""
+    durs = []
+    with wave.open(str(parts[0])) as w0:
+        params = w0.getparams()
+    gap = b"\x00" * int(params.framerate * GAP_SEC) * params.sampwidth * params.nchannels
+    with wave.open(str(out), "wb") as o:
+        o.setparams(params)
+        for p in parts:
+            with wave.open(str(p)) as w:
+                o.writeframes(w.readframes(w.getnframes()))
+                durs.append(w.getnframes() / w.getframerate() + GAP_SEC)
+            o.writeframes(gap)
+    durs[-1] += TAIL_SEC
+    return durs
+
+
+def transcribe(wav: Path) -> str:
+    from faster_whisper import WhisperModel
+    m = WhisperModel(os.environ.get("SHORTS_WHISPER_MODEL") or "small", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(str(wav), language="ko", beam_size=5)
+    return " ".join(s.text for s in segs)
+
+
+# ── 화면 ─────────────────────────────────────────────────────────────────────
+def card_fields(d: dict, f: dict, now: dt.datetime) -> dict:
+    lo, hi = landed(d, f)
+    if lo:
+        label = "배대지 배송비 포함 한국 도착가"
+        land = f"약 {won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else f"약 {won_plain(lo)}"
+    else:
+        label, land = "관부가세 포함 원화", W.won(f["krw_eff"])
+    duty = (f"{f['limit']}달러 이하 · 관부가세 없음" if f["free"] else f"{f['limit']}달러 초과 · 관부가세 포함")
+    if f["kr"]:
+        duty += f" · 국내 최저 약 {won_plain(f['kr'])}"
+    return {"DATE": f"{now.astimezone(KST):%m/%d %H시}", "BRAND": f["brand"], "ITEM": f["item"] or f["title"],
+            "WAS": W.usd(f["was"]) if f["was"] else "", "NOW": W.usd(f["now"]),
+            "PCT": f"-{f['pct']}%", "LAND_LABEL": label, "LAND": land, "DUTY": duty}
+
+
+def page(fields: dict, thumb: str, caption: str, step: int, total: int) -> str:
+    esc = {k: html.escape(str(v)) for k, v in fields.items()}
+    esc["WAS"] = f"<s>{esc['WAS']}</s>" if esc["WAS"] else ""
+    esc["PCT"] = f'<span class="pct">{esc["PCT"]}</span>'
+    esc["THUMB"] = html.escape(quote(thumb, safe=":/?&=%#,+;@~"))
+    esc["CAPTION"] = html.escape(caption)
+    esc["STEP"] = "".join('<i class="on"></i>' if i <= step else "<i></i>" for i in range(total))
+    out = TEMPLATE.read_text(encoding="utf-8")
+    for k, v in esc.items():
+        out = out.replace("{{" + k + "}}", v)
+    return out
+
+
+def render(d: dict, f: dict, sents: list[str], durs: list[float], wav: Path | None,
+           out: Path, now: dt.datetime) -> Path:
+    from playwright.sync_api import sync_playwright
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        raise RuntimeError("ffmpeg 가 없어요")
+    tmp = Path(tempfile.mkdtemp(prefix="shorts_"))
+    fields = card_fields(d, f, now)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        for i, s in enumerate(sents):
+            src = tmp / f"s{i}.html"
+            src.write_text(page(fields, d["image"], s, i, len(sents)), encoding="utf-8")
+            pg.goto(src.as_uri(), wait_until="networkidle", timeout=30000)
+            pg.screenshot(path=str(tmp / f"s{i}.png"))
+        b.close()
+    lst = tmp / "list.txt"
+    lines = []
+    for i, sec in enumerate(durs):
+        lines += [f"file '{(tmp / f's{i}.png').as_posix()}'", f"duration {sec:.3f}"]
+    lines.append(f"file '{(tmp / f's{len(durs) - 1}.png').as_posix()}'")      # concat 은 마지막 장을 한 번 더 적어야 길이가 맞다
+    lst.write_text("\n".join(lines), encoding="utf-8")
+    audio = ["-i", str(wav)] if wav else ["-f", "lavfi", "-t", f"{sum(durs):.3f}", "-i", "anullsrc=r=24000:cl=mono"]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    part = out.with_suffix(".tmp.mp4")
+    subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *audio,
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                    "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(part)], check=True)
+    os.replace(part, out)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
+# ── 업로드 ───────────────────────────────────────────────────────────────────
+def upload(path: Path, title: str, desc: str) -> str:
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    cred = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
+                       client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
+                       scopes=[UPLOAD_SCOPE])
+    yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
+    body = {"snippet": {"title": title, "description": desc, "categoryId": "26", "defaultLanguage": "ko",
+                        "tags": ["해외직구", "직구", "핫딜", "딜온도"]},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(path), mimetype="video/mp4", resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return resp["id"]
+
+
+# ── 실행 ─────────────────────────────────────────────────────────────────────
+def _load(path: str):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def _tg(msg: str) -> None:
+    print(msg)
+    import notify
+    notify.send(msg, True)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--deals", default="../deals.json")
+    ap.add_argument("--state", default="../.shorts/state.json")
+    ap.add_argument("--out", default="../out")
+    a = ap.parse_args()
+    now = dt.datetime.now(KST)
+    board = _load(a.deals)
+    if not board:
+        _tg("⛔ [쇼츠] deals.json 을 읽지 못했어요.")
+        return 1
+    state = _load(a.state) or {}
+    made = {k: v for k, v in (state.get("made") or {}).items()
+            if now.date() - dt.date.fromisoformat(v["date"]) < dt.timedelta(days=REPEAT_DAYS)}
+    state["made"] = made
+
+    def save(deal_id: str, status: str, **extra) -> None:
+        made[deal_id] = {"date": now.date().isoformat(), "status": status, **extra}
+        os.makedirs(os.path.dirname(a.state) or ".", exist_ok=True)
+        with open(a.state, "w", encoding="utf-8") as fh:
+            json.dump(state, fh, ensure_ascii=False)
+
+    cands = candidates(board, made, now)
+    if not cands:
+        print("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
+        return 0
+    d, f = cands[0]
+    sents = script(d, f)
+    title, desc = meta(d, f, sents, now)
+    card = card_fields(d, f, now)
+    bad = gate([*sents, title, desc, *map(str, card.values())], allowed_numbers(d, f))
+    if bad:
+        _tg(f"⛔ [쇼츠] 숫자 게이트에서 폐기: {f['brand']} {f['item']} — 원본에 없는 숫자 {bad[:5]}")
+        save(d["id"], "rejected", why=f"gate {bad[:5]}")
+        return 0
+
+    out = Path(a.out) / f"short_{now:%Y%m%d}_{d['id']}.mp4"
+    tmp = Path(tempfile.mkdtemp(prefix="shorts_tts_"))
+    if os.environ.get("GCP_TTS_KEY"):
+        parts = []
+        for i, s in enumerate(sents):
+            p = tmp / f"t{i}.wav"
+            tts(s, p)
+            parts.append(p)
+        wav = tmp / "voice.wav"
+        durs = join_wavs(parts, wav)
+        heard = transcribe(wav)
+        miss = missing_in_transcript(sents, heard)
+        if miss:
+            _tg(f"⛔ [쇼츠] 받아쓰기 대조에서 폐기: 대본 숫자 {miss[:5]} 이(가) 음성에서 안 들려요.\n받아쓴 문장: {heard[:300]}")
+            save(d["id"], "rejected", why=f"whisper {miss[:5]}")
+            return 0
+    else:
+        wav, durs = None, [max(2.0, len(s) / 7) for s in sents]      # 시험 실행: 무음, 글자 수로 길이 추정
+        print("[쇼츠] GCP_TTS_KEY 없음 — 무음 미리보기만 만들어요.")
+    render(d, f, sents, durs, wav, out, now)
+    print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(sents))
+
+    if not (wav and os.environ.get("YT_REFRESH_TOKEN")):
+        run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+        _tg(f"🎬 [쇼츠 시험] {title}\n업로드 설정 전이라 올리지 않았어요. 영상은 실행 기록의 아티팩트에서 받으세요.\n{run}")
+        return 0
+    vid = upload(out, title, desc)
+    save(d["id"], "uploaded", video=vid)
+    _tg(f"🎬 [쇼츠] 비공개로 올렸어요 — 검토 후 스튜디오에서 '공개'로 바꿔 주세요.\n{title}\n"
+        f"https://studio.youtube.com/video/{vid}/edit")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

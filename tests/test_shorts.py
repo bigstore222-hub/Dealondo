@@ -1,0 +1,86 @@
+"""P2: 유튜브 쇼츠(scraper/shorts.py) — 숫자 게이트·받아쓰기 대조·딜 선택. 네트워크·브라우저 없이 돈다."""
+import datetime as dt, os, sys, tempfile, wave
+from pathlib import Path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scraper"))
+import shorts as S  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 10, 14, 0, tzinfo=S.KST)
+
+
+def deal(**kw):
+    d = {"id": "d1", "v2_publish": True, "image": "https://x/i.jpg", "brand": "Michael Kors",
+         "title": "Michael Kors Leather Crossbody Bag", "price_current": 79.0, "price_list": 498.0,
+         "discount_pct": 84.0, "total_krw_min": 123400.0, "total_krw_max": 141900.0, "krw_effective": 104000,
+         "kr_lowest_price": None, "url": "https://www.macys.com/p/1", "buy_url": "https://www.macys.com/p/1", "score": 90}
+    d.update(kw)
+    return d
+
+
+def test_numbers_korean_units_and_formats():
+    assert S.numbers("약 12만 3천 원에서 14만 2천 원 사이") == [123000, 142000]
+    assert S.numbers("정가 498달러에서 79.99달러, 84% 할인") == [498, 79.99, 84]
+    assert S.numbers("$1,234 · 200달러 이하 https://x.com/p/10005065") == [1234, 200]
+    assert S.numbers("123만 원") == [1230000]
+
+
+def test_hangul_numbers_from_transcript():
+    assert S.hangul_number("구십구") == 99
+    assert S.hangul_number("십사만구천") == 149000
+    assert S.hangul_number("가방") is None
+    assert 498 in S.heard_numbers("정가 사백구십팔달러에서")
+    assert 123000 in S.heard_numbers("약 12만 3천 원")
+
+
+def test_script_passes_gate_and_wrong_number_fails():
+    d = deal()
+    f = S.W.facts(d, 1319.3, NOW)
+    sents = S.script(d, f)
+    title, desc = S.meta(d, f, sents, NOW)
+    card = S.card_fields(d, f, NOW)
+    allowed = S.allowed_numbers(d, f)
+    assert S.gate([*sents, title, desc, *map(str, card.values())], allowed) == []
+    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[3]
+    assert S.gate(["지금 85% 할인이에요."], allowed) == [85]            # 원본에 없는 할인율
+    assert S.gate(["한국 도착가는 약 9만 원"], allowed) == [90000]
+
+
+def test_kr_compare_line_and_model_numbers_allowed():
+    d = deal(kr_lowest_price=260000, title="Nike Air Max 90", brand="Nike", price_current=60.0, price_list=130.0,
+             discount_pct=54.0, total_krw_min=110000.0, total_krw_max=110000.0)
+    f = S.W.facts(d, 1319.3, NOW)
+    sents = S.script(d, f)
+    assert any("국내 최저가 약 26만 원보다 15만 원 넘게 싸요" in s for s in sents)
+    title, desc = S.meta(d, f, sents, NOW)
+    assert S.gate([*sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
+
+
+def test_missing_in_transcript():
+    sents = ["지금 84% 할인이에요.", "정가 498달러에서 79달러로 내려왔어요."]
+    assert S.missing_in_transcript(sents, "지금 84% 할인이에요. 정가 498달러에서 79달러로 내려왔어요.") == []
+    assert S.missing_in_transcript(sents, "지금 팔십사 퍼센트 할인이에요. 정가 사백구십팔 달러에서 칠십구달러로") == []
+    assert S.missing_in_transcript(sents, "지금 84% 할인이에요. 정가 498달러에서 97달러로") == [79]
+
+
+def test_candidates_filter_and_order():
+    board = {"fx_usd_krw": 1319.3, "deals": [
+        deal(id="low", discount_pct=20.0, price_list=99.0),                # 할인 작음
+        deal(id="noimg", image=""),
+        deal(id="nopub", v2_publish=False),
+        deal(id="a", score=50), deal(id="b", score=95), deal(id="made", score=99)]}
+    got = [d["id"] for d, _ in S.candidates(board, {"made": {}}, NOW)]
+    assert got == ["b", "a"]
+
+
+def test_join_wavs_durations():
+    tmp = Path(tempfile.mkdtemp())
+    parts = []
+    for i, sec in enumerate((1.0, 2.0)):
+        p = tmp / f"{i}.wav"
+        with wave.open(str(p), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+            w.writeframes(b"\x00\x00" * int(24000 * sec))
+        parts.append(p)
+    durs = S.join_wavs(parts, tmp / "all.wav")
+    assert [round(x, 2) for x in durs] == [1.25, round(2.25 + S.TAIL_SEC, 2)]
+    with wave.open(str(tmp / "all.wav")) as w:
+        assert round(w.getnframes() / w.getframerate(), 2) == 3.5
