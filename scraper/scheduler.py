@@ -269,10 +269,9 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         raw += _collect(con, tier, "dealnews", "DealNews", sources.fetch_dealnews)
         raw += _collect(con, tier, "techbargains", "TechBargains", sources.fetch_techbargains)
 
-        def _feeds():
-            import sources_feed
-            return sources_feed.fetch_feeds()
-        raw += _collect(con, tier, "affiliate_feed", "제휴 상품피드", _feeds)
+        import sources_feed
+        if sources_feed._load_config():      # 등록된 피드가 없으면 회차를 남기지 않는다(매번 0건 → 헛경보)
+            raw += _collect(con, tier, "affiliate_feed", "제휴 상품피드", sources_feed.fetch_feeds)
 
     # Shopify 공개 상품 목록(products.json) — Shop Simon 아웃렛 등. 2시간 주기(T3).
     if tier == "T3":
