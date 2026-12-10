@@ -95,3 +95,13 @@ def test_review_sample_and_score():
 def test_audit_shadow():
     res = audit_data.shadow(_deal_db(), NOW)
     assert res["total"] == 69 and res["grid"][(True, True)] == 45 and res["grid"][(False, False)] == 24
+
+
+def test_source_summary_last_run_short_error():
+    c = db()
+    runs(c, "email:naver", [(1, 3), (0, 0)])
+    runs(c, "old", [(1, 1)], start=NOW - timedelta(days=3))
+    c.execute("INSERT INTO source_run VALUES ('x', ?, 0, 0, 'URLError: <urlopen error https://secret.example/path?k=v>')",
+              (NOW.isoformat(timespec="seconds"),))
+    s = scheduler.source_summary(c, NOW)
+    assert set(s) == {"email:naver", "x"} and s["email:naver"]["ok"] is False and s["x"]["err"] == "URLError"

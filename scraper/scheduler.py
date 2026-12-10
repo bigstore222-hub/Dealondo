@@ -112,6 +112,18 @@ def health_banner(con, now: datetime | None = None) -> str:
     return ""
 
 
+def source_summary(con, now: datetime | None = None) -> dict:
+    """{수집처: {at, ok, n, err}} — ACTIVE_HOURS 안의 마지막 회차. deals.json(공개)에 실리므로
+    오류는 예외 종류 등 앞부분 40자만 남긴다(주소·계정이 들어가지 않게)."""
+    since = ((now or datetime.now(timezone.utc)) - timedelta(hours=ACTIVE_HOURS)).astimezone(timezone.utc).isoformat(timespec="seconds")
+    out = {}
+    for src, at, ok, n, err in con.execute(
+            "SELECT source, started_at, ok, n_deals, error FROM source_run WHERE started_at >= ? "
+            "ORDER BY started_at, rowid", (since,)):
+        out[src] = {"at": at, "ok": bool(ok), "n": n, "err": (err or "").split(":")[0][:40]}
+    return out
+
+
 def health_problems(con, now: datetime | None = None, inbox: str | None = None) -> list:
     """[(알림 키, 메시지)] — 연속 실패·연속 0건·노트북 공백."""
     now = now or datetime.now(timezone.utc)
@@ -698,15 +710,16 @@ def write_board(all_deals: list) -> None:
     try:
         con_b = store.connect()
         banner = health_banner(con_b)
+        src_sum = source_summary(con_b)
         con_b.close()
     except Exception as e:
         print(f"[딜보드] 감시 배너 계산 오류: {type(e).__name__}: {e}")
-        banner = ""
+        banner, src_sum = "", {}
     payload = {"generated_at": now.isoformat(), "count": len(deals), "deals": deals, "fx_usd_krw": fx,
                "banner": banner,
                "fx_jpy_krw": fxj,
                "pipeline": {"tier_last_run": tier_runs, "recent_gaps_min": gaps,
-                            "reddit": _reddit_stats(pipe_old)},
+                            "reddit": _reddit_stats(pipe_old), "sources": src_sum},
                "email_monitor": _email_monitor(all_deals, old if isinstance(old, dict) else {}, now)}
     os.makedirs(os.path.dirname(WEB_JSON), exist_ok=True)
     tmp = WEB_JSON + ".tmp"
