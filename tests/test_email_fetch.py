@@ -36,3 +36,11 @@ def test_bad_message_does_not_stop_batch(monkeypatch):
 def test_read_error_keeps_type(monkeypatch):
     monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", lambda h: FakeIMAP(h, fail_search=True))
     assert SE._fetch_account("gmail", "h", "u", "p", 2, 10)[2] == "읽기 오류 OSError"
+
+
+def test_parse_message_runs_on_known_sender():
+    # 2026-12 회귀: SENDER_MAP·할인 정규식 정의가 지워져 메일마다 NameError 가 났다
+    msg = email.message_from_string(
+        "From: Macy's <deals@email.macys.com>\nSubject: Extra 20% off sale, up to 60% off\n\n"
+        "Shop now https://www.macys.com/sale $80 -> $40\n")
+    SE.parse_message(msg)   # 예외 없이 끝나야 한다

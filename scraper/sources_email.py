@@ -84,6 +84,59 @@ def imap_accounts() -> list[tuple[str, str, str, str]]:
     return out
 
 
+# 발신 도메인 → 리테일러 도메인 매핑.
+# 여기에 없는 발신자는 무시하므로, 개인 메일이 섞여도 안전하다.
+# 4년 실측 게시 이력 순으로 등록.
+# 서브도메인(email.xxx.com, e.xxx.com 등)은 자동 매칭되므로 루트 도메인만 적으면 된다.
+#
+# 코드는 구독한 곳에서만 온다. 등록만 해두고 구독을 안 하면 아무것도 안 잡힌다.
+# 반대로 여기 없는 곳을 구독하면 메일이 와도 무시된다 — 필요하면 여기 추가할 것.
+SENDER_MAP = {d: d for d in [
+    # 차단 사이트 — 이메일이 유일한 경로라 우선순위 최상
+    "macys.com",            # 실측 84건
+    "adidas.com",           # 40건
+    "theoutnet.com",        # 23건
+    "rei.com",              # 18건
+    "levi.com",             # 14건
+    "asos.com",             # 12건
+    "dickssportinggoods.com",  # 11건
+    "saksfifthavenue.com",  # 7건
+    "bloomingdales.com",    # 4건
+    "gilt.com", "revolve.com", "urbanoutfitters.com", "lululemon.com",
+    "neimanmarcus.com", "newbalance.com", "lacoste.com", "converse.com",
+    "finishline.com", "timberland.com", "patagonia.com", "clinique.com",
+    "net-a-porter.com", "mrporter.com", "mytheresa.com", "ssense.com",
+    "harrods.com", "selfridges.com", "farfetch.com",
+
+    # 크롤 가능한 곳도 구독 가치가 있다 — 코드는 페이지에 안 뜨고 메일로만 온다
+    "amazon.com",           # 788건
+    "woot.com",             # 206건
+    "ebay.com",             # 160건
+    "nordstromrack.com",    # 42건
+    "nike.com",             # 40건
+    "columbia.com",         # 27건
+    "zappos.com",           # 23건
+    "jomashop.com",         # 20건
+    "nordstrom.com",        # 15건
+    "ashford.com", "merrell.com", "underarmour.com", "adorama.com",
+    "bhphotovideo.com", "eddiebauer.com", "shopbop.com", "jcrew.com",
+    "madewell.com", "backcountry.com", "sierra.com", "6pm.com",
+    "footlocker.com", "asics.com", "arcteryx.com", "carhartt.com",
+    "huckberry.com", "bestbuy.com", "ae.com", "gap.com", "oldnavy.com",
+    "yoox.com", "victoriassecret.com",   # 2026-07-22 신규
+]}
+
+# 제목/본문에서 할인 정보 뽑기
+# '추가 할인'은 extra/additional 이 명시된 것만 인정한다.
+# 이걸 느슨하게 두면 제목의 "Up to 80% Off"를 추가할인으로 오인해
+# 기본 세일폭과 같은 값이 되어 합성이 무력화된다(실제로 발생).
+_EXTRA = re.compile(r"(?:extra|additional|추가)\s*(\d{1,2})\s*%", re.I)
+_UPTO = re.compile(r"up\s*to\s*(\d{1,2})\s*%", re.I)
+_ANYPCT = re.compile(r"(\d{1,2})\s*%\s*(?:off|할인)", re.I)
+_CODE = re.compile(r"\b(?:code|promo\s*code|coupon)\s*:?\s*([A-Z0-9]{4,15})\b")
+_PRICE_PAIR = re.compile(r"\$\s?([\d,]+(?:\.\d+)?)\s*(?:->|→|from)\s*\$\s?([\d,]+(?:\.\d+)?)", re.I)
+
+
 def _log_run(con, name: str, ok: bool, n: int, error: str = "") -> None:
     """계정별 회차 기록(source_run, 출처 email:<이름>). 메일은 0건이 정상일 수 있다(store.EXPECTED_ZERO_OK)."""
     import store
