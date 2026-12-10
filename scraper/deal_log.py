@@ -15,7 +15,7 @@
 from __future__ import annotations
 
 import argparse, hashlib, json, os, sqlite3, subprocess, sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(_HERE)
@@ -32,7 +32,9 @@ CREATE TABLE IF NOT EXISTS deal_log (
     first_seen    TEXT, last_seen TEXT, seen_count INTEGER DEFAULT 1,
     stage         TEXT,          -- published / scored / hard_reject / prefilter_drop / notified
     origin        TEXT,          -- live / git / notified / prefilter / json
-    extra         TEXT           -- JSON: signals·score_breakdown 등
+    extra         TEXT,          -- JSON: signals·score_breakdown 등
+    -- 한국 도착 총액 판정(설계 dealondo-landed-judge). 기존 DB 는 ensure() 가 ALTER 로 채운다.
+    model_code TEXT, model_code_source TEXT, v2_publish INTEGER, pass_reason TEXT, reject_code TEXT, rules_version TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_dl_first ON deal_log(first_seen);
 CREATE INDEX IF NOT EXISTS idx_dl_src   ON deal_log(source);
@@ -46,8 +48,15 @@ CREATE INDEX IF NOT EXISTS idx_do_key ON deal_obs(deal_key, at);
 _RANK = {"": 0, None: 0, "STEADY": 1, "HOT": 2, "FLASH": 3}
 
 
+_ADDED_COLUMNS = ("model_code", "model_code_source", "v2_publish", "pass_reason", "reject_code", "rules_version")
+
+
 def ensure(con: sqlite3.Connection) -> None:
     con.executescript(DDL)
+    have = {r[1] for r in con.execute("PRAGMA table_info(deal_log)")}
+    for col in _ADDED_COLUMNS:
+        if col not in have:
+            con.execute(f"ALTER TABLE deal_log ADD COLUMN {col} {'INTEGER' if col == 'v2_publish' else 'TEXT'}")
 
 
 def _key(url: str, source: str, title: str) -> str:
@@ -69,17 +78,23 @@ def _row(d: dict) -> dict:
         discount=g("discount_pct"), score=g("score"), urgency=g("urgency") or "",
         hard_pass=None if g("passed_hard_filter") is None else int(bool(g("passed_hard_filter"))),
         reject_reason=g("reject_reason") or "", votes=g("community_votes"), frontpage=int(bool(g("frontpage"))),
-        stage=stage, extra=json.dumps(extra, ensure_ascii=False, default=str) if extra else None)
+        stage=stage, extra=json.dumps(extra, ensure_ascii=False, default=str) if extra else None,
+        # 한국 도착 총액 판정(filter_engine.judge_all). 판정 전 딜·백필 행은 None → 기존 값 유지
+        model_code=g("model_code") or None, model_code_source=g("model_code_source") or None,
+        v2_publish=None if g("v2_publish") is None else int(bool(g("v2_publish"))),
+        pass_reason=g("pass_reason") if g("rules_version") else None,
+        reject_code=g("reject_code") if g("rules_version") else None, rules_version=g("rules_version") or None)
 
 
 _UPSERT = """
 INSERT INTO deal_log(deal_key, source, url, title, brand, category, country, currency, image,
     price_first, price_last, price_min, price_max, price_list_max, discount_last, score_last, score_max,
     urgency_last, urgency_best, hard_pass, reject_reason, votes_max, frontpage, first_seen, last_seen,
-    seen_count, stage, origin, extra)
+    seen_count, stage, origin, extra, model_code, model_code_source, v2_publish, pass_reason, reject_code, rules_version)
 VALUES (:deal_key,:source,:url,:title,:brand,:category,:country,:currency,:image,
     :price,:price,:price,:price,:price_list,:discount,:score,:score,
-    :urgency,:urgency,:hard_pass,:reject_reason,:votes,:frontpage,:at,:at,1,:stage,:origin,:extra)
+    :urgency,:urgency,:hard_pass,:reject_reason,:votes,:frontpage,:at,:at,1,:stage,:origin,:extra,
+    :model_code,:model_code_source,:v2_publish,:pass_reason,:reject_code,:rules_version)
 ON CONFLICT(deal_key) DO UPDATE SET
     title=COALESCE(NULLIF(excluded.title,''), title), brand=COALESCE(NULLIF(excluded.brand,''), brand),
     category=COALESCE(NULLIF(excluded.category,''), category), image=COALESCE(NULLIF(excluded.image,''), image),
@@ -100,7 +115,13 @@ ON CONFLICT(deal_key) DO UPDATE SET
     first_seen=MIN(first_seen, excluded.first_seen), last_seen=MAX(last_seen, excluded.last_seen),
     seen_count=seen_count+1,
     stage=CASE WHEN excluded.last_seen >= last_seen THEN excluded.stage ELSE stage END,
-    extra=COALESCE(excluded.extra, extra)
+    extra=COALESCE(excluded.extra, extra),
+    model_code=COALESCE(excluded.model_code, model_code),
+    model_code_source=COALESCE(excluded.model_code_source, model_code_source),
+    v2_publish=CASE WHEN excluded.last_seen >= last_seen AND excluded.rules_version IS NOT NULL THEN excluded.v2_publish ELSE v2_publish END,
+    pass_reason=CASE WHEN excluded.last_seen >= last_seen AND excluded.rules_version IS NOT NULL THEN excluded.pass_reason ELSE pass_reason END,
+    reject_code=CASE WHEN excluded.last_seen >= last_seen AND excluded.rules_version IS NOT NULL THEN excluded.reject_code ELSE reject_code END,
+    rules_version=CASE WHEN excluded.last_seen >= last_seen AND excluded.rules_version IS NOT NULL THEN excluded.rules_version ELSE rules_version END
 """
 
 
@@ -109,10 +130,11 @@ def _put(con: sqlite3.Connection, r: dict, at: str, origin: str) -> None:
     old = con.execute("SELECT urgency_best FROM deal_log WHERE deal_key=?", (r["deal_key"],)).fetchone()
     r["rank_new"], r["rank_old"] = _RANK.get(r["urgency"], 0), _RANK.get(old[0] if old else "", 0)
     con.execute(_UPSERT, r)
-    last = con.execute("SELECT price, score, urgency, votes FROM deal_obs WHERE deal_key=? ORDER BY at DESC, id DESC LIMIT 1",
+    last = con.execute("SELECT price, score, urgency, votes, origin FROM deal_obs WHERE deal_key=? ORDER BY at DESC, id DESC LIMIT 1",
                        (r["deal_key"],)).fetchone()
     cur = (r["price"], r["score"], r["urgency"], r["votes"])
-    if last is None or tuple(last) != cur:
+    # 값이 바뀌었을 때만 쌓는다. 다만 백필(git 등) 뒤 처음 실수집한 딜은 바뀐 게 없어도 live 행을 1개 남긴다(배지 조건)
+    if last is None or tuple(last[:4]) != cur or (origin == "live" and last[4] != "live"):
         con.execute("INSERT INTO deal_obs(deal_key, at, price, score, urgency, votes, origin) VALUES (?,?,?,?,?,?,?)",
                     (r["deal_key"], at, *cur, origin))
 
@@ -131,7 +153,43 @@ def log_deals(con: sqlite3.Connection, deals: list) -> int:
         return n
     except Exception as e:                       # 수집을 막지 않는다
         print(f"[딜로그] 기록 오류: {type(e).__name__}: {e}")
+        try:                                     # 조용히 사라지지 않게 회차 기록에 남긴다(source_run 은 store.SCHEMA)
+            con.rollback()
+            con.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)",
+                        ("deal_log", datetime.now(timezone.utc).isoformat(timespec="seconds"), 0, 0,
+                         f"{type(e).__name__}: {e}"[:300]))
+            con.commit()
+        except Exception:
+            pass
         return 0
+
+
+# ── 관측 최저 배지(설계 G4) ───────────────────────────────────────────────────
+BADGE_MIN_OBS = 3          # N = seen_count(수집 회차마다 다시 본 것도 1회)
+BADGE_MIN_DAYS = 14        # D = first_seen 부터 지금까지 일수(KST 날짜 기준)
+KST = timezone(timedelta(hours=9))
+BADGE_SHORT = "이력 부족"
+
+
+def badge_for(con: sqlite3.Connection, deal_key: str, current_price, now: datetime | None = None) -> tuple:
+    """(badge, n). 지난 회차까지의 deal_log 로 판정한다(이번 회차 기록 전에 부른다).
+    N≥3·D≥14·실수집(live) 관측 1개 이상·현재가 ≤ 관측 최저가 → '관측 최저 (YYYY-MM-DD 이후, n회)'
+    N·D·실수집 중 하나라도 모자라면 '이력 부족', 이력은 충분한데 최저가가 아니면 ''."""
+    r = con.execute("SELECT seen_count, first_seen, price_min FROM deal_log WHERE deal_key=?", (deal_key,)).fetchone()
+    if not r:
+        return BADGE_SHORT, 0
+    n, first, pmin = int(r[0] or 0), r[1], r[2]
+    try:
+        first_kst = datetime.fromisoformat(first).astimezone(KST)
+    except (TypeError, ValueError):
+        return BADGE_SHORT, n
+    days = ((now or datetime.now(timezone.utc)).astimezone(KST).date() - first_kst.date()).days
+    live = con.execute("SELECT 1 FROM deal_obs WHERE deal_key=? AND origin='live' LIMIT 1", (deal_key,)).fetchone()
+    if n < BADGE_MIN_OBS or days < BADGE_MIN_DAYS or not live:
+        return BADGE_SHORT, n
+    if current_price is not None and pmin is not None and current_price <= pmin:
+        return f"관측 최저 ({first_kst:%Y-%m-%d} 이후, {n}회)", n
+    return "", n
 
 
 # ── 과거 데이터 채우기 ────────────────────────────────────────────────────────
@@ -269,7 +327,8 @@ def merge_from(con, path: str) -> dict:
     con.execute("ATTACH DATABASE ? AS src", (path,))
     try:
         before = con.execute("SELECT COUNT(*) FROM deal_log").fetchone()[0]
-        con.execute("INSERT OR IGNORE INTO deal_log SELECT * FROM src.deal_log")
+        cols = ", ".join(r[1] for r in con.execute("PRAGMA src.table_info(deal_log)"))   # 옛 DB 는 판정 컬럼이 없다
+        con.execute(f"INSERT OR IGNORE INTO deal_log({cols}) SELECT {cols} FROM src.deal_log")
         con.execute("""UPDATE deal_log SET
             first_seen=MIN(first_seen,(SELECT s.first_seen FROM src.deal_log s WHERE s.deal_key=deal_log.deal_key)),
             last_seen=MAX(last_seen,(SELECT s.last_seen FROM src.deal_log s WHERE s.deal_key=deal_log.deal_key)),

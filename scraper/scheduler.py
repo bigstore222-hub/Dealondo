@@ -83,7 +83,75 @@ TIER_MINUTES["T1"] = float(os.environ.get("RADAR_T1_MINUTES", TIER_MINUTES["T1"]
 # 딜보드 파일에 남기는 수집 상태(티어별 마지막 실행 시각) — monitor.html 에서 본다
 PIPELINE: dict = {"tier_last_run": {}}
 GAP_ALERT_MIN = int(os.environ.get("RADAR_GAP_ALERT_MIN", "60"))
+# 감시 기준값(설계 5-1) — 한 곳에 둔다.
+FAIL_STREAK_K = 3          # 수집처 연속 실패 횟수
+ZERO_STREAK = 3            # 성공했지만 0건 연속 횟수(store.EXPECTED_ZERO_OK 출처 제외) — 파서 고장 신호
+LAPTOP_STALE_MIN = 120     # 노트북 생존 파일 최대 공백
+BANNER_RATIO = 0.5         # 최근 3회차에 한 번이라도 성공한 수집처가 활성 수집처의 이 비율 미만이면 배너
+ALERT_DEDUPE_HOURS = 6     # 같은 알림은 이 시간에 1번
+ACTIVE_HOURS = 24          # 이 시간 안에 기록이 있는 수집처만 '활성'으로 본다(뺀 수집처는 자연히 빠진다)
 KST = timezone(timedelta(hours=9))
+
+
+def _recent_runs(con, now: datetime) -> dict:
+    """{수집처: 최근 3회 [(ok, n_deals, error)] 최신순} — ACTIVE_HOURS 안에 기록이 있는 수집처만."""
+    since = (now - timedelta(hours=ACTIVE_HOURS)).astimezone(timezone.utc).isoformat(timespec="seconds")
+    srcs = [r[0] for r in con.execute("SELECT DISTINCT source FROM source_run WHERE started_at >= ?", (since,))]
+    return {s: con.execute("SELECT ok, n_deals, error FROM source_run WHERE source=? "
+                           "ORDER BY started_at DESC, rowid DESC LIMIT 3", (s,)).fetchall() for s in srcs}
+
+
+def health_banner(con, now: datetime | None = None) -> str:
+    """deals.json 의 banner 값. 정상이면 빈 문자열."""
+    runs = _recent_runs(con, now or datetime.now(timezone.utc))
+    if not runs:
+        return ""
+    good = sum(1 for rs in runs.values() if any(ok for ok, _, _ in rs))
+    if good < len(runs) * BANNER_RATIO:
+        return f"수집 지연: 수집처 {len(runs)}곳 중 {good}곳만 정상입니다."
+    return ""
+
+
+def health_problems(con, now: datetime | None = None, inbox: str | None = None) -> list:
+    """[(알림 키, 메시지)] — 연속 실패·연속 0건·노트북 공백."""
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for src, rs in sorted(_recent_runs(con, now).items()):
+        if len(rs) < FAIL_STREAK_K and len(rs) < ZERO_STREAK:
+            continue
+        if len(rs) >= FAIL_STREAK_K and not any(ok for ok, _, _ in rs[:FAIL_STREAK_K]):
+            out.append((f"fail:{src}", f"수집처 {src} 가 {FAIL_STREAK_K}회 연속 실패했어요. 마지막 오류: {rs[0][2] or '-'}"))
+        elif (len(rs) >= ZERO_STREAK and not src.startswith(store.EXPECTED_ZERO_OK)
+              and all(ok and not n for ok, n, _ in rs[:ZERO_STREAK])):
+            out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. 페이지 구조가 바뀌었을 수 있어요."))
+    for host, hb in sources.laptop_heartbeats(inbox).items():
+        age = (now - datetime.fromisoformat(hb["mtime"])).total_seconds() / 60
+        if age > LAPTOP_STALE_MIN:
+            out.append((f"laptop:{host}", f"노트북 {host} 수집기가 {int(age)}분째 소식이 없어요. 노트북이 켜져 있는지 확인해 주세요."))
+    return out
+
+
+def check_health(con, now: datetime | None = None, send=None) -> list:
+    """문제를 찾아 알린다. 같은 키는 ALERT_DEDUPE_HOURS 에 1번만. 보낸 키 목록을 돌려준다."""
+    now = now or datetime.now(timezone.utc)
+    send = send or (lambda text: notify.send(text, True))
+    sent = []
+    for key, msg in health_problems(con, now):
+        row = con.execute("SELECT sent_at FROM health_alert WHERE key=?", (key,)).fetchone()
+        if row and now - datetime.fromisoformat(row[0]) < timedelta(hours=ALERT_DEDUPE_HOURS):
+            continue
+        try:
+            send("⚠️ " + msg)
+        except Exception as e:
+            print(f"[감시] 알림 실패: {type(e).__name__}")
+            continue
+        con.execute("INSERT OR REPLACE INTO health_alert(key, sent_at) VALUES (?,?)",
+                    (key, now.isoformat(timespec="seconds")))
+        sent.append(key)
+    con.commit()
+    if sent:
+        print(f"[감시] 알림 {len(sent)}건: {', '.join(sent)}")
+    return sent
 
 
 def in_publish_slot(now: datetime | None = None) -> bool:
@@ -95,121 +163,89 @@ def in_publish_slot(now: datetime | None = None) -> bool:
     return any(a <= h < b for a, b in PUBLISH_SLOTS)
 
 
+def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
+    """노트북 결과 중 같은 deal_key 가 이번 회차나 deal_log 에 슬릭딜 RSS 출처로 이미 있으면 버린다."""
+    rss = {store.deal_key(d) for d in raw if (d.source or "").startswith("slickdeals")}
+    out = []
+    for d in inbox:
+        k = store.deal_key(d)
+        if k in rss:
+            continue
+        try:
+            row = con.execute("SELECT 1 FROM deal_log WHERE deal_key=? AND source LIKE 'slickdeals%'", (k,)).fetchone()
+        except Exception:
+            row = None
+        if not row:
+            out.append(d)
+    return out
+
+
+def _collect(con, tier: str, source: str, label: str, fn, log: bool = True) -> list:
+    """수집처 하나를 부르고 source_run 에 결과를 남긴다. 예외는 실패로 기록하고 빈 목록을 돌려준다.
+    log=False 는 함수가 스스로 세분된 기록을 남기는 경우(메일 계정별, 노트북 파일별)."""
+    try:
+        got = fn() or []
+    except Exception as e:
+        print(f"[{tier}] {label} 수집 오류: {type(e).__name__}: {e}")
+        if log:
+            store.log_run(con, source, False, 0, f"{type(e).__name__}: {e}")
+        return []
+    if log:
+        store.log_run(con, source, True, len(got))
+    if got:
+        print(f"[{tier}] {label} {len(got)}건 추가")
+    return got
+
+
+def _enriched_slickdeals(con, fetch, tier: str, label: str):
+    def run():
+        got = fetch()
+        if got:
+            try:   # 글 상세에서 정가·브랜드·카테고리 보강 (RSS엔 정가가 거의 없다)
+                sources.enrich_slickdeals(got, con)
+            except Exception as e:
+                print(f"[{tier}] {label} 상세 보강 오류: {type(e).__name__}: {e}")
+        return got
+    return run
+
+
 def run_tier(tier: str, con) -> tuple[list, list]:
     """한 티어를 수집→스코어링→중복제거. (발행대상, 전체) 반환."""
     print(f"\n{'='*54}\n[{tier}] 수집 시작  {datetime.now():%Y-%m-%d %H:%M:%S}\n{'='*54}")
-    raw = sources.fetch_watchlist(tiers=(tier,))
+    raw = _collect(con, tier, f"watchlist:{tier}", "관심 사이트", lambda: sources.fetch_watchlist(tiers=(tier,)))
 
-    # DealsOfAmerica는 좋은 해외직구 딜이 자주 올라오는 애그리게이터다.
-    # 리테일러 세일페이지에 안 잡히는 딜(아마존 코드 딜 포함)을 여기서 보완한다.
-    # 제휴 상품피드(메이시스·아웃넷 등 봇차단 사이트)도 T2에서 함께 읽는다.
-    # 둘 다 정적 다운로드라 빠르다.
-    # 슬릭딜 공개 RSS(frontpage/popular) — 커뮤니티가 검증한 가장 뜨거운 딜.
-    # 아마존 코드딜의 원천이라 자주(빠른 T1 주기) 확인한다.
     if tier == "T1":
-        try:
-            sd = sources.fetch_slickdeals()
-            if sd:
-                print(f"[{tier}] Slickdeals RSS {len(sd)}건 추가")
-                try:   # 글 상세에서 정가·브랜드·카테고리 보강 (RSS엔 정가가 거의 없다)
-                    sources.enrich_slickdeals(sd, con)
-                except Exception as e:
-                    print(f"[{tier}] Slickdeals 글 상세 보강 오류: {type(e).__name__}: {e}")
-                raw = raw + sd
-        except Exception as e:
-            print(f"[{tier}] Slickdeals 수집 오류: {type(e).__name__}: {e}")
-        # Woot 공식 API (WOOT_API_KEY 있을 때만). 키가 있으면 fetch_watchlist가
-        # woot.com 렌더 경로를 건너뛰므로, 여기서 반드시 불러야 Woot이 수집된다.
-        try:
-            wt = sources.fetch_woot()
-            if wt:
-                print(f"[{tier}] Woot API {len(wt)}건 추가")
-                raw = raw + wt
-        except Exception as e:
-            print(f"[{tier}] Woot API 수집 오류: {type(e).__name__}: {e}")
-        # 슬릭딜 딜 알림 메일 — 사용자가 슬릭딜에 걸어둔 키워드 알림(FP·Fire·추천수 기준).
-        # 프론트페이지 RSS에 안 뜨는 메이시스·브랜드 딜까지 잡힌다. 시간 민감해서 T1 주기.
-        try:
-            al = sources.fetch_slickdeals_alerts()
-            if al:
-                try:
-                    sources.enrich_slickdeals(al, con)
-                except Exception as e:
-                    print(f"[{tier}] 슬릭딜 알림 상세 보강 오류: {type(e).__name__}: {e}")
-                print(f"[{tier}] 슬릭딜 알림 메일 {len(al)}건 추가")
-                raw = raw + al
-        except Exception as e:
-            print(f"[{tier}] 슬릭딜 알림 수집 오류: {type(e).__name__}: {e}")
+        # 슬릭딜 공개 RSS(frontpage/popular) — 커뮤니티가 검증한 가장 뜨거운 딜. 아마존 코드딜의 원천.
+        raw += _collect(con, tier, "slickdeals_rss", "Slickdeals RSS",
+                        _enriched_slickdeals(con, sources.fetch_slickdeals, tier, "Slickdeals"))
+        # Woot 공식 API (WOOT_API_KEY 있을 때만). 키가 있으면 fetch_watchlist 가 woot.com 렌더 경로를 건너뛴다.
+        raw += _collect(con, tier, "woot_api", "Woot API", sources.fetch_woot)
+        # 슬릭딜 딜 알림 메일 — 사용자가 슬릭딜에 걸어둔 키워드 알림. 시간 민감해서 T1 주기.
+        raw += _collect(con, tier, "email:sd_alert", "슬릭딜 알림 메일",
+                        _enriched_slickdeals(con, sources.fetch_slickdeals_alerts, tier, "슬릭딜 알림"))
+        # 뉴스레터 메일(Gmail·네이버 계정 목록) — 메이시스 세일 메일이 네이버로 와서 10분 주기로 읽는다(G5).
+        raw += _collect(con, tier, "email", "이메일 뉴스레터", lambda: sources.fetch_email(con), log=False)
+        # 노트북 수집 결과(sd-inbox/*.json). 같은 딜이 슬릭딜 RSS 에 있으면 RSS 쪽을 쓴다(작성자 결정).
+        raw += _collect(con, tier, "laptop", "노트북 수집",
+                        lambda: _drop_rss_duplicates(con, raw, sources.fetch_inbox_deals(con)), log=False)
 
     if tier == "T2":
-        try:
-            doa = sources.fetch_dealsofamerica()
-            print(f"[{tier}] DealsOfAmerica {len(doa)}건 추가")
-            raw = raw + doa
-        except Exception as e:
-            print(f"[{tier}] DoA 수집 오류: {type(e).__name__}: {e}")
-        try:
-            dn = sources.fetch_dealnews()
-            if dn:
-                print(f"[{tier}] DealNews {len(dn)}건 추가")
-                raw = raw + dn
-        except Exception as e:
-            print(f"[{tier}] DealNews 수집 오류: {type(e).__name__}: {e}")
-        try:
-            tb = sources.fetch_techbargains()
-            if tb:
-                print(f"[{tier}] TechBargains {len(tb)}건 추가")
-                raw = raw + tb
-        except Exception as e:
-            print(f"[{tier}] TechBargains 수집 오류: {type(e).__name__}: {e}")
-        # 일본 직구 딜(12/04) — 국내 커뮤니티 모음(딜바고·알구몬·핫딜모음)의 일본 딜 + 窓の杜 기사.
-        #   사이트가 막히면 그 회차만 건너뛴다. JP_ENABLE=0 으로 끌 수 있다.
-        try:
-            import jp
-            jd = jp.fetch_all()
-            if jd:
-                print(f"[{tier}] 일본 딜 {len(jd)}건 추가")
-                raw = raw + jd
-        except Exception as e:
-            print(f"[{tier}] 일본 딜 수집 오류: {type(e).__name__}: {e}")
-        try:
+        # DealsOfAmerica·DealNews·TechBargains(애그리게이터)와 제휴 상품피드. 모두 정적 다운로드라 빠르다.
+        raw += _collect(con, tier, "dealsofamerica", "DealsOfAmerica", sources.fetch_dealsofamerica)
+        raw += _collect(con, tier, "dealnews", "DealNews", sources.fetch_dealnews)
+        raw += _collect(con, tier, "techbargains", "TechBargains", sources.fetch_techbargains)
+
+        def _feeds():
             import sources_feed
-            feed = sources_feed.fetch_feeds()
-            if feed:
-                print(f"[{tier}] 제휴 상품피드 {len(feed)}건 추가")
-                raw = raw + feed
-        except Exception as e:
-            print(f"[{tier}] 제휴피드 수집 오류: {type(e).__name__}: {e}")
+            return sources_feed.fetch_feeds()
+        raw += _collect(con, tier, "affiliate_feed", "제휴 상품피드", _feeds)
 
     # Shopify 공개 상품 목록(products.json) — Shop Simon 아웃렛 등. 2시간 주기(T3).
     if tier == "T3":
-        try:
+        def _shopify():
             import sources_shopify
-            sh = sources_shopify.fetch_shopify_deals()
-            if sh:
-                print(f"[{tier}] Shopify 스토어 {len(sh)}건 추가")
-                raw = raw + sh
-        except Exception as e:
-            print(f"[{tier}] Shopify 수집 오류: {type(e).__name__}: {e}")
-        # SSENSE 한국 세일 첫 페이지(12/09) — 유럽·캐나다 명품 직구. END.는 위 Shopify 목록에 포함.
-        try:
-            import sources_ssense
-            ss = sources_ssense.fetch_ssense_deals()
-            if ss:
-                print(f"[{tier}] SSENSE {len(ss)}건 추가")
-                raw = raw + ss
-        except Exception as e:
-            print(f"[{tier}] SSENSE 수집 오류: {type(e).__name__}: {e}")
-
-    # 이메일 뉴스레터(봇차단 사이트의 세일·코드)는 자주 안 바뀌므로 T4(6시간)에만.
-    if tier == "T4":
-        try:
-            em = sources.fetch_email()
-            if em:
-                print(f"[{tier}] 이메일 뉴스레터 {len(em)}건 추가")
-                raw = raw + em
-        except Exception as e:
-            print(f"[{tier}] 이메일 수집 오류: {type(e).__name__}: {e}")
+            return sources_shopify.fetch_shopify_deals()
+        raw += _collect(con, tier, "shopify", "Shopify 스토어", _shopify)
 
     if not raw:
         print(f"[{tier}] 수집 0건")
@@ -241,8 +277,22 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     except Exception as e:
         print(f"[슬릭딜] 추천 추이 오류: {type(e).__name__}: {e}")
 
-    # 환율 정규화 + 관부가세 + 국내 최저가 → H2 하드필터 활성화
+    # 가격 이상치 정리(제목 가격·95% 초과 할인)를 총액 계산 전에 한다 — 판정이 정리된 가격을 보게.
+    # score_deal 도 다시 부르지만 같은 결과다(멱등). 일본 딜은 jp.score 가 따로 본다.
+    for d in raw:
+        if getattr(d, "country", "US") != "JP" and (d.currency or "").upper() != "JPY":
+            fe.sanitize_prices(d)
+
+    # 환율 정규화 + 관부가세 → 한국 도착 총액
     raw = pricing.enrich(raw)
+
+    # 한국 도착 총액 판정(fit → 총액 → B → A). 채점 전에 해서, V2 에선 국내가가 채점(H2)에도 쓰인다.
+    # JUDGE_V2=0 이면 결과는 딜 필드에만 남고 게시는 기존 점수 기준 그대로.
+    try:
+        n_v2 = fe.judge_all(raw, con)
+        print(f"[판정] 새 규칙 통과 {n_v2}/{len(raw)}")
+    except Exception as e:
+        print(f"[판정] 오류: {type(e).__name__}: {e}")
 
     scored = fe.process(raw)
 
@@ -340,17 +390,6 @@ BOARD_TTL_HOURS = int(os.environ.get("RADAR_BOARD_TTL_HOURS", "48"))
 # '처음 본 지' 이 일수를 넘긴 딜은 오래된 딜로 보고 딜보드에서 제외한다(신선도).
 # DoA·리테일러가 같은 딜을 몇 주씩 걸어둬도, 오래된 건 안 보이게 한다.
 BOARD_STALE_DAYS = float(os.environ.get("RADAR_BOARD_STALE_DAYS", "10"))
-
-
-def _naver_stats(pipe_old: dict) -> dict:
-    """국내 최저가(네이버) 조회가 실제로 되는지 — 키 누락·호출 실패를 딜보드 파일에서 바로 보이게."""
-    try:
-        st = dict(pricing.NAVER_STATS)
-    except Exception:
-        st = {}
-    if not st.get("queried") and pipe_old.get("naver"):
-        return pipe_old["naver"]          # 이번 실행에서 조회가 없었으면 직전 기록 유지
-    return st
 
 
 def _reddit_stats(pipe_old: dict) -> dict:
@@ -656,10 +695,17 @@ def write_board(all_deals: list) -> None:
         fxj = round(pricing.jpy_krw(), 3)              # 1엔당 원(딜보드 일본 딜 환산용)
     except Exception:
         fxj = None
+    try:
+        con_b = store.connect()
+        banner = health_banner(con_b)
+        con_b.close()
+    except Exception as e:
+        print(f"[딜보드] 감시 배너 계산 오류: {type(e).__name__}: {e}")
+        banner = ""
     payload = {"generated_at": now.isoformat(), "count": len(deals), "deals": deals, "fx_usd_krw": fx,
+               "banner": banner,
                "fx_jpy_krw": fxj,
                "pipeline": {"tier_last_run": tier_runs, "recent_gaps_min": gaps,
-                            "naver": _naver_stats(pipe_old),
                             "reddit": _reddit_stats(pipe_old)},
                "email_monitor": _email_monitor(all_deals, old if isinstance(old, dict) else {}, now)}
     os.makedirs(os.path.dirname(WEB_JSON), exist_ok=True)
@@ -683,6 +729,9 @@ def main() -> None:
         only_tier = sys.argv[sys.argv.index("--tier") + 1]
 
     con = store.connect()
+    if "--health" in sys.argv:          # 감시만 하고 끝낸다(NAS 루프가 T1 앞에 부른다)
+        check_health(con)
+        return
     print(wl.summary())
     print(store.stats(con))
     print(membership.status(con))

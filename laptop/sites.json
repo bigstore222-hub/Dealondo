@@ -1,0 +1,9 @@
+{
+  "_comment": "노트북 수집 대상(설계 4-6). NAS 의 sources.fetch_inbox_deals 는 이 파일의 domain 을 결과 URL 허용 목록으로 쓴다(그 도메인이나 서브도메인, https 만). extract 셀렉터는 수집기를 만들 때 실제 페이지를 보고 적는다.",
+  "sites": [
+    {"name": "macys_sale", "url": "https://www.macys.com/shop/sale?id=3536", "domain": "macys.com",
+     "kind": "macys_sale", "extract": "jsonld", "min_interval_min": 60},
+    {"name": "slickdeals_front", "url": "https://slickdeals.net/", "domain": "slickdeals.net",
+     "kind": "slickdeals_front", "extract": "jsonld", "min_interval_min": 30}
+  ]
+}

@@ -26,6 +26,11 @@ Macy's·The Outnet처럼 봇 차단이 강한 사이트를 합법적으로 잡�
        RADAR_IMAP_USER=your@gmail.com
        RADAR_IMAP_PASS=앱비밀번호16자리
        (RADAR_IMAP_HOST 는 기본값 imap.gmail.com)
+  여러 계정(2026-12, 메이시스 메일이 네이버로 온다):
+       RADAR_IMAP_ACCOUNTS=gmail,naver
+       RADAR_IMAP_GMAIL_USER / _PASS / _HOST(선택), RADAR_IMAP_NAVER_USER / _PASS / _HOST(기본 imap.naver.com)
+     RADAR_IMAP_ACCOUNTS 가 없으면 RADAR_IMAP_USER/PASS 를 gmail 계정 하나로 본다.
+     비밀번호는 NAS Docker 환경변수로만 준다(저장소·로그에 남기지 않는다).
 
 실행: 9_이메일수집.bat
 """
@@ -33,6 +38,7 @@ from __future__ import annotations
 import email, imaplib, os, re, html as htmlmod
 from email.header import decode_header, make_header
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 
 from filter_engine import Deal
 
@@ -56,58 +62,32 @@ def _email_known_brand(title: str) -> str:
 
 
 IMAP_HOST = os.environ.get("RADAR_IMAP_HOST", "imap.gmail.com")
+_DEFAULT_HOSTS = {"gmail": "imap.gmail.com", "naver": "imap.naver.com"}
 
-# 발신 도메인 → 리테일러 도메인 매핑.
-# 여기에 없는 발신자는 무시하므로, 개인 메일이 섞여도 안전하다.
-# 4년 실측 게시 이력 순으로 등록.
-# 서브도메인(email.xxx.com, e.xxx.com 등)은 자동 매칭되므로 루트 도메인만 적으면 된다.
-#
-# 코드는 구독한 곳에서만 온다. 등록만 해두고 구독을 안 하면 아무것도 안 잡힌다.
-# 반대로 여기 없는 곳을 구독하면 메일이 와도 무시된다 — 필요하면 여기 추가할 것.
-SENDER_MAP = {d: d for d in [
-    # 차단 사이트 — 이메일이 유일한 경로라 우선순위 최상
-    "macys.com",            # 실측 84건
-    "adidas.com",           # 40건
-    "theoutnet.com",        # 23건
-    "rei.com",              # 18건
-    "levi.com",             # 14건
-    "asos.com",             # 12건
-    "dickssportinggoods.com",  # 11건
-    "saksfifthavenue.com",  # 7건
-    "bloomingdales.com",    # 4건
-    "gilt.com", "revolve.com", "urbanoutfitters.com", "lululemon.com",
-    "neimanmarcus.com", "newbalance.com", "lacoste.com", "converse.com",
-    "finishline.com", "timberland.com", "patagonia.com", "clinique.com",
-    "net-a-porter.com", "mrporter.com", "mytheresa.com", "ssense.com",
-    "harrods.com", "selfridges.com", "farfetch.com",
 
-    # 크롤 가능한 곳도 구독 가치가 있다 — 코드는 페이지에 안 뜨고 메일로만 온다
-    "amazon.com",           # 788건
-    "woot.com",             # 206건
-    "ebay.com",             # 160건
-    "nordstromrack.com",    # 42건
-    "nike.com",             # 40건
-    "columbia.com",         # 27건
-    "zappos.com",           # 23건
-    "jomashop.com",         # 20건
-    "nordstrom.com",        # 15건
-    "ashford.com", "merrell.com", "underarmour.com", "adorama.com",
-    "bhphotovideo.com", "eddiebauer.com", "shopbop.com", "jcrew.com",
-    "madewell.com", "backcountry.com", "sierra.com", "6pm.com",
-    "footlocker.com", "asics.com", "arcteryx.com", "carhartt.com",
-    "huckberry.com", "bestbuy.com", "ae.com", "gap.com", "oldnavy.com",
-    "yoox.com", "victoriassecret.com",   # 2026-07-22 신규
-]}
+def imap_accounts() -> list[tuple[str, str, str, str]]:
+    """[(이름, 호스트, 사용자, 비밀번호)]. 사용자·비밀번호가 빠진 계정은 뺀다."""
+    names = [n.strip().lower() for n in os.environ.get("RADAR_IMAP_ACCOUNTS", "").split(",") if n.strip()]
+    if not names:
+        user, pw = os.environ.get("RADAR_IMAP_USER"), os.environ.get("RADAR_IMAP_PASS")
+        return [("gmail", IMAP_HOST, user, pw)] if user and pw else []
+    out = []
+    for n in names:
+        k = f"RADAR_IMAP_{n.upper()}_"
+        user, pw = os.environ.get(k + "USER"), os.environ.get(k + "PASS")
+        if not (user and pw) and n == "gmail":          # 예전 변수 이름도 gmail 로 받는다
+            user, pw = os.environ.get("RADAR_IMAP_USER"), os.environ.get("RADAR_IMAP_PASS")
+        if user and pw:
+            out.append((n, os.environ.get(k + "HOST") or _DEFAULT_HOSTS.get(n, IMAP_HOST), user, pw))
+        else:
+            print(f"[email] {n} 계정 {k}USER/PASS 미설정 → 건너뜀")
+    return out
 
-# 제목/본문에서 할인 정보 뽑기
-# '추가 할인'은 extra/additional 이 명시된 것만 인정한다.
-# 이걸 느슨하게 두면 제목의 "Up to 80% Off"를 추가할인으로 오인해
-# 기본 세일폭과 같은 값이 되어 합성이 무력화된다(실제로 발생).
-_EXTRA = re.compile(r"(?:extra|additional|추가)\s*(\d{1,2})\s*%", re.I)
-_UPTO = re.compile(r"up\s*to\s*(\d{1,2})\s*%", re.I)
-_ANYPCT = re.compile(r"(\d{1,2})\s*%\s*(?:off|할인)", re.I)
-_CODE = re.compile(r"\b(?:code|promo\s*code|coupon)\s*:?\s*([A-Z0-9]{4,15})\b")
-_PRICE_PAIR = re.compile(r"\$\s?([\d,]+(?:\.\d+)?)\s*(?:->|→|from)\s*\$\s?([\d,]+(?:\.\d+)?)", re.I)
+
+def _log_run(con, name: str, ok: bool, n: int, error: str = "") -> None:
+    """계정별 회차 기록(source_run, 출처 email:<이름>). 메일은 0건이 정상일 수 있다(store.EXPECTED_ZERO_OK)."""
+    import store
+    store.log_run(con, f"email:{name}", ok, n, error)
 
 
 def _decode(s) -> str:
@@ -175,8 +155,17 @@ def _sender_domain(msg) -> str | None:
 
 
 def _first_link(msg_text_html: str, domain: str) -> str:
-    m = re.search(rf'https?://[^\s"\'<>]*{re.escape(domain)}[^\s"\'<>]*', msg_text_html)
-    return m.group(0)[:300] if m else f"https://www.{domain}"
+    # 호스트가 발신 도메인(또는 그 서브도메인)인 링크만 쓴다.
+    # URL 문자열 어딘가에 도메인이 들어 있는 것만 보면 https://evil.com/?r=macys.com 도 통과한다.
+    for m in re.finditer(r'https?://[^\s"\'<>]+', msg_text_html):
+        url = m.group(0)
+        try:
+            host = (urlsplit(url).hostname or "").lower()
+        except ValueError:
+            continue
+        if host == domain or host.endswith("." + domain):
+            return url[:300]
+    return f"https://www.{domain}"
 
 
 def parse_message(msg) -> Deal | None:
@@ -298,22 +287,34 @@ def _save_codes(deal: Deal, msg) -> None:
         print(f"[email] 코드 저장 실패: {type(e).__name__}")
 
 
-def fetch_email_deals(days: int = 2, limit: int = 200) -> list[Deal]:
-    user = os.environ.get("RADAR_IMAP_USER")
-    pw = os.environ.get("RADAR_IMAP_PASS")
-    if not (user and pw):
-        print("[email] RADAR_IMAP_USER/PASS 미설정 → 건너뜀 (9_이메일수집.bat 참고)")
+def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
+    """설정된 모든 메일 계정(imap_accounts)의 뉴스레터 딜. 계정별 결과는 source_run 에 남긴다."""
+    accounts = imap_accounts()
+    if not accounts:
+        print("[email] 메일 계정 미설정 → 건너뜀 (RADAR_IMAP_ACCOUNTS 또는 RADAR_IMAP_USER/PASS)")
         _status("newsletter", "미설정")
         return []
+    deals: list[Deal] = []
+    states, mails = [], 0
+    for name, host, user, pw in accounts:
+        got, n_mail, state = _fetch_account(name, host, user, pw, days, limit)
+        _log_run(con, name, state == "정상", len(got), "" if state == "정상" else state)
+        deals += got
+        mails += n_mail
+        states.append(f"{name}:{state}")
+    _status("newsletter", "정상" if all(s.endswith(":정상") for s in states) else ", ".join(states), mails, len(deals))
+    return deals
 
+
+def _fetch_account(name: str, host: str, user: str, pw: str, days: int, limit: int) -> tuple[list, int, str]:
+    """(딜, 검사한 메일 수, 상태). 계정 하나만 읽는다."""
     try:
-        M = imaplib.IMAP4_SSL(IMAP_HOST)
+        M = imaplib.IMAP4_SSL(host)
         M.login(user, pw)
     except Exception as e:
-        print(f"[email] 로그인 실패: {type(e).__name__}: {str(e)[:120]}")
-        print("        Gmail은 '앱 비밀번호'가 필요합니다 (일반 비밀번호 아님)")
-        _status("newsletter", "로그인 실패")
-        return []
+        print(f"[email:{name}] 로그인 실패: {type(e).__name__}: {str(e)[:120]}")
+        print("        Gmail·네이버 모두 '앱 비밀번호'가 필요합니다 (일반 비밀번호 아님)")
+        return [], 0, "로그인 실패"
 
     deals: list[Deal] = []
     ids: list = []
@@ -324,7 +325,7 @@ def fetch_email_deals(days: int = 2, limit: int = 200) -> list[Deal]:
         since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%d-%b-%Y")
         typ, data = M.search(None, f'(SINCE {since})')
         ids = data[0].split()[-limit:] if data and data[0] else []
-        print(f"[email] 최근 {days}일 메일 {len(ids)}통 검사")
+        print(f"[email:{name}] 최근 {days}일 메일 {len(ids)}통 검사")
 
         for i in ids:
             typ, msg_data = M.fetch(i, "(BODY.PEEK[])")
@@ -351,10 +352,9 @@ def fetch_email_deals(days: int = 2, limit: int = 200) -> list[Deal]:
     for d in deals:
         by_src[d.source] = by_src.get(d.source, 0) + 1
     for s, n in sorted(by_src.items(), key=lambda x: -x[1]):
-        print(f"  [email] {s:24s} {n}건")
-    print(f"[email] 총 {len(deals)}건 추출")
-    _status("newsletter", state, len(ids), len(deals))
-    return deals
+        print(f"  [email:{name}] {s:24s} {n}건")
+    print(f"[email:{name}] 총 {len(deals)}건 추출")
+    return deals, len(ids), state
 
 
 # ---------------------------------------------------------------------------
@@ -569,14 +569,14 @@ def parse_slickdeals_more(msg) -> list[Deal]:
 
 
 def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
-    user = os.environ.get("RADAR_IMAP_USER")
-    pw = os.environ.get("RADAR_IMAP_PASS")
-    if not (user and pw):
-        print("[sd-alert] RADAR_IMAP_USER/PASS 미설정 → 건너뜀")
+    gmail = next((a for a in imap_accounts() if a[0] == "gmail"), None)     # 슬릭딜 알림은 Gmail 로만 온다
+    if not gmail:
+        print("[sd-alert] gmail 계정 미설정 → 건너뜀")
         _status("sd_alert", "미설정")
         return []
+    _, host, user, pw = gmail
     try:
-        M = imaplib.IMAP4_SSL(IMAP_HOST)
+        M = imaplib.IMAP4_SSL(host)
         M.login(user, pw)
     except Exception as e:
         print(f"[sd-alert] 로그인 실패: {type(e).__name__}: {str(e)[:120]}")

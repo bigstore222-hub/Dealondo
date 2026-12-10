@@ -127,6 +127,11 @@ def _from_html(html: str, url: str = "") -> dict:
             out.setdefault("image", im)
         b = prod.get("brand")
         out.setdefault("brand", (b.get("name") if isinstance(b, dict) else b) or "")
+        # 모델 코드(국내가 비교용, 설계 2-3): mpn → gtin13 → gtin12
+        if not out.get("model_code"):
+            mc = next((str(prod[k]).strip() for k in ("mpn", "gtin13", "gtin12") if str(prod.get(k) or "").strip()), "")
+            if mc:
+                out["model_code"] = mc
         offers = prod.get("offers") or {}
         offers = offers if isinstance(offers, list) else [offers]
         for o in offers:

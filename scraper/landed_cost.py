@@ -28,6 +28,7 @@ pricing.landed_cost_krw 는 '미국 직구 + 배대지' 한 가지 경우만 근
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -140,6 +141,7 @@ class DealInput:
     # 켜지 않는다 — FTA 팁은 수동 입력·영수증 문구용.
     is_eu_uk_origin_brand: bool = False
     is_wireless: bool = False                    # 블루투스·와이파이 기기(미국발도 $150)
+    proxy_shipping_krw: Optional[int] = None     # 배대지 운임을 무게 요금표로 구했을 때(estimate). 없으면 규칙 기본값
 
 
 def _validate(deal: DealInput) -> None:
@@ -175,7 +177,8 @@ def calculate_landed_cost(deal: DealInput, rules: Optional[Dict[str, Dict[str, A
         shipping_krw = 0 if (free_at is not None and discounted_usd >= free_at) else int(p.get("base_shipping_krw") or 0)
     else:
         # 배대지 경유: 현지 무료배송 여부와 상관없이 배대지 국제운임은 낸다
-        shipping_krw = int(p.get("base_shipping_krw") or c["default_proxy_krw"])
+        shipping_krw = (int(deal.proxy_shipping_krw) if deal.proxy_shipping_krw is not None
+                        else int(p.get("base_shipping_krw") or c["default_proxy_krw"]))
 
     # 3) 면세한도: 상품가(운임 제외) USD 기준
     threshold = float(p["duty_free_threshold_usd"])
@@ -260,6 +263,146 @@ def calculate_landed_cost(deal: DealInput, rules: Optional[Dict[str, Dict[str, A
         result["fta_tip"] = (f"FTA 원산지 증명 인보이스 발급 요청 시 관세 면제로 약 {saved:,}원 추가 절약 "
                              f"(최종 체감가 {total - saved:,}원)")
     return result
+
+
+# ---------------------------------------------------------------------------
+# 한국 도착 총액 범위 (설계 dealondo-landed-judge 1-3)
+#   미국 배대지(몰테일) 경유 USD 딜만: 무게 범위의 양 끝으로 calculate_landed_cost 를 두 번 불러 범위를 낸다.
+#   비USD·DDP·직배송 사이트는 None → 호출자(pricing)가 기존 플랫폼 경로 값을 쓴다.
+# ---------------------------------------------------------------------------
+RATES_DIR = RULES_PATH.parent / "rates"
+RATE_TABLE_PATH = RATES_DIR / "malltail_us_air.json"
+CATEGORY_WEIGHT_PATH = RATES_DIR / "category_weight.json"
+DUTY_FREE_LIMITS = {"default": 200.0, "list_clearance_excluded": US_WIRELESS_THRESHOLD_USD}
+
+# 플랫폼 규칙이 없는 미국 사이트를 몰테일 경유로 계산할 때 쓰는 규칙(운임은 proxy_shipping_krw 로 넣는다)
+US_PROXY_RULE = {"name": "미국 배대지(몰테일)", "tier": 1, "origin_region": "US", "duty_free_threshold_usd": 200,
+                 "tax_model": "DDU", "direct_shipping": False}
+
+
+def judge_v2_on() -> bool:
+    """JUDGE_V2=1 이면 새 판정(총액·A/B 규칙)이 게시와 krw_effective 를 정한다. 기본 0 = 기록만(그림자 모드)."""
+    return os.environ.get("JUDGE_V2", "0").strip() == "1"
+
+
+class RateTableMissing(RuntimeError):
+    """요금표·무게표를 읽을 수 없거나 비어 있다(운영자가 채워야 함)."""
+
+
+class CostError(ValueError):
+    """딜 하나의 총액을 계산할 수 없다(무게가 요금표 밖 등). 그 딜만 cost_error 로 처리한다."""
+
+
+@lru_cache(maxsize=4)
+def load_rate_table(path: str = str(RATE_TABLE_PATH)) -> Dict[str, Any]:
+    try:
+        with open(path, encoding="utf-8") as f:
+            t = json.load(f)
+    except (OSError, ValueError) as e:
+        raise RateTableMissing(f"요금표를 읽지 못함: {path}: {e}") from e
+    br = t.get("brackets") or []
+    if not br:
+        raise RateTableMissing(f"요금표가 비어 있음: {path}")
+    t["brackets"] = sorted(br, key=lambda b: float(b["max_lb"]))
+    return t
+
+
+@lru_cache(maxsize=4)
+def load_category_weight(path: str = str(CATEGORY_WEIGHT_PATH)) -> Dict[str, Dict[str, float]]:
+    try:
+        with open(path, encoding="utf-8") as f:
+            w = {k: v for k, v in json.load(f).items() if not k.startswith("_comment")}
+    except (OSError, ValueError) as e:
+        raise RateTableMissing(f"무게표를 읽지 못함: {path}: {e}") from e
+    if "_unknown" not in w:
+        raise RateTableMissing(f"무게표에 _unknown 이 없음: {path}")
+    return w
+
+
+def malltail_fee_usd(weight_lb: float, table: Dict[str, Any]) -> float:
+    """무게(lb)를 올림해 처음 맞는 구간 요금 + 표 밖 부가요금(surcharge_usd). 마지막 구간보다 무거우면 CostError."""
+    for b in table["brackets"]:
+        if weight_lb <= float(b["max_lb"]):
+            return float(b["fee_usd"]) + float(table.get("surcharge_usd") or 0)
+    raise CostError(f"요금표 최대 {table['brackets'][-1]['max_lb']}lb 초과: {weight_lb}lb")
+
+
+def duty_free_status(price_usd_min: float, price_usd_max: float, limit: float) -> str:
+    if price_usd_max <= limit:
+        return "under"
+    if price_usd_min > limit:
+        return "over"
+    return "straddle"
+
+
+def estimate(deal: Any, fx: float, rules: Optional[Dict[str, Dict[str, Any]]] = None,
+             rate_path: str = str(RATE_TABLE_PATH), weight_path: str = str(CATEGORY_WEIGHT_PATH),
+             price_usd_range: Optional[tuple] = None, list_clearance_excluded: bool = False) -> Optional[Dict[str, Any]]:
+    """filter_engine.Deal(또는 같은 속성의 객체) → 총액 범위. 몰테일 경유 USD 딜이 아니면 None.
+
+    fx 는 USD→KRW(호출자가 준다: pricing 과 서로 import 하지 않게).
+    price_usd_range 는 변형별 가격처럼 가격이 범위일 때만 준다(면세 straddle 판정).
+    list_clearance_excluded 는 한국 적합성 규칙(2단계)이 정한다 → 면세 기준 $150.
+    """
+    if (getattr(deal, "currency", "USD") or "USD").upper() != "USD" or deal.price_current is None:
+        return None
+    rules = rules if rules is not None else load_rules()
+    pid = platform_for_url(getattr(deal, "url", "") or "", rules)
+    if pid and (rules[pid]["direct_shipping"] or str(rules[pid]["tax_model"]).startswith("DDP")
+                or rules[pid]["origin_region"] != "US"):
+        return None
+    table, weights = load_rate_table(rate_path), load_category_weight(weight_path)
+
+    deal_cat = getattr(deal, "category", "") or ""
+    if not deal_cat:
+        from filter_engine import infer_category      # 채점 전엔 비어 있다(_platform_landed 와 같은 처리)
+        deal_cat = infer_category(deal)[0] or ""
+    unknown = deal_cat not in DEAL_CATEGORY_MAP
+    tax_cat = tax_category(deal_cat)
+
+    listing = getattr(deal, "weight_lb", None)
+    if listing:
+        w_min = w_max = float(listing)
+        basis = "listing_weight"
+    else:
+        w = weights.get(tax_cat) if not unknown else None
+        w = w or weights["_unknown"]
+        unknown = unknown or tax_cat not in weights
+        w_min, w_max = float(w["min_lb"]), float(w["max_lb"])
+        basis = "category_default"
+
+    name = f"{getattr(deal, 'brand', '') or ''} {getattr(deal, 'title', '') or ''}"
+    from pricing import WIRELESS                       # 무선기기 판정 목록 하나만 쓴다(지연 import: 순환 방지)
+    wireless = bool(WIRELESS.search(name))
+    c = CATEGORY_TAX_RULES[tax_cat]
+    limit = (DUTY_FREE_LIMITS["list_clearance_excluded"]
+             if (list_clearance_excluded or wireless or c["force_general_clearance"]) else DUTY_FREE_LIMITS["default"])
+    p_lo, p_hi = price_usd_range or (float(deal.price_current), float(deal.price_current))
+    status = duty_free_status(float(p_lo), float(p_hi), limit)
+
+    all_rules = dict(rules)
+    all_rules.setdefault("_us_proxy", US_PROXY_RULE)
+    totals = []
+    try:
+        for wt in (w_min, w_max):
+            a = calculate_landed_cost(DealInput(
+                platform_id=pid or "_us_proxy", category=tax_cat, base_price_foreign=float(deal.price_current),
+                currency="USD", card_fx_rate=fx, customs_usd_fx_rate=fx, foreign_to_usd_rate=1.0,
+                is_wireless=wireless, proxy_shipping_krw=round(malltail_fee_usd(wt, table) * fx)), all_rules)
+            totals.append(a["breakdown"]["total_landed_krw"])
+    except CostError:
+        raise
+    except (ValueError, KeyError, TypeError) as e:
+        raise CostError(f"{type(e).__name__}: {e}") from e
+
+    tags = []
+    if unknown and basis == "category_default":
+        tags.append("category_unknown")
+    if status == "under" and p_hi >= limit * DUTY_FREE_NEAR_RATIO:
+        tags.append("duty_free_near")
+    return {"total_krw_min": float(min(totals)), "total_krw_max": float(max(totals)), "cost_basis": basis,
+            "duty_free_status": status, "rate_version": f"malltail_us_air@{table.get('effective_date') or '?'}",
+            "fit_tags": tags}
 
 
 # ---------------------------------------------------------------------------

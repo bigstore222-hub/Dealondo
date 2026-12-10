@@ -1,0 +1,20 @@
+{
+  "_comment": "한국 적합성 점검표(설계 dealondo-landed-judge 구성 요소 4). match: category=세율 카테고리 정확 일치, keyword=제목에 대한 대소문자 무시 단어 경계 정규식, brand=브랜드 정확 일치(대소문자 무시). action: reject=탈락, warn=fit_tags 에만 붙임. 초기값은 운영자가 고쳐 쓴다.",
+  "version": "korea_fit@2026-12-10",
+  "rules": [
+    {"code": "battery_only", "action": "reject", "reason_ko": "배터리 단독 상품은 배대지 항공 발송 제한",
+     "match": {"keyword": "power ?banks?|portable chargers?|spare batter(y|ies)|replacement batter(y|ies)|lithium batter(y|ies)|battery packs?"}},
+    {"code": "liquid_aerosol", "action": "reject", "reason_ko": "에어로졸·인화성 물품은 항공 발송 불가",
+     "match": {"keyword": "aerosol|spray paint|butane|lighter fluid|lighters?"}},
+    {"code": "kc_required", "action": "warn", "reason_ko": "전기·전파 인증(KC) 대상일 수 있음",
+     "match": {"category": "electronics_audio"}},
+    {"code": "list_clearance_excluded", "action": "warn", "reason_ko": "목록통관 제외 품목 → 면세 기준 $150",
+     "match": {"category": "cosmetics_perfume_health"}},
+    {"code": "list_clearance_excluded", "action": "warn", "reason_ko": "목록통관 제외 품목 → 면세 기준 $150",
+     "match": {"keyword": "vitamins?|supplements?|protein powder|probiotics?|melatonin"}},
+    {"code": "bulky_reject", "action": "reject", "reason_ko": "부피무게가 커서 배송비가 상품가를 넘기기 쉬움",
+     "match": {"keyword": "sofas?|couch(es)?|mattress(es)?|treadmills?|bed frames?|dressers?|bookcases?|recliners?|kayaks?|cribs?|patio set"}},
+    {"code": "bulky_warn", "action": "warn", "reason_ko": "부피무게 주의 — 총액이 범위보다 클 수 있음",
+     "match": {"keyword": "strollers?|car seats?|desks?|office chairs?|air purifiers?|vacuums?|rugs?|playhouses?"}}
+  ]
+}

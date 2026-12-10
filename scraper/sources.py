@@ -842,6 +842,163 @@ def import_sd_inbox(con) -> int:
     return n
 
 
+# ---------------------------------------------------------------------------
+# 노트북 수집 결과(JSON) — 같은 SD_IMPORT_DIR 에 *.json 으로 들어온다(설계 4-2).
+#   신뢰할 수 없는 입력이다: 크기·항목 수·필드 타입·길이·https·도메인 허용 목록(laptop/sites.json)을 검사하고,
+#   통과하면 done/, 아니면 bad/ 로 옮긴다. done/ 은 14일 뒤 지운다. 하위 폴더(_heartbeat 등)와 .tmp 는 읽지 않는다.
+# ---------------------------------------------------------------------------
+INBOX_MAX_BYTES = 1_000_000
+INBOX_MAX_ITEMS = 500
+INBOX_DONE_DAYS = 14
+LAPTOP_SITES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "laptop", "sites.json")
+
+
+class InboxError(ValueError):
+    pass
+
+
+def _inbox_domains(path: str = LAPTOP_SITES) -> set:
+    import json as _json
+    with open(path, encoding="utf-8") as f:
+        return {s["domain"].lower().lstrip(".") for s in _json.load(f)["sites"] if s.get("domain")}
+
+
+def _num_or_none(v, field: str):
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0:
+        raise InboxError(f"{field} 숫자 아님")
+    return float(v)
+
+
+def _str(v, field: str, maxlen: int, required: bool = True) -> str:
+    if v is None and not required:
+        return ""
+    if not isinstance(v, str) or (required and not v.strip()) or len(v) > maxlen:
+        raise InboxError(f"{field} 문자열 아님/길이 초과")
+    return v.strip()
+
+
+def validate_inbox(raw: bytes, domains: set) -> dict:
+    """검사를 통과한 파일 내용(dict). 하나라도 어기면 InboxError."""
+    import json as _json
+    if len(raw) > INBOX_MAX_BYTES:
+        raise InboxError("1MB 초과")
+    try:
+        doc = _json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as e:
+        raise InboxError(f"JSON 아님: {type(e).__name__}")
+    if not isinstance(doc, dict):
+        raise InboxError("최상위가 객체가 아님")
+    src = _str(doc.get("source"), "source", 50)
+    if not re.fullmatch(r"[a-z0-9_\-]+", src):
+        raise InboxError("source 형식")
+    _str(doc.get("collected_at"), "collected_at", 40)
+    if doc.get("status") not in ("ok", "blocked"):
+        raise InboxError("status 값")
+    items = doc.get("items", [])
+    if not isinstance(items, list) or len(items) > INBOX_MAX_ITEMS:
+        raise InboxError("items 목록 아님/500개 초과")
+    for i, it in enumerate(items):
+        if not isinstance(it, dict):
+            raise InboxError(f"items[{i}] 객체 아님")
+        _str(it.get("title"), "title", 300)
+        url = _str(it.get("url"), "url", 500)
+        p = urlparse(url)
+        host = (p.hostname or "").lower()
+        if p.scheme != "https" or not any(host == d or host.endswith("." + d) for d in domains):
+            raise InboxError(f"items[{i}].url 허용 밖: {host or url[:40]}")
+        if _num_or_none(it.get("price_usd"), "price_usd") is None:
+            raise InboxError(f"items[{i}].price_usd 없음")
+        _num_or_none(it.get("list_price_usd"), "list_price_usd")
+        _str(it.get("store"), "store", 100, required=False)
+        _str(it.get("model_code"), "model_code", 64, required=False)
+    return doc
+
+
+def _inbox_run(con, source: str, ok: bool, n: int, error: str) -> None:
+    import store
+    store.log_run(con, f"laptop:{source}", ok, n, error)
+
+
+def fetch_inbox_deals(con, inbox: str | None = None, sites_path: str = LAPTOP_SITES) -> list[Deal]:
+    """노트북이 넣은 *.json 을 검사해 Deal 로 바꾼다. 읽은 파일은 done/ 또는 bad/ 로 옮긴다."""
+    import glob
+    inbox = inbox or SD_IMPORT_DIR
+    if not os.path.isdir(inbox):
+        return []
+    domains = _inbox_domains(sites_path)
+    deals: list[Deal] = []
+    for p in sorted(glob.glob(os.path.join(inbox, "*.json"))):
+        name = os.path.basename(p)
+        try:
+            with open(p, "rb") as f:
+                raw = f.read(INBOX_MAX_BYTES + 1)
+            doc = validate_inbox(raw, domains)
+        except (InboxError, OSError) as e:
+            print(f"[inbox] 불량 파일 {name}: {e}")
+            _move(p, os.path.join(inbox, "bad"))
+            continue
+        src = doc["source"]
+        if doc["status"] == "blocked":
+            _inbox_run(con, src, False, 0, "blocked")
+        else:
+            got = [Deal(source=f"laptop:{src}", source_tier="T1", url=it["url"], title=it["title"].strip(),
+                        price_current=float(it["price_usd"]),
+                        price_list=float(it["list_price_usd"]) if it.get("list_price_usd") else None,
+                        collection_method="laptop", model_code=(it.get("model_code") or "").strip(),
+                        model_code_source="jsonld" if it.get("model_code") else "")
+                   for it in doc.get("items", [])]
+            deals += got
+            _inbox_run(con, src, True, len(got), "")
+        _move(p, os.path.join(inbox, "done"))
+    if con is not None:
+        con.commit()
+    _purge_done(os.path.join(inbox, "done"))
+    if deals:
+        print(f"[inbox] 노트북 수집 {len(deals)}건")
+    return deals
+
+
+def _move(path: str, folder: str) -> None:
+    try:
+        os.makedirs(folder, exist_ok=True)
+        os.replace(path, os.path.join(folder, os.path.basename(path)))
+    except OSError as e:
+        print(f"[inbox] 파일 이동 실패 {os.path.basename(path)}: {type(e).__name__}")
+
+
+def _purge_done(folder: str, days: int = INBOX_DONE_DAYS) -> int:
+    if not os.path.isdir(folder):
+        return 0
+    cut, n = time.time() - days * 86400, 0
+    for f in os.listdir(folder):
+        fp = os.path.join(folder, f)
+        try:
+            if os.path.isfile(fp) and os.path.getmtime(fp) < cut:
+                os.remove(fp); n += 1
+        except OSError:
+            pass
+    return n
+
+
+def laptop_heartbeats(inbox: str | None = None) -> dict:
+    """{host: {"mtime": NAS 기준 수정 시각(ISO), "laptop_time": 파일에 적힌 노트북 시각}} — 노트북 생존·시계 차이 확인용."""
+    import glob, json as _json
+    out = {}
+    for p in glob.glob(os.path.join(inbox or SD_IMPORT_DIR, "_heartbeat", "*.json")):
+        host = os.path.splitext(os.path.basename(p))[0]
+        try:
+            mtime = datetime.fromtimestamp(os.path.getmtime(p), timezone.utc).isoformat(timespec="seconds")
+            with open(p, "rb") as f:
+                doc = _json.loads(f.read(10_000).decode("utf-8"))
+            lt = doc.get("laptop_time") if isinstance(doc, dict) else None
+        except (OSError, ValueError):
+            continue
+        out[host] = {"mtime": mtime, "laptop_time": lt if isinstance(lt, str) else None}
+    return out
+
+
 def enrich_slickdeals(deals: list, con=None, max_fetch: int | None = None) -> int:
     """슬릭딜 딜에 글 상세 정보를 붙인다. 붙인 건수를 돌려준다."""
     import json as _json
@@ -1276,11 +1433,11 @@ def fetch_watchlist(tiers: tuple[str, ...] = ("T1", "T2"),
 # ---------------------------------------------------------------------------
 # 소스 레지스트리 — main에서 순회
 # ---------------------------------------------------------------------------
-def fetch_email() -> list[Deal]:
-    """봇 차단 사이트(Macy's·The Outnet 등)를 이메일 뉴스레터로 우회."""
+def fetch_email(con=None) -> list[Deal]:
+    """봇 차단 사이트(Macy's·The Outnet 등)의 세일을 내가 구독한 뉴스레터 메일로 읽는다(Gmail·네이버 등 여러 계정)."""
     try:
         from sources_email import fetch_email_deals
-        return fetch_email_deals()
+        return fetch_email_deals(con=con)
     except ImportError:
         return []
 

@@ -218,15 +218,19 @@ function judgeJP(d){
 }
 // 영수증 한 줄: 라벨(+보조설명) ···· 금액
 function rl(k,sub,v,cls){return `<div class="rl${cls?' '+cls:''}"><span class="k">${k}${sub?`<small>${sub}</small>`:''}</span><span class="dots"></span><span class="v">${v}</span></div>`;}
-// 국내 최저가 vs 체감가 비교 바. 국내가가 없으면 네이버 비교 링크
+// 국내 최저가 출처(엔진이 다나와·에누리에서 모델 코드로 찾은 값). 없으면 다나와 검색 링크
+const KR_SRC={danawa:'다나와',enuri:'에누리'};
+function krSrc(d){return d.kr_price_source?` <small>(${esc(KR_SRC[d.kr_price_source]||d.kr_price_source)}${d.model_code?' · '+esc(d.model_code):''})</small>`:'';}
+function krSearch(d){const q=encodeURIComponent(d.model_code||`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
+  return `https://search.danawa.com/dsearch.php?query=${q}`;}
+// 국내 최저가 vs 체감가 비교 바. 국내가가 없으면 다나와 검색 링크
 function vsBar(d,total){
   const kr=d.kr_lowest_price;
-  if(!kr){const nq=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
-    return `<div class="vs"><a class="inl" style="color:var(--accent);text-decoration:none;font-weight:600" href="https://search.shopping.naver.com/search/all?query=${nq}" target="_blank" rel="noopener noreferrer">국내 최저가는 네이버에서 비교 ↗</a></div>`;}
+  if(!kr)return `<div class="vs"><a class="inl" style="color:var(--accent);text-decoration:none;font-weight:600" href="${krSearch(d)}" target="_blank" rel="noopener noreferrer">국내 최저가는 다나와에서 비교 ↗</a></div>`;
   const diff=kr-total, pct=Math.round(diff/kr*100), cheap=diff>0, w=Math.max(4,Math.min(100,Math.round(total/kr*100)));
   return `<div class="vs" role="group" aria-label="국내 최저가와 체감가 비교">
     <div class="vsh">국내 최저가 vs 딜온도 체감가</div>
-    <div class="vsl"><span>국내 최저가</span><b>${krw(kr)}</b></div><div class="bar"><i class="k"></i></div>
+    <div class="vsl"><span>국내 최저가${krSrc(d)}</span><b>${krw(kr)}</b></div><div class="bar"><i class="k"></i></div>
     <div class="vsl"><span>딜온도 체감가<small>배송비·관부가세 포함</small></span><b>${krw(total)}</b></div><div class="bar"><i class="d${cheap?'':' ng'}" style="width:${w}%"></i></div>
     <div class="vsave ${cheap?(pct>=15?'ok':'warn'):'ng'}">${cheap?`${krw(diff)} 아껴요 · ${pct}% 저렴`:`국내가 ${krw(-diff)} 더 싸요`}</div></div>`;
 }
@@ -252,7 +256,7 @@ function judge(d,fx){
   const dutyFree=pUsd!=null&&pUsd<=limit;
   const hist=(d.history||[]).map(x=>x[1]); const histLow=hist.length?Math.min(...hist):null;
   const atLow=(d.price_alltime_low!=null&&p<=d.price_alltime_low)||(histLow!=null&&hist.length>=3&&p<=histLow);
-  const kr=d.kr_lowest_price, eff=d.krw_effective;
+  const kr=d.kr_lowest_price, eff=d.total_krw_max??d.krw_effective;
   const save=(kr&&eff)?Math.round((1-eff/kr)*100):null;
   const points=[]; let cls='mid', head;
   if(save!=null){
@@ -303,8 +307,7 @@ function arrCard(d,fx,j,calc){
   if(isJP(d))return arrCardJP(d);
   const base=arrival(d,fx,j.limit);
   const isUsd=String(d.currency||'USD').toUpperCase()==='USD';
-  const nq=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
-  const krRow=`<div class="r"><span>국내 최저가</span><b>${d.kr_lowest_price?krw(d.kr_lowest_price)+(j.save!=null?` <span class="${j.save>=15?'ok':(j.save>0?'warn':'ng')}">(${j.save>0?j.save+'% 싸요':'국내가 더 쌈'})</span>`:''):`<a class="inl" href="https://search.shopping.naver.com/search/all?query=${nq}" target="_blank" rel="noopener noreferrer">네이버에서 비교 ↗</a>`}</b></div>`;
+  const krRow=`<div class="r"><span>국내 최저가${krSrc(d)}</span><b>${d.kr_lowest_price?krw(d.kr_lowest_price)+(j.save!=null?` <span class="${j.save>=15?'ok':(j.save>0?'warn':'ng')}">(${j.save>0?j.save+'% 싸요':'국내가 더 쌈'})</span>`:''):`<a class="inl" href="${krSearch(d)}" target="_blank" rel="noopener noreferrer">다나와에서 비교 ↗</a>`}</b></div>`;
   const fxNote=fx&&isUsd?`<div class="fx">적용 환율 $1 = ${krw(fx)} (시장 환율 · 딜보드 갱신 시점). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:'';
   const taxRow=j.dutyFree?'':`<div class="r"><span>관부가세 포함 예상가</span><b>${krw(base)}</b></div>`;
   const usRow=`<div class="r"><span>${CUR_SYM[cur(d)]?'해외 사이트 판매가('+cur(d)+')':'미국 판매가'}</span><b>${money(d,d.price_current)}${fx&&d.price_current&&!isKrw(d)&&!CUR_SYM[cur(d)]?` <small style="color:var(--sub)">≈ ${krw(d.price_current*fx)}</small>`:''}</b></div>`;
@@ -360,7 +363,6 @@ function bindTop(d){
 function render(d, fx){
   const j=judge(d,fx); const sig=d.signals||{};
   const img=imgUrl(d.image), buy=safeUrl(d.buy_url)||safeUrl(d.url);
-  const q=encodeURIComponent(`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
   const calc=`calc.html?p=${encodeURIComponent(d.price_current||'')}&c=${CATS[d.category]||'etc'}${WIRELESS.test(`${d.brand||''} ${d.title||''}`)?'&w=1':''}`;
   document.title=`${d.title_kr||((d.brand?d.brand+' ':'')+d.title)} — 딜온도`;
   const buyLbl='구매하기 →';   // 11/25: 판매처·출처와 상관없이 같은 문구
@@ -397,7 +399,7 @@ function render(d, fx){
     <div class="note">딜온도가 수집할 때마다 기록한 날짜별 최저가예요${j.histLow!=null?` · 기간 최저 ${usd(j.histLow)}`:''}.</div></div>`:''}
 
   <div class="btns">
-    <a class="btn" href="https://search.shopping.naver.com/search/all?query=${q}" target="_blank" rel="noopener noreferrer">네이버 국내가 확인 ↗</a>
+    <a class="btn" href="${krSearch(d)}" target="_blank" rel="noopener noreferrer">다나와 국내가 확인 ↗</a>
     <a class="btn" href="${esc(calc)}">도착가 계산기</a>
   </div>
   <div class="note">

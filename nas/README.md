@@ -4,10 +4,10 @@ GitHub Actions 가 하던 두 가지 일을 NAS 도커로 옮긴다.
 
 | 컨테이너 | 하는 일 | GitHub 에서 끌 워크플로 |
 |---|---|---|
-| `dealondo-radar` | 10분마다 딜 수집 → 점수 → 텔레그램 알림 → `deals.json` 푸시 → Supabase 동기화 | `radar.yml` (Dealondo Radar) |
+| `dealondo-radar` | 10분마다 수집처 감시 → 딜 수집 → 한국 도착 총액 판정 → 점수 → 텔레그램 알림 → `deals.json` 푸시 | `radar.yml` (Dealondo Radar, 이제 수동 실행만) |
 | `dealondo-inbox` | 20초마다 텔레그램 봇 확인 → 링크가 오면 스레드 글 작성·게시 → 기록 푸시 | `telegram_inbox.yml` (Dealondo 텔레그램 딜 접수) |
 
-그대로 GitHub 에 두는 것: `threads.yml`(저녁 정보 글), `threads_deal.yml`(수동 타임딜), `wiki_build.yml`(새벽 위키), GitHub Pages(웹사이트).
+그대로 GitHub 에 두는 것: GitHub Pages(웹사이트). `threads.yml`·`threads_deal.yml`·`wiki_build.yml` 은 2026-12 에 보관했다(원본 `archive/workflows/`).
 
 **좋아지는 점**
 - 텔레그램 링크 처리: 최대 2~10분 → 20초 안팎
@@ -74,6 +74,50 @@ NAS `dealondo/data/radar.db` 로 복사한다. 없으면 새로 쌓기 시작한
 
 - 레포 코드(`scraper/*.py`)를 고쳐 푸시하면 NAS 는 다음 회차에 자동으로 받아 쓴다 (재시작 불필요)
 - `nas/` 안의 파일(Dockerfile·스크립트)을 고쳤을 때만: NAS 폴더에 다시 복사 → 프로젝트 **중지 → 빌드 → 시작**
+
+## 9. 노트북 수집 폴더 `laptop-drop` (2026-12)
+
+노트북 수집기(`laptop/collect_blocked.py`)가 결과 JSON 을 여기에 넣고, radar 컨테이너가 `/data/sd-inbox` 로 읽는다.
+
+1. File Station → `dealondo` 공유 폴더가 없으면 만든다 → 그 안에 `laptop-drop` 폴더 → `/volume1/dealondo/laptop-drop`
+2. 제어판 → 사용자 → 생성: `laptop-drop` 전용 계정. 다른 공유 폴더 권한은 모두 **액세스 없음**
+3. 제어판 → 공유 폴더 → `dealondo` → 편집 → 권한 → `laptop-drop` 계정에 **읽기/쓰기**
+   → 고급 권한(ACL)에서 `laptop-drop` 폴더에 대해 **삭제·하위 폴더 및 파일 삭제** 를 끈다(쓰기·이름 바꾸기만)
+4. 제어판 → 파일 서비스 → SMB 켜기. 노트북 연결 방법은 `laptop/README.md`
+5. 컨테이너는 이 폴더에서 다 읽은 파일을 `done/`·`bad/` 로 옮기고, `done/` 은 14일 뒤 지운다(root 권한이라 가능)
+
+## 10. 네이버 메일(IMAP) 켜기 (2026-12)
+
+메이시스 세일 메일을 받는 네이버 계정을 radar 가 읽는다.
+
+1. 네이버 메일 → 환경설정 → POP3/IMAP 설정 → **IMAP/SMTP 사용: 사용함** → 저장
+2. 네이버 → 내정보 → 보안설정 → 2단계 인증 켜기 → **애플리케이션 비밀번호 관리** → 종류 "기타", 이름 `dealondo-nas` → 생성
+3. `.env` 에 `RADAR_IMAP_ACCOUNTS=gmail,naver`, `RADAR_IMAP_NAVER_USER=아이디@naver.com`, `RADAR_IMAP_NAVER_PASS=앱비밀번호`
+4. 프로젝트 재시작 → 로그에 `[email:naver] 최근 2일 메일 N통 검사` 가 보이면 정상. `로그인 실패` 면 앱 비밀번호·IMAP 사용 설정 확인
+5. 비밀번호는 `.env` 에만 둔다. 레포·채팅·스크린샷에 남기지 않는다
+
+## 11. 새 판정(JUDGE_V2) 켜기와 되돌리기 (2026-12)
+
+처음에는 `JUDGE_V2=0`(그림자 모드)으로 둔다. 새 판정 결과는 `radar.db` 의 `deal_log` 에만 쌓이고, 게시·알림은 예전 점수 기준 그대로다.
+
+**켜기 전 1주 확인**
+1. `python tools/audit_data.py --db data/radar.db --shadow` → 예전/새 판정 차이 표와 "새 규칙 통과 건수/일"
+2. `python tools/review_sample.py --db data/radar.db --out <레포 밖 폴더>` → CSV 50건의 `keep` 열에 1(올릴 딜)·0(안 올릴 딜)을 채운다
+3. `python tools/review_sample.py --score <채운 CSV>` → 일치율이 기준(설계 G2) 이상인지 본다
+
+**켜기**: `.env` 의 `JUDGE_V2=1` → 프로젝트 재시작. 다음 회차부터 게시가 새 판정(`v2_publish`)을 따른다.
+
+**되돌리기**: `.env` 의 `JUDGE_V2=0` → 프로젝트 재시작. 코드·DB 는 그대로 두면 된다(판정 기록은 계속 쌓인다).
+코드 문제로 되돌릴 때는 레포에서 해당 커밋을 `git revert` 해 푸시하면 NAS 가 다음 회차에 받는다.
+
+## 12. 감시 알림
+
+매 회차 수집 전에 `scheduler.py --health` 가 돈다. 아래가 보이면 텔레그램으로 알리고, 같은 알림은 6시간에 1번만 보낸다.
+- 수집처가 3회 연속 실패 · 3회 연속 0건(메일·노트북은 0건이 정상이라 제외)
+- 노트북 생존 파일이 120분 넘게 안 바뀜
+- 최근 3회차에 성공한 수집처가 절반 미만이면 딜보드 위에 "수집 지연" 배너가 뜬다
+
+기준값은 `scraper/scheduler.py` 상단(`FAIL_STREAK_K` 등) 한 곳에 있다.
 
 ## 알아둘 점
 

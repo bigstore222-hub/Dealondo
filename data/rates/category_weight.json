@@ -1,0 +1,5 @@
+{
+  "_comment": "세율 카테고리(landed_cost.CATEGORY_TAX_RULES 키)별 배송무게 추정 범위(lb). 2026-12-10 purchases.db 단일 상품 상자(무게 있음 109개)의 p10~p90. 표본이 없는 카테고리는 넣지 않는다 → _unknown 범위를 쓴다.",
+  "apparel_shoes": {"min_lb": 1, "max_lb": 9, "basis": "shoes+apparel 31상자"},
+  "_unknown": {"min_lb": 1, "max_lb": 13, "basis": "전체 109상자"}
+}
