@@ -104,9 +104,15 @@ def _recent_runs(con, now: datetime) -> dict:
 def _weekly_backup(backup_dir: str = "/data/backup") -> dict:
     """NAS 주간 백업 상태(backup_weekly.py) — NAS 밖에서 deals.json 으로 확인한다. 폴더가 없으면(PC·Actions) 빈 값."""
     weekly = os.path.join(backup_dir, "weekly")
+    out: dict = {}
+    loop = "/opt/dealondo/loop_radar.sh"            # 진단: 이미지에 든 루프 스크립트가 주간 백업을 부르는 판인가
+    if os.path.exists(loop):
+        with open(loop, encoding="utf-8", errors="replace") as f:
+            out["image_loop_calls_weekly"] = "backup_weekly" in f.read()
+        out["logs_dir"] = os.path.isdir("/data/logs")
     if not os.path.isdir(weekly):
-        return {}
-    out: dict = {"files": sorted(f for f in os.listdir(weekly) if f.endswith(".db"))[-3:]}
+        return out
+    out["files"] = sorted(f for f in os.listdir(weekly) if f.endswith(".db"))[-3:]
     try:
         with open(os.path.join(weekly, "status.json"), encoding="utf-8") as f:
             out["status"] = json.load(f)
