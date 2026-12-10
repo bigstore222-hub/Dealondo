@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T22:48:35.455637+00:00",
-  "count": 246,
+  "generated_at": "2026-12-10T22:58:29.991185+00:00",
+  "count": 243,
   "deals": [
     {
       "source": "shop.simon.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -137,7 +137,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1361,7 +1361,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1466,7 +1466,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2479,23 +2479,23 @@
         "category": 5,
         "bonus": 4,
         "brand": 0,
-        "slickdeals": "Hot Deals 폭발 58표/60분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 58표/70분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-07T21:53:53.541212+00:00",
-      "last_seen": "2026-12-10T22:48:30.023167+00:00",
+      "last_seen": "2026-12-10T22:58:29.846519+00:00",
       "posted_at": "2026-12-10T21:48:34+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 60,
+        "sd_age_min": 70,
         "sd_votes": 58,
-        "sd_velocity": 58.1,
+        "sd_velocity": 49.8,
         "sd_fp_min": 40
       },
       "total_krw_min": 52758.0,
@@ -2508,7 +2508,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T22:48:29+00:00",
+      "checked_at": "2026-12-10T22:58:28+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -2516,7 +2516,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 2,
+      "obs_n": 3,
       "title_kr": "Klein Tools Lightweight Gel Knee Pads",
       "id": "e91e293a4f",
       "history": [
@@ -2572,23 +2572,23 @@
         "bonus": 4,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 92표/68분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 92표/78분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T06:41:08.011208+00:00",
-      "last_seen": "2026-12-10T22:48:30.023167+00:00",
+      "last_seen": "2026-12-10T22:58:29.846519+00:00",
       "posted_at": "2026-12-10T21:40:09+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 68,
+        "sd_age_min": 78,
         "sd_votes": 92,
-        "sd_velocity": 80.8,
+        "sd_velocity": 70.5,
         "sd_fp_min": 48
       },
       "total_krw_min": 107507.0,
@@ -2599,7 +2599,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T22:48:29+00:00",
+      "checked_at": "2026-12-10T22:58:28+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -2607,7 +2607,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 15,
+      "obs_n": 16,
       "title_kr": "나이키 남성용 운동화",
       "id": "ead858f675",
       "history": [
@@ -4082,76 +4082,6 @@
       ]
     },
     {
-      "source": "zappos.com",
-      "source_tier": "T2",
-      "url": "https://www.zappos.com/product/9948874",
-      "title": "Barbour Readhead",
-      "brand": "Barbour",
-      "category": "sports_outdoor",
-      "image": "https://m.media-amazon.com/images/I/71Ol3EWYZjL._AC_SR255,340_.jpg",
-      "price_current": 66.0,
-      "price_list": 220.0,
-      "price_baseline": 220.0,
-      "price_alltime_low": 66.0,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 86644,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.zappos.com/product/9948874",
-      "discount_pct": 70.0,
-      "score": 89,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": 25,
-        "category": 13,
-        "bonus": 4,
-        "brand": 12
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-05T00:58:15.723442+00:00",
-      "last_seen": "2026-12-08T22:57:39.566010+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "바버 Readhead",
-      "id": "03c533e4cc",
-      "history": [
-        [
-          "2026-12-05",
-          66.0
-        ],
-        [
-          "2026-12-06",
-          66.0
-        ],
-        [
-          "2026-12-07",
-          66.0
-        ],
-        [
-          "2026-12-08",
-          66.0
-        ]
-      ]
-    },
-    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/skechers-work-nampa-bungee-slip-resistant-athletic-shoe/840103.htm",
@@ -4506,7 +4436,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4612,7 +4542,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T00:12:51+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4685,7 +4615,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4773,7 +4703,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5736,7 +5666,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T18:17:54.078906+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5929,7 +5859,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T00:17:40.760512+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6007,7 +5937,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6080,7 +6010,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6162,7 +6092,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7183,65 +7113,6 @@
       ]
     },
     {
-      "source": "zappos.com",
-      "source_tier": "T2",
-      "url": "https://www.zappos.com/product/10057072",
-      "title": "Variegated Rib Polo",
-      "brand": "Vince",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/71C6s4MaE5L._AC_SR255,340_.jpg",
-      "price_current": 68.4,
-      "price_list": 228.0,
-      "price_baseline": 228.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 89795,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.zappos.com/product/10057072",
-      "discount_pct": 70.0,
-      "score": 82,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-08T22:57:35.814247+00:00",
-      "last_seen": "2026-12-08T22:57:39.566010+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "빈스 폴로셔츠",
-      "id": "228b4e9c9a",
-      "history": [
-        [
-          "2026-12-08",
-          68.4
-        ]
-      ]
-    },
-    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/hasbro-gaming-avalon-hill-talisman-nemesis-call-of-the-hunt-pack/840209.htm",
@@ -7452,23 +7323,23 @@
         "bonus": 0,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 23표/47분 → 하한 74",
+        "slickdeals": "Hot Deals 급상승 23표/57분 → 하한 74",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T08:51:13.934718+00:00",
-      "last_seen": "2026-12-10T22:48:30.023167+00:00",
+      "last_seen": "2026-12-10T22:58:29.846519+00:00",
       "posted_at": "2026-12-10T22:01:49+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 47,
+        "sd_age_min": 57,
         "sd_votes": 23,
-        "sd_velocity": 29.6,
+        "sd_velocity": 24.4,
         "sd_fp_min": 27
       },
       "total_krw_min": 35607.0,
@@ -7482,7 +7353,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T22:48:29+00:00",
+      "checked_at": "2026-12-10T22:58:28+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -7490,7 +7361,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 10,
+      "obs_n": 11,
       "title_kr": "LEGO 닌텐도 스위치",
       "id": "f468b48215",
       "history": [
@@ -8741,7 +8612,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T04:57:38.763688+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9025,7 +8896,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -9419,7 +9290,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9501,7 +9372,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9574,7 +9445,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9647,7 +9518,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9725,7 +9596,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10372,7 +10243,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11299,6 +11170,92 @@
       ]
     },
     {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
+      "title": "Gosford Quilted Jacket",
+      "brand": "Barbour",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/6f2a6f64-a389-448d-b336-05c1d28cd05c.jpeg?h=368&w=240&dpr=2",
+      "price_current": 134.96,
+      "price_list": 320.0,
+      "price_baseline": 320.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 177175,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
+      "discount_pct": 57.8,
+      "score": 71,
+      "score_breakdown": {
+        "discount_depth": 26,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-08T08:18:23.851534+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "바버 재킷",
+      "id": "09b27598ce",
+      "history": [
+        [
+          "2026-12-08",
+          134.96
+        ],
+        [
+          "2026-12-09",
+          134.96
+        ],
+        [
+          "2026-12-10",
+          134.96
+        ]
+      ]
+    },
+    {
       "source": "zappos.com",
       "source_tier": "T2",
       "url": "https://www.zappos.com/product/10066362",
@@ -11345,7 +11302,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:57:33.988079+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11843,92 +11800,6 @@
       ]
     },
     {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
-      "title": "Gosford Quilted Jacket",
-      "brand": "Barbour",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/6f2a6f64-a389-448d-b336-05c1d28cd05c.jpeg?h=368&w=240&dpr=2",
-      "price_current": 134.96,
-      "price_list": 320.0,
-      "price_baseline": 320.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 177175,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
-      "discount_pct": 57.8,
-      "score": 71,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-08T08:18:23.851534+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": null,
-      "total_krw_max": null,
-      "cost_basis": "",
-      "duty_free_status": "",
-      "rate_version": "",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "",
-      "checked_at": "",
-      "v2_publish": null,
-      "pass_reason": "",
-      "rules_version": "",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "",
-      "obs_n": 0,
-      "title_kr": "바버 재킷",
-      "id": "09b27598ce",
-      "history": [
-        [
-          "2026-12-08",
-          134.96
-        ],
-        [
-          "2026-12-09",
-          134.96
-        ],
-        [
-          "2026-12-10",
-          134.96
-        ]
-      ]
-    },
-    {
       "source": "macys.com",
       "source_tier": "T2",
       "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-relaxed-fit-double-knit-hoodie?ID=26204504",
@@ -11975,7 +11846,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:51:23+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12048,7 +11919,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:52:47+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12121,7 +11992,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12194,7 +12065,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12547,7 +12418,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T19:35:16+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12977,16 +12848,16 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T02:24:02.187149+00:00",
-      "last_seen": "2026-12-10T22:48:30.023167+00:00",
+      "last_seen": "2026-12-10T22:58:29.846519+00:00",
       "posted_at": "2026-12-10T20:32:11+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": false,
-        "sd_age_min": 136,
+        "sd_age_min": 146,
         "sd_votes": 92,
-        "sd_velocity": 40.5,
+        "sd_velocity": 37.7,
         "sd_fp_min": -3968,
         "code_grade": "",
         "code_why": "코드 적용 후 40%"
@@ -12999,7 +12870,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T22:48:29+00:00",
+      "checked_at": "2026-12-10T22:58:28+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -13007,7 +12878,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 615,
+      "obs_n": 616,
       "title_kr": "머렐 남성용 부츠",
       "id": "36a10c7442",
       "history": [
@@ -13124,7 +12995,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13766,7 +13637,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:20:22+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13915,7 +13786,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T10:08:04+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13988,7 +13859,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14137,7 +14008,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:36:57+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14210,7 +14081,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14969,7 +14840,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15266,7 +15137,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T19:15:08+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15344,7 +15215,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15572,7 +15443,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T22:07:38+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15645,7 +15516,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15718,7 +15589,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15791,7 +15662,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15864,7 +15735,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18855,66 +18726,6 @@
       "history": []
     },
     {
-      "source": "dealnews",
-      "source_tier": "T2",
-      "url": "https://www.dealnews.com/products/Swarovski/Swarovski-Womens-Certa-Quartz-Watch/569732.html?iref=rss",
-      "title": "Swarovski Women's Certa Quartz Watch for $96 + free shipping",
-      "brand": "Swarovski",
-      "category": "watch_misc",
-      "image": "https://d.dlnws.com/64599/1796760847-product-trimmed.jpg?h=250&w=125",
-      "price_current": 96.0,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 126028,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.dealnews.com/products/Swarovski/Swarovski-Womens-Certa-Quartz-Watch/569732.html?iref=rss",
-      "discount_pct": null,
-      "score": 55,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "curated": "DealNews 엄선 → 하한 55"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-08T20:18:20.049403+00:00",
-      "last_seen": "2026-12-08T22:57:39.566010+00:00",
-      "posted_at": "",
-      "signals": {},
-      "title_kr": "스와로브스키 여성용 시계",
-      "id": "b23aeb482a",
-      "history": [
-        [
-          "2026-12-08",
-          96.0
-        ]
-      ]
-    },
-    {
       "source": "shopbop.com",
       "source_tier": "T2",
       "url": "https://www.shopbop.com/field-sneaker-tory-burch/vp/v=1/1517978932.htm?colorSin=2082360419",
@@ -18961,7 +18772,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T16:42:41+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19034,7 +18845,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19107,7 +18918,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19180,7 +18991,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19253,7 +19064,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19382,7 +19193,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19567,7 +19378,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-10T22:48:35.455637+00:00",
+      "last_seen": "2026-12-10T22:58:29.991185+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19608,7 +19419,7 @@
   "fx_jpy_krw": 8.19,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-10T22:47:31+00:00",
+      "T1": "2026-12-10T22:57:31+00:00",
       "T2": "2026-12-10T22:38:53+00:00",
       "T3": "2026-12-10T21:38:27+00:00",
       "T4": "2026-12-10T18:28:26+00:00"
@@ -19642,7 +19453,8 @@
       10,
       10,
       3,
-      6
+      6,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -19650,35 +19462,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-10T22:48:29+00:00"
+      "at": "2026-12-10T22:58:29+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-10T22:47:44+00:00",
+        "at": "2026-12-10T22:57:44+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-10T22:47:51+00:00",
+        "at": "2026-12-10T22:57:51+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-10T22:47:51+00:00",
+        "at": "2026-12-10T22:57:51+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-10T22:47:55+00:00",
+        "at": "2026-12-10T22:57:55+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-10T22:48:22+00:00",
+        "at": "2026-12-10T22:58:21+00:00",
         "ok": true,
         "n": 13,
         "err": ""
@@ -19738,7 +19550,7 @@
         "err": ""
       },
       "email:naver": {
-        "at": "2026-12-10T22:48:28+00:00",
+        "at": "2026-12-10T22:58:27+00:00",
         "ok": true,
         "n": 20,
         "err": ""
@@ -19761,13 +19573,13 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-10T22:47:55+00:00",
+        "at": "2026-12-10T22:57:55+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-10T22:48:28+00:00",
+        "at": "2026-12-10T22:58:27+00:00",
         "state": "정상",
         "mails": 95,
         "deals": 33
@@ -19794,7 +19606,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T17:58:23+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.jomashop.com/)",
@@ -19809,7 +19621,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:43:59+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.ashford.com/collections/mens-watches)",
@@ -19824,7 +19636,7 @@
         "published": false,
         "reject_reason": "H8: 할인 20% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-10T14:43:59+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.bestsecret.com/new.htm",
@@ -19839,7 +19651,7 @@
         "published": false,
         "reject_reason": "H8: 할인 20% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-10T14:43:59+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.eddiebauer.com/collections/parka-deal)",
@@ -19854,7 +19666,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:43:59+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.nordstrom.com",
@@ -19869,7 +19681,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:43:59+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.saksfifthavenue.com",
@@ -19884,7 +19696,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:29:19+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.macys.com/)",
@@ -19899,7 +19711,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T13:29:27+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -19914,7 +19726,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -19929,7 +19741,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -19944,7 +19756,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -19959,7 +19771,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-10T22:48:30+00:00"
+        "last_seen": "2026-12-10T22:58:29+00:00"
       }
     ],
     "totals": {
