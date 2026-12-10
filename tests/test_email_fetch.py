@@ -44,3 +44,37 @@ def test_parse_message_runs_on_known_sender():
         "From: Macy's <deals@email.macys.com>\nSubject: Extra 20% off sale, up to 60% off\n\n"
         "Shop now https://www.macys.com/sale $80 -> $40\n")
     SE.parse_message(msg)   # 예외 없이 끝나야 한다
+
+
+def test_fetch_records_config_problems(monkeypatch):
+    logged = []
+    monkeypatch.setattr(SE, "_log_run", lambda con, n, ok, k, err="": logged.append((n, ok, err)))
+    monkeypatch.setattr(SE, "_fetch_account", lambda *a: ([], 0, "정상"))
+    monkeypatch.setenv("RADAR_IMAP_ACCOUNTS", "gmail,naver")
+    monkeypatch.setenv("RADAR_IMAP_GMAIL_USER", "u"); monkeypatch.setenv("RADAR_IMAP_GMAIL_PASS", "p")
+    monkeypatch.delenv("RADAR_IMAP_NAVER_USER", raising=False); monkeypatch.delenv("RADAR_IMAP_NAVER_PASS", raising=False)
+    SE.fetch_email_deals()
+    assert ("naver", False, "USER/PASS 미설정") in logged
+    assert "naver:USER/PASS 미설정" in SE.STATUS["newsletter"]["state"]
+    monkeypatch.setenv("RADAR_IMAP_ACCOUNTS", "")
+    monkeypatch.setenv("RADAR_IMAP_USER", "u"); monkeypatch.setenv("RADAR_IMAP_PASS", "p")
+    SE.fetch_email_deals()
+    assert "목록없음" in SE.STATUS["newsletter"]["state"]
+
+
+def _mail(frm, subj):
+    return email.message_from_string(f"From: {frm}\nSubject: {subj}\n\nhttps://example.com\n")
+
+
+def test_naver_subscriptions_are_known_senders():
+    for frm in ["BestSecret <news@mail.bestsecret.com>", "Shoe Palace <hello@email.shoepalace.com>",
+                "Nordstrom Rack <x@eml.nordstromrack.com>", "Nordstrom <x@e.nordstrom.com>",
+                "Jomashop <deals@jomashop.com>", "Ashford <x@email.ashford.com>", "Eddie Bauer <x@e.eddiebauer.com>"]:
+        assert SE._sender_domain(_mail(frm, "s")), frm
+
+
+def test_ignored_promo_senders_are_counted_but_not_personal_mail():
+    SE.IGNORED.clear()
+    SE.parse_message(_mail("Shop <x@news.unknownshop.com>", "Up to 70% off everything"))
+    SE.parse_message(_mail("Friend <me@naver.com>", "점심 약속"))
+    assert SE.IGNORED == {"news.unknownshop.com": 1}

@@ -124,6 +124,7 @@ SENDER_MAP = {d: d for d in [
     "footlocker.com", "asics.com", "arcteryx.com", "carhartt.com",
     "huckberry.com", "bestbuy.com", "ae.com", "gap.com", "oldnavy.com",
     "yoox.com", "victoriassecret.com",   # 2026-07-22 신규
+    "bestsecret.com", "shoepalace.com",  # 2026-12-10 네이버 메일 구독처
 ]}
 
 # 제목/본문에서 할인 정보 뽑기
@@ -192,12 +193,15 @@ def _body_text(msg) -> str:
     return re.sub(r"\s+", " ", htmlmod.unescape(text))
 
 
+def _sender_host(msg) -> str | None:
+    m = re.search(r"@([\w.\-]+)", _decode(msg.get("From", "")))
+    return m.group(1).lower() if m else None
+
+
 def _sender_domain(msg) -> str | None:
-    frm = _decode(msg.get("From", ""))
-    m = re.search(r"@([\w.\-]+)", frm)
-    if not m:
+    host = _sender_host(msg)
+    if not host:
         return None
-    host = m.group(1).lower()
     if host in SENDER_MAP:
         return SENDER_MAP[host]
     # 서브도메인 대응 (email.macys.com 등)
@@ -221,9 +225,18 @@ def _first_link(msg_text_html: str, domain: str) -> str:
     return f"https://www.{domain}"
 
 
+# SENDER_MAP 에 없어 버린 '할인 메일'의 발신 도메인 → 통수. deals.json email_monitor 에 실려
+# 구독했는데 목록에 빠진 쇼핑몰을 찾게 한다. 제목에 할인 표현이 있는 메일만 센다(개인 메일 제외).
+IGNORED: dict = {}
+
+
 def parse_message(msg) -> Deal | None:
     domain = _sender_domain(msg)
     if not domain:
+        subj = _decode(msg.get("Subject", ""))
+        host = _sender_host(msg)
+        if host and (_ANYPCT.search(subj) or _UPTO.search(subj) or _EXTRA.search(subj)):
+            IGNORED[host] = IGNORED.get(host, 0) + 1
         return None
 
     subject = _decode(msg.get("Subject", ""))
@@ -343,12 +356,21 @@ def _save_codes(deal: Deal, msg) -> None:
 def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
     """설정된 모든 메일 계정(imap_accounts)의 뉴스레터 딜. 계정별 결과는 source_run 에 남긴다."""
     accounts = imap_accounts()
+    IGNORED.clear()
     if not accounts:
         print("[email] 메일 계정 미설정 → 건너뜀 (RADAR_IMAP_ACCOUNTS 또는 RADAR_IMAP_USER/PASS)")
         _status("newsletter", "미설정")
         return []
     deals: list[Deal] = []
     states, mails = [], 0
+    # 설정 진단: 계정 목록이 비어 예전 변수로 돌았는지, 목록에 있지만 USER/PASS 가 빠진 계정이 있는지 남긴다
+    listed = [n.strip().lower() for n in os.environ.get("RADAR_IMAP_ACCOUNTS", "").split(",") if n.strip()]
+    if not listed:
+        states.append("목록없음(RADAR_IMAP_ACCOUNTS 비어 있음)")
+    for n in listed:
+        if n not in {a[0] for a in accounts}:
+            _log_run(con, n, False, 0, "USER/PASS 미설정")
+            states.append(f"{n}:USER/PASS 미설정")
     for name, host, user, pw in accounts:
         got, n_mail, state = _fetch_account(name, host, user, pw, days, limit)
         # 메일 한 통 해석 실패는 경고로만 남긴다(같은 메일이 2일간 매 회차 다시 읽혀 연속 실패 알림이 되지 않게)
@@ -357,6 +379,7 @@ def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
         mails += n_mail
         states.append(f"{name}:{state}")
     _status("newsletter", "정상" if all(s.endswith(":정상") for s in states) else ", ".join(states), mails, len(deals))
+    STATUS["ignored_senders"] = dict(sorted(IGNORED.items(), key=lambda x: -x[1])[:20])
     return deals
 
 
