@@ -75,6 +75,9 @@ NAS `dealondo/data/radar.db` 로 복사한다. 없으면 새로 쌓기 시작한
 
 - 레포 코드(`scraper/*.py`)를 고쳐 푸시하면 NAS 는 다음 회차에 자동으로 받아 쓴다 (재시작 불필요)
 - `nas/` 안의 파일(Dockerfile·스크립트)을 고쳤을 때만: NAS 폴더에 다시 복사 → 프로젝트 **중지 → 빌드 → 시작**
+  - 복사 원본은 최신 main 이어야 한다(옛 브랜치 체크아웃의 `nas/` 를 복사하면 반영 안 됨).
+  - 빌드 뒤에도 옛 이미지로 뜰 때가 있다(12/11 실측). 확인: `deals.json` 의 `pipeline.weekly_backup.image_loop_calls_weekly` 가 true.
+    false 면 컨테이너 탭에서 dealondo-radar·dealondo-inbox 삭제 → 이미지 탭에서 dealondo 이미지 삭제 → 프로젝트 빌드.
 
 ## 9. 노트북 수집 폴더 `laptop-drop` (2026-12)
 
