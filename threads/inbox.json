@@ -2116,12 +2116,20 @@
    "already": false,
    "photo_msg": 6630,
    "msg": 6631,
-   "status": "waiting"
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DgxcMZziUcn"
+  },
+  "86f2dc5d": {
+   "created": "2026-12-11T00:08:18+09:00",
+   "url": "https://slickdeals.net/sh/thread-20491596/e/28/c/deal-details/u/33958686/",
+   "hint": {
+    "at": 1796915270
+   },
+   "status": "waiting_price",
+   "msg": 6635
   }
  },
  "done_updates": [
-  303763297,
-  303763298,
   303763299,
   303763300,
   303763301,
@@ -2321,7 +2329,9 @@
   303763495,
   303763496,
   303763497,
-  303763498
+  303763498,
+  303763499,
+  303763500
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2470,11 +2480,6 @@
   "nordstromrack.com/s/ugg-goldenglow-slingback-sandal-women/7672413"
  ],
  "runs": [
-  {
-   "at": "2026-12-09T18:43:11+09:00",
-   "updates": 1,
-   "errors": []
-  },
   {
    "at": "2026-12-09T20:21:25+09:00",
    "updates": 0,
@@ -2667,6 +2672,11 @@
   },
   {
    "at": "2026-12-11T00:04:36+09:00",
+   "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-11T00:17:04+09:00",
    "updates": 2,
    "errors": []
   }
@@ -3399,130 +3409,6 @@
   }
  },
  "board_picks": {
-  "nordstromrack.com/s/saint-laurent-57mm-best-oval-sunglasses/6171829": {
-   "created": "2026-12-04T00:05:09+09:00",
-   "url": "https://www.nordstromrack.com/s/saint-laurent-57mm-best-oval-sunglasses/6171829",
-   "deal": {
-    "source": "nordstromrack.com",
-    "source_tier": "T2",
-    "url": "https://www.nordstromrack.com/s/saint-laurent-57mm-best-oval-sunglasses/6171829",
-    "title": "57mm Best Oval Sunglasses",
-    "brand": "Saint Laurent",
-    "category": "watch_misc",
-    "image": "https://n.nordstrommedia.com/it/ab53539f-cfb9-4431-84a4-71c4046ec702.jpeg?h=368&w=240&dpr=2",
-    "price_current": 129.98,
-    "price_list": 495.0,
-    "price_baseline": 495.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 172454,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.nordstromrack.com/s/saint-laurent-57mm-best-oval-sunglasses/6171829",
-    "discount_pct": 73.7,
-    "score": 76,
-    "score_breakdown": {
-     "discount_depth": 35,
-     "price_history": null,
-     "category": 15,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-03T14:14:22.013047+00:00",
-    "last_seen": "2026-12-03T14:14:25.523102+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "생로랑 선글라스",
-    "id": "31c0e89155",
-    "history": [
-     [
-      "2026-12-03",
-      129.98
-     ]
-    ]
-   }
-  },
-  "zappos.com/product/10072409": {
-   "created": "2026-12-04T00:06:16+09:00",
-   "url": "https://www.zappos.com/product/10072409",
-   "deal": {
-    "source": "zappos.com",
-    "source_tier": "T2",
-    "url": "https://www.zappos.com/product/10072409",
-    "title": "Ponte Sleeveless Sheath Dress",
-    "brand": "Lauren Ralph Lauren",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/71kMEYhoPKL._AC_SR255,340_.jpg",
-    "price_current": 58.5,
-    "price_list": 195.0,
-    "price_baseline": 195.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 77616,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.zappos.com/product/10072409",
-    "discount_pct": 70.0,
-    "score": 82,
-    "score_breakdown": {
-     "discount_depth": 35,
-     "price_history": null,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-03T12:54:20.564954+00:00",
-    "last_seen": "2026-12-03T14:54:27.485704+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "로렌 랄프로렌 원피스",
-    "id": "a45cc812dc",
-    "history": [
-     [
-      "2026-12-03",
-      58.5
-     ]
-    ]
-   }
-  },
   "nordstromrack.com/s/barbour-lindfield-quilt/9129220": {
    "created": "2026-12-04T00:17:56+09:00",
    "url": "https://www.nordstromrack.com/s/barbour-lindfield-quilt/9129220",
