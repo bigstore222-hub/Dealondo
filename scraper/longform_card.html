@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 데이터 롱폼 장면 카드 (1920×1080, 16:9) — longform.py 가 {{…}} 를 채우고 문장마다 한 장씩 찍는다.
+   쇼츠·인스타 카드와 같은 색. 차트는 longform.py 가 SVG 로 그린다(강조 달만 주황). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px}
+body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
+     padding:72px 96px 64px;display:flex;flex-direction:column}
+.k{font-size:30px;font-weight:700;letter-spacing:.03em;color:#F28C28;display:flex;justify-content:space-between}
+.k span{color:#80869A;font-weight:500}
+h1{font-size:64px;font-weight:900;letter-spacing:-.03em;margin-top:18px;word-break:keep-all}
+.main{display:flex;gap:64px;margin-top:36px;flex:1;min-height:0}
+.chart{flex:1;background:#262A38;border-radius:28px;padding:32px 36px;display:flex;flex-direction:column;min-width:0}
+.chart svg{flex:1;min-height:0}
+.chart .l{font-size:28px;color:#A7ABB8;margin-bottom:12px}
+.side{width:420px;display:flex;flex-direction:column;gap:24px}
+.stat{background:#262A38;border-radius:24px;padding:26px 32px}
+.stat .l{font-size:26px;color:#A7ABB8}
+.stat .v{font-size:64px;font-weight:900;letter-spacing:-.03em;margin-top:4px}
+.cap{margin-top:36px;font-size:46px;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;
+     border-left:10px solid #F28C28;padding-left:30px;min-height:130px}
+.step{margin-top:24px;display:flex;gap:10px}
+.step i{flex:1;height:8px;border-radius:4px;background:#333849}
+.step i.on{background:#F28C28}
+.foot{display:flex;justify-content:space-between;margin-top:18px;font-size:26px;font-weight:900}
+.foot small{font-size:24px;font-weight:500;color:#8A8F9E}
+</style></head><body>
+<div class="k">딜온도 관측 데이터<span>{{PERIOD}}</span></div>
+<h1>{{BRAND}}, 직구로 언제 사야 싼가</h1>
+<div class="main">
+  <div class="chart"><div class="l">달마다 본 딜의 할인율 중간값 (막대 아래: 딜 수)</div>{{CHART}}</div>
+  <div class="side">
+    <div class="stat"><div class="l">관측한 딜</div><div class="v">{{N}}</div></div>
+    <div class="stat"><div class="l">할인율 중간값</div><div class="v">{{MED}}</div></div>
+    <div class="stat"><div class="l">가장 큰 할인</div><div class="v">{{MAX}}</div></div>
+  </div>
+</div>
+<div class="cap">{{CAPTION}}</div>
+<div class="step">{{STEP}}</div>
+<div class="foot"><div>딜온도 D°</div><small>딜온도가 수집한 미국 쇼핑몰 딜 기준 · 수집 범위는 달마다 달라요</small></div>
+</body></html>

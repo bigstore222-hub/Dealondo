@@ -269,9 +269,6 @@ def page(fields: dict, thumb: str, caption: str, step: int, total: int) -> str:
 def render(d: dict, f: dict, sents: list[str], durs: list[float], wav: Path | None,
            out: Path, now: dt.datetime) -> Path:
     from playwright.sync_api import sync_playwright
-    ff = shutil.which("ffmpeg")
-    if not ff:
-        raise RuntimeError("ffmpeg 가 없어요")
     tmp = Path(tempfile.mkdtemp(prefix="shorts_"))
     fields = card_fields(d, f, now)
     with sync_playwright() as p:
@@ -283,20 +280,30 @@ def render(d: dict, f: dict, sents: list[str], durs: list[float], wav: Path | No
             pg.goto(src.as_uri(), wait_until="networkidle", timeout=30000)
             pg.screenshot(path=str(tmp / f"s{i}.png"))
         b.close()
-    lst = tmp / "list.txt"
+    assemble([tmp / f"s{i}.png" for i in range(len(sents))], durs, wav, out)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
+def assemble(pngs: list[Path], durs: list[float], wav: Path | None, out: Path) -> Path:
+    """장면 이미지(장마다 길이)와 음성(없으면 무음)을 MP4 로 묶는다. longform.py 도 쓴다."""
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        raise RuntimeError("ffmpeg 가 없어요")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    lst = out.with_suffix(".list.txt")
     lines = []
-    for i, sec in enumerate(durs):
-        lines += [f"file '{(tmp / f's{i}.png').as_posix()}'", f"duration {sec:.3f}"]
-    lines.append(f"file '{(tmp / f's{len(durs) - 1}.png').as_posix()}'")      # concat 은 마지막 장을 한 번 더 적어야 길이가 맞다
+    for p, sec in zip(pngs, durs):
+        lines += [f"file '{p.resolve().as_posix()}'", f"duration {sec:.3f}"]
+    lines.append(f"file '{pngs[-1].resolve().as_posix()}'")      # concat 은 마지막 장을 한 번 더 적어야 길이가 맞다
     lst.write_text("\n".join(lines), encoding="utf-8")
     audio = ["-i", str(wav)] if wav else ["-f", "lavfi", "-t", f"{sum(durs):.3f}", "-i", "anullsrc=r=24000:cl=mono"]
-    out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_suffix(".tmp.mp4")
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *audio,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(part)], check=True)
     os.replace(part, out)
-    shutil.rmtree(tmp, ignore_errors=True)
+    lst.unlink(missing_ok=True)
     return out
 
 
