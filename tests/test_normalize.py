@@ -38,6 +38,13 @@ def test_parse_prices():
     assert se.parse_prices("no price") == (None, None)
 
 
+def test_first_link_requires_sender_host():
+    body = 'a https://evil.com/?r=macys.com b https://evilmacys.com/x c https://click.email.macys.com/p?id=1 d'
+    assert se._first_link(body, "macys.com") == "https://click.email.macys.com/p?id=1"
+    assert se._first_link("https://evil.com/macys.com", "macys.com") == "https://www.macys.com"
+    assert se._first_link("https://www.macys.com/shop/sale", "macys.com") == "https://www.macys.com/shop/sale"
+
+
 def test_repost_blocked_without_data_days(monkeypatch=None):
     now = dt.datetime.now(KST)
     IP._data_days = lambda n: 3.0

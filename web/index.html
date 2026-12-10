@@ -186,6 +186,9 @@
   .orig{font-size:12px;color:var(--sub);line-height:1.35;margin-top:-6px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tag.warn{background:var(--bad-soft);color:var(--bad)}
+  .judge{font-size:12px;color:var(--sub);line-height:1.5;margin-top:4px}
+  .judge b{color:var(--txt);font-weight:700}
+  .lagbanner{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px}
   .search{background:var(--track);border:none;border-radius:980px;padding:8px 14px;color:var(--txt);
     font-size:13px;font-family:inherit;min-width:180px;outline:none}
   .search:focus{background:var(--track-h)}
@@ -318,6 +321,7 @@
   </select>
   </div>
 </header>
+<div class="lagbanner" id="lagbanner" role="status" hidden></div>
 <details class="disclose" id="disclose">
   <summary>제휴 링크 포함(구매 시 수수료를 받을 수 있어요) · 가격은 추정치예요</summary>
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
@@ -433,7 +437,25 @@ function dispCat(d){
 // 미국발 면세한도: 무선 통신 기기 $150, 그 외 $200
 const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipad|tablet|kindle|macbook|laptop|speaker)\b/i;
 const DUTY_HELP='미국발 목록통관 $200(무선기기 $150) 이하는 보통 관부가세가 없어요. 같은 날 같은 쇼핑몰에서 산 물건은 합쳐서 따지고, 배대지에서 한 박스로 묶으면 박스 합계로 봐요.';
-function dutyFree(d){if(isJP(d))return !!(d.signals||{}).jp_duty_free;const lim=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;return d.price_current!=null&&d.price_current<=lim;}
+function dutyFree(d){if(isJP(d))return !!(d.signals||{}).jp_duty_free;
+  if(d.duty_free_status)return d.duty_free_status==='under';   // 엔진 판정을 표시만 한다(옛 딜만 아래로 추정)
+  const lim=WIRELESS.test(`${d.brand||''} ${d.title||''}`)?150:200;return d.price_current!=null&&d.price_current<=lim;}
+// 한국 도착 총액(상한) — 없으면 예전 체감가
+function totalKRW(d){return d.total_krw_max??d.krw_effective;}
+const FIT_TAG={duty_free_near:'면세 기준 근접',category_unknown:'분류 미상',bulky_warn:'부피무게 주의',kc_required:'KC 인증 확인',list_clearance_excluded:'목록통관 제외 품목'};
+const BASIS={listing_weight:'상품 무게 기준',category_default:'분류 평균 무게 기준',platform:'판매처 배송비 기준'};
+function hhmm(iso){const t=new Date(iso);return isNaN(t)?'':t.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+// 판정 근거 한 줄: 총액 범위·통과 이유·배지·확인 시각
+function judgeLine(d,domPct){
+  const p=[];
+  if(d.total_krw_min!=null&&d.total_krw_max!=null)
+    p.push(`한국 도착 <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
+  if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
+  else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
+  if(d.badge)p.push(esc(d.badge));
+  if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?` · 환율 ${esc(d.fx_date)} 기준`:''}`);
+  return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
+}
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
 function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
 const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
@@ -477,7 +499,7 @@ function render(){
     if(d.free_gift)tags.push('🎁 사은품');
     const recLow=d.price_alltime_low!=null && d.price_current!=null && d.price_current<=d.price_alltime_low && (d.history||[]).length>=3;
     // 할인율 기준: 국내최저가가 있고 체감가가 더 싸면 그 대비, 아니면 정가 대비
-    const domPct=d.krw_effective&&d.kr_lowest_price>d.krw_effective?Math.round((1-d.krw_effective/d.kr_lowest_price)*100):0;
+    const tk=totalKRW(d), domPct=tk&&d.kr_lowest_price>tk?Math.round((1-tk/d.kr_lowest_price)*100):0;
     const savePct=domPct||(d.discount_pct?Math.round(d.discount_pct):0), saveLbl=domPct?'국내최저 대비':'정가 대비';
     const restricted=RESTRICT.test(d.title||'')||RESTRICT2.test(d.title||'');
     const volt=(d.signals||{}).volt==='low';   // 12/04: 엔진이 판정한 저전력 120V 기기
@@ -511,9 +533,11 @@ function render(){
       </div>
       <div class="local">${d.krw_effective?'<span class="lx">예상 체감가 · </span>':''}현지가 ${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?`<span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</span>`:''}</div>`}
       </div>
+      ${d.price_current==null?'':judgeLine(d,domPct)}
       <div class="extra">
       ${d.coupon_code?`<button class="promo" data-code="${esc(d.coupon_code)}" title="눌러서 코드 복사">🔥 결제창 코드 <code>${esc(d.coupon_code)}</code> 입력 시 ${fmtPrice(d.price_current,d)}</button>`:''}
       ${(tags.length||restricted||volt||CUR_LABEL[curOf(d)])?`<div class="tags">${CUR_LABEL[curOf(d)]?`<span class="tag warn" title="표시 가격은 해당 국가 사이트 기준이에요. 링크는 접속 지역에 따라 다른 통화(달러·유로 등)로 보일 수 있으니 결제 통화·금액을 꼭 확인하세요. 원화는 결제 통화 기준 환산 추정이에요.">${CUR_LABEL[curOf(d)]}</span>`:''}${volt?'<span class="tag warn" title="미국 전용(120V) 저전력 기기예요. 한국(220V)에서는 소형 다운 변압기(300~500W)가 있어야 써요.">🔌 110V · 변압기 필요</span>':''}${restricted?'<span class="tag warn" title="리튬배터리·향수 등은 배대지 항공 운송이 막히는 경우가 많아요. 결제 전 배대지 금지 품목을 확인하세요.">🔋 배대지 금지품목 확인</span>':''}${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+      ${(d.fit_tags||[]).filter(t=>FIT_TAG[t]).length?`<div class="tags">${d.fit_tags.filter(t=>FIT_TAG[t]).map(t=>`<span class="tag warn">${esc(FIT_TAG[t])}</span>`).join('')}</div>`:''}
       </div>
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
@@ -593,6 +617,9 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
   document.querySelectorAll('#ctry button').forEach(b=>{const k=b.dataset.k;if(k==='ALL')return;
     const base=b.textContent.replace(/\s+\d+$/,'');b.textContent=base+' '+(k==='JP'?nJP:deals.length-nJP);});
   meta.textContent=`발행 ${data.count}건 · 갱신 ${t.toLocaleString('ko-KR')}`;
+  // 수집 지연 배너: 엔진이 넣은 banner, 또는 마지막 갱신이 2시간을 넘었을 때
+  const lag=data.banner||((Date.now()-t)>2*3600000?`수집 지연: 마지막 갱신이 ${t.toLocaleString('ko-KR')}이에요. 가격이 바뀌었을 수 있어요.`:'');
+  const lb=document.getElementById('lagbanner'); if(lag){lb.textContent=lag;lb.hidden=false;}
   readUrl();render();
   // 점수 상위 20개를 검색엔진용 ItemList 로(딜바고 방식). textContent 라 제목 속 태그는 실행되지 않는다
   const ld=document.createElement('script');ld.type='application/ld+json';

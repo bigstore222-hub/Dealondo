@@ -84,7 +84,46 @@ CREATE TABLE IF NOT EXISTS tier_runs (
     tier       TEXT PRIMARY KEY,         -- T1/T2/T3/T4
     last_run   REAL                      -- epoch seconds
 );
+-- 수집처별 회차 기록(설계 dealondo-landed-judge 구성 요소 2). 감시(check_health)가 읽는다.
+CREATE TABLE IF NOT EXISTS source_run (
+    source     TEXT,
+    started_at TEXT,
+    ok         INTEGER,
+    n_deals    INTEGER,
+    error      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_sr_src ON source_run(source, started_at);
+-- 감시 알림 중복 방지(같은 key 는 scheduler.ALERT_DEDUPE_HOURS 에 1번)
+CREATE TABLE IF NOT EXISTS health_alert (
+    key     TEXT PRIMARY KEY,
+    sent_at TEXT
+);
+-- 다나와·에누리 국내가 캐시(7일). title 은 모델 코드 일치 확인용.
+CREATE TABLE IF NOT EXISTS kr_price_cache (
+    model_code TEXT,
+    source     TEXT,
+    price_krw  INTEGER,
+    title      TEXT,
+    fetched_at TEXT,
+    PRIMARY KEY (model_code, source)
+);
+CREATE INDEX IF NOT EXISTS idx_kpc_time ON kr_price_cache(fetched_at);
 """
+
+# source_run 출처 중 0건이 정상인 것(감시가 '연속 0건'으로 경보하지 않는다). 접두어로 맞춘다.
+EXPECTED_ZERO_OK = ("email:", "laptop:")
+
+
+def log_run(con, source: str, ok: bool, n: int, error: str = "") -> None:
+    """source_run 한 행. 기록 실패가 수집을 멈추지 않게 예외는 삼키고 로그만 남긴다."""
+    if con is None:
+        return
+    try:
+        con.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)",
+                    (source, datetime.now(timezone.utc).isoformat(timespec="seconds"), int(ok), n, error[:200]))
+        con.commit()
+    except Exception as e:
+        print(f"[source_run] 기록 실패({source}): {type(e).__name__}")
 
 # 코드 유효기간을 모를 때 며칠까지 살아있다고 볼 것인가.
 # 쇼핑 프로모션은 보통 3~7일짜리라 보수적으로 잡는다.
@@ -123,6 +162,7 @@ def _migrate(con: sqlite3.Connection) -> None:
 def connect(path: str = DB_PATH) -> sqlite3.Connection:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     con = sqlite3.connect(path)
+    con.execute("PRAGMA journal_mode=WAL")      # NAS 단일 작성자 + 읽기 도구 동시 접근
     con.executescript(SCHEMA)
     _migrate(con)
     return con
@@ -252,6 +292,8 @@ def apply_first_seen(con: sqlite3.Connection, deals: list) -> None:
 # 그래서 관측 횟수와 '기간'을 함께 요구한다.
 MIN_OBSERVATIONS = 3
 MIN_SPAN_DAYS = 3
+# 관측 최저 배지 기준(채점용 MIN_* 와 별개, 설계 G4). 판정은 deal_log.badge_for 가 한다.
+from deal_log import BADGE_MIN_OBS, BADGE_MIN_DAYS  # noqa: E402
 
 
 def enrich_with_history(con: sqlite3.Connection, deals: list) -> list:
@@ -275,7 +317,19 @@ def enrich_with_history(con: sqlite3.Connection, deals: list) -> list:
         if span < timedelta(days=MIN_SPAN_DAYS):
             continue          # 기간이 짧으면 '최저가' 판정이 무의미
         d.price_alltime_low = row[0]
+    _attach_badges(con, deals)
     return deals
+
+
+def _attach_badges(con: sqlite3.Connection, deals: list) -> None:
+    """딜마다 badge('관측 최저 …' / '이력 부족' / '')와 obs_n(관측 횟수)을 붙인다. 실패해도 채점은 계속한다."""
+    import deal_log
+    try:
+        deal_log.ensure(con)
+        for d in deals:
+            d.badge, d.obs_n = deal_log.badge_for(con, deal_key(d), d.price_current)
+    except sqlite3.Error as e:
+        print(f"[배지] 판정 오류: {type(e).__name__}: {e}")
 
 
 def history_series(con: sqlite3.Connection, row: dict, days: int = 30) -> list:

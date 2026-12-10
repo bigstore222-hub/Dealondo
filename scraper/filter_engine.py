@@ -178,6 +178,25 @@ class Deal:
     posted_at: str = ""                # 원 출처(슬릭딜 Hot Deals 등)에 글이 올라온 시각
     # 판정 보조 신호: sd_velocity(시간당 추천 증가), sd_gain, sd_age_min, sd_feeds, reddit_low 등
     signals: dict = field(default_factory=dict)
+    # 한국 도착 총액 판정(설계 dealondo-landed-judge). pricing.enrich 가 채운다. JUDGE_V2=1 전까지 게시에 안 쓰인다.
+    total_krw_min: Optional[float] = None      # 상품가+몰테일 운임+관부가세, 무게 범위 하단
+    total_krw_max: Optional[float] = None
+    cost_basis: str = ""                       # listing_weight / category_default / platform
+    duty_free_status: str = ""                 # under / over / straddle
+    rate_version: str = ""
+    fit_tags: list = field(default_factory=list)   # category_unknown, duty_free_near …
+    reject_code: str = ""                      # cost_error 등(판정 탈락 이유 코드)
+    fx_date: str = ""
+    checked_at: str = ""
+    # 판정 결과(judge_all 이 채운다)
+    v2_publish: Optional[bool] = None          # 새 규칙의 게시 여부. JUDGE_V2=1 일 때만 should_publish 가 따른다
+    pass_reason: str = ""                      # "A"(국내가 대비 40%↓) / "B"(면세+50%↓) / ""
+    rules_version: str = ""
+    model_code: str = ""
+    model_code_source: str = ""                # jsonld / title_regex
+    kr_price_source: str = ""                  # danawa / enuri
+    badge: str = ""                            # 관측 최저 배지(3단계)
+    obs_n: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -781,7 +800,112 @@ def classify_urgency(deal: Deal) -> str:
 # 발행 판정 헬퍼
 # ---------------------------------------------------------------------------
 def should_publish(deal: Deal) -> bool:
+    import landed_cost
+    if landed_cost.judge_v2_on():
+        return bool(deal.v2_publish)            # 새 규칙. 점수·긴급도는 정렬과 텔레그램 dispatch 에만 쓴다
     return deal.passed_hard_filter and deal.score >= 50
+
+
+# ---------------------------------------------------------------------------
+# 한국 도착 총액 판정 (설계 dealondo-landed-judge 2-6)
+#   통과 = fit 통과 AND 총액 산출 가능 AND (A OR B)
+#   (B) 면세(under) + 정가 대비 50%↑ 할인   (A) 총액 ≤ 국내 최저가 × 0.6 — (B) 불통 + 모델 코드 딜만 조회
+# ---------------------------------------------------------------------------
+RULES_VERSION = "judge@2026-12-10"
+KOREA_FIT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "rules", "korea_fit.json")
+A_RATIO = 0.6
+B_DISCOUNT_PCT = 50.0
+
+
+def _fit_rules(path: str = KOREA_FIT_PATH) -> list:
+    import json
+    with open(path, encoding="utf-8") as f:
+        rules_ = json.load(f)["rules"]
+    for r in rules_:
+        kw = r["match"].get("keyword")
+        r["_rx"] = re.compile(rf"\b(?:{kw})\b", re.I) if kw else None
+    return rules_
+
+
+_fit_cache: dict = {}
+
+
+def fit_check(deal: Deal, path: str = KOREA_FIT_PATH) -> tuple:
+    """(ok, tags, reject_code). reject 규칙에 걸리면 탈락, warn 규칙은 태그만."""
+    import landed_cost
+    if path not in _fit_cache:
+        _fit_cache[path] = _fit_rules(path)
+    cat = landed_cost.tax_category(deal.category or infer_category(deal)[0] or "")
+    title, brand = deal.title or "", (deal.brand or "").strip().lower()
+    tags, reject = [], ""
+    for r in _fit_cache[path]:
+        m = r["match"]
+        hit = ((m.get("category") and m["category"] == cat)
+               or (r["_rx"] is not None and r["_rx"].search(title))
+               or (m.get("brand") and m["brand"].strip().lower() == brand))
+        if not hit:
+            continue
+        if r["action"] == "reject":
+            reject = reject or r["code"]
+        if r["code"] not in tags:
+            tags.append(r["code"])
+    return not reject, tags, reject
+
+
+def judge(deal: Deal, con=None) -> tuple:
+    """(publish, pass_reason, reject_code). con 이 없으면 국내가를 조회하지 않는다((A)는 기존 값으로만)."""
+    import landed_cost, kr_price
+    deal.rules_version = RULES_VERSION
+    ok, tags, code = fit_check(deal)
+    deal.fit_tags = sorted(set(list(deal.fit_tags or []) + tags))
+    if not ok:
+        return False, "", "fit_reject"
+    if deal.reject_code == "cost_error":
+        return False, "", "cost_error"
+    if deal.total_krw_max is None:
+        return False, "", "cost_unavailable"
+
+    status = deal.duty_free_status
+    if status == "under" and "list_clearance_excluded" in deal.fit_tags and deal.price_current is not None:
+        # 목록통관 제외 품목은 면세 기준 $150 (총액 계산 때는 아직 fit 결과가 없어 $200 으로 판정됐다)
+        status = landed_cost.duty_free_status(deal.price_current, deal.price_current,
+                                              landed_cost.DUTY_FREE_LIMITS["list_clearance_excluded"])
+        deal.duty_free_status = status
+    if status == "under" and (compute_discount_pct(deal) or 0) >= B_DISCOUNT_PCT:
+        return True, "B", ""
+
+    kr = deal.kr_lowest_price
+    mc, src = kr_price.resolve_model_code(deal)
+    if mc:
+        deal.model_code, deal.model_code_source = mc, src
+        if kr is None and con is not None:
+            r = kr_price.lookup(con, mc)
+            if r:
+                kr, deal.kr_price_source = float(r["price_krw"]), r["source"]
+                if not isinstance(deal.signals, dict):
+                    deal.signals = {}
+                deal.signals["kr_price"] = {"krw": kr, "source": r["source"], "title": r["title"]}
+                if landed_cost.judge_v2_on():
+                    deal.kr_lowest_price = kr    # V2=0 에선 넣지 않는다: 기존 H2 하드필터 결과가 바뀌지 않게
+    if mc and kr is not None and deal.total_krw_max <= kr * A_RATIO:
+        return True, "A", ""
+    return False, "", "ab_fail"
+
+
+def judge_all(deals: list, con=None) -> int:
+    """모든 딜을 판정해 v2_publish·pass_reason·reject_code 를 남긴다. 딜 하나의 예외는 cost_error 로 두고 계속한다."""
+    import kr_price
+    kr_price.new_run()
+    n = 0
+    for d in deals:
+        try:
+            pub, reason, code = judge(d, con)
+        except Exception as e:
+            print(f"[judge] 판정 오류({getattr(d, 'source', '?')}): {type(e).__name__}: {e}")
+            pub, reason, code = False, "", "cost_error"
+        d.v2_publish, d.pass_reason, d.reject_code = pub, reason, code
+        n += pub
+    return n
 
 
 def process(deals: list[Deal]) -> list[Deal]:

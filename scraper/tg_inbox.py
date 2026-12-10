@@ -341,16 +341,16 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
         d["buy_url"] = affiliate.wrap(url, dom)
     except Exception:
         d["buy_url"] = url
-    _recalc(d, kr=True)
+    _recalc(d)
     return d, notes, now
 
 
-def _recalc(d: dict, kr: bool = False) -> None:
+def _recalc(d: dict) -> None:
     import pricing
     p, w = d.get("price_current"), d.get("price_list")
     d["discount_pct"] = round((1 - p / w) * 100) if p and w and w > p else None
     if TD.country(d) == "JP":
-        # 일본 딜(12/04): 엔 가격 → 한국 도착가(소비세 제외·직배송비·$150 면세). 네이버 국내가 조회는 하지 않는다.
+        # 일본 딜(12/04): 엔 가격 → 한국 도착가(소비세 제외·직배송비·$150 면세). 
         import jp
         d["country"], d["currency"] = "JP", "JPY"
         sig = d.get("signals") if isinstance(d.get("signals"), dict) else {}
@@ -365,13 +365,6 @@ def _recalc(d: dict, kr: bool = False) -> None:
         d["krw_effective"] = pricing.landed_cost_krw(p, d.get("category") or "etc")
     except Exception:
         pass
-    if kr and os.environ.get("NAVER_CLIENT_ID"):
-        try:
-            v = pricing.kr_lowest_price(d.get("brand") or "", d.get("title") or "")
-            # 국내가가 직구가보다 싸면 '국내보다 싸다'는 글이 거짓이 되므로 표시하되 경고한다
-            d["kr_lowest_price"] = v
-        except Exception:
-            pass
 
 
 def preview_text(dr: dict) -> str:

@@ -6,6 +6,10 @@ cd "$REPO_DIR"
 mkdir -p /data/backup
 export RADAR_DB=/data/radar.db
 export RADAR_WEB_JSON="$REPO_DIR/deals.json"
+# 한국 도착 총액 판정: 0 = 그림자 모드(판정만 기록, 게시는 예전 점수 기준), 1 = 새 판정으로 게시. .env 에서 바꾼다.
+export JUDGE_V2="${JUDGE_V2:-0}"
+# 노트북 수집 결과가 들어오는 폴더(compose 가 호스트 laptop-drop 을 여기로 붙인다)
+export SD_IMPORT_DIR="${SD_IMPORT_DIR:-/data/sd-inbox}"
 INTERVAL="${RADAR_INTERVAL_SEC:-600}"
 
 # 딜 로그(deal_log) 과거분 채우기 — 처음 한 번만. 깃 이력의 deals.json 전부를 읽어 radar.db 에 쌓는다.
@@ -22,6 +26,9 @@ while true; do
   now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
   sync_repo
 
+  log "⓪ 수집처 감시(연속 실패·0건·노트북 공백 → 텔레그램, 같은 알림은 6시간에 1번)"
+  (cd scraper && timeout 60 python scheduler.py --health) || log "감시 실패 — 다음 회차에 다시"
+
   log "① 빠른 수집(T1)"
   (cd scraper && RADAR_RUN_BUDGET_SEC=240 timeout --preserve-status 300 \
      python scheduler.py --once --tier T1 --due-only) || log "T1 시간 상한 — 부분 결과로 진행"
@@ -33,9 +40,6 @@ while true; do
      python scheduler.py --once --tier T2,T3,T4 --due-only) || log "시간 상한 — 부분 결과로 진행"
   cp -f web/index.html index.html 2>/dev/null || true
   push "딜보드 갱신 $(now)" deals.json index.html
-
-  log "③ 위키·댓글 DB 동기화"
-  python scraper/db_sync.py deals.json || log "DB 동기화 실패 — 다음 회차에 다시"
 
   # 가격 기록 DB 하루 1번 백업, 14일치 보관
   today="/data/backup/radar-$(date +%Y%m%d).db"

@@ -1,0 +1,15 @@
+{
+  "_comment": "몰테일 미국 배송요금표, 일반회원(0%) 요금. 출처 https://post.malltail.com/services/price_list/US/KR/KR (2026-12-10 비로그인으로 확인). 공개 표는 15lb까지만 있어 더 무거운 상자는 CostError. 표 밖 부가요금(델라웨어 센터 신청서당 최소 수수료 $1 + 한시 유류할증료 $1.0)은 surcharge_usd 로 모든 구간에 더한다(작성자 결정 2026-12-10).",
+  "effective_date": "2026-12-10",
+  "currency": "USD",
+  "unit": "lb",
+  "surcharge_usd": 2.0,
+  "brackets": [
+    {"max_lb": 0.5, "fee_usd": 10.98}, {"max_lb": 1, "fee_usd": 11.99}, {"max_lb": 2, "fee_usd": 13.99},
+    {"max_lb": 3, "fee_usd": 15.94}, {"max_lb": 4, "fee_usd": 17.98}, {"max_lb": 5, "fee_usd": 19.90},
+    {"max_lb": 6, "fee_usd": 20.94}, {"max_lb": 7, "fee_usd": 22.94}, {"max_lb": 8, "fee_usd": 24.95},
+    {"max_lb": 9, "fee_usd": 26.94}, {"max_lb": 10, "fee_usd": 28.96}, {"max_lb": 11, "fee_usd": 30.95},
+    {"max_lb": 12, "fee_usd": 32.96}, {"max_lb": 13, "fee_usd": 34.95}, {"max_lb": 14, "fee_usd": 37.86},
+    {"max_lb": 15, "fee_usd": 39.86}
+  ]
+}

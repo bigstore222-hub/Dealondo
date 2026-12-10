@@ -1,5 +1,5 @@
 """
-pricing.py — 환율 정규화 · 관부가세 · 국내 최저가
+pricing.py — 환율 정규화 · 관부가세 · 도착 총액
 
 세 가지를 담당한다:
 
@@ -10,13 +10,9 @@ pricing.py — 환율 정규화 · 관부가세 · 국내 최저가
    목록가가 싸 보여도 관세·부가세를 더하면 국내가와 역전되는 경우가 많다.
    스펙 H2가 판정하려는 게 바로 이 지점이다.
 
-3) **국내 최저가 조회** — 네이버 쇼핑 검색 API로 같은 상품의 국내 최저가를 가져온다.
-   `krw_effective`(실질 원화가) vs `kr_lowest_price`(국내 최저가)를 비교해
-   실질 절감이 5% 미만이면 H2로 탈락시킨다.
+3) **도착 총액 범위** — 몰테일 무게 요금표로 total_krw_min/max 를 채운다(landed_cost.estimate).
 
-환경변수:
-    NAVER_CLIENT_ID / NAVER_CLIENT_SECRET   (네이버 개발자센터, 무료·일 25,000회)
-없으면 국내가 조회는 건너뛴다(H2는 비활성, 나머지는 정상 동작).
+국내 최저가는 kr_price(다나와·에누리)가 맡는다. 네이버 쇼핑 검색 API 는 2026-07-31 종료돼 코드를 지웠다.
 """
 from __future__ import annotations
 import os, json, re, time, urllib.request, urllib.parse, urllib.error
@@ -46,14 +42,23 @@ def usd_krw(force: bool = False) -> float:
             with urllib.request.urlopen(req, timeout=8) as r:
                 rate = float(pick(json.loads(r.read())))
             if 500 < rate < 3000:          # 상식 범위 검증
-                _fx_cache.update(rate=rate, at=time.time())
+                _fx_cache.update(rate=rate, at=time.time(), fallback=False)
                 return rate
         except Exception:
             continue
     print(f"[pricing] 환율 조회 실패 → 기본값 {FX_FALLBACK} 사용")
     # 실패도 잠깐 캐시(5분) — 예전엔 실패 시 호출마다 두 소스를 다시 기다렸다
-    _fx_cache.update(rate=FX_FALLBACK, at=time.time() - FX_TTL_SEC + FX_FAIL_RETRY_SEC)
+    _fx_cache.update(rate=FX_FALLBACK, at=time.time() - FX_TTL_SEC + FX_FAIL_RETRY_SEC, fallback=True)
     return FX_FALLBACK
+
+
+def fx_date() -> str:
+    """마지막 USD/KRW 환율을 받은 날짜(UTC, YYYY-MM-DD). 기본값을 쓰는 중이면 'fallback'. 조회 전이면 ''."""
+    if _fx_cache.get("fallback"):
+        return "fallback"
+    if not _fx_cache["rate"]:
+        return ""
+    return datetime.fromtimestamp(_fx_cache["at"], timezone.utc).date().isoformat()
 
 
 # 엔화(일본 직구, 12/04 추가) — 같은 무료 API 두 곳에서 JPY→KRW. 1엔당 원.
@@ -183,116 +188,6 @@ def landed_cost_krw(price_usd: float, category: str = "etc",
 
 
 # ---------------------------------------------------------------------------
-# 3. 국내 최저가 (네이버 쇼핑 검색 API)
-# ---------------------------------------------------------------------------
-NAVER_API = "https://openapi.naver.com/v1/search/shop.json"
-_kr_cache: dict = {}
-NAVER_STATS: dict = {"keys": False, "queried": 0, "matched": 0, "errors": 0, "at": ""}
-_NAVER_DELAY = 0.25   # 초당 4회 이하로 제한
-
-_TAG = re.compile(r"<[^>]+>")
-_NOISE = re.compile(
-    r"\b(\d+\s*(pack|ct|pk)|men'?s|women'?s|kids?|little kid|big kid|toddler|infant"
-    r"|grade a|refurbished|new|sale|clearance|free shipping)\b", re.I)
-
-
-def search_query(brand: str, title: str) -> str:
-    """국내 검색용 질의어를 만든다. 사이즈·성별·수량 같은 노이즈를 걷어낸다."""
-    t = _NOISE.sub(" ", title or "")
-    t = re.sub(r"[\(\)\[\]{},/|]+", " ", t)
-    t = re.sub(r"\s+", " ", t).strip()
-    words = t.split()[:6]
-    q = " ".join(words)
-    if brand and brand.lower() not in q.lower():
-        q = f"{brand} {q}"
-    return q.strip()[:80]
-
-
-def kr_lowest_price(brand: str, title: str, display: int = 10) -> float | None:
-    """
-    네이버 쇼핑에서 국내 최저가(원). 못 찾으면 None.
-    None이면 H2 판정을 건너뛴다 — 확신 없이 탈락시키지 않는다.
-    """
-    # 2026-11-25: 네이버 검색 API 중 '쇼핑' 검색은 2026-07-31 종료됐다(실측: 모든 호출이 404 SE05).
-    # 키가 맞아도 결과를 받을 수 없으므로 호출하지 않는다. 국내가는 상세 페이지의
-    # '네이버 국내가 확인' 버튼(일반 검색 링크)으로 사용자가 직접 확인한다.
-    if os.environ.get("RADAR_NAVER_SHOP_API", "off") != "on":
-        NAVER_STATS["keys"] = False
-        return None
-    cid = re.sub(r"\s", "", os.environ.get("NAVER_CLIENT_ID") or "")
-    secret = re.sub(r"\s", "", os.environ.get("NAVER_CLIENT_SECRET") or "")
-    NAVER_STATS["keys"] = bool(cid and secret)
-    if not (cid and secret):
-        return None
-
-    q = search_query(brand, title)
-    if len(q) < 3:
-        return None
-    if q in _kr_cache:
-        return _kr_cache[q]
-
-    url = f"{NAVER_API}?{urllib.parse.urlencode({'query': q, 'display': display, 'sort': 'sim'})}"
-    # 네이버 API는 짧은 시간에 몰아치면 429/HTTPError 를 낸다(실측: 25건 중 7건 실패).
-    # 요청 사이에 간격을 둬 안정성을 높인다.
-    time.sleep(_NAVER_DELAY)
-    try:
-        req = urllib.request.Request(url, headers={
-            "X-Naver-Client-Id": cid,
-            "X-Naver-Client-Secret": secret,
-            "User-Agent": UA,
-        })
-        with urllib.request.urlopen(req, timeout=8) as r:
-            items = json.loads(r.read()).get("items", [])
-    except urllib.error.HTTPError as e:
-        # 429(호출 초과)면 잠시 쉬고 한 번만 재시도
-        if e.code == 429:
-            time.sleep(1.0)
-            try:
-                with urllib.request.urlopen(req, timeout=8) as r:
-                    items = json.loads(r.read()).get("items", [])
-            except Exception:
-                print(f"[pricing] 네이버 호출 초과 q={q[:40]}")
-                NAVER_STATS["errors"] += 1
-                return None
-        else:
-            try:
-                body = e.read().decode("utf-8", "replace")
-                j = json.loads(body)
-                detail = f"{j.get('errorCode', '')} {j.get('errorMessage', '')}".strip()
-            except Exception:
-                detail = ""
-            print(f"[pricing] 네이버 조회 실패(HTTP {e.code} {detail}) q={q[:40]}")
-            NAVER_STATS["errors"] += 1
-            NAVER_STATS["last_error"] = f"HTTP {e.code} {detail}".strip()[:120]
-            return None
-    except Exception as e:
-        print(f"[pricing] 네이버 조회 실패({type(e).__name__}) q={q[:40]}")
-        NAVER_STATS["errors"] += 1
-        NAVER_STATS["last_error"] = type(e).__name__
-        return None
-
-    prices = []
-    for it in items:
-        try:
-            p = float(it.get("lprice") or 0)
-        except (TypeError, ValueError):
-            continue
-        if p > 0:
-            prices.append(p)
-
-    # 최저가 하나만 쓰면 짝퉁·부품·중고 같은 이상치에 걸린다.
-    # 하위값들의 중앙값 쪽을 쓰는 게 안전하다.
-    if not prices:
-        _kr_cache[q] = None
-        return None
-    prices.sort()
-    use = prices[: max(3, len(prices) // 2)]
-    val = use[len(use) // 2]
-    _kr_cache[q] = val
-    return val
-
-
-# ---------------------------------------------------------------------------
 # 딜에 적용
 # ---------------------------------------------------------------------------
 def _platform_landed(d, cur: str) -> float | None:
@@ -335,12 +230,45 @@ def _platform_landed(d, cur: str) -> float | None:
                  + (b["shipping_krw"] if a["direct_shipping"] else 0))
 
 
-def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
-    """
-    각 딜에 krw_effective(관부가세 포함 실질 원화가)와
-    kr_lowest_price(국내 최저가)를 채운다 → H2 하드필터가 실제로 작동하게 된다.
+def _attach_totals(deals: list, fx: float) -> None:
+    """새 총액 필드(total_krw_min/max 등)를 채운다. krw_effective 등 기존 값은 건드리지 않는다(그림자 모드).
 
-    국내가 조회는 API 쿼터를 쓰므로 점수 상위 딜에만 적용한다(kr_limit).
+    요금표가 비었거나 없으면(RateTableMissing) 경고만 한 번 찍고 새 필드를 비워 둔다 — 수집 루프는 계속 돈다.
+    딜 하나의 계산 오류(CostError)는 그 딜에 reject_code='cost_error' 를 남기고 다음 딜로 넘어간다.
+    """
+    import landed_cost as LC
+    now, fdate = datetime.now(timezone.utc).isoformat(timespec="seconds"), fx_date()
+    for d in deals:
+        if d.price_current is None:
+            continue
+        d.checked_at, d.fx_date = now, fdate
+        try:
+            e = LC.estimate(d, fx)
+        except LC.RateTableMissing as ex:
+            print(f"[pricing] 총액 범위 계산 생략: {ex}")
+            return
+        except LC.CostError as ex:
+            d.reject_code = "cost_error"
+            print(f"[pricing] 총액 계산 실패({d.source}): {ex}")
+            continue
+        if e is None:
+            # 비USD·DDP·직배송 사이트: 기존 플랫폼 경로의 도착가(운임 포함)를 한 값으로 쓴다
+            land = (getattr(d, "signals", None) or {}).get("landed")
+            if land and land.get("total_krw") is not None:
+                d.total_krw_min = d.total_krw_max = float(land["total_krw"])
+                d.cost_basis = "platform"
+            continue
+        d.total_krw_min, d.total_krw_max = e["total_krw_min"], e["total_krw_max"]
+        d.cost_basis, d.duty_free_status, d.rate_version = e["cost_basis"], e["duty_free_status"], e["rate_version"]
+        d.fit_tags = sorted(set(list(getattr(d, "fit_tags", None) or []) + e["fit_tags"]))
+        if LC.judge_v2_on():
+            d.krw_effective = d.total_krw_max      # 새 판정: 실질 원화가 = 배대지 운임 포함 총액 상단
+
+
+def enrich(deals: list) -> list:
+    """각 딜에 krw_effective(관부가세 포함 실질 원화가)와 한국 도착 총액 범위(total_krw_min/max)를 채운다.
+
+    국내 최저가는 여기서 조회하지 않는다 — 규칙 (A)가 필요할 때만 kr_price 로 조회한다(filter_engine.judge).
     """
     fx = usd_krw()
     print(f"[pricing] 환율 USD/KRW = {fx:,.1f}")
@@ -364,26 +292,5 @@ def enrich(deals: list, lookup_kr: bool = True, kr_limit: int = 25) -> list:
             d.krw_effective = plat if plat is not None else landed_cost_krw(
                 d.price_current, d.category or "etc", title=f"{getattr(d, 'brand', '') or ''} {d.title or ''}")
 
-    if not lookup_kr:
-        return deals
-
-    # 할인율 높은 순으로 제한된 수만 국내가 조회.
-    # 주의: 이 단계는 점수 계산 전이라 discount_pct 가 아직 비어 있다(예전엔 그래서 아무 25건이나 조회됐다).
-    # 정가·평시가로 할인율을 직접 계산해 정렬하고, 브랜드를 모르는 잡화는 뒤로 미룬다.
-    def _pct(x):
-        base = getattr(x, "price_baseline", None) or getattr(x, "price_list", None)
-        return (1 - x.price_current / base) * 100 if base and x.price_current and base > 0 else 0
-    ranked = sorted([d for d in deals if d.price_current and (getattr(d, "currency", "USD") or "USD").upper() != "JPY"],
-                    key=lambda x: (bool(getattr(x, "brand", "")), _pct(x)), reverse=True)[:kr_limit]
-    hit = 0
-    for d in ranked:
-        kr = kr_lowest_price(d.brand, d.title)
-        NAVER_STATS["queried"] += 1
-        if kr:
-            d.kr_lowest_price = kr
-            hit += 1
-            NAVER_STATS["matched"] += 1
-    NAVER_STATS["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if hit:
-        print(f"[pricing] 국내 최저가 조회 {hit}/{len(ranked)}건 매칭")
+    _attach_totals(deals, fx)
     return deals

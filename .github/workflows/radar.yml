@@ -1,16 +1,10 @@
 name: Dealondo Radar
 
-# PC를 켜두지 않아도 GitHub 서버가 스크래퍼를 돌린다.
-# 결과(deals.json)를 리포에 커밋 → GitHub Pages 딜보드가 갱신되고, 텔레그램 알림도 서버에서 발송된다.
-#
-# 실행 시각(중요)
-#  · 주 트리거: 외부 알람(cron-job.org)이 10분마다 workflow_dispatch 로 깨운다.
-#    GitHub 자체 예약(schedule)은 수십 분~수 시간씩 밀리거나 빠지는 일이 잦아서(10/16~18 실측)
-#    정시성을 외부 알람에 맡긴다. 수동 실행(workflow_dispatch)은 밀리지 않고 바로 시작된다.
-#  · 보조 트리거: 아래 schedule 은 외부 알람이 끊겼을 때를 위한 안전망.
+# 비상용. NAS(nas/loop_radar.sh)가 radar.db 와 deals.json 의 주 작성자다(2026-12, DB 작성자 일원화).
+# NAS 가 멈췄을 때만 Actions 화면에서 손으로 돌린다. 자동 예약(schedule)은 없다.
+# 외부 알람(cron-job.org)이 이 워크플로를 깨우고 있었다면 그쪽 작업은 운영자가 직접 꺼야 한다(이 파일로는 못 끈다).
+# 주의: 이 실행은 Actions 캐시의 radar.db 를 쓴다(NAS DB 와 따로다). 비상 때만 쓰고, NAS 가 돌아오면 다시 끈다.
 on:
-  schedule:
-    - cron: '7,27,47 * * * *'   # 안전망(정각을 피한 분) — 밀려도 외부 알람이 주 트리거
   workflow_dispatch: {}
 
 # 이전 실행이 안 끝났으면 겹치지 않게 한 번에 하나만(대기 1개까지).
@@ -37,8 +31,6 @@ env:
   # 시크릿 (Settings > Secrets and variables > Actions)
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-  NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-  NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
   RADAR_IMAP_USER: ${{ secrets.RADAR_IMAP_USER }}
   RADAR_IMAP_PASS: ${{ secrets.RADAR_IMAP_PASS }}
   # 아래는 선택 — 등록한 것만 켜지고, 비어 있으면 코드가 조용히 건너뛴다.
@@ -47,9 +39,6 @@ env:
   RADAR_AMAZON_TAG: ${{ secrets.RADAR_AMAZON_TAG }}
   RADAR_SKIMLINKS_ID: ${{ secrets.RADAR_SKIMLINKS_ID }}
   RADAR_SOVRN_KEY: ${{ secrets.RADAR_SOVRN_KEY }}
-  # 위키·댓글 DB (없으면 DB 동기화 단계가 조용히 건너뜀)
-  SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
 
 jobs:
   run:
@@ -121,9 +110,3 @@ jobs:
         run: |
           cp -f web/index.html index.html || true
           bash .github/scripts/push_files.sh "딜보드 갱신 $(date -u +%Y-%m-%dT%H:%M:%SZ)" deals.json index.html
-
-      # ③ 위키·댓글 DB 동기화: 딜 → Supabase (판매처·브랜드 자동 연결, 사라진 딜은 종료 처리).
-      #    실패해도 딜보드·알림에는 영향 없음.
-      - name: DB 동기화 (위키·댓글)
-        if: always()
-        run: python scraper/db_sync.py deals.json || echo "::warning::DB 동기화 실패 — 다음 실행에서 다시"

@@ -1,44 +1,17 @@
-# 딜온도 데이터 위키 — 매일 몰별 후기 페이지를 다시 만든다.
-# 필요한 설정 (GitHub 레포 Settings)
-#   Secrets  : SUPABASE_URL, SUPABASE_SERVICE_KEY
-#   Variables: WIKI_BASE_URL  (예: https://<계정>.github.io/Dealondo)
 name: wiki_build
 
+# 보관됨(2026-12, 설계 dealondo-landed-judge 6-2 — 딜 판정 밖 기능 정리).
+# 원래 워크플로는 archive/workflows/wiki_build.yml 에 있다. 되살리려면 그 파일을 이 자리로 다시 복사한다.
+# 자동 예약·외부 알람 트리거는 없다. 외부 알람(cron-job.org)이 깨우고 있었다면 운영자가 그쪽 작업을 끈다.
 on:
-  schedule:
-    - cron: "17 19 * * *"   # 매일 한국시간 04:17
-  workflow_dispatch: {}       # Actions 탭에서 수동 실행
+  workflow_dispatch: {}
 
 permissions:
-  contents: write
-
-concurrency:
-  group: wiki_build
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  build:
+  archived:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      WIKI_BASE_URL: ${{ vars.WIKI_BASE_URL }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-        with:
-          python-version: "3.12"
-
-      - name: Supabase 설정 확인
-        if: env.SUPABASE_URL == ''
-        run: echo "SUPABASE 시크릿이 아직 없어 위키 생성을 건너뜁니다"
-
-      - name: Build wiki pages
-        if: env.SUPABASE_URL != ''
-        run: python scraper/wiki_build.py --out wiki
-
-      - name: 위키 반영
-        if: env.SUPABASE_URL != ''
-        run: bash .github/scripts/push_files.sh "위키 갱신 $(date -u +%Y-%m-%dT%H:%M:%SZ)" wiki
+      - name: 보관 안내
+        run: echo "archived — 이 워크플로는 보관됐습니다. 원본은 archive/workflows/wiki_build.yml"

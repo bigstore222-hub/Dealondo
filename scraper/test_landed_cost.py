@@ -140,7 +140,7 @@ class PricingIntegration(unittest.TestCase):
     def test_platform_deal_keeps_krw_effective_meaning(self):
         d = Deal(source="t", source_tier="T1", url="https://www.macys.com/shop/p/1", title="Polo shirt", category="premium_fashion",
                  price_current=100.0)
-        pricing.enrich([d], lookup_kr=False)
+        pricing.enrich([d])
         self.assertEqual(d.krw_effective, 140000.0)               # 배대지 운임 제외(기존 정의)
         self.assertEqual(d.signals["landed"]["ship_krw"], 18000)  # 운임은 signals 에
         self.assertEqual(d.signals["landed"]["platform"], "macys")
@@ -148,13 +148,13 @@ class PricingIntegration(unittest.TestCase):
     def test_direct_shipping_included(self):
         d = Deal(source="t", source_tier="T1", url="https://www.endclothing.com/kr/x", title="Barbour jacket",
                  category="premium_fashion", price_current=100.0, currency="GBP")
-        pricing.enrich([d], lookup_kr=False)
+        pricing.enrich([d])
         self.assertEqual(d.krw_effective, round(100 * 1400 / 0.8) + 22000)
 
     def test_unknown_site_uses_legacy_formula(self):
         d = Deal(source="t", source_tier="T1", url="https://www.zappos.com/p/1", title="Shoe", category="premium_fashion",
                  price_current=100.0)
-        pricing.enrich([d], lookup_kr=False)
+        pricing.enrich([d])
         self.assertEqual(d.krw_effective, pricing.landed_cost_krw(100.0, "premium_fashion", title=" Shoe"))
         self.assertNotIn("landed", d.signals)
 
@@ -163,14 +163,14 @@ class PricingIntegration(unittest.TestCase):
                  price_current=100.0)
         d.signals = None
         with mock.patch("landed_cost.calculate_landed_cost", side_effect=TypeError("bad rule")):
-            pricing.enrich([d], lookup_kr=False)
+            pricing.enrich([d])
         self.assertEqual(d.krw_effective, pricing.landed_cost_krw(100.0, "premium_fashion", title=" x"))
 
     def test_signals_none_is_initialized(self):
         d = Deal(source="t", source_tier="T1", url="https://www.macys.com/p/1", title="x", category="premium_fashion",
                  price_current=100.0)
         d.signals = None
-        pricing.enrich([d], lookup_kr=False)
+        pricing.enrich([d])
         self.assertEqual(d.signals["landed"]["platform"], "macys")
 
     def test_fx_table_failure_is_cached(self):
@@ -181,6 +181,137 @@ class PricingIntegration(unittest.TestCase):
             self.assertIsNone(pricing._usd_rate_table())
         self.assertEqual(u.call_count, 1)
         pricing._usd_table_cache.update(failed_at=0.0)
+
+
+class Estimate(unittest.TestCase):
+    """landed_cost.estimate — 몰테일 무게 요금표로 총액 범위(설계 1-3)."""
+
+    def setUp(self):
+        import json, os, tempfile
+        self.dir = tempfile.mkdtemp()
+        self.rate = os.path.join(self.dir, "rate.json")
+        self.weight = os.path.join(self.dir, "weight.json")
+        with open(self.rate, "w", encoding="utf-8") as f:
+            json.dump({"effective_date": "2026-12-01", "brackets": [
+                {"max_lb": 10, "fee_usd": 30}, {"max_lb": 1, "fee_usd": 10}, {"max_lb": 20, "fee_usd": 50}]}, f)
+        with open(self.weight, "w", encoding="utf-8") as f:
+            json.dump({"apparel_shoes": {"min_lb": 1, "max_lb": 9}, "_unknown": {"min_lb": 1, "max_lb": 15}}, f)
+        LC.load_rate_table.cache_clear(); LC.load_category_weight.cache_clear()
+        self.addCleanup(LC.load_rate_table.cache_clear); self.addCleanup(LC.load_category_weight.cache_clear)
+
+    def est(self, **kw):
+        base = dict(source="t", source_tier="T1", url="https://www.zappos.com/p/1", title="Polo shirt",
+                    category="premium_fashion", price_current=100.0)
+        opts = {k: kw.pop(k) for k in ("price_usd_range", "list_clearance_excluded") if k in kw}
+        base.update(kw)
+        return LC.estimate(Deal(**base), 1400.0, rate_path=self.rate, weight_path=self.weight, **opts)
+
+    def test_range_from_category_weight(self):
+        e = self.est()
+        self.assertEqual((e["total_krw_min"], e["total_krw_max"]), (140000 + 10 * 1400, 140000 + 30 * 1400))
+        self.assertEqual((e["cost_basis"], e["duty_free_status"], e["fit_tags"]), ("category_default", "under", []))
+        self.assertEqual(e["rate_version"], "malltail_us_air@2026-12-01")
+
+    def test_bracket_boundary_and_listing_weight(self):
+        d = Deal(source="t", source_tier="T1", url="https://www.zappos.com/p/1", title="x", category="premium_fashion",
+                 price_current=100.0)
+        d.weight_lb = 10.0
+        e = LC.estimate(d, 1400.0, rate_path=self.rate, weight_path=self.weight)
+        self.assertEqual(e["total_krw_min"], e["total_krw_max"])
+        self.assertEqual(e["total_krw_min"], 140000 + 30 * 1400)     # 10lb 는 10lb 구간
+        self.assertEqual(e["cost_basis"], "listing_weight")
+
+    def test_unknown_category_widest_range(self):
+        e = self.est(category="nope")
+        self.assertEqual(e["total_krw_max"], 140000 + 50 * 1400)    # _unknown 15lb → 20lb 구간
+        self.assertIn("category_unknown", e["fit_tags"])
+        e = self.est(category="electronics")                         # 맵에는 있지만 무게표에 없음 → _unknown
+        self.assertIn("category_unknown", e["fit_tags"])
+
+    def test_duty_free_status_and_near(self):
+        self.assertEqual(self.est(price_current=250.0)["duty_free_status"], "over")
+        self.assertEqual(self.est(price_usd_range=(180.0, 220.0))["duty_free_status"], "straddle")
+        self.assertIn("duty_free_near", self.est(price_current=190.0)["fit_tags"])
+        self.assertEqual(self.est(price_current=160.0, list_clearance_excluded=True)["duty_free_status"], "over")
+        self.assertEqual(self.est(price_current=160.0, title="Bluetooth speaker")["duty_free_status"], "over")
+
+    def test_skips_non_proxy_paths(self):
+        self.assertIsNone(self.est(currency="GBP"))
+        self.assertIsNone(self.est(url="https://www.fwrd.com/p/1"))          # 직배송
+        self.assertIsNone(self.est(url="https://www.cettire.com/p/1"))       # DDP
+        self.assertIsNotNone(self.est(url="https://www.macys.com/p/1"))      # 배대지 경유 플랫폼
+
+    def test_missing_or_empty_table(self):
+        import json, os
+        with self.assertRaises(LC.RateTableMissing):
+            LC.estimate(Deal(source="t", source_tier="T1", url="u", title="x", price_current=1.0), 1400.0,
+                        rate_path=os.path.join(self.dir, "none.json"), weight_path=self.weight)
+        empty = os.path.join(self.dir, "empty.json")
+        with open(empty, "w", encoding="utf-8") as f:
+            json.dump({"brackets": []}, f)
+        with self.assertRaises(LC.RateTableMissing):
+            LC.estimate(Deal(source="t", source_tier="T1", url="u", title="x", price_current=1.0), 1400.0,
+                        rate_path=empty, weight_path=self.weight)
+
+    def test_too_heavy_is_cost_error(self):
+        d = Deal(source="t", source_tier="T1", url="u", title="x", category="premium_fashion", price_current=1.0)
+        d.weight_lb = 99.0
+        with self.assertRaises(LC.CostError):
+            LC.estimate(d, 1400.0, rate_path=self.rate, weight_path=self.weight)
+
+
+class PricingTotals(unittest.TestCase):
+    """pricing.enrich 가 새 필드만 채우고 기존 krw_effective 는 바꾸지 않는다(JUDGE_V2=0 그림자 모드)."""
+
+    def setUp(self):
+        mock.patch.object(pricing, "usd_krw", return_value=1400.0).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def deal(self, **kw):
+        base = dict(source="t", source_tier="T1", url="https://www.zappos.com/p/1", title="Shoe",
+                    category="premium_fashion", price_current=100.0)
+        base.update(kw)
+        return Deal(**base)
+
+    def test_fields_filled_krw_effective_unchanged(self):
+        e = {"total_krw_min": 1.0, "total_krw_max": 2.0, "cost_basis": "category_default", "duty_free_status": "under",
+             "rate_version": "v", "fit_tags": ["duty_free_near"]}
+        d = self.deal()
+        with mock.patch("landed_cost.estimate", return_value=e):
+            pricing.enrich([d])
+        self.assertEqual((d.total_krw_min, d.total_krw_max, d.cost_basis), (1.0, 2.0, "category_default"))
+        self.assertEqual(d.fit_tags, ["duty_free_near"])
+        self.assertEqual(d.krw_effective, pricing.landed_cost_krw(100.0, "premium_fashion", title=" Shoe"))
+        self.assertTrue(d.checked_at)
+
+    def test_cost_error_marks_deal_and_continues(self):
+        a, b = self.deal(), self.deal(url="https://www.zappos.com/p/2")
+        with mock.patch("landed_cost.estimate", side_effect=[LC.CostError("heavy"), None]):
+            pricing.enrich([a, b])
+        self.assertEqual((a.reject_code, b.reject_code), ("cost_error", ""))
+
+    def test_missing_table_leaves_fields_empty(self):
+        d = self.deal()
+        with mock.patch("landed_cost.estimate", side_effect=LC.RateTableMissing("empty")):
+            pricing.enrich([d])
+        self.assertIsNone(d.total_krw_max)
+        self.assertEqual(d.reject_code, "")
+
+    def test_platform_path_single_value(self):
+        d = self.deal(url="https://www.endclothing.com/kr/x", currency="GBP")
+        with mock.patch.object(pricing, "_usd_rate_table", return_value={"KRW": 1400.0, "GBP": 0.8}):
+            pricing.enrich([d])
+        self.assertEqual(d.cost_basis, "platform")
+        self.assertEqual(d.total_krw_min, d.total_krw_max)
+        self.assertEqual(d.total_krw_max, d.signals["landed"]["total_krw"])
+
+    def test_fx_date(self):
+        mock.patch.stopall()
+        pricing._fx_cache.update(rate=1400.0, at=0.0, fallback=True)
+        self.assertEqual(pricing.fx_date(), "fallback")
+        pricing._fx_cache.update(rate=1400.0, at=86400.0, fallback=False)
+        self.assertEqual(pricing.fx_date(), "1970-01-02")
+        pricing._fx_cache.update(rate=None, at=0.0, fallback=False)
 
 
 if __name__ == "__main__":
