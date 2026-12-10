@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T11:44:42.945008+00:00",
+  "generated_at": "2026-12-10T11:54:35.245084+00:00",
   "count": 236,
   "deals": [
     {
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -137,7 +137,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1321,7 +1321,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1426,7 +1426,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2411,23 +2411,23 @@
         "bonus": 4,
         "brand": 0,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 폭발 21표/20분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 21표/30분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T05:13:50.485716+00:00",
-      "last_seen": "2026-12-10T11:44:35.932503+00:00",
+      "last_seen": "2026-12-10T11:54:35.111916+00:00",
       "posted_at": "2026-12-10T11:24:49+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 20,
+        "sd_age_min": 30,
         "sd_votes": 21,
-        "sd_velocity": 63.8,
+        "sd_velocity": 42.4,
         "sd_fp_min": 20
       },
       "total_krw_min": 89697.0,
@@ -2440,7 +2440,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T11:44:35+00:00",
+      "checked_at": "2026-12-10T11:54:34+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -2448,7 +2448,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 0,
+      "obs_n": 1,
       "title_kr": "10-Pc Workpro Extra Long Ratcheting Metric…",
       "id": "77f5c0ffc2",
       "history": [
@@ -2505,23 +2505,23 @@
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
         "code_deal": "코드딜 A · 코드 적용 후 50% · 알려진 브랜드 · 미국 커뮤니티 추천 36 → 하한 76",
-        "slickdeals": "Hot Deals 폭발 36표/25분 → 하한 86",
+        "slickdeals": "Hot Deals 폭발 36표/35분 → 하한 86",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T18:11:08.058354+00:00",
-      "last_seen": "2026-12-10T11:44:35.932503+00:00",
+      "last_seen": "2026-12-10T11:54:35.111916+00:00",
       "posted_at": "2026-12-10T11:19:50+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 25,
+        "sd_age_min": 35,
         "sd_votes": 36,
-        "sd_velocity": 87.3,
+        "sd_velocity": 62.2,
         "sd_fp_min": 25,
         "code_grade": "A",
         "code_why": "코드 적용 후 50% · 알려진 브랜드 · 미국 커뮤니티 추천 36"
@@ -2534,7 +2534,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T11:44:35+00:00",
+      "checked_at": "2026-12-10T11:54:34+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2542,7 +2542,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 15,
+      "obs_n": 16,
       "title_kr": "아디다스 남성용 후드티",
       "id": "0aeb9eef53",
       "history": [
@@ -4268,7 +4268,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4374,7 +4374,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T00:12:51+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4447,7 +4447,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4535,7 +4535,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5781,7 +5781,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-04T18:17:54.078906+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5953,7 +5953,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T00:17:40.760512+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6031,7 +6031,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6104,7 +6104,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6186,7 +6186,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7228,23 +7228,23 @@
         "bonus": 4,
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 25표/88분 → 하한 74",
+        "slickdeals": "Hot Deals 급상승 25표/98분 → 하한 74",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T11:43:54.892582+00:00",
-      "last_seen": "2026-12-10T11:44:35.932503+00:00",
+      "last_seen": "2026-12-10T11:54:35.111916+00:00",
       "posted_at": "2026-12-10T10:16:42+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 88,
+        "sd_age_min": 98,
         "sd_votes": 25,
-        "sd_velocity": 17.1,
+        "sd_velocity": 15.3,
         "sd_fp_min": 88
       },
       "total_krw_min": 65951.0,
@@ -7255,7 +7255,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T11:44:35+00:00",
+      "checked_at": "2026-12-10T11:54:34+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -7263,7 +7263,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 0,
+      "obs_n": 1,
       "title_kr": "Mattel 820-Pc Mattel Brick Shop Hot Wheels…",
       "id": "e30e236645",
       "history": [
@@ -8355,7 +8355,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T04:57:38.763688+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8639,7 +8639,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -8805,7 +8805,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8887,7 +8887,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8960,7 +8960,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9033,7 +9033,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9106,7 +9106,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10578,7 +10578,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:57:33.988079+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11122,7 +11122,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:18:23.851534+00:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11208,7 +11208,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:51:23+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11281,7 +11281,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:52:47+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11354,7 +11354,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11427,7 +11427,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11780,7 +11780,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T19:35:16+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12689,7 +12689,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:20:22+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12838,7 +12838,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T10:08:04+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12911,7 +12911,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13060,7 +13060,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T11:36:57+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13133,7 +13133,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13831,7 +13831,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14128,7 +14128,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T19:15:08+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14206,7 +14206,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14279,7 +14279,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T22:07:38+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14352,7 +14352,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14425,7 +14425,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17665,7 +17665,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T16:42:41+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17738,7 +17738,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17867,7 +17867,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-10T11:44:42.945008+00:00",
+      "last_seen": "2026-12-10T11:54:35.245084+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18011,7 +18011,7 @@
   "fx_jpy_krw": 8.19,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-10T11:43:54+00:00",
+      "T1": "2026-12-10T11:53:54+00:00",
       "T2": "2026-12-10T11:34:41+00:00",
       "T3": "2026-12-10T10:58:31+00:00",
       "T4": "2026-12-10T06:15:08+00:00"
@@ -18045,7 +18045,8 @@
       10,
       10,
       3,
-      7
+      7,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -18053,35 +18054,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-10T11:44:35+00:00"
+      "at": "2026-12-10T11:54:34+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-10T11:44:05+00:00",
+        "at": "2026-12-10T11:54:04+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-10T11:44:13+00:00",
+        "at": "2026-12-10T11:54:13+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-10T11:44:13+00:00",
+        "at": "2026-12-10T11:54:13+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-10T11:44:16+00:00",
+        "at": "2026-12-10T11:54:16+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-10T11:44:34+00:00",
+        "at": "2026-12-10T11:54:33+00:00",
         "ok": true,
         "n": 8,
         "err": ""
@@ -18139,13 +18140,13 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-10T11:44:16+00:00",
+        "at": "2026-12-10T11:54:16+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-10T11:44:34+00:00",
+        "at": "2026-12-10T11:54:33+00:00",
         "state": "정상",
         "mails": 22,
         "deals": 8
@@ -18165,7 +18166,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-10T11:44:38+00:00"
+        "last_seen": "2026-12-10T11:54:35+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -18180,7 +18181,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-10T11:44:38+00:00"
+        "last_seen": "2026-12-10T11:54:35+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -18195,7 +18196,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-10T11:44:38+00:00"
+        "last_seen": "2026-12-10T11:54:35+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -18210,7 +18211,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-10T11:44:38+00:00"
+        "last_seen": "2026-12-10T11:54:35+00:00"
       }
     ],
     "totals": {
