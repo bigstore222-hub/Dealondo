@@ -1774,8 +1774,6 @@
   }
  },
  "done_updates": [
-  303763274,
-  303763275,
   303763276,
   303763277,
   303763278,
@@ -2125,11 +2123,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-09T08:48:06+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-09T09:01:48+09:00",
    "updates": 0,
    "errors": []
@@ -2322,6 +2315,11 @@
   {
    "at": "2026-12-10T20:13:49+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-10T20:21:41+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2614,6 +2612,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DgudRe-ibla",
     "error": ""
+   },
+   "2026-12-10-evening": {
+    "tries": 1,
+    "at": "2026-12-10T20:20:16+09:00",
+    "id": "L16",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DgxCF82Cbqb",
+    "error": ""
    }
   },
   "log": [
@@ -2904,6 +2910,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DgudRe-ibla",
     "first_line": "아마존 직구, 설마 아직도 무조건 배대지 쓰세요?"
+   },
+   {
+    "at": "2026-12-10T20:20:16+09:00",
+    "id": "L16",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DgxCF82Cbqb",
+    "first_line": "세금 계산기 안 씀, 1분 컷. 직구 세금 공식은 하나예요."
    }
   ]
  },
