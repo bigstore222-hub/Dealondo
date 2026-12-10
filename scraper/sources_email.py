@@ -298,7 +298,8 @@ def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
     states, mails = [], 0
     for name, host, user, pw in accounts:
         got, n_mail, state = _fetch_account(name, host, user, pw, days, limit)
-        _log_run(con, name, state == "정상", len(got), "" if state == "정상" else state)
+        # 메일 한 통 해석 실패는 경고로만 남긴다(같은 메일이 2일간 매 회차 다시 읽혀 연속 실패 알림이 되지 않게)
+        _log_run(con, name, not state.startswith(("읽기 오류", "로그인 실패")), len(got), "" if state == "정상" else state)
         deals += got
         mails += n_mail
         states.append(f"{name}:{state}")
@@ -331,17 +332,22 @@ def _fetch_account(name: str, host: str, user: str, pw: str, days: int, limit: i
             typ, msg_data = M.fetch(i, "(BODY.PEEK[])")
             if typ != "OK" or not msg_data or not msg_data[0]:
                 continue
-            msg = email.message_from_bytes(msg_data[0][1])
-            d = parse_message(msg)
-            if d:
-                deals.append(d)
-                # 확보한 코드를 저장해 둔다.
-                # 이 코드는 나중에 같은 리테일러의 '크롤링 상품'에 적용되어
-                # 사이트 단위 공지가 상품 단위 실구매가로 바뀐다.
-                _save_codes(d, msg)
+            try:   # 메일 한 통의 해석 실패가 나머지 메일까지 막지 않게
+                msg = email.message_from_bytes(msg_data[0][1])
+                d = parse_message(msg)
+                if d:
+                    deals.append(d)
+                    # 확보한 코드를 저장해 둔다.
+                    # 이 코드는 나중에 같은 리테일러의 '크롤링 상품'에 적용되어
+                    # 사이트 단위 공지가 상품 단위 실구매가로 바뀐다.
+                    _save_codes(d, msg)
+            except Exception as e:
+                print(f"[email:{name}] 메일 해석 오류: {type(e).__name__}: {str(e)[:120]}")
+                if state == "정상":
+                    state = f"해석 오류 {type(e).__name__}"   # 콜론 없이: 감시 요약이 ':' 앞까지만 싣는다
     except Exception as e:
-        print(f"[email] 읽기 오류: {type(e).__name__}: {str(e)[:120]}")
-        state = "읽기 오류"
+        print(f"[email:{name}] 읽기 오류: {type(e).__name__}: {str(e)[:120]}")
+        state = f"읽기 오류 {type(e).__name__}"
     finally:
         try:
             M.logout()
