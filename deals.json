@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T20:31:46.338172+00:00",
-  "count": 279,
+  "generated_at": "2026-12-11T20:34:08.410252+00:00",
+  "count": 280,
   "deals": [
     {
       "source": "shop.simon.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -141,7 +141,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1207,7 +1207,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1300,7 +1300,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2271,22 +2271,6 @@
         [
           "2026-12-03",
           24.99
-        ],
-        [
-          "2026-12-04",
-          24.99
-        ],
-        [
-          "2026-12-07",
-          24.99
-        ],
-        [
-          "2026-12-08",
-          24.99
-        ],
-        [
-          "2026-12-09",
-          24.99
         ]
       ]
     },
@@ -2339,7 +2323,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T18:43:59.489113+00:00",
-      "last_seen": "2026-12-11T20:22:27.037061+00:00",
+      "last_seen": "2026-12-11T20:34:08.389701+00:00",
       "posted_at": "2026-12-11T17:45:20+00:00",
       "signals": {
         "sd_feeds": [
@@ -2348,9 +2332,9 @@
         "sd_cat": "Chargers & Power Banks",
         "sd_store": "Amazon",
         "sd_hot_origin": false,
-        "sd_age_min": 157,
+        "sd_age_min": 169,
         "sd_votes": 69,
-        "sd_velocity": 26.4,
+        "sd_velocity": 24.5,
         "sd_fp_min": 59,
         "code_grade": "A",
         "code_why": "코드 적용 후 60% · 무명 브랜드 · 미국 커뮤니티 추천 69"
@@ -2366,7 +2350,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T20:22:26+00:00",
+      "checked_at": "2026-12-11T20:34:08+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2374,7 +2358,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 5,
+      "obs_n": 6,
       "title_kr": "충전기",
       "id": "376e060bb3",
       "history": [
@@ -3639,6 +3623,87 @@
       ]
     },
     {
+      "source": "zappos.com",
+      "source_tier": "T2",
+      "url": "https://www.zappos.com/product/10031451",
+      "title": "Victory Dri-FIT Short Sleeve Cropped Golf Polo",
+      "brand": "Nike",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/61yCCUsgXPL._AC_SR255,340_.jpg",
+      "price_current": 13.0,
+      "price_list": 65.0,
+      "price_baseline": 65.0,
+      "price_alltime_low": 13.0,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 17232,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.zappos.com/product/10031451",
+      "discount_pct": 80.0,
+      "score": 91,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": 25,
+        "category": 20,
+        "bonus": 0,
+        "brand": 6
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-03T07:49:06.324042+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 35776.0,
+      "total_krw_max": 55593.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T10:25:39+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "관측 최저 (2026-11-21 이후, 4266회)",
+      "obs_n": 4266,
+      "title_kr": "나이키 폴로셔츠",
+      "id": "c040b18db4",
+      "history": [
+        [
+          "2026-12-03",
+          16.25
+        ],
+        [
+          "2026-12-11",
+          13.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/dkny-kamiah-knee-high-boot-women/8571274",
@@ -3707,14 +3772,6 @@
       "title_kr": "DKNY 롱부츠",
       "id": "56dd889924",
       "history": [
-        [
-          "2026-12-08",
-          59.96
-        ],
-        [
-          "2026-12-10",
-          59.96
-        ],
         [
           "2026-12-11",
           59.96
@@ -4652,7 +4709,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4686,12 +4743,7 @@
       "obs_n": 0,
       "title_kr": "팜엔젤스 바지",
       "id": "8c3c8afffc",
-      "history": [
-        [
-          "2026-12-09",
-          195.0
-        ]
-      ]
+      "history": []
     },
     {
       "source": "lenox.com",
@@ -4740,7 +4792,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4813,7 +4865,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T23:21:41.107917+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4838,10 +4890,6 @@
       "title_kr": "페라가모 선글라스",
       "id": "5cb905ec83",
       "history": [
-        [
-          "2026-12-10",
-          58.48
-        ],
         [
           "2026-12-11",
           58.48
@@ -4895,7 +4943,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4973,7 +5021,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T17:15:26.385742+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5079,34 +5127,6 @@
         ],
         [
           "2026-12-04",
-          64.98
-        ],
-        [
-          "2026-12-05",
-          64.98
-        ],
-        [
-          "2026-12-06",
-          64.98
-        ],
-        [
-          "2026-12-07",
-          64.98
-        ],
-        [
-          "2026-12-08",
-          64.98
-        ],
-        [
-          "2026-12-09",
-          64.98
-        ],
-        [
-          "2026-12-10",
-          64.98
-        ],
-        [
-          "2026-12-11",
           64.98
         ]
       ]
@@ -6011,26 +6031,6 @@
         [
           "2026-12-03",
           49.99
-        ],
-        [
-          "2026-12-06",
-          39.97
-        ],
-        [
-          "2026-12-07",
-          39.97
-        ],
-        [
-          "2026-12-08",
-          39.97
-        ],
-        [
-          "2026-12-09",
-          39.97
-        ],
-        [
-          "2026-12-10",
-          39.97
         ]
       ]
     },
@@ -6267,44 +6267,7 @@
       "obs_n": 2738,
       "title_kr": "머렐 Trail Chaser (Toddler)",
       "id": "d0f2dd671a",
-      "history": [
-        [
-          "2026-12-03",
-          13.5
-        ],
-        [
-          "2026-12-04",
-          13.5
-        ],
-        [
-          "2026-12-05",
-          13.5
-        ],
-        [
-          "2026-12-06",
-          13.5
-        ],
-        [
-          "2026-12-07",
-          13.5
-        ],
-        [
-          "2026-12-08",
-          13.5
-        ],
-        [
-          "2026-12-09",
-          13.5
-        ],
-        [
-          "2026-12-10",
-          13.5
-        ],
-        [
-          "2026-12-11",
-          13.5
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -6353,7 +6316,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6426,7 +6389,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6451,14 +6414,6 @@
       "title_kr": "구찌 선글라스",
       "id": "bc5e5e3439",
       "history": [
-        [
-          "2026-12-09",
-          99.99
-        ],
-        [
-          "2026-12-10",
-          99.99
-        ],
         [
           "2026-12-11",
           99.99
@@ -6512,7 +6467,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6536,12 +6491,7 @@
       "obs_n": 0,
       "title_kr": "마크 제이콥스 토트백",
       "id": "437b88eec1",
-      "history": [
-        [
-          "2026-12-10",
-          119.4
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -6613,18 +6563,6 @@
       "title_kr": "콜한 슬리퍼",
       "id": "dd2f1212a2",
       "history": [
-        [
-          "2026-12-08",
-          16.48
-        ],
-        [
-          "2026-12-09",
-          16.48
-        ],
-        [
-          "2026-12-10",
-          16.48
-        ],
         [
           "2026-12-11",
           16.48
@@ -6702,146 +6640,39 @@
       "history": [
         [
           "2026-12-03",
-          32.99
+          13.5
         ],
         [
           "2026-12-04",
-          32.99
+          13.5
         ],
         [
           "2026-12-05",
-          32.99
+          13.5
         ],
         [
           "2026-12-06",
-          32.99
+          13.5
         ],
         [
           "2026-12-07",
-          32.99
+          13.5
         ],
         [
           "2026-12-08",
-          32.99
+          13.5
         ],
         [
           "2026-12-09",
-          32.99
+          13.5
         ],
         [
           "2026-12-10",
-          32.99
+          13.5
         ],
         [
           "2026-12-11",
-          32.99
-        ]
-      ]
-    },
-    {
-      "source": "dealsofamerica",
-      "source_tier": "T2",
-      "url": "https://www.dealsofamerica.com/skechers-mens-john-deere-knox-twin-boots/840361.htm",
-      "title": "Skechers Mens John Deere Knox Twin Boots",
-      "brand": "Skechers",
-      "category": "sports_outdoor",
-      "image": "https://images-na.ssl-images-amazon.com/images/S/mediaservice.woot.com/6d48e88c-85ac-455e-a5e3-f7217084ccb1._AC_US200_.png",
-      "price_current": 39.99,
-      "price_list": 128.0,
-      "price_baseline": null,
-      "price_alltime_low": 39.99,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 53009,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.dealsofamerica.com/skechers-mens-john-deere-knox-twin-boots/840361.htm",
-      "discount_pct": 68.8,
-      "score": 82,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": 25,
-        "category": 17,
-        "bonus": 4,
-        "brand": 6
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-03T05:26:43.138014+00:00",
-      "last_seen": "2026-12-11T20:25:33.157844+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 71553.0,
-      "total_krw_max": 91370.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T20:25:32+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 28,
-      "title_kr": "스케쳐스 남성용 부츠",
-      "id": "cc29afa580",
-      "history": [
-        [
-          "2026-12-03",
-          39.99
-        ],
-        [
-          "2026-12-04",
-          39.99
-        ],
-        [
-          "2026-12-05",
-          39.99
-        ],
-        [
-          "2026-12-06",
-          39.99
-        ],
-        [
-          "2026-12-07",
-          39.99
-        ],
-        [
-          "2026-12-08",
-          39.99
-        ],
-        [
-          "2026-12-09",
-          39.99
-        ],
-        [
-          "2026-12-10",
-          39.99
-        ],
-        [
-          "2026-12-11",
-          39.99
+          13.5
         ]
       ]
     },
@@ -7971,6 +7802,181 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:12+09:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "SSD",
+      "id": "e210ec55c8",
+      "history": [
+        [
+          "2026-12-03",
+          647.12
+        ],
+        [
+          "2026-12-11",
+          647.12
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:bose.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20513304",
+      "title": "Bose QuietComfort ANC Over Ear Headphones $169 + Free S&H",
+      "brand": "Bose",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/4/2/8/1/6/300x300/22886853.thumb",
+      "price_current": 169.0,
+      "price_list": 359.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 27,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 266133,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20513304",
+      "discount_pct": 52.9,
+      "score": 80,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 급상승 27표/134분 → 하한 74",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-11T03:43:36.245314+00:00",
+      "last_seen": "2026-12-11T20:34:08.389701+00:00",
+      "posted_at": "2026-12-11T18:20:30+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Headphones, Headsets & Earbuds",
+        "sd_store": "Bose",
+        "sd_brand": "Bose",
+        "sd_hot_origin": true,
+        "sd_age_min": 134,
+        "sd_votes": 27,
+        "sd_velocity": 12.1,
+        "sd_fp_min": 23
+      },
+      "total_krw_min": 266818.0,
+      "total_krw_max": 300297.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "over",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:34:08+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 10,
+      "title_kr": "보스 헤드폰",
+      "id": "002d87cdb4",
+      "history": [
+        [
+          "2026-12-11",
+          169.0
+        ]
+      ]
+    },
+    {
+      "source": "dealsofamerica",
+      "source_tier": "T2",
+      "url": "https://www.dealsofamerica.com/dell-precision-3490-14in-laptop-ultra-5-256gb-ssd/819748.htm",
+      "title": "Dell Precision 3490 14-inch Laptop w/Ultra 5, 256GB SSD",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/workstations/mobile-workstations/precision/14-3490/media-gallery/workstation-precision-14-3490-nt-gy-gallery-2.psd?hei=200&wid=200&size=200,200",
+      "price_current": 647.12,
+      "price_list": 2227.12,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 943568,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.dealsofamerica.com/dell-precision-3490-14in-laptop-ultra-5-256gb-ssd/819748.htm",
+      "discount_pct": 70.9,
+      "score": 81,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-11T11:24:12+09:00",
       "last_seen": "2026-12-11T20:31:46.338172+00:00",
       "posted_at": "",
       "signals": {
@@ -8031,99 +8037,6 @@
         [
           "2026-12-11",
           647.12
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:slickdeals.net",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20509128",
-      "title": "Pokemon: The Johto Journeys - The Complete Collection (DVD) $12",
-      "brand": "",
-      "category": "etc",
-      "image": "https://static.slickdealscdn.com/attachment/1/5/5/7/3/6/2/300x300/22873008.thumb",
-      "price_current": 12.0,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 23,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 15907,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
-      "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://slickdeals.net/f/20509128",
-      "discount_pct": null,
-      "score": 80,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 5,
-        "bonus": 0,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 23표/99분 → 하한 74",
-        "frontpage": "+6"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-10T12:24:33.599436+00:00",
-      "last_seen": "2026-12-11T20:31:40.646727+00:00",
-      "posted_at": "2026-12-11T18:52:28+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_hot_origin": true,
-        "sd_age_min": 99,
-        "sd_votes": 23,
-        "sd_velocity": 13.9,
-        "sd_fp_min": 39
-      },
-      "total_krw_min": 34451.0,
-      "total_krw_max": 64886.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [
-        "category_unknown"
-      ],
-      "reject_code": "ab_fail",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T20:31:39+00:00",
-      "v2_publish": false,
-      "pass_reason": "",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 9,
-      "title_kr": "Pokemon: The Johto Journeys - The…",
-      "id": "d867c9032a",
-      "history": [
-        [
-          "2026-12-10",
-          11.99
-        ],
-        [
-          "2026-12-11",
-          12.0
         ]
       ]
     },
@@ -9538,34 +9451,6 @@
         [
           "2026-12-04",
           74.96
-        ],
-        [
-          "2026-12-05",
-          74.96
-        ],
-        [
-          "2026-12-06",
-          74.96
-        ],
-        [
-          "2026-12-07",
-          74.96
-        ],
-        [
-          "2026-12-08",
-          74.96
-        ],
-        [
-          "2026-12-09",
-          74.96
-        ],
-        [
-          "2026-12-10",
-          74.96
-        ],
-        [
-          "2026-12-11",
-          74.96
         ]
       ]
     },
@@ -9987,7 +9872,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:38:34.515576+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10013,7 +9898,7 @@
       "id": "871f381f57",
       "history": [
         [
-          "2026-12-10",
+          "2026-12-11",
           90.0
         ]
       ]
@@ -10434,7 +10319,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -10996,7 +10881,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T20:51:19+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11074,7 +10959,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11160,7 +11045,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11233,7 +11118,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11306,7 +11191,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11379,7 +11264,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11403,12 +11288,7 @@
       "obs_n": 0,
       "title_kr": "발렌시아가 선글라스",
       "id": "55bb7e4216",
-      "history": [
-        [
-          "2026-12-10",
-          151.43
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -11457,7 +11337,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11481,24 +11361,7 @@
       "obs_n": 0,
       "title_kr": "빈스 카무토 스웨터",
       "id": "99de399bb5",
-      "history": [
-        [
-          "2026-12-07",
-          6.74
-        ],
-        [
-          "2026-12-08",
-          6.74
-        ],
-        [
-          "2026-12-09",
-          6.74
-        ],
-        [
-          "2026-12-10",
-          6.74
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -11547,7 +11410,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T17:08:36+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12328,12 +12191,7 @@
       "obs_n": 1,
       "title_kr": "캘빈클라인 슬리퍼",
       "id": "0da351bff9",
-      "history": [
-        [
-          "2026-12-10",
-          9.98
-        ]
-      ]
+      "history": []
     },
     {
       "source": "dealsofamerica",
@@ -12925,7 +12783,12 @@
       "obs_n": 4,
       "title_kr": "JBL 사운드바",
       "id": "2f9a68d0df",
-      "history": []
+      "history": [
+        [
+          "2026-12-11",
+          200.0
+        ]
+      ]
     },
     {
       "source": "slickdeals:bestbuy.com",
@@ -12974,7 +12837,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:44:04.523073+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "2026-12-11T06:35:20+00:00",
       "signals": {
         "sd_feeds": [
@@ -13014,7 +12877,7 @@
       "history": [
         [
           "2026-12-11",
-          69.99
+          70.0
         ]
       ]
     },
@@ -14233,7 +14096,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14306,7 +14169,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14379,7 +14242,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:49+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14465,7 +14328,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T12:05:30+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15655,7 +15518,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16116,7 +15979,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T16:39:39+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16895,7 +16758,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17117,7 +16980,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18125,7 +17988,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18396,7 +18259,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19718,7 +19581,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19791,7 +19654,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19864,7 +19727,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19937,7 +19800,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20010,7 +19873,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T11:25:07+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23213,7 +23076,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23286,7 +23149,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23359,7 +23222,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23432,7 +23295,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23759,7 +23622,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23832,7 +23695,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23856,16 +23719,7 @@
       "obs_n": 499,
       "title_kr": "로렌 랄프로렌 원피스",
       "id": "b076cbf051",
-      "history": [
-        [
-          "2026-12-07",
-          46.5
-        ],
-        [
-          "2026-12-10",
-          46.5
-        ]
-      ]
+      "history": []
     },
     {
       "source": "zappos.com",
@@ -23914,7 +23768,7 @@
       "reject_reason": "H7: Barbour 할인 30% < 40% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T20:31:46.338172+00:00",
+      "last_seen": "2026-12-11T20:34:08.410252+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23940,22 +23794,6 @@
       "id": "03c533e4cc",
       "history": [
         [
-          "2026-12-05",
-          66.0
-        ],
-        [
-          "2026-12-06",
-          66.0
-        ],
-        [
-          "2026-12-07",
-          66.0
-        ],
-        [
-          "2026-12-08",
-          66.0
-        ],
-        [
           "2026-12-11",
           44.0
         ]
@@ -23967,12 +23805,13 @@
   "fx_jpy_krw": 8.211,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-11T20:29:28+00:00",
+      "T1": "2026-12-11T20:30:40+00:00",
       "T2": "2026-12-11T20:22:32+00:00",
       "T3": "2026-12-11T19:30:41+00:00",
       "T4": "2026-12-11T19:11:52+00:00"
     },
     "recent_gaps_min": [
+      1,
       12,
       6,
       1,
@@ -24001,7 +23840,7 @@
       7,
       3,
       3,
-      6
+      9
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -24009,35 +23848,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-11T20:31:40+00:00"
+      "at": "2026-12-11T20:34:08+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-11T20:29:40+00:00",
+        "at": "2026-12-11T20:30:49+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-11T20:29:48+00:00",
+        "at": "2026-12-11T20:32:26+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-11T20:29:48+00:00",
+        "at": "2026-12-11T20:32:26+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-11T20:30:31+00:00",
+        "at": "2026-12-11T20:33:08+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-11T20:31:32+00:00",
+        "at": "2026-12-11T20:34:07+00:00",
         "ok": true,
         "n": 11,
         "err": ""
@@ -24108,16 +23947,16 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-11T20:30:31+00:00",
+        "at": "2026-12-11T20:33:08+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-11T20:31:38+00:00",
-        "state": "정상",
-        "mails": 105,
-        "deals": 31
+        "at": "2026-12-11T20:34:07+00:00",
+        "state": "목록없음(RADAR_IMAP_ACCOUNTS 비어 있음), gmail:정상",
+        "mails": 33,
+        "deals": 11
       },
       "imap_env_names": [
         "'RADAR_IMAP_PASS'",
@@ -24232,7 +24071,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:29:19+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       },
       {
         "url": "https://www.macys.com/)",
@@ -24247,7 +24086,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T13:29:27+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -24262,7 +24101,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -24277,7 +24116,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -24292,7 +24131,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -24307,7 +24146,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T20:31:40+00:00"
+        "last_seen": "2026-12-11T20:34:08+00:00"
       }
     ],
     "totals": {
