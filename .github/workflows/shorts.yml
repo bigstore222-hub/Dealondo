@@ -46,7 +46,8 @@ jobs:
       - name: 도구 설치(ffmpeg·한글 글꼴·크로미움·Whisper)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
-          pip install -q playwright==1.65.2 faster-whisper google-auth google-api-python-client
+          # av<16: faster-whisper 가 av.open(metadata_errors=…) 를 쓰는데 PyAV 16 에서 그 인자가 빠졌다(12/11 실측 TypeError)
+          pip install -q playwright==1.65.2 faster-whisper "av<16" google-auth google-api-python-client
           python -m playwright install --with-deps chromium
       - name: 이전 상태·Whisper 모델 불러오기
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
