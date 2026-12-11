@@ -2364,7 +2364,8 @@
    "already": false,
    "photo_msg": 6707,
    "msg": 6720,
-   "status": "capped"
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DgyrxMaiaat"
   },
   "bc3212ba": {
    "created": "2026-12-11T11:24:26+09:00",
@@ -2531,7 +2532,8 @@
    "already": false,
    "photo_msg": 6715,
    "msg": 6721,
-   "status": "capped"
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DgyrsG4iZBO"
   },
   "9d597b5c": {
    "created": "2026-12-11T11:40:23+09:00",
@@ -2839,7 +2841,15 @@
   303763514,
   303763515,
   303763516,
-  303763517
+  303763517,
+  303763520,
+  303763521,
+  303763522,
+  303763523,
+  303763524,
+  303763525,
+  303763526,
+  303763527
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2990,11 +3000,6 @@
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T05:48:29+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-10T08:49:30+09:00",
    "updates": 0,
@@ -3188,6 +3193,15 @@
   {
    "at": "2026-12-11T11:42:01+09:00",
    "updates": 0,
+   "errors": [
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
+   ]
+  },
+  {
+   "at": "2026-12-11T11:47:40+09:00",
+   "updates": 8,
    "errors": [
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
