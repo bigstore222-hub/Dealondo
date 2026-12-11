@@ -21,6 +21,8 @@ def test_numbers_korean_units_and_formats():
     assert S.numbers("정가 498달러에서 79.99달러, 84% 할인") == [498, 79.99, 84]
     assert S.numbers("$1,234 · 200달러 이하 https://x.com/p/10005065") == [1234, 200]
     assert S.numbers("123만 원") == [1230000]
+    assert S.numbers("약 5만 2000원에서 72000원 사이") == [52000, 72000]       # 받아쓰기 표기(12/11 실측)
+    assert S.numbers("5만 원에서 3개") == [50000, 3]                           # 사이에 글자가 있으면 따로
 
 
 def test_hangul_numbers_from_transcript():

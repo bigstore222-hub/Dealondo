@@ -120,8 +120,9 @@ def numbers(text: str) -> list[float]:
         v = float(m.group(1).replace(",", ""))
         u = m.group(2)
         val = v * UNIT[u] if u else v
-        if (cur is not None and last_unit and u and UNIT[u] < UNIT[last_unit]
-                and text[last_end:m.start()].strip() == ""):
+        # '14만 9천' 처럼 작은 단위가 이어지거나, 받아쓰기의 '5만 2000' 처럼 단위 없는 작은 수가 이어지면 합친다
+        if (cur is not None and last_unit and text[last_end:m.start()].strip() == ""
+                and (UNIT[u] < UNIT[last_unit] if u else val < UNIT[last_unit])):
             cur += val
         else:
             if cur is not None:
