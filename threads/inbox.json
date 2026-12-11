@@ -2363,8 +2363,8 @@
    "hook": "",
    "already": false,
    "photo_msg": 6707,
-   "msg": 6745,
-   "status": "waiting",
+   "msg": 6756,
+   "status": "capped",
    "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/0afccabb.png"
   },
   "bc3212ba": {
@@ -2637,9 +2637,10 @@
    "hook": "pct",
    "already": false,
    "photo_msg": 6731,
-   "msg": 6752,
-   "status": "waiting",
-   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/8a753922.png"
+   "msg": 6753,
+   "status": "posted",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/8a753922.png",
+   "link": "https://www.threads.com/@deal_ondo/post/DgyslwnCQ97"
   },
   "503066ef": {
    "created": "2026-12-11T11:42:36+09:00",
@@ -2744,19 +2745,11 @@
    "already": false,
    "img_ok": false,
    "msg": 6747,
-   "status": "waiting",
+   "status": "duplicate",
    "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/503066ef.png"
   }
  },
  "done_updates": [
-  303763318,
-  303763319,
-  303763320,
-  303763321,
-  303763322,
-  303763323,
-  303763324,
-  303763325,
   303763326,
   303763327,
   303763328,
@@ -2956,7 +2949,11 @@
   303763522,
   303763523,
   303763526,
-  303763527
+  303763527,
+  303763528,
+  303763529,
+  303763530,
+  303763531
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3107,11 +3104,6 @@
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T08:49:30+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-10T09:02:06+09:00",
    "updates": 0,
@@ -3314,6 +3306,11 @@
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
    ]
+  },
+  {
+   "at": "2026-12-11T11:53:15+09:00",
+   "updates": 4,
+   "errors": []
   }
  ],
  "info": {
