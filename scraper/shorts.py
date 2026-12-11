@@ -209,7 +209,8 @@ def tts(text: str, out: Path) -> None:
     body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": VOICE},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": RATE}}
     r = AuthorizedSession(cred).post("https://texttospeech.googleapis.com/v1/text:synthesize", json=body, timeout=60)
-    r.raise_for_status()
+    if not r.ok:                                # 본문에 이유가 있다(API 미사용·결제 미연결 등)
+        raise RuntimeError(f"TTS {r.status_code}: {r.text[:200]}")
     out.write_bytes(base64.b64decode(r.json()["audioContent"]))     # LINEAR16 은 WAV 머리글이 붙어 온다
 
 
