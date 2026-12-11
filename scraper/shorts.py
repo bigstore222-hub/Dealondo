@@ -412,4 +412,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as e:                     # 매일 예약 실행이 조용히 실패하지 않게(로그는 로그인해야 보임)
+        _tg(f"🔴 [쇼츠] 실패 — {type(e).__name__}: {html.escape(str(e)[:300])}")
+        raise
