@@ -2856,6 +2856,37 @@
    "photo_msg": 6836,
    "msg": 6837,
    "status": "waiting"
+  },
+  "dfc6e497": {
+   "created": "2026-12-11T20:51:14+09:00",
+   "url": "https://www.zappos.com/product/10031444",
+   "deal": {
+    "url": "https://www.zappos.com/product/10031444",
+    "source": "zappos.com",
+    "store_name": "Zappos",
+    "title": "Advantage Dri-FIT High-Waisted Tennis Skirt",
+    "brand": "Nike",
+    "category": "etc",
+    "price_current": 18.0,
+    "price_list": 90.0,
+    "image": "https://m.media-amazon.com/images/I/61bW6AGZDoL._SX700_.jpg",
+    "gender": null,
+    "buy_url": "https://www.zappos.com/product/10031444",
+    "discount_pct": 80,
+    "krw_effective": 23860
+   },
+   "seen": "2026-12-11T20:50:31+09:00",
+   "text": "🇺🇸 나이키 스커트, 직구할 만한지 계산해봤어요.\n\n면세한도 $200 안이라 세금 걱정 없어요.\n원화로 약 2만 4천 원, 여기에 배대지 배송비만 더하면 돼요.\n\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n이 가격, 직구해볼 만할까요?",
+   "reply": "상품 링크: https://www.zappos.com/product/10031444\n다른 사이즈·색상은 링크에서 확인하세요.",
+   "notes": [
+    "알림 메시지에 적힌 가격으로 썼어요. 지금 가격인지 확인하세요."
+   ],
+   "angle": "basic",
+   "hook": "calc",
+   "already": false,
+   "img_ok": false,
+   "msg": 6878,
+   "status": "capped"
   }
  },
  "done_updates": [
@@ -3058,7 +3089,9 @@
   303763547,
   303763548,
   303763549,
-  303763550
+  303763550,
+  303763554,
+  303763555
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3211,11 +3244,6 @@
   "zappos.com/product/10046000"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T15:57:53+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-10T16:40:30+09:00",
    "updates": 3,
@@ -3422,6 +3450,15 @@
    "at": "2026-12-11T20:23:07+09:00",
    "updates": 0,
    "errors": []
+  },
+  {
+   "at": "2026-12-11T20:52:24+09:00",
+   "updates": 2,
+   "errors": [
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
+    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
+   ]
   }
  ],
  "info": {
@@ -7943,6 +7980,25 @@
     "title_kr": "빈스 슬리퍼",
     "id": "53e7a2a3f8",
     "history": []
+   }
+  },
+  "zappos.com/product/10031444": {
+   "created": "2026-12-11T20:51:14+09:00",
+   "url": "https://www.zappos.com/product/10031444",
+   "deal": {
+    "url": "https://www.zappos.com/product/10031444",
+    "source": "zappos.com",
+    "store_name": "Zappos",
+    "title": "Advantage Dri-FIT High-Waisted Tennis Skirt",
+    "brand": "Nike",
+    "category": "etc",
+    "price_current": 18.0,
+    "price_list": 90.0,
+    "image": "https://m.media-amazon.com/images/I/61bW6AGZDoL._SX700_.jpg",
+    "gender": null,
+    "buy_url": "https://www.zappos.com/product/10031444",
+    "discount_pct": 80,
+    "krw_effective": 23860
    }
   }
  }
