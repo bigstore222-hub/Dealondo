@@ -87,6 +87,10 @@
   {
    "d": "2026-12-11",
    "n": 0
+  },
+  {
+   "d": "2026-12-12",
+   "n": 0
   }
  ],
  "token": {
@@ -94,6 +98,6 @@
   "ok": true,
   "warned": []
  },
- "at": "2026-12-11T23:57:45+09:00",
- "error": "HTTP 400 · OAuthException 10/: (#10) Application does not have permission for this action"
+ "at": "2026-12-12T02:57:54+09:00",
+ "error": "HTTP 400 · GraphMethodException 100/33: Unsupported get request. Object with ID '18119496725025087' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Ple"
 }
