@@ -2363,9 +2363,9 @@
    "hook": "",
    "already": false,
    "photo_msg": 6707,
-   "msg": 6720,
-   "status": "posted",
-   "link": "https://www.threads.com/@deal_ondo/post/DgyrxMaiaat"
+   "msg": 6745,
+   "status": "waiting",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/0afccabb.png"
   },
   "bc3212ba": {
    "created": "2026-12-11T11:24:26+09:00",
@@ -2533,10 +2533,10 @@
    "photo_msg": 6715,
    "msg": 6721,
    "status": "posted",
-   "link": "https://www.threads.com/@deal_ondo/post/DgyrsG4iZBO"
+   "link": "https://www.threads.com/@deal_ondo/post/DgyrqdclUcq"
   },
-  "9d597b5c": {
-   "created": "2026-12-11T11:40:23+09:00",
+  "8a753922": {
+   "created": "2026-12-11T11:41:01+09:00",
    "url": "https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch",
    "deal": {
     "source": "shop.simon.com",
@@ -2629,16 +2629,123 @@
      ]
     ]
    },
-   "seen": "2026-12-11T11:40:23.401940+09:00",
+   "seen": "2026-12-11T11:41:00.985474+09:00",
    "text": "🇺🇸 할인율만 보고 결정하지 마세요. 마이클 코어스 지갑 75% 할인, 진짜 볼 숫자는 약 5만 2천 원.\n\n마이클 코어스 지갑 · Shop에서 75% 할인 중이에요.\n원화로 약 5만 2천 원, 여기에 배대지 배송비만 더하면 돼요.\n$200 아래라 관부가세 없이 받아요.\n\n할인 폭이 큰 브랜드 딜은 인기 사이즈부터 빠져요.\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n마이클 코어스는 이 가격 아니면 손이 안 가던데, 다들 어떠세요?",
    "reply": "상품 링크: https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch\n이런 딜을 매일 골라서 계속 올려요.",
    "notes": [],
    "angle": "brand",
    "hook": "pct",
    "already": false,
-   "photo_msg": 6728,
-   "msg": 6729,
-   "status": "waiting"
+   "photo_msg": 6731,
+   "msg": 6752,
+   "status": "waiting",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/8a753922.png"
+  },
+  "503066ef": {
+   "created": "2026-12-11T11:42:36+09:00",
+   "url": "https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch",
+   "deal": {
+    "source": "shop.simon.com",
+    "source_tier": "T3",
+    "url": "https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch",
+    "title": "Cooper Logo Billfold Wallet With Coin Pouch",
+    "brand": "Michael Kors",
+    "category": "premium_fashion",
+    "image": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f4beec0153d14ac9b45226f9ffb32125.jpg?v=1780913409",
+    "price_current": 39.0,
+    "price_list": 158.0,
+    "price_baseline": null,
+    "price_alltime_low": 39.0,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 51696,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "api",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch",
+    "discount_pct": 75.3,
+    "score": 96,
+    "score_breakdown": {
+     "discount_depth": 35,
+     "price_history": 25,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-04T03:14:42.701126+00:00",
+    "last_seen": "2026-12-11T02:05:38.461311+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 70240.0,
+    "total_krw_max": 90057.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-11",
+    "checked_at": "2026-12-11T02:05:37+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 656,
+    "title_kr": "마이클 코어스 지갑",
+    "id": "cb8dd9e58a",
+    "history": [
+     [
+      "2026-12-04",
+      39.0
+     ],
+     [
+      "2026-12-08",
+      39.0
+     ],
+     [
+      "2026-12-09",
+      39.0
+     ],
+     [
+      "2026-12-10",
+      39.0
+     ],
+     [
+      "2026-12-11",
+      39.0
+     ]
+    ]
+   },
+   "seen": "2026-12-11T11:42:36.263265+09:00",
+   "text": "🇺🇸 Shop에 마이클 코어스 지갑 75% 할인 떴어요.\n\n$200 아래라 관부가세 없이 받아요.\n원화로 약 5만 2천 원, 여기에 배대지 배송비만 더하면 돼요.\n\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n이 가격, 직구해볼 만할까요?",
+   "reply": "상품 링크: https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch\n이런 딜을 매일 골라서 계속 올려요.",
+   "notes": [],
+   "angle": "basic",
+   "hook": "",
+   "already": false,
+   "img_ok": false,
+   "msg": 6747,
+   "status": "waiting",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/503066ef.png"
   }
  },
  "done_updates": [
@@ -2842,12 +2949,12 @@
   303763515,
   303763516,
   303763517,
+  303763518,
+  303763519,
   303763520,
   303763521,
   303763522,
   303763523,
-  303763524,
-  303763525,
   303763526,
   303763527
  ],
@@ -2923,7 +3030,7 @@
   "2026-12-09-저녁": "a739cc58",
   "2026-12-10-점심": "faa06d0c",
   "2026-12-10-저녁": "e8d60c8e",
-  "2026-12-11-점심": "9d597b5c"
+  "2026-12-11-점심": "8a753922"
  },
  "picked_urls": [
   "6pm.com/product/9961271",
@@ -3191,8 +3298,8 @@
    "errors": []
   },
   {
-   "at": "2026-12-11T11:42:01+09:00",
-   "updates": 0,
+   "at": "2026-12-11T11:49:54+09:00",
+   "updates": 8,
    "errors": [
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
@@ -7400,7 +7507,7 @@
    }
   },
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch": {
-   "created": "2026-12-11T11:40:23+09:00",
+   "created": "2026-12-11T11:41:01+09:00",
    "url": "https://shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch",
    "deal": {
     "source": "shop.simon.com",
