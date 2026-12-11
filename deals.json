@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T20:51:52.140764+00:00",
-  "count": 278,
+  "generated_at": "2026-12-11T20:54:06.127002+00:00",
+  "count": 281,
   "deals": [
     {
       "source": "shop.simon.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -141,7 +141,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1207,7 +1207,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1300,7 +1300,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2436,7 +2436,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T02:43:02.601593+00:00",
-      "last_seen": "2026-12-11T14:47:48.966587+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-11T02:25:28+00:00",
       "signals": {
         "sd_feeds": [
@@ -2528,7 +2528,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T02:13:25.192476+00:00",
-      "last_seen": "2026-12-11T14:47:48.966587+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-11T00:02:29+00:00",
       "signals": {
         "sd_feeds": [
@@ -2573,6 +2573,98 @@
         [
           "2026-12-11",
           125.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:ebay.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20514144",
+      "title": "adidas Men's Adizero EVO SL Shoes $60 + Free S&H",
+      "brand": "Adidas",
+      "category": "sports_outdoor",
+      "image": "https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22886109.thumb",
+      "price_current": 60.0,
+      "price_list": 150.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "FLASH50SALE",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 44,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 79533,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "public",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20514144",
+      "discount_pct": 60.0,
+      "score": 92,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 17,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "코드딜 A+ · 코드 적용 후 60% · 알려진 브랜드 · 미국 커뮤니티 추천 44 → 하한 86",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-11T20:54:01.519231+00:00",
+      "last_seen": "2026-12-11T20:54:05.347478+00:00",
+      "posted_at": "2026-12-11T19:28:46+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Men's Shoes",
+        "sd_store": "eBay",
+        "sd_brand": "adidas",
+        "sd_hot_origin": false,
+        "sd_age_min": 85,
+        "sd_votes": 44,
+        "sd_velocity": 31.0,
+        "sd_fp_min": 85,
+        "code_grade": "A+",
+        "code_why": "코드 적용 후 60% · 알려진 브랜드 · 미국 커뮤니티 추천 44"
+      },
+      "total_krw_min": 98077.0,
+      "total_krw_max": 117894.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:54:02+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "아디다스 남성용 운동화",
+      "id": "45d7f5a789",
+      "history": [
+        [
+          "2026-12-11",
+          60.0
         ]
       ]
     },
@@ -3544,12 +3636,90 @@
       "obs_n": 28,
       "title_kr": "나이키 남성용 운동화",
       "id": "cb0b0117ad",
-      "history": [
-        [
-          "2026-12-10",
-          61.48
-        ]
-      ]
+      "history": []
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20473839",
+      "title": "National Geographic Blue Marble Super Gross Chemistry STEM Kit w/ 45 Experiments $15",
+      "brand": "",
+      "category": "etc",
+      "image": "https://static.slickdealscdn.com/attachment/4/5/4/3/2/5/300x300/22877097.thumb",
+      "price_current": 15.0,
+      "price_list": null,
+      "price_baseline": null,
+      "price_alltime_low": 14.99,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 170,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 19789,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20473839",
+      "discount_pct": null,
+      "score": 92,
+      "score_breakdown": {
+        "discount_depth": 0,
+        "price_history": 0,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "slickdeals": "Hot Deals 폭발 170표/164분 → 하한 86",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-04T11:43:53.075765+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
+      "posted_at": "2026-12-10T15:55:47+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_hot_origin": true,
+        "sd_age_min": 164,
+        "sd_votes": 170,
+        "sd_velocity": 62.3,
+        "sd_fp_min": -4642
+      },
+      "total_krw_min": 38246.0,
+      "total_krw_max": 68536.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-10",
+      "checked_at": "2026-12-10T18:39:27+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 48,
+      "title_kr": "National Geographic Blue Marble Super Gross…",
+      "id": "2056d7bc11",
+      "history": []
     },
     {
       "source": "slickdeals:nike.com",
@@ -3600,7 +3770,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-06T10:33:53.739500+00:00",
-      "last_seen": "2026-12-11T14:42:00.315356+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-08T23:58:14+00:00",
       "signals": {
         "sd_feeds": [
@@ -3671,7 +3841,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4748,7 +4918,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4836,7 +5006,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4909,7 +5079,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T23:21:41.107917+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4991,7 +5161,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5069,7 +5239,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T17:15:26.385742+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6449,7 +6619,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6522,7 +6692,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6608,7 +6778,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7960,7 +8130,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:12+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8016,7 +8186,96 @@
         [
           "2026-12-10",
           647.12
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:bose.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20513304",
+      "title": "Bose QuietComfort ANC Over Ear Headphones $169 + Free S&H",
+      "brand": "Bose",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/4/2/8/1/6/300x300/22886853.thumb",
+      "price_current": 169.0,
+      "price_list": 359.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 37,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 266133,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20513304",
+      "discount_pct": 52.9,
+      "score": 80,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 급상승 37표/154분 → 하한 74",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-11T03:43:36.245314+00:00",
+      "last_seen": "2026-12-11T20:54:05.347478+00:00",
+      "posted_at": "2026-12-11T18:20:30+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
         ],
+        "sd_cat": "Headphones, Headsets & Earbuds",
+        "sd_store": "Bose",
+        "sd_brand": "Bose",
+        "sd_hot_origin": true,
+        "sd_age_min": 154,
+        "sd_votes": 37,
+        "sd_velocity": 14.5,
+        "sd_fp_min": 23
+      },
+      "total_krw_min": 266818.0,
+      "total_krw_max": 300297.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "over",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:54:02+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 11,
+      "title_kr": "보스 헤드폰",
+      "id": "002d87cdb4",
+      "history": [
         [
           "2026-12-11",
           647.12
@@ -8962,99 +9221,6 @@
       ]
     },
     {
-      "source": "slickdeals:slickdeals.net",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20478813",
-      "title": "adidas Men's Country II Shoes (Orbit Green / Cream White / Focus Olive) $31 + Free S&H",
-      "brand": "Adidas",
-      "category": "sports_outdoor",
-      "image": "https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22790826.thumb",
-      "price_current": 31.0,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": 31.0,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "DEC50",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 58,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 40897,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
-      "code_kind": "public",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20478813",
-      "discount_pct": null,
-      "score": 80,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": 25,
-        "category": 17,
-        "bonus": 4,
-        "brand": 6,
-        "code_deal": "코드 있음 · 가산 없음(코드 적용 후 0%)",
-        "slickdeals": "Hot Deals 급상승 58표/172분 → 하한 74",
-        "frontpage": "+6"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-05T03:23:51.113105+00:00",
-      "last_seen": "2026-12-11T14:42:00.315356+00:00",
-      "posted_at": "2026-12-10T04:49:15+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_hot_origin": true,
-        "sd_age_min": 172,
-        "sd_votes": 58,
-        "sd_velocity": 20.2,
-        "sd_fp_min": 62,
-        "code_grade": "",
-        "code_why": "코드 적용 후 0%"
-      },
-      "total_krw_min": 59354.0,
-      "total_krw_max": 79077.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "ab_fail",
-      "fx_date": "2026-12-10",
-      "checked_at": "2026-12-10T07:41:20+00:00",
-      "v2_publish": false,
-      "pass_reason": "",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 11,
-      "title_kr": "아디다스 남성용 운동화",
-      "id": "e2b765d1cb",
-      "history": [
-        [
-          "2026-12-05",
-          31.0
-        ],
-        [
-          "2026-12-10",
-          31.0
-        ]
-      ]
-    },
-    {
       "source": "slickdeals:rei.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20472888",
@@ -9696,7 +9862,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T02:13:25.192476+00:00",
-      "last_seen": "2026-12-11T14:47:48.966587+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-11T00:42:44+00:00",
       "signals": {
         "sd_feeds": [
@@ -9788,7 +9954,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T02:13:25.192476+00:00",
-      "last_seen": "2026-12-11T14:47:48.966587+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-10T23:38:32+00:00",
       "signals": {
         "sd_feeds": [
@@ -9883,7 +10049,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:38:34.515576+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10330,7 +10496,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -10892,7 +11058,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T20:51:19+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10970,7 +11136,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11056,7 +11222,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11129,7 +11295,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11202,7 +11368,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11275,7 +11441,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11353,7 +11519,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11443,7 +11609,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T17:08:36+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12232,6 +12398,100 @@
       ]
     },
     {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20475444",
+      "title": "Bonsenkitchen Handheld Vacuum Sealer w/ 30 Reusable Bags & Detachable Water Tank $20 + Free S&H",
+      "brand": "",
+      "category": "home",
+      "image": "https://static.slickdealscdn.com/attachment/3/8/8/1/8/1/300x300/22895607.thumb",
+      "price_current": 20.0,
+      "price_list": 40.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "F9ADDLNG",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 61,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 26511,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "public",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20475444",
+      "discount_pct": 50.0,
+      "score": 75,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 8,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "코드딜 B · 코드 적용 후 50% · 무명 브랜드 · 미국 커뮤니티 추천 61 → 하한 62",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-11T19:44:11.611974+00:00",
+      "last_seen": "2026-12-11T20:54:05.347478+00:00",
+      "posted_at": "2026-12-11T18:56:39+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Small Appliances",
+        "sd_store": "Amazon",
+        "sd_hot_origin": false,
+        "sd_age_min": 117,
+        "sd_votes": 61,
+        "sd_velocity": 31.2,
+        "sd_fp_min": 48,
+        "code_grade": "B",
+        "code_why": "코드 적용 후 50% · 무명 브랜드 · 미국 커뮤니티 추천 61"
+      },
+      "total_krw_min": 45055.0,
+      "total_krw_max": 75490.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "bulky_warn",
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:54:02+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 4,
+      "title_kr": "청소기",
+      "id": "383a797fc8",
+      "history": [
+        [
+          "2026-12-11",
+          20.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/calvin-klein-cmolin-ivo01-150-sandal/847834.htm",
@@ -12660,6 +12920,98 @@
       ]
     },
     {
+      "source": "slickdeals:samsung.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20511531",
+      "title": "Samsung EPP/EDU: 27\" Odyssey OLED G70SH 4K UHD 165Hz Monitor + COD MW4 $480 + Free S&H",
+      "brand": "Activision",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/2/1/6/8/2/2/0/300x300/22879917.thumb",
+      "price_current": 480.0,
+      "price_list": 999.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 34,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 755881,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20511531",
+      "discount_pct": 52.0,
+      "score": 74,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-11T20:54:01.519231+00:00",
+      "last_seen": "2026-12-11T20:54:05.347478+00:00",
+      "posted_at": "2026-12-11T19:41:52+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Gaming Monitors",
+        "sd_store": "Samsung",
+        "sd_brand": "Activision",
+        "sd_hot_origin": false,
+        "sd_age_min": 72,
+        "sd_votes": 34,
+        "sd_velocity": 28.3,
+        "sd_fp_min": 72
+      },
+      "total_krw_min": 720289.0,
+      "total_krw_max": 753767.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "over",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:54:02+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "Activision 모니터",
+      "id": "af2740e5d8",
+      "history": [
+        [
+          "2026-12-11",
+          480.0
+        ]
+      ]
+    },
+    {
       "source": "dealnews",
       "source_tier": "T2",
       "url": "https://www.dealnews.com/lululemon-We-Made-Too-Much-Specials-Up-to-72-off-free-shipping/22489308.html?iref=rss",
@@ -12870,7 +13222,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:44:04.523073+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-11T06:35:20+00:00",
       "signals": {
         "sd_feeds": [
@@ -14129,7 +14481,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14202,7 +14554,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14275,7 +14627,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:49+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14361,7 +14713,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T12:05:30+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15551,7 +15903,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16012,7 +16364,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T16:39:39+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16538,7 +16890,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T02:43:02.601593+00:00",
-      "last_seen": "2026-12-11T14:47:48.966587+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "2026-12-11T01:52:52+00:00",
       "signals": {
         "sd_feeds": [
@@ -16791,7 +17143,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17040,6 +17392,79 @@
       "history": []
     },
     {
+      "source": "macys.com",
+      "source_tier": "T2",
+      "url": "https://www.macys.com/shop/product/club-room-mens-100-cashmere-sweater-macys-exclusive?ID=26899997",
+      "title": "Club Room Mens Cashmere Sweater Macys",
+      "brand": "",
+      "category": "etc",
+      "image": null,
+      "price_current": 49.93,
+      "price_list": 249.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 65871,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/club-room-mens-100-cashmere-sweater-macys-exclusive?ID=26899997",
+      "discount_pct": 79.9,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-10T15:39:38+09:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "남성용 스웨터",
+      "id": "f94d43bedb",
+      "history": []
+    },
+    {
       "source": "nordstrom.com",
       "source_tier": "T2",
       "url": "https://www.nordstrom.com/s/cotton-trapeze-shirtdress/9059258?color=44444GKUUF&size=6",
@@ -17111,6 +17536,99 @@
       "title_kr": "Cotton Trapeze Shirtdress",
       "id": "064f24f5b3",
       "history": []
+    },
+    {
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20517669",
+      "title": "Dragon Alliance Snow Goggles (Various Styles/Colors) from $18 + Free Shipping",
+      "brand": "Dragon",
+      "category": "etc",
+      "image": "https://static.slickdealscdn.com/attachment/3/4/2/9/3/0/8/300x300/22896498.thumb",
+      "price_current": 18.0,
+      "price_list": 75.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "GWXFKDJ20",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 1,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 23860,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": false,
+      "code_kind": "public",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20517669",
+      "discount_pct": 76.0,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "코드딜 C · 코드 적용 후 76% · 무명 브랜드 · 미국 커뮤니티 추천 1",
+        "code_cap": "코드딜 검증 부족 → 상한 64"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-11T20:34:07.726785+00:00",
+      "last_seen": "2026-12-11T20:54:05.347478+00:00",
+      "posted_at": "2026-12-11T19:57:40+00:00",
+      "signals": {
+        "sd_feeds": [
+          "hotdeals"
+        ],
+        "sd_cat": "Ski & Snowboard",
+        "sd_store": "EyeDictive",
+        "sd_brand": "Dragon",
+        "sd_hot_origin": true,
+        "sd_age_min": 56,
+        "sd_votes": 1,
+        "sd_velocity": 1.1,
+        "code_grade": "C",
+        "code_why": "코드 적용 후 76% · 무명 브랜드 · 미국 커뮤니티 추천 1"
+      },
+      "total_krw_min": 42404.0,
+      "total_krw_max": 72839.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T20:54:02+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "title_kr": "Dragon Alliance Snow Goggles from",
+      "id": "087677a8d6",
+      "history": [
+        [
+          "2026-12-11",
+          18.0
+        ]
+      ]
     },
     {
       "source": "www.endclothing.com",
@@ -18021,7 +18539,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18292,7 +18810,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19614,7 +20132,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19687,7 +20205,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19760,7 +20278,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19833,7 +20351,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19906,7 +20424,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T11:25:07+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23109,7 +23627,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23182,7 +23700,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23255,7 +23773,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23328,7 +23846,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23655,7 +24173,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23728,7 +24246,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23810,7 +24328,7 @@
       "reject_reason": "H7: Barbour 할인 30% < 40% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T20:51:52.140764+00:00",
+      "last_seen": "2026-12-11T20:54:06.127002+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23863,12 +24381,13 @@
   "fx_jpy_krw": 8.211,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-11T20:49:28+00:00",
+      "T1": "2026-12-11T20:50:32+00:00",
       "T2": "2026-12-11T20:22:32+00:00",
       "T3": "2026-12-11T19:30:41+00:00",
       "T4": "2026-12-11T19:11:52+00:00"
     },
     "recent_gaps_min": [
+      3,
       12,
       4,
       4,
@@ -23897,7 +24416,7 @@
       5,
       1,
       1,
-      11
+      13
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -23905,35 +24424,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-11T20:51:45+00:00"
+      "at": "2026-12-11T20:54:05+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-11T20:49:38+00:00",
+        "at": "2026-12-11T20:50:42+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-11T20:49:47+00:00",
+        "at": "2026-12-11T20:52:20+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-11T20:49:47+00:00",
+        "at": "2026-12-11T20:52:20+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-11T20:50:30+00:00",
+        "at": "2026-12-11T20:53:02+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-11T20:51:37+00:00",
+        "at": "2026-12-11T20:54:01+00:00",
         "ok": true,
         "n": 11,
         "err": ""
@@ -23985,6 +24504,12 @@
         "ok": true,
         "n": 41,
         "err": ""
+      },
+      "kr_price:enuri": {
+        "at": "2026-12-11T20:54:05+00:00",
+        "ok": true,
+        "n": 1,
+        "err": ""
       }
     },
     "weekly_backup": {
@@ -24004,25 +24529,22 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-11T20:50:30+00:00",
+        "at": "2026-12-11T20:53:02+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-11T20:51:44+00:00",
-        "state": "정상",
-        "mails": 105,
-        "deals": 31
+        "at": "2026-12-11T20:54:01+00:00",
+        "state": "목록없음(RADAR_IMAP_ACCOUNTS 비어 있음), gmail:정상",
+        "mails": 33,
+        "deals": 11
       },
       "imap_env_names": [
         "'RADAR_IMAP_PASS'",
         "'RADAR_IMAP_USER'"
       ],
-      "ignored_senders": {
-        "send.projects-software.com": 1,
-        "secondipity.com": 1
-      }
+      "ignored_senders": {}
     },
     "recent": [
       {
@@ -24128,7 +24650,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:29:19+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       },
       {
         "url": "https://www.macys.com/)",
@@ -24143,7 +24665,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T13:29:27+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -24158,7 +24680,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -24173,7 +24695,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -24188,7 +24710,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -24203,7 +24725,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T20:51:46+00:00"
+        "last_seen": "2026-12-11T20:54:06+00:00"
       }
     ],
     "totals": {
