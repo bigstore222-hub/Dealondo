@@ -2981,15 +2981,11 @@
    "already": false,
    "img_ok": false,
    "msg": 6879,
-   "status": "capped"
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/Dgzqr5qiXbp"
   }
  },
  "done_updates": [
-  303763349,
-  303763350,
-  303763351,
-  303763352,
-  303763353,
   303763354,
   303763355,
   303763356,
@@ -3189,7 +3185,9 @@
   303763552,
   303763553,
   303763554,
-  303763555
+  303763555,
+  303763556,
+  303763557
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3342,11 +3340,6 @@
   "zappos.com/product/10046000"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T16:40:30+09:00",
-   "updates": 3,
-   "errors": []
-  },
   {
    "at": "2026-12-10T17:52:32+09:00",
    "updates": 0,
@@ -3557,6 +3550,11 @@
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
     "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
    ]
+  },
+  {
+   "at": "2026-12-11T20:55:46+09:00",
+   "updates": 2,
+   "errors": []
   }
  ],
  "info": {
