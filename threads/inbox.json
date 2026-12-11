@@ -2748,10 +2748,41 @@
    "msg": 6747,
    "status": "duplicate",
    "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/503066ef.png"
+  },
+  "c9796026": {
+   "created": "2026-12-11T12:05:30+09:00",
+   "url": "https://slickdeals.net/f/20513034",
+   "deal": {
+    "url": "https://slickdeals.net/f/20513034",
+    "source": "slickdeals.net",
+    "store_name": "Slickdeals",
+    "title": "x coca-cola samba og shoes men & women's shoes",
+    "brand": "Adidas",
+    "category": "etc",
+    "price_current": 39.0,
+    "price_list": 130.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://slickdeals.net/f/20513034",
+    "discount_pct": 70,
+    "krw_effective": 51696
+   },
+   "seen": "2026-12-11T12:03:25+09:00",
+   "text": "🇺🇸 관부가세·환율 계산 끝냈어요. 결론은 아래에.\n\n아디다스 운동화 (여성용) · 미국 쇼핑몰\n미국 쇼핑몰 · $130짜리가 $39, 70% 할인\n관부가세 없음(미국발 $200 이하).\n후기에 'runs small/large'가 있는지 먼저 보면 실패가 줄어요.\n\n딜온도 판단: 할인 폭이 크고 관부가세도 없어서 직구할 만해요.\n미국 사이즈, 평소보다 반 치수 작게 사세요 크게 사세요?",
+   "reply": "상품 링크: https://slickdeals.net/f/20513034\n이런 딜을 매일 골라서 계속 올려요.",
+   "notes": [
+    "알림 메시지에 적힌 가격으로 썼어요. 지금 가격인지 확인하세요."
+   ],
+   "angle": "size",
+   "hook": "calc",
+   "already": false,
+   "img_ok": false,
+   "msg": 6764,
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DgyuR-hiTLy"
   }
  },
  "done_updates": [
-  303763330,
   303763331,
   303763332,
   303763333,
@@ -2951,7 +2982,10 @@
   303763529,
   303763530,
   303763531,
-  303763532
+  303763532,
+  303763533,
+  303763534,
+  303763535
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3102,11 +3136,6 @@
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T09:14:43+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-10T11:00:38+09:00",
    "updates": 3,
@@ -3308,6 +3337,11 @@
   {
    "at": "2026-12-11T11:59:49+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-11T12:07:55+09:00",
+   "updates": 3,
    "errors": []
   }
  ],
@@ -7594,6 +7628,25 @@
       39.0
      ]
     ]
+   }
+  },
+  "slickdeals.net/f/20513034": {
+   "created": "2026-12-11T12:05:30+09:00",
+   "url": "https://slickdeals.net/f/20513034",
+   "deal": {
+    "url": "https://slickdeals.net/f/20513034",
+    "source": "slickdeals.net",
+    "store_name": "Slickdeals",
+    "title": "x coca-cola samba og shoes men & women's shoes",
+    "brand": "Adidas",
+    "category": "etc",
+    "price_current": 39.0,
+    "price_list": 130.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://slickdeals.net/f/20513034",
+    "discount_pct": 70,
+    "krw_effective": 51696
    }
   }
  }
