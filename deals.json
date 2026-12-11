@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T23:31:49.123426+00:00",
-  "count": 284,
+  "generated_at": "2026-12-11T23:33:08.220418+00:00",
+  "count": 285,
   "deals": [
     {
       "source": "shop.simon.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -141,7 +141,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1310,7 +1310,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1403,7 +1403,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2528,7 +2528,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T23:14:03.579993+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
       "posted_at": "2026-12-11T22:38:03+00:00",
       "signals": {
         "sd_feeds": [
@@ -2538,9 +2538,9 @@
         "sd_store": "Amazon",
         "sd_brand": "Samsung",
         "sd_hot_origin": false,
-        "sd_age_min": 36,
+        "sd_age_min": 55,
         "sd_votes": 64,
-        "sd_velocity": 106.6,
+        "sd_velocity": 69.7,
         "sd_fp_min": 36
       },
       "total_krw_min": 164354.0,
@@ -2554,7 +2554,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
+      "checked_at": "2026-12-11T23:33:06+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -2562,13 +2562,107 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 0,
+      "obs_n": 1,
       "title_kr": "삼성 모니터",
       "id": "a6423c67ba",
       "history": [
         [
           "2026-12-11",
           110.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20476821",
+      "title": "(pair) Energy Connoisseur CB-10 Bookshelf Speakers $89 + Free S&H",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/9/5/3/2/3/300x300/22785510.thumb",
+      "price_current": 89.0,
+      "price_list": 250.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "JHCE9926",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 102,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 117974,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "public",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20476821",
+      "discount_pct": 64.4,
+      "score": 93,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "코드딜 A · 코드 적용 후 64% · 무명 브랜드 · 미국 커뮤니티 추천 102 → 하한 76",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-11T23:14:03.579993+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
+      "posted_at": "2026-12-11T21:32:43+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Speakers",
+        "sd_store": "Adorama",
+        "sd_hot_origin": false,
+        "sd_age_min": 120,
+        "sd_votes": 102,
+        "sd_velocity": 50.8,
+        "sd_fp_min": 101,
+        "code_grade": "A",
+        "code_why": "코드 적용 후 64% · 무명 브랜드 · 미국 커뮤니티 추천 102"
+      },
+      "total_krw_min": 136518.0,
+      "total_krw_max": 166953.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T23:33:06+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "title_kr": "(pair) Energy Connoisseur CB-10 Bookshelf Speakers",
+      "id": "2ae971ac01",
+      "history": [
+        [
+          "2026-12-11",
+          89.0
         ]
       ]
     },
@@ -2849,9 +2943,99 @@
       "id": "ee8d59c555",
       "history": [
         [
-          "2026-12-10",
-          124.99
+          "2026-12-11",
+          125.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20517429",
+      "title": "Apple AirPods Pro 3 Wireless Earbuds w/ ANC $149 + Free S&H",
+      "brand": "Apple",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/1/5/0/7/0/1/0/300x300/22895769.thumb",
+      "price_current": 149.0,
+      "price_list": 249.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 51,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 197507,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20517429",
+      "discount_pct": 40.2,
+      "score": 92,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 폭발 51표/91분 → 하한 86",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-11T19:44:11.611974+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
+      "posted_at": "2026-12-11T22:02:06+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
         ],
+        "sd_cat": "Headphones, Headsets & Earbuds",
+        "sd_store": "Amazon",
+        "sd_brand": "Apple",
+        "sd_hot_origin": true,
+        "sd_age_min": 91,
+        "sd_votes": 51,
+        "sd_velocity": 33.6,
+        "sd_fp_min": 72
+      },
+      "total_krw_min": 216051.0,
+      "total_krw_max": 246486.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "duty_free_near",
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T23:33:06+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 4,
+      "title_kr": "애플 무선 이어폰",
+      "id": "677a12c31a",
+      "history": [
         [
           "2026-12-11",
           125.0
@@ -3939,7 +4123,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5020,7 +5204,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -5108,7 +5292,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5181,7 +5365,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T23:21:41.107917+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5263,7 +5447,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5341,7 +5525,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T17:15:26.385742+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6894,7 +7078,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6967,7 +7151,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7053,7 +7237,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8317,7 +8501,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:12+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8545,10 +8729,6 @@
       "history": [
         [
           "2026-12-10",
-          23.0
-        ],
-        [
-          "2026-12-11",
           23.0
         ]
       ]
@@ -10127,7 +10307,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:38:34.515576+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10574,7 +10754,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -11048,7 +11228,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T20:51:19+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11126,7 +11306,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11212,7 +11392,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11285,7 +11465,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11358,7 +11538,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11431,7 +11611,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11509,7 +11689,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11599,7 +11779,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T17:08:36+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12863,7 +13043,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T21:53:53.195233+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
       "posted_at": "2026-12-11T20:54:58+00:00",
       "signals": {
         "sd_feeds": [
@@ -12873,9 +13053,9 @@
         "sd_store": "Target",
         "sd_brand": "Apple",
         "sd_hot_origin": false,
-        "sd_age_min": 139,
+        "sd_age_min": 158,
         "sd_votes": 123,
-        "sd_velocity": 53.1,
+        "sd_velocity": 46.7,
         "sd_fp_min": 59
       },
       "total_krw_min": 443248.0,
@@ -12889,7 +13069,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
+      "checked_at": "2026-12-11T23:33:06+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -12897,7 +13077,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 4,
+      "obs_n": 5,
       "title_kr": "애플 스마트워치",
       "id": "1c301b3e58",
       "history": [
@@ -13302,7 +13482,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:44:04.523073+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "2026-12-11T06:35:20+00:00",
       "signals": {
         "sd_feeds": [
@@ -14360,7 +14540,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14433,7 +14613,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14506,7 +14686,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:49+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14592,7 +14772,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T12:05:30+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15440,7 +15620,7 @@
         "jp_net": 1909,
         "single_item": true
       },
-      "title_kr": "일본 통신의 저렴한 SIM/eSIM",
+      "title_kr": "日本通信の格安SIM/eSIM",
       "id": "3ee351a8ad",
       "history": [
         [
@@ -15782,7 +15962,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16243,7 +16423,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T16:39:39+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17022,7 +17202,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17274,7 +17454,7 @@
         "from_price": true,
         "single_item": true
       },
-      "title_kr": "UGREEN 블루투스 6.0 어댑터 1. 아마존에서",
+      "title_kr": "UGREENのBluetooth 6.0アダプタが1. Amazonで",
       "id": "60edafe7d7",
       "history": [
         [
@@ -17334,7 +17514,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17432,6 +17612,180 @@
       "title_kr": "Cotton Trapeze Shirtdress",
       "id": "064f24f5b3",
       "history": []
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20518374",
+      "title": "9\" Disney Stitch Jumbo Mystery Capsule Blind Box (10 Toys)  $5 + Free Shipping w/ Prime or on $35+",
+      "brand": "Disney",
+      "category": "kids",
+      "image": "https://static.slickdealscdn.com/attachment/3/5/9/0/8/1/7/9/300x300/22898529.thumb",
+      "price_current": 5.0,
+      "price_list": 20.89,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 1,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 6628,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20518374",
+      "discount_pct": 76.1,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-11T22:53:59.986662+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
+      "posted_at": "2026-12-11T22:42:51+00:00",
+      "signals": {
+        "sd_feeds": [
+          "hotdeals"
+        ],
+        "sd_cat": "Kids Toys",
+        "sd_store": "Amazon",
+        "sd_brand": "Disney",
+        "sd_hot_origin": true,
+        "sd_age_min": 50,
+        "sd_votes": 1,
+        "sd_velocity": 1.2
+      },
+      "total_krw_min": 25172.0,
+      "total_krw_max": 44989.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T23:33:06+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 2,
+      "title_kr": "Disney 9\" Disney Stitch Jumbo Mystery Capsule…",
+      "id": "d7c668dd73",
+      "history": [
+        [
+          "2026-12-11",
+          5.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20518353",
+      "title": "Nautica Men's Wool Blend Peacoat (Various Colors & Sizes) $62.50",
+      "brand": "Nautica",
+      "category": "premium_fashion",
+      "image": "https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/300x300/22898448.thumb",
+      "price_current": 63.0,
+      "price_list": 144.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 1,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 83510,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20518353",
+      "discount_pct": 56.2,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 26,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-11T22:53:59.986662+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
+      "posted_at": "2026-12-11T22:37:52+00:00",
+      "signals": {
+        "sd_feeds": [
+          "hotdeals"
+        ],
+        "sd_cat": "Men's Outerwear",
+        "sd_store": "Amazon",
+        "sd_brand": "Nautica",
+        "sd_hot_origin": true,
+        "sd_age_min": 55,
+        "sd_votes": 1,
+        "sd_velocity": 1.1
+      },
+      "total_krw_min": 102054.0,
+      "total_krw_max": 121871.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T23:33:06+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 2,
+      "title_kr": "노티카 남성용 피코트",
+      "id": "0dfb36b3f9",
+      "history": [
+        [
+          "2026-12-11",
+          63.0
+        ]
+      ]
     },
     {
       "source": "www.endclothing.com",
@@ -17810,180 +18164,6 @@
         [
           "2026-12-11",
           38.0
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:amazon.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20518374",
-      "title": "9\" Disney Stitch Jumbo Mystery Capsule Blind Box (10 Toys)  $5 + Free Shipping w/ Prime or on $35+",
-      "brand": "Disney",
-      "category": "kids",
-      "image": "https://static.slickdealscdn.com/attachment/3/5/9/0/8/1/7/9/300x300/22898529.thumb",
-      "price_current": 5.0,
-      "price_list": 20.89,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 1,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 6628,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20518374",
-      "discount_pct": 76.1,
-      "score": 64,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 15,
-        "bonus": 0,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-11T22:53:59.986662+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
-      "posted_at": "2026-12-11T22:42:51+00:00",
-      "signals": {
-        "sd_feeds": [
-          "hotdeals"
-        ],
-        "sd_cat": "Kids Toys",
-        "sd_store": "Amazon",
-        "sd_brand": "Disney",
-        "sd_hot_origin": true,
-        "sd_age_min": 31,
-        "sd_votes": 1,
-        "sd_velocity": 1.9
-      },
-      "total_krw_min": 25172.0,
-      "total_krw_max": 44989.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 1,
-      "title_kr": "Disney 9\" Disney Stitch Jumbo Mystery Capsule…",
-      "id": "d7c668dd73",
-      "history": [
-        [
-          "2026-12-11",
-          5.0
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:amazon.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20518353",
-      "title": "Nautica Men's Wool Blend Peacoat (Various Colors & Sizes) $62.50",
-      "brand": "Nautica",
-      "category": "premium_fashion",
-      "image": "https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/300x300/22898448.thumb",
-      "price_current": 63.0,
-      "price_list": 144.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 1,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 83510,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20518353",
-      "discount_pct": 56.2,
-      "score": 64,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-11T22:53:59.986662+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
-      "posted_at": "2026-12-11T22:37:52+00:00",
-      "signals": {
-        "sd_feeds": [
-          "hotdeals"
-        ],
-        "sd_cat": "Men's Outerwear",
-        "sd_store": "Amazon",
-        "sd_brand": "Nautica",
-        "sd_hot_origin": true,
-        "sd_age_min": 36,
-        "sd_votes": 1,
-        "sd_velocity": 1.7
-      },
-      "total_krw_min": 102054.0,
-      "total_krw_max": 121871.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 1,
-      "title_kr": "노티카 남성용 피코트",
-      "id": "0dfb36b3f9",
-      "history": [
-        [
-          "2026-12-11",
-          62.5
         ]
       ]
     },
@@ -18538,7 +18718,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T22:53:59.986662+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
       "posted_at": "2026-12-11T22:40:07+00:00",
       "signals": {
         "sd_feeds": [
@@ -18548,9 +18728,9 @@
         "sd_store": "Amazon",
         "sd_brand": "McFarlane Toys",
         "sd_hot_origin": true,
-        "sd_age_min": 34,
+        "sd_age_min": 53,
         "sd_votes": 1,
-        "sd_velocity": 1.8
+        "sd_velocity": 1.1
       },
       "total_krw_min": 51683.0,
       "total_krw_max": 71500.0,
@@ -18560,7 +18740,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
+      "checked_at": "2026-12-11T23:33:06+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -18568,7 +18748,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 1,
+      "obs_n": 2,
       "title_kr": "McFarlane Toys 체중계",
       "id": "d2b6b59f36",
       "history": [
@@ -18627,7 +18807,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T04:54:49.280385+00:00",
-      "last_seen": "2026-12-11T17:23:46.011939+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "2026-12-11T03:29:58+00:00",
       "signals": {
         "sd_feeds": [
@@ -18715,7 +18895,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -18986,7 +19166,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20307,7 +20487,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20380,7 +20560,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20453,7 +20633,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20526,7 +20706,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20599,7 +20779,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T11:25:07+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23435,7 +23615,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T22:53:59.986662+00:00",
-      "last_seen": "2026-12-11T23:14:04.075259+00:00",
+      "last_seen": "2026-12-11T23:33:07.030615+00:00",
       "posted_at": "2026-12-11T22:37:42+00:00",
       "signals": {
         "sd_feeds": [
@@ -23445,9 +23625,9 @@
         "sd_store": "Amazon",
         "sd_brand": "Melissa & Doug",
         "sd_hot_origin": true,
-        "sd_age_min": 36,
+        "sd_age_min": 55,
         "sd_votes": 1,
-        "sd_velocity": 1.7
+        "sd_velocity": 1.1
       },
       "total_krw_min": 33125.0,
       "total_krw_max": 52942.0,
@@ -23457,7 +23637,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T23:14:03+00:00",
+      "checked_at": "2026-12-11T23:33:06+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -23465,7 +23645,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 1,
+      "obs_n": 2,
       "title_kr": "Melissa & Doug 놀이 세트",
       "id": "b7b395e3fb",
       "history": [
@@ -23704,7 +23884,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23777,7 +23957,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23850,7 +24030,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23923,7 +24103,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -24250,7 +24430,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -24323,7 +24503,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -24405,7 +24585,7 @@
       "reject_reason": "H7: Barbour 할인 30% < 40% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T23:31:49.123426+00:00",
+      "last_seen": "2026-12-11T23:33:08.220418+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -24458,7 +24638,7 @@
   "fx_jpy_krw": 8.211,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-11T23:29:32+00:00",
+      "T1": "2026-12-11T23:30:36+00:00",
       "T2": "2026-12-11T22:59:35+00:00",
       "T3": "2026-12-11T23:11:44+00:00",
       "T4": "2026-12-11T20:54:49+00:00"
@@ -24492,7 +24672,7 @@
       4,
       4,
       1,
-      11
+      13
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -24500,35 +24680,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-11T23:31:43+00:00"
+      "at": "2026-12-11T23:33:06+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-11T23:29:43+00:00",
+        "at": "2026-12-11T23:30:44+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-11T23:29:51+00:00",
+        "at": "2026-12-11T23:31:30+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-11T23:29:52+00:00",
+        "at": "2026-12-11T23:31:30+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-11T23:30:34+00:00",
+        "at": "2026-12-11T23:32:13+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-11T23:31:35+00:00",
+        "at": "2026-12-11T23:33:06+00:00",
         "ok": true,
         "n": 11,
         "err": ""
@@ -24599,25 +24779,22 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-11T23:30:34+00:00",
+        "at": "2026-12-11T23:32:13+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-11T23:31:41+00:00",
-        "state": "정상",
-        "mails": 106,
-        "deals": 31
+        "at": "2026-12-11T23:33:06+00:00",
+        "state": "목록없음(RADAR_IMAP_ACCOUNTS 비어 있음), gmail:정상",
+        "mails": 34,
+        "deals": 11
       },
       "imap_env_names": [
         "'RADAR_IMAP_PASS'",
         "'RADAR_IMAP_USER'"
       ],
-      "ignored_senders": {
-        "send.projects-software.com": 1,
-        "secondipity.com": 1
-      }
+      "ignored_senders": {}
     },
     "recent": [
       {
@@ -24723,7 +24900,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:29:19+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       },
       {
         "url": "https://www.macys.com/)",
@@ -24738,7 +24915,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T13:29:27+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -24753,7 +24930,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -24768,7 +24945,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -24783,7 +24960,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -24798,7 +24975,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T23:31:43+00:00"
+        "last_seen": "2026-12-11T23:33:08+00:00"
       }
     ],
     "totals": {
