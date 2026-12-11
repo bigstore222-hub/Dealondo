@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T06:54:12.929829+00:00",
+  "generated_at": "2026-12-11T06:54:47.084989+00:00",
   "count": 251,
   "deals": [
     {
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -125,7 +125,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1202,7 +1202,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1279,7 +1279,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2078,94 +2078,106 @@
       ]
     },
     {
-      "source": "slickdeals:slickdeals.net",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20503125",
-      "title": "UA Velociti SPD 5 Men's Running Shoes (3 Colors) $44.40 + Free S&H",
-      "brand": "Under Armour",
+      "source": "carhartt.com",
+      "source_tier": "T4",
+      "url": "https://www.carhartt.com/c/gift-guides",
+      "title": "arrow icon  (외 3종)",
+      "brand": "Carhartt",
       "category": "sports_outdoor",
-      "image": "https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22855068.thumb",
-      "price_current": 44.0,
-      "price_list": 130.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
+      "image": "",
+      "price_current": 25.0,
+      "price_list": 150.0,
+      "price_baseline": 150.0,
+      "price_alltime_low": 25.0,
       "currency": "USD",
       "country": "US",
-      "coupon_code": "EXTRA20",
+      "coupon_code": "",
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 69,
+      "community_votes": null,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 58324,
+      "krw_effective": 33139,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
-      "code_kind": "public",
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
       "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20503125",
-      "discount_pct": 66.2,
+      "buy_url": "https://www.carhartt.com/c/gift-guides",
+      "discount_pct": 83.3,
       "score": 92,
       "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
+        "discount_depth": 40,
+        "price_history": 25,
         "category": 17,
         "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "code_deal": "코드딜 A+ · 코드 적용 후 66% · 알려진 브랜드 · 미국 커뮤니티 추천 69 → 하한 86",
-        "frontpage": "+6"
+        "brand": 6
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
-      "detected_at": "2026-12-11T03:32:17.134294+00:00",
-      "last_seen": "2026-12-11T06:54:12.895768+00:00",
-      "posted_at": "2026-12-11T03:10:57+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_cat": "Men's Shoes",
-        "sd_store": "Under Armour",
-        "sd_brand": "Under Armour",
-        "sd_hot_origin": false,
-        "sd_age_min": 223,
-        "sd_votes": 69,
-        "sd_velocity": 18.5,
-        "sd_fp_min": 21,
-        "code_grade": "A+",
-        "code_why": "코드 적용 후 66% · 알려진 브랜드 · 미국 커뮤니티 추천 69"
-      },
-      "total_krw_min": 76868.0,
-      "total_krw_max": 96685.0,
+      "detected_at": "2026-12-04T08:26:48.896134+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 51683.0,
+      "total_krw_max": 71500.0,
       "cost_basis": "category_default",
       "duty_free_status": "under",
       "rate_version": "malltail_us_air@2026-12-10",
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T06:54:12+00:00",
+      "checked_at": "2026-12-11T06:54:46+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
       "model_code": "",
       "model_code_source": "",
       "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 11,
-      "title_kr": "언더아머 남성용 러닝화",
-      "id": "5863abe408",
+      "badge": "",
+      "obs_n": 4649,
+      "variant_count": 4,
+      "title_kr": "칼하트 arrow icon (외 3종)",
+      "id": "d728413314",
       "history": [
         [
+          "2026-12-04",
+          25.0
+        ],
+        [
+          "2026-12-05",
+          25.0
+        ],
+        [
+          "2026-12-06",
+          25.0
+        ],
+        [
+          "2026-12-07",
+          25.0
+        ],
+        [
+          "2026-12-08",
+          25.0
+        ],
+        [
+          "2026-12-09",
+          25.0
+        ],
+        [
+          "2026-12-10",
+          25.0
+        ],
+        [
           "2026-12-11",
-          44.0
+          25.0
         ]
       ]
     },
@@ -2277,106 +2289,98 @@
       ]
     },
     {
-      "source": "carhartt.com",
-      "source_tier": "T4",
-      "url": "https://www.carhartt.com/c/gift-guides",
-      "title": "arrow icon  (외 3종)",
-      "brand": "Carhartt",
+      "source": "slickdeals:slickdeals.net",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20503125",
+      "title": "UA Velociti SPD 5 Men's Running Shoes (3 Colors) $44.40 + Free S&H",
+      "brand": "Under Armour",
       "category": "sports_outdoor",
-      "image": "",
-      "price_current": 25.0,
-      "price_list": 150.0,
-      "price_baseline": 150.0,
-      "price_alltime_low": 25.0,
+      "image": "https://static.slickdealscdn.com/attachment/3/3/2/8/0/4/4/7/300x300/22855068.thumb",
+      "price_current": 44.0,
+      "price_list": 130.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
       "currency": "USD",
       "country": "US",
-      "coupon_code": "",
+      "coupon_code": "EXTRA20",
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": null,
+      "community_votes": 69,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 33139,
+      "krw_effective": 58324,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "public",
       "brand_tier": "known",
-      "buy_url": "https://www.carhartt.com/c/gift-guides",
-      "discount_pct": 83.3,
+      "buy_url": "https://slickdeals.net/f/20503125",
+      "discount_pct": 66.2,
       "score": 92,
       "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": 25,
+        "discount_depth": 30,
+        "price_history": null,
         "category": 17,
         "bonus": 4,
-        "brand": 6
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "code_deal": "코드딜 A+ · 코드 적용 후 66% · 알려진 브랜드 · 미국 커뮤니티 추천 69 → 하한 86",
+        "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "FLASH",
-      "detected_at": "2026-12-04T08:26:48.896134+00:00",
-      "last_seen": "2026-12-11T00:44:48.992403+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 51683.0,
-      "total_krw_max": 71500.0,
+      "detected_at": "2026-12-11T03:32:17.134294+00:00",
+      "last_seen": "2026-12-11T06:34:26.901762+00:00",
+      "posted_at": "2026-12-11T03:10:57+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
+        ],
+        "sd_cat": "Men's Shoes",
+        "sd_store": "Under Armour",
+        "sd_brand": "Under Armour",
+        "sd_hot_origin": false,
+        "sd_age_min": 203,
+        "sd_votes": 69,
+        "sd_velocity": 20.3,
+        "sd_fp_min": 21,
+        "code_grade": "A+",
+        "code_why": "코드 적용 후 66% · 알려진 브랜드 · 미국 커뮤니티 추천 69"
+      },
+      "total_krw_min": 76868.0,
+      "total_krw_max": 96685.0,
       "cost_basis": "category_default",
       "duty_free_status": "under",
       "rate_version": "malltail_us_air@2026-12-10",
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T00:44:48+00:00",
+      "checked_at": "2026-12-11T06:34:26+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
       "model_code": "",
       "model_code_source": "",
       "kr_price_source": "",
-      "badge": "",
-      "obs_n": 4648,
-      "variant_count": 4,
-      "title_kr": "칼하트 arrow icon (외 3종)",
-      "id": "d728413314",
+      "badge": "이력 부족",
+      "obs_n": 10,
+      "title_kr": "언더아머 남성용 러닝화",
+      "id": "5863abe408",
       "history": [
         [
-          "2026-12-04",
-          25.0
-        ],
-        [
-          "2026-12-05",
-          25.0
-        ],
-        [
-          "2026-12-06",
-          25.0
-        ],
-        [
-          "2026-12-07",
-          25.0
-        ],
-        [
-          "2026-12-08",
-          25.0
-        ],
-        [
           "2026-12-09",
-          25.0
-        ],
-        [
-          "2026-12-10",
-          25.0
+          44.38
         ],
         [
           "2026-12-11",
-          25.0
+          44.4
         ]
       ]
     },
@@ -4003,7 +4007,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-03T07:49:06.324042+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4085,7 +4089,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T00:12:51+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4158,7 +4162,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4241,7 +4245,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4314,7 +4318,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T23:21:41.107917+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5431,7 +5435,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T15:27:57+09:00",
-      "last_seen": "2026-12-11T06:51:55.944067+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5671,7 +5675,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5749,7 +5753,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7354,7 +7358,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:12+09:00",
-      "last_seen": "2026-12-11T06:51:55.944067+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8653,80 +8657,63 @@
       ]
     },
     {
-      "source": "slickdeals:samsung.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20511399",
-      "title": "Samsung EDU/EPP: M5 1080p 60Hz IPS Smart Monitor: 32\" Black $120, 27\" White $100 + Free S&H",
-      "brand": "Samsung",
-      "category": "electronics",
-      "image": "https://static.slickdealscdn.com/attachment/2/1/6/8/2/2/0/300x300/22879587.thumb",
-      "price_current": 100.0,
-      "price_list": 229.99,
-      "price_baseline": null,
-      "price_alltime_low": null,
+      "source": "als.com",
+      "source_tier": "T4",
+      "url": "https://www.als.com/the-north-face-thermoball-eco-snow-triclimate-jacket-mens-10491383/p?_fromSales=true",
+      "title": "The North Face Thermoball Traction Mule V Shoe - Men's - TNF Black, TNF White 12 Regular",
+      "brand": "Als",
+      "category": "premium_fashion",
+      "image": "https://alssports.vtexassets.com/arquivos/ids/4047391/10401696x1229623.jpg.jpg?v=639318904680500000",
+      "price_current": 149.99,
+      "price_list": 420.0,
+      "price_baseline": 420.0,
+      "price_alltime_low": 149.99,
       "currency": "USD",
       "country": "US",
       "coupon_code": "",
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 31,
+      "community_votes": null,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 132555,
+      "krw_effective": 198819,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": true,
+      "collection_method": "scrape",
+      "frontpage": false,
       "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20511399",
-      "discount_pct": 56.5,
+      "brand_tier": "unknown",
+      "buy_url": "https://www.als.com/the-north-face-thermoball-eco-snow-triclimate-jacket-mens-10491383/p?_fromSales=true",
+      "discount_pct": 64.3,
       "score": 79,
       "score_breakdown": {
         "discount_depth": 30,
-        "price_history": null,
-        "category": 15,
+        "price_history": 25,
+        "category": 20,
         "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "frontpage": "+6"
+        "brand": 0
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
-      "detected_at": "2026-12-11T02:13:25.192476+00:00",
-      "last_seen": "2026-12-11T06:54:12.895768+00:00",
-      "posted_at": "2026-12-11T00:42:44+00:00",
-      "signals": {
-        "sd_feeds": [
-          "frontpage"
-        ],
-        "sd_cat": "Monitors",
-        "sd_store": "Samsung",
-        "sd_brand": "Samsung",
-        "sd_hot_origin": false,
-        "sd_age_min": 371,
-        "sd_votes": 31,
-        "sd_velocity": 5.0,
-        "sd_fp_min": 91
-      },
-      "total_krw_min": 151099.0,
-      "total_krw_max": 181534.0,
+      "detected_at": "2026-12-03T07:53:18.535659+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 217363.0,
+      "total_krw_max": 237180.0,
       "cost_basis": "category_default",
       "duty_free_status": "under",
       "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [
-        "category_unknown",
-        "kc_required"
-      ],
+      "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T06:54:12+00:00",
+      "checked_at": "2026-12-11T06:54:46+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -8734,13 +8721,45 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 16,
-      "title_kr": "삼성 모니터",
-      "id": "beacded9c4",
+      "obs_n": 1248,
+      "title_kr": "Als 남성용 신발",
+      "id": "f7deb17961",
       "history": [
         [
+          "2026-12-03",
+          149.99
+        ],
+        [
+          "2026-12-04",
+          149.99
+        ],
+        [
+          "2026-12-05",
+          149.99
+        ],
+        [
+          "2026-12-06",
+          149.99
+        ],
+        [
+          "2026-12-07",
+          149.99
+        ],
+        [
+          "2026-12-08",
+          149.99
+        ],
+        [
+          "2026-12-09",
+          149.99
+        ],
+        [
+          "2026-12-10",
+          149.99
+        ],
+        [
           "2026-12-11",
-          100.0
+          149.99
         ]
       ]
     },
@@ -9258,7 +9277,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -9748,7 +9767,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9834,7 +9853,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9907,7 +9926,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9980,7 +9999,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10053,7 +10072,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10587,7 +10606,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11318,6 +11337,111 @@
     {
       "source": "als.com",
       "source_tier": "T4",
+      "url": "https://www.als.com/the-north-face-retro-denali-jacket-womens-10575622/p?_fromSales=true",
+      "title": "HydroJug Sport 32 oz Water Bottle - Sage",
+      "brand": "Als",
+      "category": "home",
+      "image": "https://alssports.vtexassets.com/arquivos/ids/3910077/10570969x1129924.jpg?v=639069593317730000",
+      "price_current": 69.99,
+      "price_list": 200.0,
+      "price_baseline": 200.0,
+      "price_alltime_low": 69.99,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 92775,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.als.com/the-north-face-retro-denali-jacket-womens-10575622/p?_fromSales=true",
+      "discount_pct": 65.0,
+      "score": 73,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": 25,
+        "category": 8,
+        "bonus": 4,
+        "brand": 0
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-04T14:36:56.175895+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 111319.0,
+      "total_krw_max": 141754.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T06:54:46+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 1694,
+      "title_kr": "Als 물병",
+      "id": "b18a741baf",
+      "history": [
+        [
+          "2026-12-04",
+          69.99
+        ],
+        [
+          "2026-12-05",
+          69.99
+        ],
+        [
+          "2026-12-06",
+          69.99
+        ],
+        [
+          "2026-12-07",
+          69.99
+        ],
+        [
+          "2026-12-08",
+          69.99
+        ],
+        [
+          "2026-12-09",
+          69.99
+        ],
+        [
+          "2026-12-10",
+          69.99
+        ],
+        [
+          "2026-12-11",
+          69.99
+        ]
+      ]
+    },
+    {
+      "source": "als.com",
+      "source_tier": "T4",
       "url": "https://www.als.com/specialized-camber-mips-helmet-10420569/p?_fromSales=true",
       "title": "HydroJug Traveler 32 oz Tumbler - Rodeo",
       "brand": "Als",
@@ -11361,7 +11485,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-03T07:53:18.535659+00:00",
-      "last_seen": "2026-12-11T00:44:48.992403+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
       "posted_at": "",
       "signals": {},
       "total_krw_min": 51669.0,
@@ -11374,7 +11498,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T00:44:48+00:00",
+      "checked_at": "2026-12-11T06:54:46+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -11382,7 +11506,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 0,
+      "obs_n": 2152,
       "title_kr": "Als 텀블러",
       "id": "7a7a263a4d",
       "history": [
@@ -11471,7 +11595,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:18:23.851534+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11557,7 +11681,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T08:57:33.988079+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12127,7 +12251,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:51:23+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12200,7 +12324,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T20:52:47+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12273,7 +12397,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12346,7 +12470,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12419,7 +12543,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:49+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12505,7 +12629,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T12:05:30+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -12695,7 +12819,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-08T19:35:16+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13192,7 +13316,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14089,7 +14213,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14311,7 +14435,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14465,6 +14589,115 @@
       "title_kr": "모자",
       "id": "e3dbe340a6",
       "history": []
+    },
+    {
+      "source": "als.com",
+      "source_tier": "T4",
+      "url": "https://www.als.com/giro-spur-mips-helmet-kids-10609868/p?_fromSales=true",
+      "title": "Dakine Boot Locker Bag 69L - Griffin",
+      "brand": "Als",
+      "category": "etc",
+      "image": "https://alssports.vtexassets.com/arquivos/ids/3618194/10351258x1178688.jpg?v=638963610623270000",
+      "price_current": 59.99,
+      "price_list": 109.95,
+      "price_baseline": 109.95,
+      "price_alltime_low": 59.99,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 79520,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.als.com/giro-spur-mips-helmet-kids-10609868/p?_fromSales=true",
+      "discount_pct": 45.4,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": 25,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-03T07:53:18.535659+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 98064.0,
+      "total_krw_max": 128499.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T06:54:46+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 598,
+      "title_kr": "Als 가방",
+      "id": "8c60f9e854",
+      "history": [
+        [
+          "2026-12-03",
+          59.99
+        ],
+        [
+          "2026-12-04",
+          59.99
+        ],
+        [
+          "2026-12-05",
+          59.99
+        ],
+        [
+          "2026-12-06",
+          59.99
+        ],
+        [
+          "2026-12-07",
+          59.99
+        ],
+        [
+          "2026-12-08",
+          59.99
+        ],
+        [
+          "2026-12-09",
+          59.99
+        ],
+        [
+          "2026-12-10",
+          59.99
+        ],
+        [
+          "2026-12-11",
+          59.99
+        ]
+      ]
     },
     {
       "source": "www.endclothing.com",
@@ -14936,112 +15169,6 @@
     {
       "source": "als.com",
       "source_tier": "T4",
-      "url": "https://www.als.com/the-north-face-retro-denali-jacket-womens-10575622/p?_fromSales=true",
-      "title": "HydroJug Sport 32 oz Water Bottle - Sage",
-      "brand": "Als",
-      "category": "home",
-      "image": "https://alssports.vtexassets.com/arquivos/ids/3910077/10570969x1129924.jpg?v=639069593317730000",
-      "price_current": 69.99,
-      "price_list": 200.0,
-      "price_baseline": 200.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 92775,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://www.als.com/the-north-face-retro-denali-jacket-womens-10575622/p?_fromSales=true",
-      "discount_pct": 65.0,
-      "score": 64,
-      "score_breakdown": {
-        "discount_depth": 36,
-        "price_history": null,
-        "category": 8,
-        "bonus": 4,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-11T02:24:34.309429+00:00",
-      "last_seen": "2026-12-11T02:24:34.366024+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 98064.0,
-      "total_krw_max": 128499.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [
-        "category_unknown"
-      ],
-      "reject_code": "ab_fail",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T00:44:48+00:00",
-      "v2_publish": false,
-      "pass_reason": "",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 597,
-      "title_kr": "Als 물병",
-      "id": "b18a741baf",
-      "history": [
-        [
-          "2026-12-04",
-          69.99
-        ],
-        [
-          "2026-12-05",
-          69.99
-        ],
-        [
-          "2026-12-06",
-          69.99
-        ],
-        [
-          "2026-12-07",
-          69.99
-        ],
-        [
-          "2026-12-08",
-          69.99
-        ],
-        [
-          "2026-12-09",
-          69.99
-        ],
-        [
-          "2026-12-10",
-          69.99
-        ],
-        [
-          "2026-12-11",
-          69.99
-        ]
-      ]
-    },
-    {
-      "source": "als.com",
-      "source_tier": "T4",
       "url": "https://www.als.com/the-north-face-hydrenalite-down-hoodie-mens-10396394/p?_fromSales=true",
       "title": "Giro Ledge MIPS Snow Helmet - Matte Peacock S",
       "brand": "Als",
@@ -15285,7 +15412,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15582,7 +15709,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T19:15:08+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15655,7 +15782,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16172,7 +16299,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T22:07:38+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16245,7 +16372,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16318,7 +16445,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16391,7 +16518,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16464,7 +16591,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16537,7 +16664,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T11:25:07+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16947,7 +17074,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-03T07:53:18.535659+00:00",
-      "last_seen": "2026-12-11T00:44:48.992403+00:00",
+      "last_seen": "2026-12-11T06:54:46.956067+00:00",
       "posted_at": "",
       "signals": {},
       "total_krw_min": 117947.0,
@@ -16960,7 +17087,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T00:44:48+00:00",
+      "checked_at": "2026-12-11T06:54:46+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -16968,7 +17095,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 30,
+      "obs_n": 31,
       "title_kr": "Als 텀블러",
       "id": "8188c7091e",
       "history": [
@@ -19508,116 +19635,6 @@
       ]
     },
     {
-      "source": "als.com",
-      "source_tier": "T4",
-      "url": "https://www.als.com/giro-spur-mips-helmet-kids-10609868/p?_fromSales=true",
-      "title": "Dakine Boot Locker Bag 69L - Griffin",
-      "brand": "Als",
-      "category": "etc",
-      "image": "https://alssports.vtexassets.com/arquivos/ids/3618194/10351258x1178688.jpg?v=638963610623270000",
-      "price_current": 59.99,
-      "price_list": 109.95,
-      "price_baseline": 109.95,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 79520,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://www.als.com/giro-spur-mips-helmet-kids-10609868/p?_fromSales=true",
-      "discount_pct": 45.4,
-      "score": 52,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 5,
-        "bonus": 4,
-        "brand": 0,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-03T05:30:09.833499+00:00",
-      "last_seen": "2026-12-11T02:24:34.366024+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 98064.0,
-      "total_krw_max": 128499.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [
-        "category_unknown"
-      ],
-      "reject_code": "ab_fail",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T02:24:34+00:00",
-      "v2_publish": false,
-      "pass_reason": "",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "Als 가방",
-      "id": "8c60f9e854",
-      "history": [
-        [
-          "2026-12-03",
-          59.99
-        ],
-        [
-          "2026-12-04",
-          59.99
-        ],
-        [
-          "2026-12-05",
-          59.99
-        ],
-        [
-          "2026-12-06",
-          59.99
-        ],
-        [
-          "2026-12-07",
-          59.99
-        ],
-        [
-          "2026-12-08",
-          59.99
-        ],
-        [
-          "2026-12-09",
-          59.99
-        ],
-        [
-          "2026-12-10",
-          59.99
-        ],
-        [
-          "2026-12-11",
-          59.99
-        ]
-      ]
-    },
-    {
       "source": "shopbop.com",
       "source_tier": "T2",
       "url": "https://www.shopbop.com/field-sneaker-tory-burch/vp/v=1/1517978932.htm?colorSin=2082360419",
@@ -19664,7 +19681,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-08T16:42:41+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19737,7 +19754,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19810,7 +19827,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19883,7 +19900,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19956,7 +19973,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20029,7 +20046,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20158,7 +20175,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-11T06:54:12.929829+00:00",
+      "last_seen": "2026-12-11T06:54:47.084989+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -20202,10 +20219,9 @@
       "T1": "2026-12-11T06:50:28+00:00",
       "T2": "2026-12-11T06:37:39+00:00",
       "T3": "2026-12-11T04:22:30+00:00",
-      "T4": "2026-12-11T02:21:51+00:00"
+      "T4": "2026-12-11T06:52:01+00:00"
     },
     "recent_gaps_min": [
-      3,
       6,
       3,
       4,
@@ -20234,7 +20250,8 @@
       14,
       3,
       3,
-      13
+      11,
+      3
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -20242,7 +20259,7 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-11T06:54:12+00:00"
+      "at": "2026-12-11T06:54:46+00:00"
     },
     "sources": {
       "watchlist:T1": {
@@ -20318,7 +20335,7 @@
         "err": ""
       },
       "watchlist:T4": {
-        "at": "2026-12-11T00:44:48+00:00",
+        "at": "2026-12-11T06:54:45+00:00",
         "ok": true,
         "n": 42,
         "err": ""
