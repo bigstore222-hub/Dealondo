@@ -8,15 +8,23 @@ import sources_email as SE  # noqa: E402
 
 
 class FakeIMAP:
-    def __init__(self, host, fail_search=False):
+    FROM = {}                      # 메일 번호 → From 헤더
+    def __init__(self, host, fail_search=False, timeout=None):
         self.fail_search = fail_search
+        self.fetched = []
     def login(self, u, p): pass
     def select(self, *a, **k): pass
     def search(self, *a):
         if self.fail_search:
             raise OSError("boom")
         return "OK", [b"1 2"]
-    def fetch(self, i, what): return "OK", [(b"x", b"Subject: s" + i + b"\r\n\r\nbody")]
+    def fetch(self, ids, what):
+        self.fetched.append((ids, what))
+        out = []
+        for i in ids.split(b","):
+            frm = self.FROM.get(i, b"x@unknown.example")
+            out += [(i + b" (BODY[] {1}", b"From: " + frm + b"\r\nSubject: s" + i + b"\r\n\r\nbody"), b")"]
+        return "OK", out
     def logout(self): pass
 
 
@@ -33,8 +41,23 @@ def test_bad_message_does_not_stop_batch(monkeypatch):
     assert seen == ["s1", "s2"] and n == 2 and state == "해석 오류 ValueError"
 
 
+def test_only_known_senders_get_full_body(monkeypatch):
+    # 12/12: 200통 본문을 한 통씩 받다 Gmail TimeoutError — 헤더는 한 번에, 본문은 아는 발신자만
+    made = []
+    def imap(h, timeout=None):
+        made.append(FakeIMAP(h, timeout=timeout)); return made[-1]
+    monkeypatch.setattr(FakeIMAP, "FROM", {b"1": b"Macy's <deals@email.macys.com>",
+                                           b"2": b"Macy's <deals@email.macys.com>"})
+    monkeypatch.setattr(FakeIMAP, "search", lambda self, *a: ("OK", [b"1 2 3"]))
+    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", imap)
+    monkeypatch.setattr(SE, "_save_codes", lambda *a: None)
+    SE._fetch_account("gmail", "h", "u", "p", 2, 10)
+    assert made[0].fetched[0][0] == b"1,2,3" and "HEADER" in made[0].fetched[0][1]
+    assert made[0].fetched[1:] == [(b"1,2", "(BODY.PEEK[])")]
+
+
 def test_read_error_keeps_type(monkeypatch):
-    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", lambda h: FakeIMAP(h, fail_search=True))
+    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", lambda h, timeout=None: FakeIMAP(h, fail_search=True))
     assert SE._fetch_account("gmail", "h", "u", "p", 2, 10)[2] == "읽기 오류 OSError"
 
 

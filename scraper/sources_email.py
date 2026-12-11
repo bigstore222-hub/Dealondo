@@ -62,6 +62,8 @@ def _email_known_brand(title: str) -> str:
 
 
 IMAP_HOST = os.environ.get("RADAR_IMAP_HOST", "imap.gmail.com")
+# Gmail 은 SELECT·SEARCH 만 10초씩 걸린다(12/12 실측) — 수집 전체의 소켓 기본값(20초)보다 넉넉히
+IMAP_TIMEOUT = int(os.environ.get("RADAR_IMAP_TIMEOUT", "90"))
 _DEFAULT_HOSTS = {"gmail": "imap.gmail.com", "naver": "imap.naver.com"}
 
 
@@ -389,7 +391,7 @@ def fetch_email_deals(days: int = 2, limit: int = 200, con=None) -> list[Deal]:
 def _fetch_account(name: str, host: str, user: str, pw: str, days: int, limit: int) -> tuple[list, int, str]:
     """(딜, 검사한 메일 수, 상태). 계정 하나만 읽는다."""
     try:
-        M = imaplib.IMAP4_SSL(host)
+        M = imaplib.IMAP4_SSL(host, timeout=IMAP_TIMEOUT)
         M.login(user, pw)
     except Exception as e:
         print(f"[email:{name}] 로그인 실패: {type(e).__name__}: {str(e)[:120]}")
@@ -407,12 +409,31 @@ def _fetch_account(name: str, host: str, user: str, pw: str, days: int, limit: i
         ids = data[0].split()[-limit:] if data and data[0] else []
         print(f"[email:{name}] 최근 {days}일 메일 {len(ids)}통 검사")
 
-        for i in ids:
-            typ, msg_data = M.fetch(i, "(BODY.PEEK[])")
-            if typ != "OK" or not msg_data or not msg_data[0]:
+        # 12/12: Gmail 이 명령마다 ~10초씩 늦게 답해(크기 무관, 실측) 한 통씩 받으면 수 분 걸리고 TimeoutError 가 났다.
+        # 발신자 헤더를 한 번에 받고, 아는 발신자 메일의 본문만 다시 한 번에 받는다(명령 2번).
+        wanted = []
+        if ids:
+            typ, heads = M.fetch(b",".join(ids), "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT)])")
+            for part in heads or []:
+                if not isinstance(part, tuple):
+                    continue
+                try:
+                    hmsg = email.message_from_bytes(part[1])
+                    if _sender_domain(hmsg):
+                        wanted.append(part[0].split()[0])
+                    else:
+                        parse_message(hmsg)      # 모르는 발신자: IGNORED 집계만
+                except Exception as e:
+                    print(f"[email:{name}] 메일 해석 오류: {type(e).__name__}: {str(e)[:120]}")
+                    if state == "정상":
+                        state = f"해석 오류 {type(e).__name__}"
+
+        bodies = M.fetch(b",".join(wanted), "(BODY.PEEK[])")[1] if wanted else []
+        for part in bodies or []:
+            if not isinstance(part, tuple):
                 continue
             try:   # 메일 한 통의 해석 실패가 나머지 메일까지 막지 않게
-                msg = email.message_from_bytes(msg_data[0][1])
+                msg = email.message_from_bytes(part[1])
                 d = parse_message(msg)
                 if d:
                     deals.append(d)
@@ -661,7 +682,7 @@ def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
         return []
     _, host, user, pw = gmail
     try:
-        M = imaplib.IMAP4_SSL(host)
+        M = imaplib.IMAP4_SSL(host, timeout=IMAP_TIMEOUT)
         M.login(user, pw)
     except Exception as e:
         print(f"[sd-alert] 로그인 실패: {type(e).__name__}: {str(e)[:120]}")
