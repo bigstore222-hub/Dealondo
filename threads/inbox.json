@@ -2364,8 +2364,9 @@
    "already": false,
    "photo_msg": 6707,
    "msg": 6756,
-   "status": "capped",
-   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/0afccabb.png"
+   "status": "posted",
+   "error": "RuntimeError: 카드 이미지 주소가 열리지 않음: https://raw.githubusercontent.com/bigstore222-hub/Dealondo/5a54f9827cb85615aa5fed0272124140592c5c15/threads/deals/0afccabb.png",
+   "link": "https://www.threads.com/@deal_ondo/post/DgytWmAiXXM"
   },
   "bc3212ba": {
    "created": "2026-12-11T11:24:26+09:00",
@@ -2750,10 +2751,6 @@
   }
  },
  "done_updates": [
-  303763326,
-  303763327,
-  303763328,
-  303763329,
   303763330,
   303763331,
   303763332,
@@ -2953,7 +2950,8 @@
   303763528,
   303763529,
   303763530,
-  303763531
+  303763531,
+  303763532
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3104,11 +3102,6 @@
   "shop.simon.com/products/cooper-logo-billfold-wallet-with-coin-pouch"
  ],
  "runs": [
-  {
-   "at": "2026-12-10T09:02:06+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-10T09:14:43+09:00",
    "updates": 2,
@@ -3310,6 +3303,11 @@
   {
    "at": "2026-12-11T11:53:15+09:00",
    "updates": 4,
+   "errors": []
+  },
+  {
+   "at": "2026-12-11T11:59:49+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
