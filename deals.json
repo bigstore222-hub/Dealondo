@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T17:21:49.684789+00:00",
-  "count": 276,
+  "generated_at": "2026-12-11T17:23:46.011939+00:00",
+  "count": 278,
   "deals": [
     {
       "source": "shop.simon.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -73,22 +73,6 @@
       "title_kr": "코치 바람막이",
       "id": "853fa30e23",
       "history": [
-        [
-          "2026-12-04",
-          99.6
-        ],
-        [
-          "2026-12-08",
-          99.6
-        ],
-        [
-          "2026-12-09",
-          99.6
-        ],
-        [
-          "2026-12-10",
-          99.6
-        ],
         [
           "2026-12-11",
           99.6
@@ -141,7 +125,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -166,22 +150,6 @@
       "title_kr": "마이클 코어스 지갑",
       "id": "4b9df91e22",
       "history": [
-        [
-          "2026-12-04",
-          39.0
-        ],
-        [
-          "2026-12-08",
-          39.0
-        ],
-        [
-          "2026-12-09",
-          39.0
-        ],
-        [
-          "2026-12-10",
-          39.0
-        ],
         [
           "2026-12-11",
           31.2
@@ -259,10 +227,6 @@
       "history": [
         [
           "2026-12-03",
-          25.49
-        ],
-        [
-          "2026-12-04",
           25.49
         ],
         [
@@ -1467,7 +1431,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2041,7 +2005,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-04T03:14:42.701126+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2531,7 +2495,96 @@
         [
           "2026-12-03",
           24.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:bestbuy.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20514012",
+      "title": "JLab JBuds Open Wireless Bluetooth Open-Ear Headphones (Black) $30 + Free S/H",
+      "brand": "JLab",
+      "category": "electronics",
+      "image": "https://static.slickdealscdn.com/attachment/4/0/4/0/3/4/4/300x300/22885818.thumb",
+      "price_current": 30.0,
+      "price_list": 104.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 36,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 39766,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "rss",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20514012",
+      "discount_pct": 71.4,
+      "score": 93,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "slickdeals": "Hot Deals 급상승 36표/90분 → 하한 74",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-11T07:44:04.523073+00:00",
+      "last_seen": "2026-12-11T17:23:45.999527+00:00",
+      "posted_at": "2026-12-11T15:54:14+00:00",
+      "signals": {
+        "sd_feeds": [
+          "frontpage"
         ],
+        "sd_cat": "Headphones, Headsets & Earbuds",
+        "sd_store": "Best Buy",
+        "sd_brand": "JLab",
+        "sd_hot_origin": true,
+        "sd_age_min": 90,
+        "sd_votes": 36,
+        "sd_velocity": 24.1,
+        "sd_fp_min": 21
+      },
+      "total_krw_min": 58310.0,
+      "total_krw_max": 88745.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T17:23:45+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 6,
+      "title_kr": "JLab 헤드폰",
+      "id": "b8c67be09a",
+      "history": [
         [
           "2026-12-04",
           24.99
@@ -3804,6 +3857,87 @@
       ]
     },
     {
+      "source": "zappos.com",
+      "source_tier": "T2",
+      "url": "https://www.zappos.com/product/10031451",
+      "title": "Victory Dri-FIT Short Sleeve Cropped Golf Polo",
+      "brand": "Nike",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/61yCCUsgXPL._AC_SR255,340_.jpg",
+      "price_current": 13.0,
+      "price_list": 65.0,
+      "price_baseline": 65.0,
+      "price_alltime_low": 13.0,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 17232,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.zappos.com/product/10031451",
+      "discount_pct": 80.0,
+      "score": 91,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": 25,
+        "category": 20,
+        "bonus": 0,
+        "brand": 6
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-03T07:49:06.324042+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 35776.0,
+      "total_krw_max": 55593.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T10:25:39+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "관측 최저 (2026-11-21 이후, 4266회)",
+      "obs_n": 4266,
+      "title_kr": "나이키 폴로셔츠",
+      "id": "c040b18db4",
+      "history": [
+        [
+          "2026-12-03",
+          16.25
+        ],
+        [
+          "2026-12-11",
+          13.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/carters-child-of-mine-baby-outfit-set-5piece/840082.htm",
@@ -3878,34 +4012,6 @@
         ],
         [
           "2026-12-04",
-          2.56
-        ],
-        [
-          "2026-12-05",
-          2.56
-        ],
-        [
-          "2026-12-06",
-          2.56
-        ],
-        [
-          "2026-12-07",
-          2.56
-        ],
-        [
-          "2026-12-08",
-          2.56
-        ],
-        [
-          "2026-12-09",
-          2.56
-        ],
-        [
-          "2026-12-10",
-          2.56
-        ],
-        [
-          "2026-12-11",
           2.56
         ]
       ]
@@ -4734,7 +4840,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -4768,12 +4874,7 @@
       "obs_n": 0,
       "title_kr": "팜엔젤스 바지",
       "id": "8c3c8afffc",
-      "history": [
-        [
-          "2026-12-09",
-          195.0
-        ]
-      ]
+      "history": []
     },
     {
       "source": "lenox.com",
@@ -4822,7 +4923,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T15:54:59+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4895,7 +4996,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-10T23:21:41.107917+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4920,10 +5021,6 @@
       "title_kr": "페라가모 선글라스",
       "id": "5cb905ec83",
       "history": [
-        [
-          "2026-12-10",
-          58.48
-        ],
         [
           "2026-12-11",
           58.48
@@ -4977,7 +5074,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5001,84 +5098,6 @@
       "obs_n": 0,
       "title_kr": "빈스 슬리퍼",
       "id": "53e7a2a3f8",
-      "history": [
-        [
-          "2026-12-11",
-          70.0
-        ]
-      ]
-    },
-    {
-      "source": "zappos.com",
-      "source_tier": "T2",
-      "url": "https://www.zappos.com/product/10041798",
-      "title": "Salma Strappy Sandals",
-      "brand": "Vince",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/71sHCgHgW7L._AC_SR255,340_.jpg",
-      "price_current": 70.0,
-      "price_list": 350.0,
-      "price_baseline": 350.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 92788,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.zappos.com/product/10041798",
-      "discount_pct": 80.0,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-11T17:15:26.385742+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 111332.0,
-      "total_krw_max": 131149.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T17:15:26+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "빈스 샌들",
-      "id": "6550903f5e",
       "history": [
         [
           "2026-12-11",
@@ -5190,6 +5209,82 @@
         [
           "2026-12-11",
           64.98
+        ]
+      ]
+    },
+    {
+      "source": "zappos.com",
+      "source_tier": "T2",
+      "url": "https://www.zappos.com/product/10041798",
+      "title": "Salma Strappy Sandals",
+      "brand": "Vince",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/71sHCgHgW7L._AC_SR255,340_.jpg",
+      "price_current": 70.0,
+      "price_list": 350.0,
+      "price_baseline": 350.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 92788,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.zappos.com/product/10041798",
+      "discount_pct": 80.0,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-11T17:15:26.385742+00:00",
+      "last_seen": "2026-12-11T17:15:27.399510+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 111332.0,
+      "total_krw_max": 131149.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T17:15:26+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "빈스 샌들",
+      "id": "6550903f5e",
+      "history": [
+        [
+          "2026-12-11",
+          70.0
         ]
       ]
     },
@@ -5375,34 +5470,6 @@
         ],
         [
           "2026-12-04",
-          19.99
-        ],
-        [
-          "2026-12-05",
-          19.99
-        ],
-        [
-          "2026-12-06",
-          19.99
-        ],
-        [
-          "2026-12-07",
-          19.99
-        ],
-        [
-          "2026-12-08",
-          19.99
-        ],
-        [
-          "2026-12-09",
-          19.99
-        ],
-        [
-          "2026-12-10",
-          19.99
-        ],
-        [
-          "2026-12-11",
           19.99
         ]
       ]
@@ -5968,26 +6035,6 @@
         [
           "2026-12-03",
           49.99
-        ],
-        [
-          "2026-12-06",
-          39.97
-        ],
-        [
-          "2026-12-07",
-          39.97
-        ],
-        [
-          "2026-12-08",
-          39.97
-        ],
-        [
-          "2026-12-09",
-          39.97
-        ],
-        [
-          "2026-12-10",
-          39.97
         ]
       ]
     },
@@ -6339,6 +6386,79 @@
     {
       "source": "nordstromrack.com",
       "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/vince-dress-cardigan/9373020",
+      "title": "Dress Cardigan",
+      "brand": "Vince",
+      "category": "premium_fashion",
+      "image": null,
+      "price_current": 103.96,
+      "price_list": 348.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 137113,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/vince-dress-cardigan/9373020",
+      "discount_pct": 70.1,
+      "score": 82,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-09T15:27:57+09:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "빈스 가디건",
+      "id": "2b51518c16",
+      "history": []
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/gucci-novelty-sunglasses/9229568",
       "title": "57mm Cat Eye Sunglasses",
       "brand": "Gucci Novelty Sunglasses",
@@ -6383,7 +6503,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6408,14 +6528,6 @@
       "title_kr": "구찌 선글라스",
       "id": "bc5e5e3439",
       "history": [
-        [
-          "2026-12-09",
-          99.99
-        ],
-        [
-          "2026-12-10",
-          99.99
-        ],
         [
           "2026-12-11",
           99.99
@@ -6469,7 +6581,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:54:51.640818+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6493,12 +6605,7 @@
       "obs_n": 0,
       "title_kr": "마크 제이콥스 토트백",
       "id": "437b88eec1",
-      "history": [
-        [
-          "2026-12-10",
-          119.4
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -7991,7 +8098,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:12+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8021,49 +8128,21 @@
           647.12
         ],
         [
-          "2026-12-04",
-          647.12
-        ],
-        [
-          "2026-12-05",
-          647.12
-        ],
-        [
-          "2026-12-06",
-          647.12
-        ],
-        [
-          "2026-12-07",
-          647.12
-        ],
-        [
-          "2026-12-08",
-          647.12
-        ],
-        [
-          "2026-12-09",
-          647.12
-        ],
-        [
-          "2026-12-10",
-          647.12
-        ],
-        [
           "2026-12-11",
           647.12
         ]
       ]
     },
     {
-      "source": "slickdeals:costco.com",
+      "source": "slickdeals:woot.com",
       "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20514882",
-      "title": "Costco Members: Toto Drake 2-Pc 1.28 GPF Elongated Toilet w/ Electronic Bidet Seat $500 + Free S&H",
-      "brand": "",
-      "category": "etc",
-      "image": "https://static.slickdealscdn.com/attachment/1/8/2/8/3/4/300x300/22888131.thumb",
-      "price_current": 500.0,
-      "price_list": null,
+      "url": "https://slickdeals.net/f/20514369",
+      "title": "Roborock Qrevo 2 ProX 25,000Pa HyperForce Suction Robot Vacuum/Mop (White) $370 + Free S&H w/ Amazon Prime",
+      "brand": "Roborock",
+      "category": "home",
+      "image": "https://static.slickdealscdn.com/attachment/8/6/6/3/0/300x300/22892355.thumb",
+      "price_current": 370.0,
+      "price_list": 902.44,
       "price_baseline": null,
       "price_alltime_low": null,
       "currency": "USD",
@@ -8072,12 +8151,12 @@
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 37,
+      "community_votes": 33,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 787376,
+      "krw_effective": 582658,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
@@ -8085,47 +8164,51 @@
       "collection_method": "rss",
       "frontpage": true,
       "code_kind": "",
-      "brand_tier": "",
-      "buy_url": "https://slickdeals.net/f/20514882",
-      "discount_pct": null,
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20514369",
+      "discount_pct": 59.0,
       "score": 80,
       "score_breakdown": {
-        "discount_depth": 0,
+        "discount_depth": 30,
         "price_history": null,
-        "category": 5,
+        "category": 8,
         "bonus": 0,
-        "brand": 0,
+        "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
-        "slickdeals": "Hot Deals 급상승 37표/162분 → 하한 74",
+        "slickdeals": "Hot Deals 급상승 33표/114분 → 하한 74",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
-      "detected_at": "2026-12-11T13:21:52.507695+00:00",
-      "last_seen": "2026-12-11T17:21:41.693832+00:00",
-      "posted_at": "2026-12-11T14:39:32+00:00",
+      "detected_at": "2026-12-11T09:32:35.529626+00:00",
+      "last_seen": "2026-12-11T17:23:45.999527+00:00",
+      "posted_at": "2026-12-11T15:30:10+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
+        "sd_cat": "Vacuums, Carpet Cleaners & Floor Cleaners",
+        "sd_store": "Woot!",
+        "sd_brand": "Roborock",
         "sd_hot_origin": true,
-        "sd_age_min": 162,
-        "sd_votes": 37,
-        "sd_velocity": 13.7,
-        "sd_fp_min": 21
+        "sd_age_min": 114,
+        "sd_votes": 33,
+        "sd_velocity": 17.4,
+        "sd_fp_min": 45
       },
-      "total_krw_min": 809407.0,
-      "total_krw_max": 845564.0,
+      "total_krw_min": 604688.0,
+      "total_krw_max": 640845.0,
       "cost_basis": "category_default",
       "duty_free_status": "over",
       "rate_version": "malltail_us_air@2026-12-10",
       "fit_tags": [
+        "bulky_warn",
         "category_unknown"
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T17:21:40+00:00",
+      "checked_at": "2026-12-11T17:23:45+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -8133,13 +8216,13 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 9,
-      "title_kr": "Costco Members: Toto Drake 2-Pc 1.28…",
-      "id": "a79a80ac1a",
+      "obs_n": 6,
+      "title_kr": "Roborock 로봇청소기",
+      "id": "16a45f3560",
       "history": [
         [
           "2026-12-11",
-          499.99
+          370.0
         ]
       ]
     },
@@ -8478,6 +8561,88 @@
         [
           "2026-12-11",
           20.89
+        ]
+      ]
+    },
+    {
+      "source": "dealsofamerica",
+      "source_tier": "T2",
+      "url": "https://www.dealsofamerica.com/sylvox-kt16a0khga-r-tv/778154.htm",
+      "title": "Sylvox 15.6\" 360-Degree Rotatable 90-Degree Flip Down Under Cabinet Smart TV",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://d16f00g4zitf8i.cloudfront.net/images/sylvox-kt16a0khga-r-tv.jpg",
+      "price_current": 99.0,
+      "price_list": 299.0,
+      "price_baseline": null,
+      "price_alltime_low": 99.0,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 131229,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.dealsofamerica.com/sylvox-kt16a0khga-r-tv/778154.htm",
+      "discount_pct": 66.9,
+      "score": 80,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": 25,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-03T05:26:43.138014+00:00",
+      "last_seen": "2026-12-11T17:15:27.399510+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 149773.0,
+      "total_krw_max": 180208.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "kc_required"
+      ],
+      "reject_code": "",
+      "fx_date": "2026-12-11",
+      "checked_at": "2026-12-11T17:15:26+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 23,
+      "title_kr": "스마트 TV",
+      "id": "467e6a658f",
+      "history": [
+        [
+          "2026-12-03",
+          99.0
+        ],
+        [
+          "2026-12-11",
+          99.0
         ]
       ]
     },
@@ -9571,34 +9736,6 @@
         [
           "2026-12-04",
           74.96
-        ],
-        [
-          "2026-12-05",
-          74.96
-        ],
-        [
-          "2026-12-06",
-          74.96
-        ],
-        [
-          "2026-12-07",
-          74.96
-        ],
-        [
-          "2026-12-08",
-          74.96
-        ],
-        [
-          "2026-12-09",
-          74.96
-        ],
-        [
-          "2026-12-10",
-          74.96
-        ],
-        [
-          "2026-12-11",
-          74.96
         ]
       ]
     },
@@ -10020,7 +10157,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:38:34.515576+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10046,7 +10183,7 @@
       "id": "871f381f57",
       "history": [
         [
-          "2026-12-10",
+          "2026-12-11",
           90.0
         ]
       ]
@@ -10233,34 +10370,6 @@
         ],
         [
           "2026-12-04",
-          78.95
-        ],
-        [
-          "2026-12-05",
-          78.95
-        ],
-        [
-          "2026-12-06",
-          78.95
-        ],
-        [
-          "2026-12-07",
-          78.95
-        ],
-        [
-          "2026-12-08",
-          78.95
-        ],
-        [
-          "2026-12-09",
-          78.95
-        ],
-        [
-          "2026-12-10",
-          78.95
-        ],
-        [
-          "2026-12-11",
           78.95
         ]
       ]
@@ -10481,7 +10590,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T04:37:23.468799+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "landed": {
@@ -11038,7 +11147,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T20:51:19+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11116,7 +11225,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T08:17:39.128434+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11202,7 +11311,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:11:42+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11275,7 +11384,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:12:55+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11348,7 +11457,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T09:12:59+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11421,7 +11530,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T04:15:03.584020+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11445,12 +11554,7 @@
       "obs_n": 0,
       "title_kr": "발렌시아가 선글라스",
       "id": "55bb7e4216",
-      "history": [
-        [
-          "2026-12-10",
-          151.43
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -11499,7 +11603,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-07T18:17:36.311174+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11523,24 +11627,7 @@
       "obs_n": 0,
       "title_kr": "빈스 카무토 스웨터",
       "id": "99de399bb5",
-      "history": [
-        [
-          "2026-12-07",
-          6.74
-        ],
-        [
-          "2026-12-08",
-          6.74
-        ],
-        [
-          "2026-12-09",
-          6.74
-        ],
-        [
-          "2026-12-10",
-          6.74
-        ]
-      ]
+      "history": []
     },
     {
       "source": "nordstromrack.com",
@@ -11589,7 +11676,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T17:08:36+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13100,7 +13187,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T07:44:04.523073+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "2026-12-11T06:35:20+00:00",
       "signals": {
         "sd_feeds": [
@@ -14268,7 +14355,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-09T14:58:30+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14341,7 +14428,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-10T02:10:13+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14414,7 +14501,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T11:24:49+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14500,7 +14587,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-11T12:05:30+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15602,7 +15689,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T22:52:21+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16017,79 +16104,6 @@
       ]
     },
     {
-      "source": "jomashop.com",
-      "source_tier": "T2",
-      "url": "https://www.jomashop.com/gucci-demo-cat-eye-ladies-eyeglasses-gg1983o-001-52.html",
-      "title": "Demo Cat Eye Ladies Eyeglasses Gg1983o",
-      "brand": "Gucci",
-      "category": "watch_misc",
-      "image": null,
-      "price_current": 96.0,
-      "price_list": 305.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 127253,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "telegram_pick",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.jomashop.com/gucci-demo-cat-eye-ladies-eyeglasses-gg1983o-001-52.html",
-      "discount_pct": 68.5,
-      "score": 66,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 11,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2026-12-11T16:39:39+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": null,
-      "total_krw_max": null,
-      "cost_basis": "",
-      "duty_free_status": "",
-      "rate_version": "",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "",
-      "checked_at": "",
-      "v2_publish": null,
-      "pass_reason": "",
-      "rules_version": "",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "",
-      "obs_n": 0,
-      "title_kr": "구찌 Demo Cat Eye Ladies Eyeglasses Gg1983o",
-      "id": "1db426b55b",
-      "history": []
-    },
-    {
       "source": "slickdeals:amazon.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20514555",
@@ -16137,7 +16151,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T15:04:01.107362+00:00",
-      "last_seen": "2026-12-11T17:12:22.343633+00:00",
+      "last_seen": "2026-12-11T17:23:45.999527+00:00",
       "posted_at": "2026-12-11T14:18:38+00:00",
       "signals": {
         "sd_feeds": [
@@ -16147,9 +16161,9 @@
         "sd_store": "Amazon",
         "sd_brand": "8BitDo",
         "sd_hot_origin": false,
-        "sd_age_min": 174,
+        "sd_age_min": 185,
         "sd_votes": 43,
-        "sd_velocity": 14.9,
+        "sd_velocity": 13.9,
         "sd_fp_min": 45
       },
       "total_krw_min": 39753.0,
@@ -16163,7 +16177,7 @@
       ],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T17:12:22+00:00",
+      "checked_at": "2026-12-11T17:23:45+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -16171,7 +16185,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 6,
+      "obs_n": 7,
       "title_kr": "8BitDo 게임 컨트롤러",
       "id": "cb5ba185b0",
       "history": [
@@ -16180,6 +16194,79 @@
           16.0
         ]
       ]
+    },
+    {
+      "source": "jomashop.com",
+      "source_tier": "T2",
+      "url": "https://www.jomashop.com/gucci-demo-cat-eye-ladies-eyeglasses-gg1983o-001-52.html",
+      "title": "Demo Cat Eye Ladies Eyeglasses Gg1983o",
+      "brand": "Gucci",
+      "category": "watch_misc",
+      "image": null,
+      "price_current": 96.0,
+      "price_list": 305.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 127253,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.jomashop.com/gucci-demo-cat-eye-ladies-eyeglasses-gg1983o-001-52.html",
+      "discount_pct": 68.5,
+      "score": 66,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 11,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-11T16:39:39+09:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "구찌 Demo Cat Eye Ladies Eyeglasses Gg1983o",
+      "id": "1db426b55b",
+      "history": []
     },
     {
       "source": "slickdeals:amazon.com",
@@ -16755,7 +16842,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:26+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16977,7 +17064,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:39:38+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17808,7 +17895,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T16:37:22+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -17883,7 +17970,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T04:54:49.280385+00:00",
-      "last_seen": "2026-12-11T11:15:29.575910+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "2026-12-11T03:29:58+00:00",
       "signals": {
         "sd_feeds": [
@@ -18083,7 +18170,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T10:58:07+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19314,7 +19401,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-09T21:20:29+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19387,7 +19474,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:09:58+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19460,7 +19547,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:57:02+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19533,7 +19620,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T00:34:21+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19606,7 +19693,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T11:25:07+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19808,7 +19895,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T16:34:34.996042+00:00",
-      "last_seen": "2026-12-11T17:12:22.343633+00:00",
+      "last_seen": "2026-12-11T17:23:45.999527+00:00",
       "posted_at": "2026-12-11T16:09:55+00:00",
       "signals": {
         "sd_feeds": [
@@ -19818,9 +19905,9 @@
         "sd_store": "Scheels",
         "sd_brand": "HOKA",
         "sd_hot_origin": true,
-        "sd_age_min": 62,
+        "sd_age_min": 74,
         "sd_votes": 2,
-        "sd_velocity": 1.9
+        "sd_velocity": 1.6
       },
       "total_krw_min": 168331.0,
       "total_krw_max": 188148.0,
@@ -19830,7 +19917,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T17:12:22+00:00",
+      "checked_at": "2026-12-11T17:23:45+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -19838,7 +19925,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 2,
+      "obs_n": 3,
       "title_kr": "호카 남성용 러닝화",
       "id": "f50c67e226",
       "history": [
@@ -19895,7 +19982,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T16:34:34.996042+00:00",
-      "last_seen": "2026-12-11T17:12:22.343633+00:00",
+      "last_seen": "2026-12-11T17:23:45.999527+00:00",
       "posted_at": "2026-12-11T16:05:32+00:00",
       "signals": {
         "sd_feeds": [
@@ -19904,9 +19991,9 @@
         "sd_cat": "Women's Shoes",
         "sd_store": "Scheels",
         "sd_hot_origin": true,
-        "sd_age_min": 67,
+        "sd_age_min": 78,
         "sd_votes": 3,
-        "sd_velocity": 2.7
+        "sd_velocity": 2.3
       },
       "total_krw_min": 128565.0,
       "total_krw_max": 148382.0,
@@ -19916,7 +20003,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-11",
-      "checked_at": "2026-12-11T17:12:22+00:00",
+      "checked_at": "2026-12-11T17:23:45+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -19924,7 +20011,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 2,
+      "obs_n": 3,
       "title_kr": "호카 여성용 러닝화",
       "id": "96fc8a34b1",
       "history": [
@@ -22808,7 +22895,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T02:17:52+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -22881,7 +22968,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:26:25+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -22954,7 +23041,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:36:35+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23027,7 +23114,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T23:46:06+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23354,7 +23441,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-10T15:36:46+09:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23427,7 +23514,7 @@
       "reject_reason": "H7: Lauren Ralph Lauren 할인 35% < 50% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-07T21:37:39.670200+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23451,16 +23538,7 @@
       "obs_n": 499,
       "title_kr": "로렌 랄프로렌 원피스",
       "id": "b076cbf051",
-      "history": [
-        [
-          "2026-12-07",
-          46.5
-        ],
-        [
-          "2026-12-10",
-          46.5
-        ]
-      ]
+      "history": []
     },
     {
       "source": "zappos.com",
@@ -23509,7 +23587,7 @@
       "reject_reason": "H7: Barbour 할인 30% < 40% (유명 브랜드 최소 할인)",
       "urgency": "STEADY",
       "detected_at": "2026-12-11T08:53:37.643750+00:00",
-      "last_seen": "2026-12-11T17:21:49.684789+00:00",
+      "last_seen": "2026-12-11T17:23:46.011939+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23535,22 +23613,6 @@
       "id": "03c533e4cc",
       "history": [
         [
-          "2026-12-05",
-          66.0
-        ],
-        [
-          "2026-12-06",
-          66.0
-        ],
-        [
-          "2026-12-07",
-          66.0
-        ],
-        [
-          "2026-12-08",
-          66.0
-        ],
-        [
           "2026-12-11",
           44.0
         ]
@@ -23562,12 +23624,13 @@
   "fx_jpy_krw": 8.211,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-11T17:19:28+00:00",
+      "T1": "2026-12-11T17:20:31+00:00",
       "T2": "2026-12-11T17:12:27+00:00",
       "T3": "2026-12-11T16:41:51+00:00",
       "T4": "2026-12-11T13:02:58+00:00"
     },
     "recent_gaps_min": [
+      6,
       3,
       6,
       3,
@@ -23596,7 +23659,7 @@
       4,
       3,
       3,
-      6
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -23604,7 +23667,7 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-11T17:21:41+00:00"
+      "at": "2026-12-11T17:23:45+00:00"
     },
     "sources": {
       "watchlist:T3": {
@@ -23620,31 +23683,31 @@
         "err": ""
       },
       "watchlist:T1": {
-        "at": "2026-12-11T17:19:37+00:00",
+        "at": "2026-12-11T17:20:39+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-11T17:19:47+00:00",
+        "at": "2026-12-11T17:20:46+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "woot_api": {
-        "at": "2026-12-11T17:19:47+00:00",
+        "at": "2026-12-11T17:20:46+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-11T17:20:30+00:00",
+        "at": "2026-12-11T17:22:51+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-11T17:21:33+00:00",
+        "at": "2026-12-11T17:23:45+00:00",
         "ok": true,
         "n": 11,
         "err": ""
@@ -23703,16 +23766,16 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-11T17:20:30+00:00",
+        "at": "2026-12-11T17:22:51+00:00",
         "state": "정상",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-11T17:21:39+00:00",
-        "state": "정상",
-        "mails": 99,
-        "deals": 29
+        "at": "2026-12-11T17:23:45+00:00",
+        "state": "목록없음(RADAR_IMAP_ACCOUNTS 비어 있음), gmail:정상",
+        "mails": 33,
+        "deals": 11
       },
       "imap_env_names": [
         "'RADAR_IMAP_PASS'",
@@ -23827,7 +23890,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T14:29:19+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       },
       {
         "url": "https://www.macys.com/)",
@@ -23842,7 +23905,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T13:29:27+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -23857,7 +23920,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/2aE-tYiYm01zd0xlrJljwQ~~/AAAHahA~/H_N1zRArpPyefQkgwXHXmJx-aQH-zN9eA7ultFUqNxkZ_yBodMK6G5EyI9L_femBu0urUws9YxjPtsSR3JKzJCmtZPRRTM-OFR8xlzA9ZJh34pJ_Ad_IN0fOcESp3LVeEOsuxeR-8TE-2JKIWmpvNTYgbdVaan49vBrMbVR8854h-oclRPAIPVRkUxxJgkNz",
@@ -23872,7 +23935,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-10T00:07:37+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -23887,7 +23950,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       },
       {
         "url": "https://www.macys.com",
@@ -23902,7 +23965,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-09T11:47:05+00:00",
-        "last_seen": "2026-12-11T17:21:41+00:00"
+        "last_seen": "2026-12-11T17:23:46+00:00"
       }
     ],
     "totals": {
