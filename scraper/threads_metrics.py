@@ -284,7 +284,8 @@ def report_text(now: dt.datetime | None = None, days: int = 7) -> str:
             ang.setdefault(r.get("sub") or "이전 기록", []).append(views_of(r))
     if ang:
         names = {"speed": "속도", "code": "코드", "compare": "국내비교", "record": "최저가", "brand": "브랜드",
-                 "season": "시즌", "size": "사이즈", "practical": "실용", "basic": "기본", "roundup": "모아보기"}
+                 "season": "시즌", "size": "사이즈", "practical": "실용", "basic": "기본", "roundup": "모아보기",
+                 "short": "짧게", "check": "체크리스트", "tip": "직구 팁", "math": "계산", "judge": "판단", "story": "설명형", "ask": "질문 먼저"}
         L += ["", "딜 글 소개 방식별 중간값: " + " · ".join(
             f"{names.get(a, a)} {_med(v)}({len(v)})" for a, v in sorted(ang.items(), key=lambda kv: -statistics.median(kv[1])))]
     hours: dict[str, list[int]] = {}

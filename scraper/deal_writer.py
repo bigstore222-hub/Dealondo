@@ -8,8 +8,8 @@ deal_writer.py — 딜 하나를 '상품 특성에 맞는 각도'로 소개하�
 
 원칙
   · 숫자(가격·할인율·원화·면세한도·국내가)는 전부 코드가 계산한다. 문장은 숫자를 '설명'만 한다.
-  · 상품마다 소개 각도를 고른다: 속도 / 코드 / 기록 / 국내비교 / 브랜드 / 시즌 / 사이즈 / 실용 / 기본
-  · 최근 쓴 각도·첫 문장은 피해서 연달아 같은 느낌이 나지 않게 한다.
+  · 첫 줄(훅)과 본문 짜임(스타일)을 따로 고르고, 팁·질문은 품목군(GROUPS)에서 뽑아 상품과 어긋나지 않게 한다.
+  · 최근 쓴 훅·스타일·첫 문장은 피해서 연달아 같은 느낌이 나지 않게 한다.
   · 근거가 부족한 딜(가격이 안 내렸거나, 무슨 상품인지 모르겠거나)은 problems 로 돌려 게시 전에 막는다.
 """
 from __future__ import annotations
@@ -30,7 +30,8 @@ STORES = {"nordstromrack.com": "Nordstrom Rack", "nordstrom.com": "Nordstrom", "
           "amazon.com": "Amazon", "woot.com": "Woot", "bestbuy.com": "Best Buy", "macys.com": "Macy's", "ebay.com": "eBay",
           "walmart.com": "Walmart", "target.com": "Target", "saksoff5th.com": "Saks OFF 5TH", "ashford.com": "Ashford",
           "bloomingdales.com": "Bloomingdale's", "carhartt.com": "Carhartt", "adidas.com": "adidas", "nike.com": "Nike",
-          "a.co": "Amazon", "amzn.to": "Amazon", "amzn.com": "Amazon", "ebay.io": "eBay", "mcys.co": "Macy's"}
+          "a.co": "Amazon", "amzn.to": "Amazon", "amzn.com": "Amazon", "ebay.io": "eBay", "mcys.co": "Macy's",
+          "shop.simon.com": "Simon", "dkny.com": "DKNY"}
 
 
 # ── 숫자·한국어 도우미 ──────────────────────────────────────────────────────
@@ -178,6 +179,9 @@ def name_problem(f: dict) -> str | None:
     return None
 
 
+MAX_USD = 5000
+
+
 def problems(f: dict) -> list[str]:
     """
     게시 전에 막아야 할 문제 — 자동 게시를 멈추고 미리보기(✅)로 묻는다. 추천 딜 자동 선정에서도 제외한다.
@@ -186,6 +190,8 @@ def problems(f: dict) -> list[str]:
     out = []
     if not f["now"]:
         out.append("가격을 모르는 딜이에요.")
+    elif f["now"] > MAX_USD:      # 12/12 사고: 쇼핑몰이 원화(68,400원)를 주면 달러로 읽어 '약 1억 원' 글이 올라갔다
+        out.append(f"가격이 {usd(f['now'])}로 읽혔어요. 원화 등 다른 통화일 수 있으니 상품 페이지에서 확인하세요.")
     if f.get("was_raw") and f["now"] and f["was_raw"] <= f["now"]:
         out.append(f"정가({usd(f['was_raw'])})보다 싸지 않아요. 가격이 안 내렸거나 올랐어요.")
     elif f["pct"] is None and not f["code"] and not f["rising"]:
@@ -200,40 +206,128 @@ def problems(f: dict) -> list[str]:
     return out
 
 
-# ── 각도 고르기 ───────────────────────────────────────────────────────────────
-ANGLE_ORDER = ["speed", "code", "compare", "record", "brand", "season", "size", "practical", "basic"]
+# ── 품목군 (12/12): 사이즈 팁·질문·장면이 상품과 어긋나지 않게 큰 분류(kind)보다 잘게 나눈다 ───────────
+GROUP_ITEMS = {
+    "outer": ("블레이저", "수트 재킷", "수트 세트", "수트", "패딩", "롱패딩", "다운 재킷", "다운 코트", "파카", "트렌치코트",
+              "피코트", "오버코트", "코트", "재킷", "셔츠 재킷", "베스트", "레인 재킷", "바람막이", "플리스 재킷", "트랙 재킷", "아노락"),
+    "knit": ("가디건", "스웨터", "풀오버", "터틀넥", "후드티", "맨투맨", "모크넥 상의", "크루넥 상의", "반집업"),
+    "top": ("폴로셔츠", "티셔츠", "셔츠", "블라우스", "상의", "나시", "바디수트", "헨리넥 티"),
+    "bottom": ("스웨트팬츠", "조거팬츠", "레깅스", "청바지", "치노팬츠", "슬랙스", "바지", "반바지", "스커트", "미니스커트", "미디스커트"),
+    "dress": ("원피스", "맥시 원피스", "점프수트"),
+    "sneaker": ("러닝화", "트레일 러닝화", "스니커즈", "운동화", "신발", "축구화"),
+    "boot": ("등산화", "첼시부츠", "롱부츠", "앵클부츠", "부츠"),
+    "sandal": ("샌들", "슬리퍼", "뮬", "클로그"),
+    "shoe": ("로퍼", "옥스퍼드화", "더비슈즈", "펌프스", "메리제인 슈즈", "발레 플랫", "플랫슈즈", "힐", "웨지힐"),
+    "bag": ("크로스백", "숄더백", "토트백", "호보백", "사첼백", "클러치", "벨트백", "백팩", "더플백", "여행 가방", "가방"),
+    "luggage": ("기내용 캐리어", "캐리어"),
+    "wallet": ("지갑", "카드지갑"),
+    "acc": ("벨트", "머플러", "비니", "모자", "장갑"),
+    "eyewear": ("선글라스",),
+    "jewel": ("시계", "목걸이", "팔찌", "귀걸이", "반지"),
+    "basics": ("양말", "속옷", "속옷 상의", "잠옷 세트", "로브"),
+    "electronics": ("무선 이어폰", "헤드폰", "스피커", "스마트워치", "태블릿", "노트북", "모니터", "SSD", "키보드", "마우스",
+                    "미니PC", "데스크톱 PC", "컴퓨터"),
+}
 
 
-def eligible(f: dict) -> list[str]:
-    ok = []
-    if f["rising"]:
-        ok.append("speed")
-    if f["code"]:
-        ok.append("code")
-    if f["kr_save"] is not None and f["kr_save"] >= 15:
-        ok.append("compare")
-    if f["record_low"] or f["reddit_beat"]:
-        ok.append("record")
-    if f["brand"] and (f["premium"] or (f["krw_was"] or 0) >= 200_000) and (f["pct"] or 0) >= 50:
-        ok.append("brand")
-    if f["winter"] and f["kind"] in ("clothes", "shoes"):
-        ok.append("season")
-    if f["kind"] in ("clothes", "shoes") and (f["pct"] or 0) >= 40:
-        ok.append("size")
-    if f["kind"] in ("electronics", "etc", "bags"):
-        ok.append("practical")
-    ok.append("basic")
-    return ok
+def group(f: dict) -> str:
+    it = f.get("item") or ""
+    best, length = "etc", 0
+    for g, items in GROUP_ITEMS.items():
+        for x in items:                      # 가장 긴 품목명 우선: '셔츠 재킷'은 셔츠가 아니라 재킷
+            if len(x) > length and (it == x or it.endswith(" " + x)):
+                best, length = g, len(x)
+    return best
 
 
-def choose_angle(f: dict, recent: list[str] | None = None) -> str:
-    recent = recent or []
-    el = eligible(f)
-    for a in el:                       # 강한 근거(speed·code·compare·record)는 최근에 썼어도 우선
-        if a in ("speed", "code", "compare") :
-            return a
-    fresh = [a for a in el if a not in recent[:2]]
-    return (fresh or el)[0]
+# (장면 한 줄, 팁, 질문) — 장면은 사실 주장이 아닌 '상황'만 말한다(재고·인기 같은 근거 없는 말 금지)
+GROUPS = {
+    "outer": (["겉옷 하나 바꾸면 겨울 사진이 다 달라져요. 오늘 후보는 {name}.",
+               "매일 같은 겉옷만 입고 나가는 분, {name} 보고 가세요.",
+               "옷장 앞에서 '입을 게 없네' 했다면 {name} 차례예요."],
+              ["겉옷은 안에 니트까지 입을 걸 생각해 어깨·가슴 실측을 보세요.", "미국 사이즈는 품이 넉넉한 편이라 실측표 확인이 먼저예요."],
+              ["겉옷은 정사이즈로 가세요, 한 치수 올리세요?", "올겨울 겉옷, 새로 장만하셨어요?"]),
+    "knit": (["집에서도 밖에서도 손이 가는 옷, 결국 이런 거예요. {name}.",
+              "아침에 고민하기 싫은 날 그냥 꺼내 입을 {name}.",
+              "보풀 난 거 아직 입고 계시면 {name} 한번 보세요."],
+             ["니트·맨투맨은 총장과 소매 길이를 지금 입는 옷과 비교해 보세요.", "소재 혼용률은 상품 페이지에서 꼭 확인하세요."],
+             ["딱 맞게 입는 편이세요, 넉넉하게 입는 편이세요?", "이런 건 색 고르는 게 더 어렵죠, 무슨 색 사세요?"]),
+    "top": (["기본템은 한 번 잘 사두면 일주일이 편해요. {name}.",
+             "목 늘어난 티셔츠 버릴 때 됐다면 {name}.",
+             "출근룩 고민 줄여주는 쪽으로 {name} 하나 골라봤어요."],
+            ["상의는 가슴 단면 실측이 제일 정확해요.", "건조기를 쓰신다면 면 소재는 줄어들 수 있어 여유 있게 고르세요."],
+            ["같은 옷 색깔별로 사는 편이세요?", "상의는 국내 사이즈에서 몇 치수 내려 사세요?"]),
+    "bottom": (["바지는 핏 하나 맞으면 몇 년 가죠. {name}.",
+                "맨날 입는 바지 무릎 나왔다면 {name} 보세요."],
+               ["하의는 허리(W)와 기장(L) 표기를 따로 확인하세요.", "기장이 길면 수선비까지 계산해 두세요."],
+               ["직구 바지, 기장 수선 감수하세요?", "허리 사이즈 실패해본 적 있으세요?"]),
+    "dress": (["약속 전날 '뭐 입지' 하는 분, {name} 먼저 보세요.",
+               "위아래 고를 필요 없이 한 벌로 끝. {name}."],
+              ["원피스는 총장을 내 키에 대보는 게 제일 중요해요.", "모델 키와 착용 사이즈를 같이 보면 실패가 줄어요."],
+              ["원피스 직구, 기장 때문에 망설인 적 있으세요?", "이건 출근용일까요, 약속용일까요?"]),
+    "sneaker": (["신발장에 하나 더 놓을 자리 있죠? {name}.",
+                 "밑창 닳은 운동화 아직 신고 계시면 {name}.",
+                 "많이 걷는 날 뭐 신을지 정해드릴게요. {name}."],
+                ["신발은 US 사이즈를 mm로 바꿔 확인하세요. 같은 US 8도 브랜드마다 달라요.", "발볼이 넓으면 D·2E 같은 폭 표기를 꼭 보세요."],
+                ["운동화는 반 치수 크게 사세요, 딱 맞게 사세요?", "몇 mm 신으세요? 직구 사이즈 팁 있으면 나눠 주세요."]),
+    "boot": (["발 시린 계절에 신발장에서 제일 먼저 꺼낼 {name}.",
+              "코트에 뭐 신을지 애매하면 답은 {name}."],
+             ["부츠는 두꺼운 양말까지 생각해 사이즈를 고르세요.", "신발은 US 사이즈를 mm로 바꿔 확인하세요."],
+             ["부츠는 한 치수 크게 사세요?", "겨울 신발 몇 켤레로 버티세요?"]),
+    "sandal": (["문 앞에 두고 제일 자주 신게 되는 건 결국 {name}.",
+                "편한 거 하나면 충분한 분께 {name}."],
+               ["US 사이즈만 있고 반 치수가 없는 모델이 많아요. mm 환산표를 보세요."],
+               ["집 앞용으로 쓰세요, 외출용으로 쓰세요?", "이런 신발은 딱 맞게 신으세요?"]),
+    "shoe": (["신발 하나로 옷차림이 달라 보이는 날, {name}.",
+              "갖춰 입어야 하는 날 꺼낼 {name}."],
+             ["구두류는 발볼 표기(M·W)와 길들이는 시간을 생각하세요.", "신발은 US 사이즈를 mm로 바꿔 확인하세요."],
+             ["구두는 딱 맞게 사서 늘리는 편이세요?", "이런 신발, 어떤 옷에 신으실 거예요?"]),
+    "bag": (["가방 안에서 뭐 찾다 지친 분, {name} 보세요.",
+             "지금 드는 가방 모서리 해졌으면 {name}.",
+             "선물로 가방 고민 중이라면 {name} 하나만 보고 가세요."],
+            ["가방은 가로·세로 치수를 cm로 바꿔 지금 드는 가방과 비교해 보세요.", "노트북·A4가 들어가야 하면 내부 치수를 꼭 확인하세요."],
+            ["가방은 큰 게 좋으세요, 작은 게 좋으세요?", "내가 들 건가요, 선물할 건가요?"]),
+    "luggage": (["바퀴 덜컹거리는 캐리어로 또 여행 가실 거예요? {name}.",
+                 "다음 여행 잡았다면 짐가방부터. {name}."],
+                ["캐리어는 부피 배송비가 붙어 배대지비를 먼저 계산해야 해요.", "기내용은 항공사 허용 규격(3변 합)을 확인하세요."],
+                ["캐리어는 직구할 만하다고 보세요?", "다음 여행 어디로 가세요?"]),
+    "wallet": (["계산할 때 꺼내기 민망한 지갑이라면 {name}.",
+                "부담 없이 좋아할 선물 찾는 분, {name}."],
+               ["카드 칸 수와 지폐 수납 여부를 먼저 보세요. 원화 지폐는 달러보다 커요."],
+               ["장지갑파세요, 반지갑파세요?", "지갑은 직접 사세요, 선물 받으세요?"]),
+    "acc": (["같은 옷도 달라 보이게 하는 제일 싼 방법, {name}.",
+             "작은 선물 하나 필요할 때 {name}."],
+            ["작은 잡화는 다른 물건과 같이 담아 배송비를 아끼세요(합산 면세한도는 확인)."],
+            ["이런 건 어떤 색으로 사세요?", "본인용이에요, 선물용이에요?"]),
+    "eyewear": (["얼굴에 맞는 하나 찾으면 사진이 달라져요. {name}.",
+                 "운전할 때 눈 찡그리는 분, {name} 보고 가세요."],
+                ["선글라스는 렌즈 너비(mm)를 지금 쓰는 안경과 비교하세요.", "아시안 핏(코받침 높은 모델) 여부를 확인하세요."],
+                ["선글라스는 써보고 사야 한다파세요, 직구파세요?", "큰 프레임, 작은 프레임 어느 쪽이세요?"]),
+    "jewel": (["매일 차는 거 하나 바꾸고 싶었다면 {name}.",
+               "기념일이 다가온다면 {name} 적어두세요."],
+              ["크기(mm)와 길이는 상품 페이지 치수를 자로 재보고 고르세요.", "보증이 국내에서 되는지는 사기 전에 확인하세요."],
+              ["이건 나를 위한 선물인가요, 누구 줄 건가요?", "액세서리는 골드파세요, 실버파세요?"]),
+    "basics": (["구멍 나기 전엔 안 바꾸게 되는 것, {name}.",
+                "살 때 몰아서 사두면 편한 {name}."],
+               ["묶음 상품은 개당 가격으로 비교하세요."],
+               ["이런 건 몰아서 사두는 편이세요?", "속옷·양말도 직구해 보셨어요?"]),
+    "electronics": (["살까 말까 장바구니에 넣어만 뒀다면, {name}.",
+                     "지금 쓰는 게 버벅거리기 시작했다면 {name}.",
+                     "책상 위 장비 바꿀 때 됐나요? {name}."],
+                    ["전자제품은 국내 AS 가능 여부와 전원 규격(프리볼트)을 먼저 확인하세요.", "모델명 끝자리까지 맞춰 국내가와 비교하세요."],
+                    ["이런 건 직구파세요, 국내 정발파세요?", "지금 쓰는 건 몇 년 되셨어요?"]),
+    "etc": (["장바구니에 담아두고 잊기 전에 한 번 보세요. {name}.",
+             "필요했던 분은 여기서 멈추세요. {name}."],
+            ["결제 전에 구성·크기·전압을 상품 페이지에서 확인하세요."],
+            ["이 가격, 직구해볼 만할까요?", "이런 건 국내랑 직구 중 어디서 사세요?"]),
+}
+KIDS = (["금방 크는 아이 옷, 정가 주기 아까웠다면 {name}.", "아이 것 먼저 챙기는 분, {name} 보고 가세요."],
+        ["아동 사이즈는 나이보다 키·몸무게 기준표를 보세요. 한 치수 크게가 오래 입어요."],
+        ["아이 옷은 몇 치수 크게 사세요?", "아이 것 직구해 보셨어요?"])
+
+
+def group_text(f: dict) -> tuple:
+    return KIDS if f.get("gender") == "아동용" else GROUPS[group(f)]
 
 
 # ── 문장 조각 ────────────────────────────────────────────────────────────────
@@ -257,27 +351,12 @@ def _duty_line(f: dict, seed: str) -> str:
     return f"면세한도 ${f['limit']}을 넘어서 관부가세가 붙어요.{eff}"
 
 
-def _won_line(f: dict, seed: str) -> str:
+def _won_line(f: dict, seed: str) -> str | None:
+    if not (f["free"] and f["krw_now"]):     # 과세 딜의 원화는 _duty_line 이 '관부가세까지'로 말한다
+        return None
     return pick([f"원화로 {won(f['krw_now'])}, 여기에 배대지 배송비만 더하면 돼요.",
                  f"환율 계산하면 {won(f['krw_now'])}이에요.",
                  f"한국 돈으로 {won(f['krw_now'])}쯤이에요."], seed + "w")
-
-
-QUESTIONS = {
-    "brand": ["{brand} 입어보신 분, 사이즈 어떻게 나와요?", "{brand}는 이 가격 아니면 손이 안 가던데, 다들 어떠세요?",
-              "이 가격이면 선물로도 괜찮겠죠?"],
-    "season": ["올겨울 {item} 아직 안 사셨어요?", "겨울 {item}, 이 가격이면 하나 더 있어도 되겠죠?",
-               "다들 겨울옷은 언제 사세요?"],
-    "size": ["미국 사이즈, 평소보다 반 치수 작게 사세요 크게 사세요?", "직구할 때 사이즈 실패해본 적 있으세요?",
-             "사이즈 고르는 본인만의 기준 있으세요?"],
-    "practical": ["이 정도면 직구할 만한가요, 국내에서 사는 게 나을까요?", "이런 건 국내가랑 비교해보고 사시죠?",
-                  "직구할 때 제일 먼저 보는 게 뭐예요?"],
-    "speed": ["이런 딜, 몇 분 만에 결정하세요?", "품절 전에 잡아본 딜 있으세요?"],
-    "code": ["결제창 코드 넣는 거 깜빡해본 적 있으세요?", "코드 딜은 놓치면 아깝죠, 다들 챙기세요?"],
-    "compare": ["국내가랑 이 정도 차이면 직구하시겠어요?", "직구로 아낀 돈, 제일 크게 아낀 게 얼마였어요?"],
-    "record": ["가격 오를 때까지 기다리시나요, 바로 사시나요?", "최저가 찍을 때 사는 편이세요?"],
-    "basic": ["이 정도면 장바구니 담으시겠어요?", "이 가격, 직구해볼 만할까요?"],
-}
 
 
 def verdict(f: dict, angle: str = "") -> str | None:
@@ -309,127 +388,38 @@ def verdict(f: dict, angle: str = "") -> str | None:
     return None
 
 
-def _q(angle: str, f: dict, seed: str) -> str:
-    q = pick(QUESTIONS[angle], seed + "q")
-    return q.format(brand=f["brand"] or "이 브랜드", item=f["item"] or "아이템")
-
-
-# ── 각도별 글 ────────────────────────────────────────────────────────────────
-def write(angle: str, f: dict, seed: str) -> str:
-    name, item, brand = f["name"], f["item"] or "이 상품", f["brand"]
-    g = f" ({f['gender']})" if f["gender"] else ""
-    L: list[str] = []
-    if angle == "speed":
-        L = [f"미국 딜 커뮤니티에 올라온 지 {f['age_min']}분 만에 추천 {f['votes']}개 붙은 딜.", "",
-             f"{name}{g} · {f['store']}", _price_line(f, seed), _duty_line(f, seed), "",
-             pick(["추천이 이렇게 빨리 붙는 딜은 재고도 빨리 빠지는 편이에요.",
-                   "반응이 빠른 딜이라 늦게 보면 품절일 수 있어요."], seed + "s"),
-             _q(angle, f, seed)]
-    elif angle == "code":
-        L = [f"결제할 때 코드 {f['code']} 하나 넣으면 {usd(f['now'])}.", "",
-             f"{name}{g} · {f['store']}",
-             "코드 없이 사면 이 가격이 안 나와요" + (" (정가 " + usd(f["was"]) + ")" if f["was"] else "") + ".",
-             _duty_line(f, seed), "", _q(angle, f, seed)]
-    elif angle == "compare":
-        L = [pick([f"{name}, 국내 최저가보다 {f['kr_save']}% 싸요.",
-                   f"국내에서 {won(f['kr'])} 하는 {name}, 직구하면 {won(f['krw_eff'])}."], seed + "c"), "",
-             f"{f['store']} {_price_line(f, seed)}", _duty_line(f, seed),
-             "국내가는 네이버 쇼핑 최저가 기준이고, 배대지 배송비는 별도예요.", "", _q(angle, f, seed)]
-    elif angle == "record":
-        first = (f"{josa(name, '이/가')} 딜온도가 기록한 가격 중 오늘 제일 싸요."
-                 if f["record_low"] else
-                 f"{name}, 레딧에 올라온 과거 최저가 {usd(f['reddit_low'])}보다 지금이 싸거나 같아요.")
-        L = [first, "", f"{f['store']} · {_price_line(f, seed)}",
-             f"최근 기록 중 최고가는 {usd(f['hist_max'])}였어요." if f["record_low"] and f["hist_max"] else None,
-             _duty_line(f, seed), "", _q(angle, f, seed)]
-    elif angle == "brand":
-        first = pick([f"정가 {usd(f['was'])}짜리 {name}, 지금 {usd(f['now'])}." if f["was"] else f"{name} {usd(f['now'])}.",
-                      f"{josa(brand, '이/가')} 이 가격에 나오는 건 흔치 않아요.",
-                      f"{name}{g}, 한국 돈으로 {won(f['krw_now'])}이에요."], seed + "b")
-        L = [first, "",
-             (f"{name}{g} · " if name not in first else "") + f"{f['store']}에서 {f['pct']}% 할인 중이에요.",
-             _won_line(f, seed) if "한국 돈" not in first else None, _duty_line(f, seed), "",
-             pick(["할인 폭이 큰 브랜드 딜은 인기 사이즈부터 빠져요.",
-                   "이런 가격은 시즌 재고가 정리될 때 잠깐 나와요."], seed + "b2"),
-             _q(angle, f, seed)]
-    elif angle == "season":
-        ph = season_phase()
-        opts = [f"겨울 {josa(item, '을/를')} {f['pct']}% 할인에 살 수 있는 타이밍이에요."]
-        if ph == "pre":
-            opts += [f"지금 주문하면 본격적인 추위 전에 받는 {item}.", f"{name}{g}, 블프 전인데 벌써 {f['pct']}% 할인."]
-        elif ph == "bf":
-            opts += [f"{name}{g}, 블프·사이버먼데이 가격 {f['pct']}% 할인.", f"이번 주 지나면 다시 보기 힘든 겨울 {item} 가격."]
-        else:
-            opts += [f"블프 끝났는데도 {name}{g} {f['pct']}% 할인 중이에요.",
-                     f"블프 놓쳤어도 괜찮아요. {name}{g}, 지금 {f['pct']}% 할인.",
-                     f"한겨울에 바로 입을 {item}, 지금 주문하면 2주 안팎이면 받아요."]
-        L = [pick(opts, seed + "se"), "",
-             f"{f['store']} · {_price_line(f, seed)}", _duty_line(f, seed),
-             "배대지를 거쳐도 보통 2주 안팎이면 받아요.", "", _q(angle, f, seed)]
-    elif angle == "size":
-        L = [pick([f"{item} 직구는 사이즈가 반이에요.",
-                   f"{name}{g}, {f['pct']}% 할인이면 사이즈 모험해볼 만해요.",
-                   f"{usd(f['now'])}짜리 {name}, 사이즈만 맞으면 이득이에요."], seed + "sz"), "",
-             f"{f['store']} · {_price_line(f, seed)}", _duty_line(f, seed),
-             pick(["미국 사이즈는 브랜드마다 달라서, 상품 페이지 사이즈표를 꼭 보고 고르세요.",
-                   "신발은 US 사이즈를 mm로 바꿔서 확인하세요. 같은 US 8도 브랜드마다 달라요.",
-                   "후기에 'runs small/large'가 있는지 먼저 보면 실패가 줄어요."], seed + "sz2"), "",
-             _q(angle, f, seed)]
-    elif angle == "practical":
-        L = [pick([f"{name}, {usd(f['now'])}에 관부가세 {'없음' if f['free'] else '포함 ' + won(f['krw_eff'])}.",
-                   f"{name} 살 때 볼 건 두 가지예요. 가격이랑 면세한도.",
-                   f"{_price_line(f, seed)}, {name}."], seed + "pr"), "",
-             f"{f['store']} 판매가예요.", _duty_line(f, seed), _won_line(f, seed),
-             "무선 기능이 있는 기기는 미국발이어도 면세한도가 $150이에요." if f["limit"] == 150 else None, "",
-             _q(angle, f, seed)]
-    else:  # basic
-        L = [pick([f"{name}{g}, {_price_line(f, seed)}.",
-                   f"{f['store']}에 {name} {f['pct']}% 할인 떴어요." if f["pct"] else f"{f['store']}에 {name} 떴어요.",
-                   f"{usd(f['now'])}에 {name}."], seed + "ba"), "",
-             _duty_line(f, seed), _won_line(f, seed), "", _q(angle, f, seed)]
-    # 판단 한 줄은 마지막 질문 바로 앞에 넣는다(질문은 답글을 부르는 장치라 맨 끝에 둔다)
-    v = verdict(f, angle)
-    if v and L:
-        L = L[:-1] + [v, L[-1]]
-    text = "\n".join(x for x in L if x is not None)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    if len(text) > 500 and v:          # 스레드 500자 — 넘치면 질문이 잘리지 않게 판단 줄을 뺀다
-        text = re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in L if x is not None and x != v)).strip()
-    return text
-
-
-# ── 첫 줄 훅 (11/28 추가) ─────────────────────────────────────────────────────
-# 타임라인에서 손가락을 멈추게 하는 첫 줄 10종. 각도(angle)가 '무슨 얘기를 할지'라면 훅은 '첫 줄을 어떻게 던질지'.
-# 원칙
-#   · 숫자는 facts() 값만 쓴다. 조건이 맞을 때만 그 훅을 쓴다(사실과 어긋나는 첫 줄은 절대 안 나가게).
-#   · krw_effective 는 '관부가세 포함·배대지 배송비 제외' 추정가다. 그래서 '배송비까지 다 넣고도' 같은 말은 쓰지 않는다.
-#     배송비 통념 훅(shipmyth)만 예외: 국내가와 차이가 SHIP_MYTH_MIN원 이상이고 옷·신발·가방일 때만
-#     '배대지 배송비 내도 남아요'라고 말한다(이 품목들의 배대지비는 보통 이보다 훨씬 적다는 가정 — 추정).
-#   · 국내가 비교 훅은 본문에 '네이버 쇼핑 최저가 기준 · 배대지 배송비 별도' 줄을 반드시 붙인다.
-#   · 최근 HOOK_AVOID 개 글에 쓴 훅은 피한다. 쓸 훅이 없으면 각도의 원래 첫 줄을 쓴다(그것도 다양성의 일부).
-#   · 결제 코드 각도는 코드가 첫 줄에 있어야 해서 훅을 쓰지 않는다.
-#   · 끄려면 THREADS_HOOKS=0
+# ── 첫 줄 훅 ──────────────────────────────────────────────────────────────────
+# 첫 줄에는 항상 상품명이 들어간다(성과 분석이 첫 줄로 브랜드를 읽는다). 숫자는 facts() 값만, 조건이 맞을 때만.
+# krw_effective 는 '관부가세 포함·배대지 배송비 제외' 추정가라 '배송비까지 넣고도'라고 말하지 않는다.
+# 배송비 통념 훅(shipmyth)만 예외: 국내가 차이가 SHIP_MYTH_MIN원 이상인 옷·신발·가방(배대지비가 그보다 적다는 추정).
 import os as _os
 HOOKS_ON = (_os.environ.get("THREADS_HOOKS") or "1").strip() not in ("0", "off", "false")
-HOOK_AVOID = int(_os.environ.get("THREADS_HOOK_AVOID", "4"))
+HOOK_AVOID = int(_os.environ.get("THREADS_HOOK_AVOID", "6"))
+STYLE_AVOID = 4
 SHIP_MYTH_MIN = int(_os.environ.get("THREADS_SHIP_MYTH_MIN", "50000"))
-HOOK_KR = {"diff": "국내가 차액", "assert": "단정(손해)", "ratio": "국내가 대비 %", "shipmyth": "통념 뒤집기(배송비)",
-           "dutymyth": "통념 뒤집기(관부가세)", "trap": "할인율 함정 경고", "hot": "미국 반응", "won": "원화 가격",
-           "pct": "할인율 반전", "calc": "계산 결론"}
-KR_HOOKS = {"diff", "assert", "ratio", "shipmyth", "dutymyth", "trap"}     # 국내 최저가가 있어야 쓰는 훅
+HOOK_KR = {"scene": "상황 공감", "drop": "가격 낙차", "save": "아낀 금액", "tenth": "할인 폭 환산", "brandlove": "브랜드 공감",
+           "winter": "겨울 타이밍", "won": "원화 가격", "diff": "국내가 차액", "ratio": "국내가 대비 %",
+           "shipmyth": "통념 뒤집기(배송비)", "dutymyth": "통념 뒤집기(관부가세)", "trap": "할인율 함정 경고",
+           "hot": "미국 반응", "code": "결제 코드", "record": "기록 최저가"}
+KR_HOOKS = {"diff", "ratio", "shipmyth", "dutymyth", "trap"}     # 국내 최저가가 있어야 쓰는 훅
 
 
-def hook_eligible(f: dict, angle: str, has_verdict: bool) -> list[str]:
-    """쓸 수 있는 훅 — 근거가 강한 순서. 조건이 사실을 보장한다."""
-    if angle in ("code", "record"):           # 코드·기록 최저가는 원래 첫 줄이 가장 강한 근거
-        return []
+def _krw_show(f: dict) -> str:
+    return won(f["krw_now"] if f["free"] else f["krw_eff"])     # 본문 원화 줄과 같은 값
+
+
+def hook_eligible(f: dict) -> list[str]:
+    """쓸 수 있는 훅. 조건이 사실을 보장한다."""
+    if f["code"]:                               # 코드는 모르면 그 가격이 안 나와서 첫 줄에 있어야 한다
+        return ["code"]
     pct, d, s = f.get("pct") or 0, f.get("kr_diff"), f.get("kr_save")
-    big = f["premium"] or (f.get("krw_was") or 0) >= 200_000
     ok = []
+    if f["rising"] and f.get("votes") and f.get("age_min") is not None:
+        ok.append("hot")
+    if f["record_low"]:
+        ok.append("record")
     if d and s is not None and s >= 15 and d >= 50_000:
         ok.append("diff")
-    if d and s is not None and s >= 30 and d >= 50_000:      # '손해'라고 단정하려면 차이가 커야 한다
-        ok.append("assert")
     if f.get("kr_ratio") and f["kr_ratio"] <= 70:
         ok.append("ratio")
     if d and d >= SHIP_MYTH_MIN and f["kind"] in ("clothes", "shoes", "bags"):
@@ -437,116 +427,148 @@ def hook_eligible(f: dict, angle: str, has_verdict: bool) -> list[str]:
     if not f["free"] and d and s is not None and s >= 10:
         ok.append("dutymyth")
     if f.get("kr") and f.get("krw_eff") and pct >= 40 and s is not None and s < 5:
-        ok.append("trap")
-    if f["rising"] and f.get("votes") and f.get("age_min") is not None:
-        ok.append("hot")
-    if f.get("krw_eff") and big and pct >= 40:
+        return ok + ["trap"]                    # 국내가가 더 낫거나 비슷하면 '싸다'는 첫 줄을 쓰지 않는다
+    if f["was"] and pct >= 50:
+        ok.append("drop")
+    if f["was"] and f["krw_was"] and f["krw_was"] - f["krw_now"] >= 30_000:
+        ok.append("save")
+    if f["was"] and pct >= 70:
+        ok.append("tenth")
+    if f["brand"] and f["premium"] and pct >= 40:
+        ok.append("brandlove")
+    if f["winter"] and pct >= 30 and group(f) in ("outer", "knit", "boot", "acc"):
+        ok.append("winter")
+    if _krw_show(f):
         ok.append("won")
-    if pct >= 50 and f.get("krw_eff"):
-        ok.append("pct")
-    if has_verdict:
-        ok.append("calc")
-    if angle == "compare":                     # 국내가 비교 글은 국내가 훅만
-        ok = [h for h in ok if h in KR_HOOKS]
-    elif angle == "speed":                     # 속도 글은 미국 반응 훅만
-        ok = [h for h in ok if h == "hot"]
+    ok.append("scene")
     return ok
 
 
 def hook_text(h: str, f: dict, seed: str) -> str:
-    """
-    첫 줄 훅. 12/04: 후킹 문형 100선(경고·반전·비밀·질문형)을 딜 사실에 맞춰 옮겼다.
-    문형은 바꿔도 숫자·주장은 hook_eligible 조건이 보장하는 것만 쓴다(과장·없는 사실 금지).
-    """
-    name, pct = f["name"], f.get("pct")
+    name, pct, brand = f["name"], f.get("pct"), f["brand"]
     d = f.get("kr_diff") or 0
-    kr = f.get("kr")
-    # 면세 딜은 본문 원화 줄(_won_line)과 같은 환율 값으로 맞춘다(숫자가 글 안에서 달라 보이지 않게)
-    eff = won(f.get("krw_now") if f["free"] else f.get("krw_eff"))
+    now_, was = (usd(f["now"]) if f["now"] else ""), (usd(f["was"]) if f["was"] else "")
+    eff = _krw_show(f)
     duty = "관부가세 없이" if f["free"] else "관부가세까지 넣고"
-    if h == "diff":
-        return pick([f"국내 최저가보다 {won(d)} 싸요. 관부가세까지 넣고도.",
-                     f"설마 아직도 {name}, 국내 최저가 주고 사세요? 직구가 {won(d)} 싸요.",       # 설마 아직도 ~?
-                     f"이게 국내 {won(kr)}짜리랑 같은 상품이라고요? {name}, 직구로 {won(f.get('krw_eff'))}."],  # 이게 ~랑 똑같다고?
-                    seed + "hd")
-    if h == "assert":
-        return pick([f"지금 국내에서 {name} 사면 {won(d)} 더 내는 거예요.",
-                     f"국내 최저가만 보고 결제하지 마세요. {name}, 직구가 {won(d)} 쌉니다."],   # ~만 보고 ~하지 마세요
-                    seed + "ha")
-    if h == "ratio":
-        return pick([f"{name}, 국내 최저가의 {f['kr_ratio']}% 가격이에요({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
-                     f"사람들이 잘 모르는 {name} 진짜 가격: 국내 최저가의 {f['kr_ratio']}%."], seed + "hr")
-    if h == "shipmyth":
-        return pick([f"직구는 배송비 때문에 손해라고요? {josa(name, '은/는')} 국내보다 {won(d)} 싸서, 배대지 배송비를 내도 남아요.",
-                     f"배송비 무서워서 직구 안 하셨죠? {josa(name, '은/는')} 배대지비를 내도 국내보다 {won(d)} 남아요."],
-                    seed + "hs")
-    if h == "dutymyth":
-        return pick([f"관부가세 무서워서 직구 안 하셨죠? {josa(name, '은/는')} 세금 다 내도 국내보다 {won(d)} 싸요.",
-                     f"면세한도 넘는다고 넘기지 마세요. {josa(name, '은/는')} 관부가세 내도 국내보다 싸요.",
-                     f"관부가세 붙는다고 그냥 넘기셨나요? '국내가'도 계산해 보셨나요? 세금 내도 {won(d)} 싸요."],
-                    seed + "hm")
-    if h == "trap":
-        how = "원화로" if f["free"] else "관부가세까지 넣고"
-        tail = ("국내 최저가가 더 싸요." if f["krw_eff"] >= f["kr"] else f"국내 최저가랑 {won(d)} 차이예요.")
-        return pick([f"할인율 {pct}%에 혹하지 마세요. {how} 따지면 {tail}",
-                     f"'{pct}% 할인' 함부로 믿지 마세요. {how} 따지면 {tail}",                    # 함부로 믿지 마세요
-                     f"이래서 할인율만 보고 사면 안 됩니다. {pct}% 할인인데 {how} 따지면 {tail}"],   # 이래서 ~하면 안 됩니다
-                    seed + "ht")
-    if h == "hot":
-        return pick([f"미국에서 올라온 지 {f['age_min']}분 만에 추천 {f['votes']}개 붙은 딜. 한국 돈으로는 {eff}.",
-                     f"미국에서 지금 난리 난 딜: {f['age_min']}분 만에 추천 {f['votes']}개. 한국 돈 {eff}."],   # 해외에서 난리 난
-                    seed + "hh")
+    if h == "scene":
+        return pick(group_text(f)[0], seed + "hs").format(name=name)
+    if h == "drop":
+        return pick([f"{was} → {now_}. {name}, 잘못 본 거 아니에요.",
+                     f"{name} 정가가 {was}인데, 지금 {now_}예요.",
+                     f"잠깐만요. {name}, {was}에서 {now_}로 {pct}%가 빠졌어요."], seed + "hd")
+    if h == "save":
+        gap = won(f["krw_was"] - f["krw_now"])
+        return pick([f"{josa(name, '을/를')} 정가에 샀다면 {gap} 더 냈어요.",
+                     f"{name}, 정가에서 {gap}이 통째로 빠졌어요."], seed + "hv")
+    if h == "tenth":
+        tenth = round((100 - pct) / 10)
+        return pick([f"{name}, 정가의 10분의 {tenth} 값이 됐어요.",
+                     f"정가표 보고 한 번, 지금 가격 보고 두 번 놀란 {name}."], seed + "ht")
+    if h == "brandlove":
+        return pick([f"{brand} 좋아하는데 정가가 늘 걸렸다면, {name} 지금 보세요.",
+                     f"{brand}는 정가 주고 사기 망설여지죠. {name}, {pct}% 내렸어요."], seed + "hb")
+    if h == "winter":
+        return pick([f"추워지고 나서 사면 늦어요. {name}, 지금 {pct}% 할인.",
+                     f"올겨울 {name}, 정가 다 주고 사지 마세요."], seed + "hw")
     if h == "won":
         return pick([f"{name}, {duty} {eff}.",
-                     f"{name}, 한국 돈으로 {eff}({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
-                     f"빨리 알았으면 좋았을 {name} 직구 가격, {duty} {eff}."], seed + "hw")              # 빨리 알았으면 좋았을
-    if h == "pct":
-        return pick([f"{pct}% 할인. 근데 진짜 볼 숫자는 한국 돈 {eff}.",
-                     f"-{pct}%. 할인율보다 중요한 건 원화 가격, {eff}.",
-                     f"할인율만 보고 결정하지 마세요. {name} {pct}% 할인, 진짜 볼 숫자는 {eff}."], seed + "hp")
-    if h == "calc":
-        return pick(["관부가세·환율 계산 끝냈어요. 결론은 아래에.",
-                     f"{name}, 직구할 만한지 계산해봤어요.",
-                     f"{name}, 이 가격이면 직구하는 게 맞나요? 계산해봤어요."], seed + "hc")             # 이거 이렇게 하는 거 맞나요?
+                     f"{eff}. {name} 한 벌 값이에요." if group(f) in ("outer", "knit", "top", "dress")
+                     else f"{eff}이면 {josa(name, '이/가')} 와요({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
+                     f"이 가격 맞혀보실래요? {name}, {duty} {eff}."], seed + "hn")
+    if h == "diff":
+        return pick([f"{name}, 국내 최저가보다 {won(d)} 싸요. 관부가세까지 넣고도.",
+                     f"{name} 국내에서 결제하기 직전이라면 멈추세요. 직구가 {won(d)} 싸요."], seed + "hf")
+    if h == "ratio":
+        return pick([f"{name}, 국내 최저가의 {f['kr_ratio']}% 가격이에요({'관부가세 없음' if f['free'] else '관부가세 포함'}).",
+                     f"같은 {name}, 국내 최저가의 {f['kr_ratio']}%면 살 수 있어요."], seed + "hr")
+    if h == "shipmyth":
+        return pick([f"직구는 배송비 때문에 손해라고요? {josa(name, '은/는')} 배대지비를 내도 국내보다 남아요.",
+                     f"배송비 무서워 직구 안 하셨죠? {josa(name, '은/는')} 국내보다 {won(d)} 싸요(배대지비 별도)."], seed + "hm")
+    if h == "dutymyth":
+        return pick([f"관부가세 붙는다고 넘기지 마세요. {josa(name, '은/는')} 세금 내도 {won(d)} 싸요.",
+                     f"면세한도 넘으면 손해? {name}, 세금 다 내도 국내보다 {won(d)} 싸요."], seed + "hu")
+    if h == "trap":
+        how = "원화로" if f["free"] else "관부가세까지 넣고"
+        tail = "국내 최저가가 더 싸요." if f["krw_eff"] >= f["kr"] else f"국내 최저가랑 {won(d)} 차이예요."
+        return pick([f"{name} {pct}% 할인에 혹하지 마세요. {how} 따지면 {tail}",
+                     f"{name}, {pct}% 할인인데 {how} 따지면 {tail}"], seed + "hp")
+    if h == "hot":
+        return f"{name}, 올라온 지 {f['age_min']}분 만에 미국에서 추천 {f['votes']}개가 붙었어요."
+    if h == "code":
+        return f"{name}, 코드 {f['code']} 하나 넣으면 {now_}."
+    if h == "record":
+        return f"{josa(name, '이/가')} 딜온도가 기록한 가격 중 오늘 제일 싸요."
     return ""
 
 
-def choose_hook(f: dict, angle: str, has_verdict: bool, recent: list[str] | None, seed: str) -> str | None:
+def choose_hook(f: dict, recent: list[str] | None, seed: str) -> str:
     if not HOOKS_ON:
-        return None
-    el = hook_eligible(f, angle, has_verdict)
-    used = set((recent or [])[:HOOK_AVOID])
+        return ""
+    el = hook_eligible(f)
+    used = list(recent or [])[:HOOK_AVOID]
+    strong = [h for h in el if h in ("code", "hot", "record", "trap")]   # 드문 근거는 있으면 우선
+    if strong and (strong[0] in ("code", "trap") or strong[0] not in used):
+        return strong[0]
     fresh = [h for h in el if h not in used]
-    if not fresh:
-        return None
-    # 근거가 강한 것 앞쪽 2개 중에서 골라, 같은 조건의 딜이 연달아 와도 첫 줄이 조금씩 달라지게
-    return pick(fresh[:2], seed + "hk")
+    if not fresh:                                # 전부 썼으면 가장 오래전에 쓴 것
+        fresh = [max(el, key=used.index)]
+    return pick(fresh, seed + "hk")
+
+
+# ── 글 스타일(본문 짜임) ──────────────────────────────────────────────────────
+ANGLE_ORDER = ["short", "check", "tip", "math", "judge", "story", "ask"]
+
+
+def eligible_styles(f: dict) -> list[str]:
+    return [s for s in ANGLE_ORDER if s != "judge" or verdict(f)]
+
+
+def choose_angle(f: dict, recent: list[str] | None, seed: str) -> str:
+    el = eligible_styles(f)
+    used = list(recent or [])[:STYLE_AVOID]
+    return pick([s for s in el if s not in used] or el, seed + "st")
+
+
+def write(style: str, hook: str, f: dict, seed: str) -> str:
+    _, tips, questions = group_text(f)
+    g = f" ({f['gender']})" if f["gender"] else ""
+    head = hook_text(hook, f, seed) if hook else f"{f['name']}{g}, {_price_line(f, seed)}."
+    price = None if hook == "drop" else _price_line(f, seed)
+    product = f"{f['name']}{g} · {f['store']}"
+    duty, q, tip = _duty_line(f, seed), pick(questions, seed + "q"), pick(tips, seed + "tip")
+    # 훅이 원화 가격을 이미 말했으면 원화 줄을 되풀이하지 않는다
+    krw = None if hook == "won" else _won_line(f, seed)
+    if style == "short":
+        L = [head, "", product if g else f['store'] + " 기준", price, duty, "", q]
+    elif style == "check":
+        L = [head, "", product,
+             f"✔ {usd(f['was'])} → {usd(f['now'])} ({f['pct']}% 할인)" if f["was"] else f"✔ 지금 {usd(f['now'])}",
+             f"✔ {'관부가세 없음' if f['free'] else '관부가세 포함 ' + won(f['krw_eff'])}",
+             f"✔ 원화 {won(f['krw_now'])} + 배대지 배송비" if f["free"] and f["krw_now"] else "✔ 배대지 배송비 별도", "", q]
+    elif style == "tip":
+        L = [head, "", product, price, duty, "", "직구 팁: " + tip, "", q]
+    elif style == "math":
+        L = [head, "", "계산해 보면 이래요.", product, price, krw, duty, "", q]
+    elif style == "judge":
+        L = [head, "", product, price, duty, "", verdict(f), "", q]
+    elif style == "story":
+        L = [head, "", f"{f['store']}에서 {f['pct']}% 내린 가격이에요." if f["pct"] else f"{f['store']} 판매가예요.",
+             None if hook == "drop" or not f["was"] else f"{usd(f['was'])} → {usd(f['now'])}",
+             krw, duty, "", tip, "", q]
+    else:  # ask: 질문을 앞세워 답글을 부른다
+        L = [head, "", q, "", product, price, duty]
+    if hook == "trap":
+        L.insert(-2, verdict(f) if style != "judge" else None)
+    if hook in KR_HOOKS:
+        L += ["", KR_NOTE]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in L if x is not None)).strip()
+    if len(text) > 500:                          # 넘치면 팁·판단 줄부터 뺀다
+        text = re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in text.split("\n")
+                                                   if not x.startswith(("직구 팁:", "딜온도 판단:"))))
+    return text
 
 
 KR_NOTE = "국내가는 네이버 쇼핑 최저가(조회 시점) 기준이고, 배대지 배송비는 별도예요."
-
-
-def apply_hook(text: str, h: str, f: dict, seed: str) -> str:
-    """각도 글의 첫 줄을 훅으로 바꾸고, 상품명·국내가 기준 줄이 빠지지 않게 보탠다."""
-    lines = text.split("\n")
-    rest = lines[1:]
-    head = hook_text(h, f, seed)
-    if not head:
-        return text
-    body = "\n".join(rest)
-    out = [head]
-    if f["name"] not in head and f["name"] not in body:
-        g = f" ({f['gender']})" if f["gender"] else ""
-        out += ["", f"{f['name']}{g} · {f['store']}"]
-        rest = rest[1:] if rest and rest[0] == "" else rest
-    out += rest
-    if h in KR_HOOKS and "네이버 쇼핑" not in body:
-        q = len(out) - 1                       # 질문(맨 끝) 바로 앞
-        out.insert(q, KR_NOTE)
-    t = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
-    if len(t) > 500:                           # 넘치면 판단 줄부터 뺀다(질문이 잘리지 않게)
-        t = "\n".join(x for x in t.split("\n") if not x.startswith("딜온도 판단:"))
-    return t
 
 
 REPLY_TAILS = ["팔로우해두면 이런 딜을 피드에서 바로 볼 수 있어요.",
@@ -559,20 +581,15 @@ def compose(d: dict, fx: float | None = None, recent_angles: list[str] | None = 
             recent_openers: list[str] | None = None, now: dt.datetime | None = None,
             recent_hooks: list[str] | None = None) -> dict:
     f = facts(d, fx, now)
-    angle = choose_angle(f, recent_angles)
     day = (now or dt.datetime.now(KST)).strftime("%Y%m%d")
     seed = f"{f['title']}{day}"
-    hook = choose_hook(f, angle, bool(verdict(f, angle)), recent_hooks, seed)
-    text = write(angle, f, seed)
-    if hook:
-        text = apply_hook(text, hook, f, seed)
-    # 최근 글과 첫 문장이 같으면 다른 문형으로 다시 쓴다
-    for i in range(3):
+    angle = choose_angle(f, recent_angles, seed)
+    hook = choose_hook(f, recent_hooks, seed)
+    text = write(angle, hook, f, seed)
+    for i in range(3):                           # 최근 글과 첫 문장이 같으면 다른 문형으로 다시 쓴다
         if not recent_openers or text.split("\n")[0] not in recent_openers:
             break
-        text = write(angle, f, seed + str(i))
-        if hook:
-            text = apply_hook(text, hook, f, seed + str(i))
+        text = write(angle, hook, f, seed + str(i))
     link = d.get("buy_url") or d.get("url")
     reply = f"상품 링크: {link}\n{pick(REPLY_TAILS, seed + 'r')}"
     if d.get("buy_url") and d.get("buy_url") != d.get("url"):
@@ -581,7 +598,7 @@ def compose(d: dict, fx: float | None = None, recent_angles: list[str] | None = 
     st = stale_season(text + "\n" + reply, now)
     if st:
         probs.append(st)
-    return {"text": text[:500], "reply": reply[:500], "angle": angle, "hook": hook or "",
+    return {"text": text[:500], "reply": reply[:500], "angle": angle, "hook": hook,
             "problems": probs, "facts": f}
 
 

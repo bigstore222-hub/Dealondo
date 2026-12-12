@@ -388,9 +388,8 @@ def preview_text(dr: dict) -> str:
     return "\n".join(parts)[:4000]
 
 
-ANGLE_KR = {"speed": "속도(슬릭딜 반응)", "code": "결제 코드", "compare": "국내가 비교", "record": "기록 최저가",
-            "brand": "브랜드 가치", "season": "시즌·타이밍", "size": "사이즈 팁", "practical": "실용·면세", "basic": "기본",
-            "roundup": "모아보기"}
+ANGLE_KR = {"short": "짧게", "check": "체크리스트", "tip": "직구 팁", "math": "계산", "judge": "딜온도 판단", "story": "설명형",
+            "ask": "질문 먼저", "roundup": "모아보기"}
 def _hook_kr(h: str) -> str:
     import deal_writer as W
     return W.HOOK_KR.get(h, h)

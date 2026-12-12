@@ -12,7 +12,7 @@ ig_post.py — 인스타그램 '오늘의 직구 판정' 캐러셀 자동 게시
 미리보기: python ig_post.py --preview  → threads/ig/preview/*.jpg (게시하지 않음)
 """
 from __future__ import annotations
-import argparse, datetime as dt, html, json, os, re, sys
+import argparse, datetime as dt, html, json, os, re, statistics, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,15 +66,59 @@ def _recent_urls(st: dict, now: dt.datetime) -> set[str]:
 
 
 # ── 딜 고르기 ─────────────────────────────────────────────────────────────
+def threads_views() -> list[tuple[str, int, str]]:
+    """스레드 딜 글의 (첫 줄, 조회수, 게시물 링크). 정보 글은 브랜드 인기와 무관해 뺀다."""
+    import threads_metrics as TM
+    return [(r.get("first_line") or "", TM.views_of(r), link)
+            for link, r in TM.load()["posts"].items() if r.get("kind") in ("딜", "기타")]
+
+
+def brand_views(names: set[str], posts: list[tuple[str, int, str]]) -> float:
+    """이 브랜드 글의 평균 조회수. 글이 적은 브랜드가 한 번 튄 걸로 1등이 되지 않게 전체 중간값 쪽으로 당긴다."""
+    if not posts:
+        return 0.0
+    base = statistics.median(v for _, v, _ in posts)
+    if any("랄프로렌" in x or "ralph lauren" in x.lower() for x in names):
+        names = names | {"랄프로렌"}              # Lauren·Polo·Purple Label 은 글에 같은 이름값으로 읽힌다
+    xs = [v for fl, v, _ in posts if any(x.lower() in fl.lower() for x in names)]
+    return (sum(xs) + base * 3) / (len(xs) + 3)
+
+
+def interest(d: dict, f: dict, posts: list, product_views: dict) -> float:
+    """사람들이 관심 가질 정도: 스레드 실조회수(브랜드·그 상품) > 브랜드 등급 > 정가(물건 급) > 할인율."""
+    names = {x for x in (d.get("brand"), f.get("brand")) if x}
+    tier = {"premium": 25, "known": 10}.get(d.get("brand_tier"), 0)
+    pop = min(brand_views(names, posts), 100)                          # 0~100 (실조회수를 가장 크게)
+    own = min(product_views.get(f["url_key"], 0), 100) * 0.4          # 0~40
+    value = min(f.get("was") or 0, 500) / 500 * 15                    # 0~15
+    return pop + own + tier + value + (f["pct"] or 0) / 10
+
+
+def _posted_drafts(st: dict) -> list[dict]:
+    """텔레그램으로 보내 스레드에 올린 딜(딜보드에 없을 수 있다). 확인 시각 = 미리보기를 만든 때."""
+    import brands
+    out = []
+    for v in st.get("drafts", {}).values():
+        if v.get("status") == "posted" and v.get("deal"):
+            d = dict(v["deal"], last_seen=v.get("seen"), threads_link=v.get("link"))
+            d.setdefault("brand_tier", brands.tier(d.get("brand") or ""))
+            out.append(d)
+    return out
+
+
 def pick(st: dict | None = None, n: int = N_DEALS, now: dt.datetime | None = None) -> list[tuple[dict, dict]]:
-    """딜보드에서 오늘 한국으로 들여올 만한 딜 n개 (알려진 브랜드·면세 가격대·40%↑·브랜드 중복 없음)."""
+    """한국으로 들여올 만한 딜 n개 (알려진 브랜드·면세 가격대·40%↑·브랜드 중복 없음), 관심도(interest) 순."""
     import deal_writer as W
     import threads_deal as TD
     now = now or now_kst()
     data = json.loads((ROOT / "deals.json").read_text(encoding="utf-8"))
     skip = _recent_urls(st or {}, now)
-    cands = []
-    for d in data.get("deals", []):
+    posts = threads_views()
+    by_link = {link: v for _, v, link in posts}
+    drafts = _posted_drafts(st or {})
+    product_views = {TD.norm(d.get("url") or ""): by_link.get(d.get("threads_link"), 0) for d in drafts}
+    cands, urls = [], set()
+    for d in data.get("deals", []) + drafts:       # 같은 상품이면 딜보드 값(더 최신·정확)이 먼저
         url = d.get("url") or ""
         try:
             seen = dt.datetime.fromisoformat(d.get("last_seen") or d.get("detected_at"))
@@ -87,14 +131,15 @@ def pick(st: dict | None = None, n: int = N_DEALS, now: dt.datetime | None = Non
             continue
         if any(x in url for x in DEAL_SITES) or not d.get("image"):
             continue
-        if TD.norm(url) in skip:
+        if TD.norm(url) in skip or TD.norm(url) in urls:
             continue
         f = W.facts(d, data.get("fx_usd_krw"))
         if not f["free"] or W.problems(f):
             continue
+        f["url_key"] = TD.norm(url)
+        urls.add(f["url_key"])
         cands.append((d, f))
-    cands.sort(key=lambda x: ((x[0].get("score") or 0) + (10 if x[0].get("brand_tier") == "premium" else 0),
-                              x[1]["pct"] or 0), reverse=True)
+    cands.sort(key=lambda x: (interest(x[0], x[1], posts, product_views), x[0].get("score") or 0), reverse=True)
     out, brands = [], set()
     for d, f in cands:
         keys = {re.sub(r"[\s\-_.'&]", "", x.lower()) for x in (d.get("brand") or "", f.get("brand") or "") if x}
@@ -192,7 +237,7 @@ def cover_body(picks: list, now: dt.datetime) -> str:
                  f'<small>{f["pct"]}% 할인</small></div>' for i, (d, f) in enumerate(picks, 1))
     return (f'<div class="k">딜온도 · 오늘의 직구 판정<span>{now:%Y.%m.%d}</span></div>'
             f'<h1>{cover_hook(now, len(picks))[0]}</h1>'
-            f'<div class="sub">관부가세 없는 가격대 · 알려진 브랜드 · 40% 이상 할인만 골랐어요.</div>'
+            f'<div class="sub">관부가세 없는 가격대 · 40% 이상 할인 · 관심 많은 브랜드부터 골랐어요.</div>'
             f'<div class="list">{li}</div>')
 
 
