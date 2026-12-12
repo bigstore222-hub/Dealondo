@@ -1,3 +1,4 @@
+import datetime as dt
 import sys
 from pathlib import Path
 
@@ -70,3 +71,16 @@ def test_instagram_prefers_viewed_brand():
     fa, fb = W.facts(a, 1400), W.facts(b, 1400)
     fa["url_key"], fb["url_key"] = "a", "b"
     assert IG.interest(a, fa, posts, {}) > IG.interest(b, fb, posts, {})
+
+
+def test_instagram_card_shows_landed_total_and_caption_guides_search():
+    d = dict(deal("Shirt", brand="Vince", was=100.0), total_krw_min=91711.0, total_krw_max=111527.0,
+             cost_basis="category_default")
+    f = W.facts(d, 1400)
+    now = dt.datetime(2026, 12, 13, 21, tzinfo=IG.KST)
+    body = IG.deal_body(d, f, 1, 3, now)
+    assert "배송비 포함" in body and "9만 2천 원~11만 2천 원" in body
+    assert "배송비 별도" not in body
+    assert "배송비 별도" in IG.deal_body(deal("Shirt", brand="Vince"), f, 1, 3, now)
+    cap = IG.caption([(d, f)], now)
+    assert "예: Vince" in cap and "저장해 두고" in cap

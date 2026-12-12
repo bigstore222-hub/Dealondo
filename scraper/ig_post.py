@@ -192,9 +192,11 @@ def deal_body(d: dict, f: dict, i: int, n: int, now: dt.datetime) -> str:
     if name_b and item.startswith(name_b):
         item = item[len(name_b):].strip()
     price = f"{usd(f['now'])}" + (f" <s>{usd(f['was'])}</s> · {f['pct']}% 할인" if f.get("was") else "")
+    import shorts as S                      # 도착 총액 범위 표기는 쇼츠와 같은 것을 쓴다
+    lo, hi = S.landed(d, f)
     sig = [("#F28C28", "관부가세", f"${f['limit']} 이하라 관부가세 없음 (미국발 기준)")]
     if f.get("kr") and f.get("kr_save") is not None:
-        sig.append(("#2BD67B", "국내가", f"국내 최저가 {won(f['kr'])} → 약 {f['kr_save']}% 저렴"))
+        sig.append(("#2BD67B", "국내가", f"국내 최저가 {won(f['kr'])} → {'배송비 빼고 ' if lo else ''}약 {f['kr_save']}% 저렴"))
     elif f.get("record_low"):
         sig.append(("#2BD67B", "가격 기록", "딜온도가 기록한 가격 중 가장 낮아요"))
     sig.append(("#5AA0FF", "한국 사용", kr_use(d)))
@@ -204,12 +206,20 @@ def deal_body(d: dict, f: dict, i: int, n: int, now: dt.datetime) -> str:
     vt, vc = verdict(f)
     img = esc(d.get("image"))
     krw = f.get("krw_eff") or f.get("krw_now")
+    if lo:
+        rng = won(lo) + (f"~{S.won_plain(hi)}" if hi else "")
+        basis = {"listing_weight": "상품 무게", "category_default": "분류 평균 무게", "platform": "판매처 배송비"}.get(d.get("cost_basis"))
+        land = ('<div class="land"><div class="l">한국 도착 예상가 (배송비 포함)</div>'
+                f'<div class="v" style="font-size:64px">{esc(rng)}</div>'
+                f'<div class="l">원화 결제가 {esc(won(krw))}{f" · 배송비는 {basis} 기준" if basis else ""}</div></div>')
+    else:
+        land = (f'<div class="land"><div class="l">원화 결제가 (관부가세 없음)</div>'
+                f'<div class="v">{esc(won(krw))}<small>+ 배대지 배송비 별도</small></div></div>')
     return (f'<div class="k">오늘의 직구 판정<span>{i}/{n} · {now:%m/%d}</span></div>'
             f'<div class="top"><div class="thumb" style="background-image:url(\'{img}\')"></div>'
             f'<div class="name"><div class="b">{esc(name_b)}</div><div class="i">{esc(item)}</div>'
             f'<div class="p">{price}</div></div></div>'
-            f'<div class="land"><div class="l">원화 결제가 (관부가세 없음)</div>'
-            f'<div class="v">{esc(won(krw))}<small>+ 배대지 배송비 별도</small></div></div>'
+            f'{land}'
             f'<div class="sig">{rows}</div>'
             f'<div class="verdict {vc}">{esc(vt)}</div>'
             f'<div class="note">가격·재고는 수시로 바뀌어요. 환율 반영 추정치예요.</div>')
@@ -284,7 +294,8 @@ def caption(picks: list, now: dt.datetime) -> str:
         L.append(f"{i}. {f['brand'] or d.get('brand')} {usd(f['now'])} ({f['pct']}% 할인) · 원화 {won(f.get('krw_eff') or f.get('krw_now'))}")
     L += ["", "전부 미국발 면세한도 안이라 관부가세가 없어요. 배대지 배송비만 더하면 돼요.",
           "가격·재고는 금방 바뀌니 결제 전에 한 번 더 확인하세요.",
-          "구매 링크와 최신 딜은 프로필 링크의 딜보드에 있어요.", "",
+          f"구매 링크는 프로필 링크의 딜보드에서 브랜드 이름(예: {picks[0][0].get('brand')})으로 검색해 찾으세요.",
+          "저장해 두고, 필요한 분께 공유해 주세요.", "",
           END_QUESTIONS[now.toordinal() % len(END_QUESTIONS)], "", TAGS]
     return "\n".join(L)
 
