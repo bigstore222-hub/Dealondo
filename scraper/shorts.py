@@ -1,5 +1,5 @@
 """
-shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들기 → 비공개 업로드 → 텔레그램 검토 요청.
+shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들기 → 공개 업로드 → 텔레그램 알림.
 
 역할 나눔(제안서 P2): 딜 고르기·문장·숫자는 코드, 음성은 Google Cloud TTS, 받아쓰기 대조는 Whisper,
 합성은 ffmpeg, 업로드는 YouTube Data API. 사람은 스튜디오에서 보고 '공개'로 바꾼다.
@@ -7,7 +7,7 @@ shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들�
 안전장치
   · 숫자 게이트: 대본·자막·제목·설명의 숫자가 전부 딜 원본(facts·도착가·상품명)에서 나온 값인지 검사. 하나라도 어긋나면 폐기.
   · 받아쓰기 대조: TTS 음성을 Whisper 로 다시 받아 적어, 대본의 숫자가 모두 들렸는지 확인. 빠지면 폐기.
-  · 업로드는 항상 비공개(private). 공개 전환은 사람이 검토하고 스튜디오에서 한다.
+  · 업로드는 바로 공개(12/12 사용자 결정). 막는 장치는 숫자 게이트와 받아쓰기 대조다.
   · 같은 딜은 30일 안에 다시 만들지 않는다. 조건 맞는 딜이 없으면 만들지 않는다.
 
 필요한 비밀값(없으면 그 단계를 건너뛴다 — 시험 실행)
@@ -320,7 +320,7 @@ def upload(path: Path, title: str, desc: str) -> str:
     yt = build("youtube", "v3", credentials=cred, cache_discovery=False)
     body = {"snippet": {"title": title, "description": desc, "categoryId": "26", "defaultLanguage": "ko",
                         "tags": ["해외직구", "직구", "핫딜", "딜온도"]},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(path), mimetype="video/mp4", resumable=True))
     resp = None
@@ -408,8 +408,8 @@ def main() -> int:
         return 0
     vid = upload(out, title, desc)
     save(d["id"], "uploaded", video=vid)
-    _tg(f"🎬 [쇼츠] 비공개로 올렸어요 — 검토 후 스튜디오에서 '공개'로 바꿔 주세요.\n{title}\n"
-        f"https://studio.youtube.com/video/{vid}/edit")
+    _tg(f"🎬 [쇼츠] 공개로 올렸어요 — 확인해 주세요. 잘못됐으면 스튜디오에서 비공개로 바꾸면 돼요.\n{title}\n"
+        f"https://youtube.com/shorts/{vid}")
     return 0
 
 

@@ -1,6 +1,6 @@
 name: Dealondo 쇼츠
 
-# 오늘의 딜 1개로 유튜브 쇼츠를 만들어 '비공개'로 올리고 텔레그램으로 검토를 부탁한다(scraper/shorts.py).
+# 오늘의 딜 1개로 유튜브 쇼츠를 만들어 '공개'로 올리고 텔레그램으로 알린다(scraper/shorts.py).
 #  · 수동 실행(workflow_dispatch)은 언제든. 매일 예약은 저장소 Variables 에 SHORTS_ENABLED=1 일 때만
 #  · 비밀값이 없으면 그 단계를 건너뛴다: GCP_TTS_KEY 없음 → 무음 미리보기, YT_* 없음 → 업로드 안 함(아티팩트로만)
 #  · 숫자 게이트·받아쓰기 대조에서 어긋나면 폐기하고 텔레그램 ⛔
