@@ -54,7 +54,8 @@ def candidates(board: dict, made: dict, now: dt.datetime) -> list[tuple[dict, di
 
 # ── 대본 (숫자는 facts 값만) ────────────────────────────────────────────────────
 def usd_spoken(v: float) -> str:
-    return f"{v:,.2f}".replace(".00", "") + "달러"
+    d, c = f"{v:,.2f}".split(".")            # '55.2달러' 는 TTS 가 뭉개 읽는다(12/12 실측) → 센트로 말한다
+    return f"{d}달러" + (f" {int(c)}센트" if int(c) else "")
 
 
 def won_plain(v: float) -> str:
@@ -112,9 +113,13 @@ NUM_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(억|만|천|백)?")
 URL_RE = re.compile(r"https?://\S+")
 
 
+CENT_RE = re.compile(r"(\d[\d,]*)\s*달러\s*(\d{1,2})\s*센트")
+
+
 def numbers(text: str) -> list[float]:
     """'14만 9천 원'→149000, '99.99달러'→99.99, '80%'→80. 이어지는 큰 단위→작은 단위는 한 수로 합친다."""
     text = URL_RE.sub(" ", text)
+    text = CENT_RE.sub(lambda m: f"{m[1]}.{int(m[2]):02d}달러", text)     # '55달러 20센트' → 55.2
     out, cur, last_unit, last_end = [], None, None, -1
     for m in NUM_RE.finditer(text):
         v = float(m.group(1).replace(",", ""))
