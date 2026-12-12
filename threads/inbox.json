@@ -2556,21 +2556,30 @@
    "msg": 7047,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dg2oMtACcNw"
+  },
+  "69ea520b": {
+   "created": "2026-12-13T00:33:40+09:00",
+   "url": "https://mcys.co/4aeWEmU",
+   "hint": {
+    "at": 1797089583
+   },
+   "status": "replaced",
+   "msg": 7050
+  },
+  "aa6720c9": {
+   "created": "2026-12-13T00:34:28+09:00",
+   "url": "https://mcys.co/4aeWEmU",
+   "hint": {
+    "at": 1797089583,
+    "price_current": 118.8,
+    "price_list": 198.0,
+    "typed": true
+   },
+   "status": "waiting_price",
+   "msg": 7052
   }
  },
  "done_updates": [
-  303763372,
-  303763373,
-  303763374,
-  303763375,
-  303763376,
-  303763377,
-  303763378,
-  303763379,
-  303763380,
-  303763381,
-  303763382,
-  303763383,
   303763384,
   303763385,
   303763386,
@@ -2770,7 +2779,9 @@
   303763582,
   303763583,
   303763584,
-  303763585
+  303763585,
+  303763586,
+  303763587
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2927,11 +2938,6 @@
   "shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-11T15:55:52+09:00",
-   "updates": 3,
-   "errors": []
-  },
   {
    "at": "2026-12-11T16:42:59+09:00",
    "updates": 4,
@@ -3133,6 +3139,11 @@
   {
    "at": "2026-12-13T00:32:35+09:00",
    "updates": 12,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T00:42:27+09:00",
+   "updates": 2,
    "errors": []
   }
  ],
