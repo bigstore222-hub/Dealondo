@@ -38,12 +38,13 @@ def test_hangul_numbers_from_transcript():
 def test_script_passes_gate_and_wrong_number_fails():
     d = deal()
     f = S.W.facts(d, 1319.3, NOW)
-    sents = S.script(d, f)
-    title, desc = S.meta(d, f, sents, NOW)
+    caps, sents = map(list, zip(*S.script(d, f)))
+    title, desc = S.meta(d, f, caps, NOW)
     card = S.card_fields(d, f, NOW)
     allowed = S.allowed_numbers(d, f)
-    assert S.gate([*sents, title, desc, *map(str, card.values())], allowed) == []
-    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[3]
+    assert S.gate([*caps, *sents, title, desc, *map(str, card.values())], allowed) == []
+    assert caps[1] == "$498 → $79" and "498달러" in sents[1]          # 자막과 대본 분리
+    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[2]
     assert S.gate(["지금 85% 할인이에요."], allowed) == [85]            # 원본에 없는 할인율
     assert S.gate(["한국 도착가는 약 9만 원"], allowed) == [90000]
 
@@ -52,10 +53,10 @@ def test_kr_compare_line_and_model_numbers_allowed():
     d = deal(kr_lowest_price=260000, title="Nike Air Max 90", brand="Nike", price_current=60.0, price_list=130.0,
              discount_pct=54.0, total_krw_min=110000.0, total_krw_max=110000.0)
     f = S.W.facts(d, 1319.3, NOW)
-    sents = S.script(d, f)
-    assert any("국내 최저가 약 26만 원보다 15만 원 넘게 싸요" in s for s in sents)
-    title, desc = S.meta(d, f, sents, NOW)
-    assert S.gate([*sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
+    caps, sents = map(list, zip(*S.script(d, f)))
+    assert "국내보다 15만 원 넘게 싸요" in sents[0]                     # 첫 문장에 국내가 차이
+    title, desc = S.meta(d, f, caps, NOW)
+    assert S.gate([*caps, *sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
 
 
 def test_missing_in_transcript():
@@ -85,9 +86,28 @@ def test_join_wavs_durations():
             w.writeframes(b"\x00\x00" * int(24000 * sec))
         parts.append(p)
     durs = S.join_wavs(parts, tmp / "all.wav")
-    assert [round(x, 2) for x in durs] == [1.25, round(2.25 + S.TAIL_SEC, 2)]
+    assert [round(x, 2) for x in durs] == [1.2, round(2.2 + S.TAIL_SEC, 2)]
     with wave.open(str(tmp / "all.wav")) as w:
-        assert round(w.getnframes() / w.getframerate(), 2) == 3.5
+        assert round(w.getnframes() / w.getframerate(), 2) == 3.4
+
+
+def test_trim_and_assemble_audio(tmp_path):
+    import shutil, subprocess, pytest
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg 없음")
+    ff = ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i"]
+    raw, cut, bgm, png = (tmp_path / n for n in ("r.wav", "t.wav", "bgm.wav", "s.png"))
+    subprocess.run(ff + ["sine=f=440:d=1:r=24000", "-af", "adelay=500,apad=pad_dur=0.5", str(raw)], check=True)
+    S.trim_silence(raw, cut)
+    with wave.open(str(cut)) as w:
+        assert 0.95 < w.getnframes() / w.getframerate() < 1.15         # 2초 → 소리 1초
+    subprocess.run(ff + ["sine=f=220:d=0.3", str(bgm)], check=True)
+    subprocess.run(ff + ["color=s=108x192", "-frames:v", "1", str(png)], check=True)
+    for music in (None, bgm):
+        out = S.assemble([png], [2.0], cut, tmp_path / "o.mp4", music)
+        sec = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                             "-of", "csv=p=0", str(out)]))
+        assert 1.9 < sec < 2.15                                        # 마지막 장면 여유가 안 잘린다
 
 
 def test_reel_caption_and_upload_flow(monkeypatch, tmp_path):

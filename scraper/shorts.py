@@ -28,10 +28,12 @@ KST = W.KST
 TEMPLATE = Path(__file__).with_name("shorts_card.html")
 MIN_PCT = 30
 REPEAT_DAYS = 30
-GAP_SEC = 0.25                    # 문장 사이 쉼
+GAP_SEC = 0.2                     # 문장 사이 쉼
 TAIL_SEC = 0.6                    # 마지막 장면 여유
 VOICE = os.environ.get("SHORTS_VOICE") or "ko-KR-Neural2-C"
-RATE = float(os.environ.get("SHORTS_RATE") or 1.1)
+RATE = float(os.environ.get("SHORTS_RATE") or 1.14)
+BGM = Path(__file__).with_name("shorts_bgm.mp3")     # 있으면 깔고, 없으면 목소리만
+BGM_VOLUME = 0.07
 UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
 
@@ -69,37 +71,45 @@ def landed(d: dict, f: dict) -> tuple[float | None, float | None]:
     return None, None
 
 
-def script(d: dict, f: dict) -> list[str]:
+def script(d: dict, f: dict) -> list[tuple[str, str]]:
+    """장면마다 (화면 자막, 읽을 대본). 자막은 눈으로 보는 표기($), 대본은 귀로 듣는 표기(달러·센트)."""
     name = " ".join(x for x in (f["brand"], f["item"]) if x)
-    s = [f"{name}, 지금 {f['pct']}% 할인이에요."]
-    s.append(f"정가 {usd_spoken(f['was'])}에서 {usd_spoken(f['now'])}로 내려왔어요." if f["was"]
-             else f"지금 가격은 {usd_spoken(f['now'])}예요.")
-    s.append(f"{f['limit']}달러 이하라 관부가세가 없어요." if f["free"]
-             else f"{f['limit']}달러를 넘어서 관부가세가 붙어요.")
     lo, hi = landed(d, f)
-    if lo and hi:
-        s.append(f"배대지 배송비까지 넣은 한국 도착가는 약 {won_plain(lo)}에서 {won_plain(hi)} 사이예요.")
-    elif lo:
-        s.append(f"배대지 배송비까지 넣은 한국 도착가는 약 {won_plain(lo)} 정도예요.")
-    else:
-        s.append(f"관부가세까지 넣은 원화 가격은 약 {won_plain(f['krw_eff'])} 정도예요.")
     top = hi or lo or f["krw_eff"]
-    if f["kr"] and top:
-        if f["kr"] - top >= 10_000:
-            s.append(f"국내 최저가 약 {won_plain(f['kr'])}보다 {won_plain(f['kr'] - top)} 넘게 싸요.")
-        elif (lo or top) > f["kr"]:
-            s.append(f"다만 국내 최저가가 약 {won_plain(f['kr'])} 정도라 국내 구매가 더 나아요.")
-    s.append("가격은 수시로 바뀌니까 설명란 링크에서 꼭 확인하세요.")
+    cheaper = bool(f["kr"] and top and f["kr"] - top >= 10_000)
+    s = []
+    if cheaper:                                  # 첫 3초: 국내가 대비 차이가 있으면 그것부터
+        diff = won_plain(f["kr"] - top)
+        s.append((f"{name}\n국내보다 {diff} 넘게 싸요", f"{name}, 국내보다 {diff} 넘게 싸요."))
+    else:
+        s.append((f"{name}\n{f['pct']}% 할인", f"{name}, {f['pct']}% 할인 떴어요."))
+    if f["was"]:
+        s.append((f"{W.usd(f['was'])} → {W.usd(f['now'])}",
+                  f"정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}예요."))
+    else:
+        s.append((f"지금 {W.usd(f['now'])}", f"지금 가격은 {usd_spoken(f['now'])}예요."))
+    if lo:
+        rng = f"{won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else won_plain(lo)
+        say = f"{won_plain(lo)}에서 {won_plain(hi)} 사이예요" if hi else f"{won_plain(lo)} 정도예요"
+        s.append((f"도착가 약 {rng}\n배대지 배송비 포함", f"배대지 배송비까지 넣으면, 약 {say}."))
+    else:
+        s.append((f"관부가세 포함 약 {won_plain(f['krw_eff'])}", f"관부가세까지 약 {won_plain(f['krw_eff'])}이에요."))
+    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"{f['limit']}달러 이하라, 관부가세는 없어요.") if f["free"]
+             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"{f['limit']}달러 넘어서, 관부가세는 붙어요."))
+    if f["kr"] and top and not cheaper and (lo or top) > f["kr"]:
+        kr = won_plain(f["kr"])
+        s.append((f"국내 최저가 약 {kr}\n국내 구매가 더 나아요", f"근데 국내 최저가가 약 {kr}이라, 국내가 더 나아요."))
+    s.append(("가격은 수시로 바뀌어요\n설명란 링크에서 확인", "가격은 금방 바뀌니까, 링크에서 확인해 보세요."))
     return s
 
 
-def meta(d: dict, f: dict, sents: list[str], now: dt.datetime) -> tuple[str, str]:
+def meta(d: dict, f: dict, caps: list[str], now: dt.datetime) -> tuple[str, str]:
     name = " ".join(x for x in (f["brand"], f["item"]) if x)
     lo, hi = landed(d, f)
     land = won_plain(lo or f["krw_eff"])
     title = re.sub(r"[<>]", "", f"{name} {f['pct']}% 할인 · 한국 도착가 약 {land} #shorts")[:100]
     link = d.get("buy_url") or d.get("url")
-    lines = [*sents, "", f"상품 링크: {link}"]
+    lines = [*(c.replace("\n", " · ") for c in caps), "", f"상품 링크: {link}"]
     if d.get("buy_url") and d.get("buy_url") != d.get("url"):
         lines.append("이 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.")
     lines += [f"가격·재고는 {now.astimezone(KST):%m/%d %H시} 기준이며 수시로 바뀝니다. 배대지 배송비는 무게에 따라 달라집니다.",
@@ -243,6 +253,13 @@ def tts(text: str, out: Path) -> None:
     out.write_bytes(base64.b64decode(r.json()["audioContent"]))     # LINEAR16 은 WAV 머리글이 붙어 온다
 
 
+def trim_silence(src: Path, out: Path) -> None:
+    """TTS 가 앞뒤에 붙인 무음을 자른다. 장면 길이를 재기 전에 잘라야 자막 싱크가 그대로 맞는다."""
+    edge = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
+    subprocess.run([shutil.which("ffmpeg") or "ffmpeg", "-y", "-loglevel", "error", "-i", str(src),
+                    "-af", f"{edge},areverse,{edge},areverse", "-c:a", "pcm_s16le", str(out)], check=True)
+
+
 def join_wavs(parts: list[Path], out: Path) -> list[float]:
     """문장 음성을 쉼을 넣어 이어 붙이고, 장면별 길이(초)를 돌려준다."""
     durs = []
@@ -296,7 +313,7 @@ def page(fields: dict, thumb: str, caption: str, step: int, total: int) -> str:
     return out
 
 
-def render(d: dict, f: dict, sents: list[str], durs: list[float], wav: Path | None,
+def render(d: dict, f: dict, caps: list[str], durs: list[float], wav: Path | None,
            out: Path, now: dt.datetime) -> Path:
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="shorts_"))
@@ -304,18 +321,18 @@ def render(d: dict, f: dict, sents: list[str], durs: list[float], wav: Path | No
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
-        for i, s in enumerate(sents):
+        for i, s in enumerate(caps):
             src = tmp / f"s{i}.html"
-            src.write_text(page(fields, d["image"], s, i, len(sents)), encoding="utf-8")
+            src.write_text(page(fields, d["image"], s, i, len(caps)), encoding="utf-8")
             pg.goto(src.as_uri(), wait_until="networkidle", timeout=30000)
             pg.screenshot(path=str(tmp / f"s{i}.png"))
         b.close()
-    assemble([tmp / f"s{i}.png" for i in range(len(sents))], durs, wav, out)
+    assemble([tmp / f"s{i}.png" for i in range(len(caps))], durs, wav, out, BGM if BGM.exists() else None)
     shutil.rmtree(tmp, ignore_errors=True)
     return out
 
 
-def assemble(pngs: list[Path], durs: list[float], wav: Path | None, out: Path) -> Path:
+def assemble(pngs: list[Path], durs: list[float], wav: Path | None, out: Path, bgm: Path | None = None) -> Path:
     """장면 이미지(장마다 길이)와 음성(없으면 무음)을 MP4 로 묶는다. longform.py 도 쓴다."""
     ff = shutil.which("ffmpeg")
     if not ff:
@@ -327,7 +344,14 @@ def assemble(pngs: list[Path], durs: list[float], wav: Path | None, out: Path) -
         lines += [f"file '{p.resolve().as_posix()}'", f"duration {sec:.3f}"]
     lines.append(f"file '{pngs[-1].resolve().as_posix()}'")      # concat 은 마지막 장을 한 번 더 적어야 길이가 맞다
     lst.write_text("\n".join(lines), encoding="utf-8")
-    audio = ["-i", str(wav)] if wav else ["-f", "lavfi", "-t", f"{sum(durs):.3f}", "-i", "anullsrc=r=24000:cl=mono"]
+    if wav:     # 음량 -16 LUFS 로 맞추고, 마지막 장면 여유까지 무음으로 채운다(-shortest 가 자르지 않게)
+        audio, graph = ["-i", str(wav)], f"[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur={sum(durs):.3f}"
+        if bgm:
+            audio += ["-stream_loop", "-1", "-i", str(bgm)]
+            graph += f"[v];[2:a]volume={BGM_VOLUME}[b];[v][b]amix=inputs=2:duration=first:normalize=0"
+        audio += ["-filter_complex", graph + "[a]", "-map", "0:v", "-map", "[a]", "-ar", "48000"]
+    else:
+        audio = ["-f", "lavfi", "-t", f"{sum(durs):.3f}", "-i", "anullsrc=r=24000:cl=mono"]
     part = out.with_suffix(".tmp.mp4")
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), *audio,
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
@@ -399,10 +423,10 @@ def main() -> int:
         print("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
         return 0
     d, f = cands[0]
-    sents = script(d, f)
-    title, desc = meta(d, f, sents, now)
+    caps, says = map(list, zip(*script(d, f)))
+    title, desc = meta(d, f, caps, now)
     card = card_fields(d, f, now)
-    bad = gate([*sents, title, desc, *map(str, card.values())], allowed_numbers(d, f))
+    bad = gate([*caps, *says, title, desc, *map(str, card.values())], allowed_numbers(d, f))
     if bad:
         _tg(f"⛔ [쇼츠] 숫자 게이트에서 폐기: {f['brand']} {f['item']} — 원본에 없는 숫자 {bad[:5]}")
         save(d["id"], "rejected", why=f"gate {bad[:5]}")
@@ -412,23 +436,24 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="shorts_tts_"))
     if os.environ.get("GCP_TTS_KEY"):
         parts = []
-        for i, s in enumerate(sents):
-            p = tmp / f"t{i}.wav"
-            tts(s, p)
+        for i, s in enumerate(says):
+            raw, p = tmp / f"r{i}.wav", tmp / f"t{i}.wav"
+            tts(s, raw)
+            trim_silence(raw, p)
             parts.append(p)
         wav = tmp / "voice.wav"
         durs = join_wavs(parts, wav)
         heard = transcribe(wav)
-        miss = missing_in_transcript(sents, heard)
+        miss = missing_in_transcript(says, heard)
         if miss:
             _tg(f"⛔ [쇼츠] 받아쓰기 대조에서 폐기: 대본 숫자 {miss[:5]} 이(가) 음성에서 안 들려요.\n받아쓴 문장: {heard[:300]}")
             save(d["id"], "rejected", why=f"whisper {miss[:5]}")
             return 0
     else:
-        wav, durs = None, [max(2.0, len(s) / 7) for s in sents]      # 시험 실행: 무음, 글자 수로 길이 추정
+        wav, durs = None, [max(2.0, len(s) / 7) for s in says]      # 시험 실행: 무음, 글자 수로 길이 추정
         print("[쇼츠] GCP_TTS_KEY 없음 — 무음 미리보기만 만들어요.")
-    render(d, f, sents, durs, wav, out, now)
-    print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(sents))
+    render(d, f, caps, durs, wav, out, now)
+    print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(says))
 
     if not (wav and os.environ.get("YT_REFRESH_TOKEN")):
         run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
