@@ -125,8 +125,38 @@ def brand_kr(brand: str) -> str:
     return (brand or "").strip()
 
 
+# 12/12 오판: '가장 뒤의 단어' 규칙이 사양의 '512GB SSD' 를 SSD 로, 'Double Ring … Ceiling Light' 를 반지로 읽었다
+_LIGHTING = re.compile(r"(?<![a-z])(ceiling light|flush mount|light fixture|pendant light|wall light|night light|"
+                       r"light bulbs?|chandelier)(?![a-z])")
+_CPU = re.compile(r"(?<![a-z])(core ultra|core i?[3579]|ultra [579]|i[3579]-\d|ryzen|celeron|pentium|snapdragon x|"
+                  r"apple m\d|m\d (?:pro|max) chip|intel n\d{2,3})")
+_MEMORY = re.compile(r"\d\s?(?:gb|tb)(?![a-z])")
+_NOT_PC = re.compile(r"(?<![a-z])(ipad|tablet|phone|processor|motherboard)(?![a-z])")
+
+
+def _whole_product(t: str) -> str:
+    """단어 위치 규칙보다 먼저 보는 판정: 조명, 그리고 CPU+용량이 함께 적힌 컴퓨터(SSD 는 사양일 뿐)."""
+    if _LIGHTING.search(t):
+        if "bulb" in t:
+            return "전구"
+        return "천장등" if re.search(r"ceiling|flush mount", t) else "조명"
+    if re.search(r"(?<![a-z])mini pc(?![a-z])", t):
+        return "미니PC"
+    if not (_CPU.search(t) and _MEMORY.search(t)) or _NOT_PC.search(t):
+        return ""
+    if re.search(r"(?<![a-z])(desktop|tower|all-in-one)(?![a-z])", t):
+        return "데스크톱 PC"
+    if re.search(r"(?<![a-z])(laptop|notebook|chromebook|macbook)(?![a-z])|\d\d(?:\.\d)?\s?(?:[\"“”″]|-?inch|-in(?![a-z]))", t) \
+            or re.search(r"(?<![a-z])(swift|aspire|thinkpad|ideapad|vivobook|zenbook|inspiron|latitude|pavilion|omnibook)(?![a-z])", t):
+        return "노트북"
+    return "컴퓨터"
+
+
 def item_kr(title: str) -> str:
     t = _norm(title)
+    whole = _whole_product(t)
+    if whole:
+        return whole
     best = None   # (끝 위치, 길이, 품목)
     for term in _ITEMS:
         for m in re.finditer(rf"(?<![a-z]){re.escape(term)}(?![a-z])", t):
@@ -167,7 +197,10 @@ def kind(title: str) -> str:
     bags = {"크로스백", "숄더백", "토트백", "호보백", "사첼백", "클러치", "벨트백", "백팩", "더플백", "여행 가방",
             "기내용 캐리어", "캐리어", "가방", "지갑", "카드지갑", "벨트", "머플러", "비니", "모자", "장갑",
             "선글라스", "시계", "목걸이", "팔찌", "귀걸이", "반지"}
-    elec = {"무선 이어폰", "헤드폰", "스피커", "스마트워치", "태블릿", "노트북", "모니터", "SSD", "키보드", "마우스"}
+    if it in ("천장등", "조명", "전구"):
+        return "etc"
+    elec = {"무선 이어폰", "헤드폰", "스피커", "스마트워치", "태블릿", "노트북", "모니터", "SSD", "키보드", "마우스",
+            "미니PC", "데스크톱 PC", "컴퓨터"}
     base = it.split(" ")[-1] if it not in shoes | bags | elec else it
     if it in shoes or base in shoes:
         return "shoes"
@@ -305,6 +338,9 @@ def board_title(brand: str, title: str) -> str:
     # 패션 사전의 짧은 일반 단어(belt·cap·top…)가 생활용품 제목 끝에 붙은 경우는 생활 품목을 쓴다
     if pick is fa and ge and fa[2] in _WEAK_FASHION:
         pick = ge
+    whole = _whole_product(_norm(t))     # 'w/…' 를 떼기 전 전체 제목으로 본다(CPU·용량이 뒤에 붙는다)
+    if whole:
+        return f"{b} {whole}".strip()
     if pick:
         g = gender(title) if pick is fa else ""
         return " ".join(x for x in (b, g, pick[2]) if x).strip()
