@@ -15,26 +15,24 @@ alert_gate.py — 텔레그램 알림 전용 '구매 가치' 게이트
 통과 조건(모두 만족)
   1) 점수 70점 이상(HOT·FLASH)
   2) 살 상품과 가격이 특정됨(가격 > 0, 세일 공지 아님)
-  3) 할인율을 알고, 품목별 기준 이상 (패션은 하드필터 H7이 이미 50~60%+ 보장 / 테크 25% / 기타 40%)
+  3) 할인율을 알고 40% 이상 — 품목·점수·슬릭딜 급상승·코드와 무관 (12/12: 25% 급상승 딜이 FLASH 로 나감)
   4) 브랜드가 확실함(유명 패션 브랜드 사전 또는 테크·생활 브랜드 목록) — 무명·오인식 제외
   5) 디지털 코드·안경테·기프트카드가 아님
   6) $15 미만 단품은 80% 이상 할인일 때만(배대지 배송비 대비 실익)
   7) 같은 브랜드는 한 번에 2건까지
   8) 한국 기준 실익: 국내 최저가를 알면 15% 이상 싸야 하고,
      면세한도($200, 무선기기 $150)를 넘는데 국내가를 모르면 85점 이상만
-환경변수로 조정: RADAR_ALERT_MIN_SCORE, RADAR_ALERT_TECH_MIN, RADAR_ALERT_ETC_MIN, RADAR_ALERT_MAX_PER_RUN
+환경변수로 조정: RADAR_ALERT_MIN_SCORE, RADAR_ALERT_MIN_DISCOUNT, RADAR_ALERT_MAX_PER_RUN
 """
 from __future__ import annotations
 import os, re
 from datetime import datetime, timedelta, timezone
 
 import brands
-import filter_engine as fe
 from rules import T
 
 MIN_SCORE = int(os.environ.get("RADAR_ALERT_MIN_SCORE", T["alert_min_score"]))
-TECH_MIN = float(os.environ.get("RADAR_ALERT_TECH_MIN", T["alert_tech_min_discount"]))  # 2026-11-20 25→40
-ETC_MIN = float(os.environ.get("RADAR_ALERT_ETC_MIN", T["alert_etc_min_discount"]))
+MIN_DISCOUNT = float(os.environ.get("RADAR_ALERT_MIN_DISCOUNT", T["alert_min_discount"]))
 KR_SAVING_MIN = float(os.environ.get("RADAR_ALERT_KR_SAVING", T["alert_kr_saving_min"]))
 MAX_PER_RUN = int(os.environ.get("RADAR_ALERT_MAX_PER_RUN", T["alert_max_per_run"]))
 BUDGET = int(os.environ.get("RADAR_ALERT_DAILY_BUDGET", T["alert_daily_budget"]))     # 하루 알림 예산(건)
@@ -120,7 +118,6 @@ def worth_alert(d) -> tuple[bool, str]:
     title = _g(d, "title") or ""
     price = _g(d, "price_current") or 0
     pct = _g(d, "discount_pct")
-    cat = _g(d, "category") or "etc"
     if score < MIN_SCORE:
         return False, f"점수 {score} < {MIN_SCORE}"
     # 일본 직구 딜(12/04): 사람이 고른 커뮤니티 딜이라 할인율·$ 단가 기준을 쓰지 않는다(jp.score 가 이미 걸렀다)
@@ -140,14 +137,10 @@ def worth_alert(d) -> tuple[bool, str]:
         # 2026-11-20: 알려진 브랜드 60%+ 저가 소품(아디다스 헤어밴드·플레이도우·멜리사앤더그)은 운영자 선별 딜에 꾸준히 있었음 → 통과
         if not (pct and pct >= T["low_price_known_discount"] and brand_ok(d)[0]):
             return False, f"${price:.2f} 단품 — 배대지 배송비 대비 실익 적음"
-    strong_code = bool(_g(d, "coupon_code")) and _g(d, "code_kind") == "public"
-    rising = fe.sd_rising(d) if not isinstance(d, dict) else ""
-    # 슬릭딜 Hot Deals 급상승 딜은 할인율을 몰라도·문턱이 낮아도 보낸다(커뮤니티가 실시간 검증 중)
-    if not pct and not strong_code and not rising:
+    if not pct:
         return False, "할인율 모름"
-    floor = TECH_MIN if cat == "electronics" else (ETC_MIN if cat == "etc" else 0)
-    if pct and pct < floor and not rising:
-        return False, f"할인 {pct:.0f}% < {floor:.0f}%"
+    if pct < MIN_DISCOUNT:
+        return False, f"할인 {pct:.0f}% < {MIN_DISCOUNT:.0f}%"
     ok, why = brand_ok(d)
     if not ok:
         return False, why
