@@ -2,10 +2,16 @@ name: Dealondo Radar
 
 # 비상용. NAS(nas/loop_radar.sh)가 radar.db 와 deals.json 의 주 작성자다(2026-12, DB 작성자 일원화).
 # NAS 가 멈췄을 때만 Actions 화면에서 손으로 돌린다. 자동 예약(schedule)은 없다.
-# 외부 알람(cron-job.org)이 이 워크플로를 깨우고 있었다면 그쪽 작업은 운영자가 직접 꺼야 한다(이 파일로는 못 끈다).
+# 12/12: cron-job.org 가 계속 깨워 NAS 와 나란히 돌았고, DB 가 따로라 같은 핫딜이 두 번 알림됐다.
+#   그래서 수동 실행에서 force 를 체크했을 때만 돈다(그냥 깨우면 아무것도 안 한다).
 # 주의: 이 실행은 Actions 캐시의 radar.db 를 쓴다(NAS DB 와 따로다). 비상 때만 쓰고, NAS 가 돌아오면 다시 끈다.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'NAS 가 멈췄을 때만 체크 (동시에 돌면 알림 중복)'
+        type: boolean
+        default: false
 
 # 이전 실행이 안 끝났으면 겹치지 않게 한 번에 하나만(대기 1개까지).
 concurrency:
@@ -14,7 +20,6 @@ concurrency:
 
 permissions:
   contents: write              # deals.json 커밋/푸시 권한
-  actions: write               # 텔레그램 접수함 워크플로를 깨우기 위함(아래 첫 단계)
 
 env:
   # DB는 리포 안 data/ 에 두고 캐시로 유지
@@ -42,19 +47,12 @@ env:
 
 jobs:
   run:
+    if: inputs.force
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: 체크아웃
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      # 텔레그램 접수함(✅ 스레드에 올리기 처리)은 GitHub 자체 예약에만 맡기면 몇 시간씩 안 돈다(11/3~4 실측:
-      # 3~8시간 간격). 10분마다 확실히 도는 이 워크플로가 매번 접수함을 깨워, ✅ 를 늦어도 10분 안에 처리한다.
-      # (GITHUB_TOKEN 으로 workflow_dispatch 를 부르는 것은 GitHub 이 허용하는 유일한 연쇄 실행 방식)
-      - name: 텔레그램 접수함 깨우기
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run telegram_inbox.yml --ref "${GITHUB_REF_NAME:-main}" || echo "접수함 깨우기 실패 — 다음 실행에서 다시"
 
       - name: 파이썬 준비
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
