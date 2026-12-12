@@ -67,9 +67,9 @@ def _recent_urls(st: dict, now: dt.datetime) -> set[str]:
 
 # ── 딜 고르기 ─────────────────────────────────────────────────────────────
 def threads_views() -> list[tuple[str, int, str]]:
-    """스레드 딜 글의 (첫 줄, 조회수, 게시물 링크). 정보 글은 브랜드 인기와 무관해 뺀다."""
+    """스레드 딜 글의 (글 앞부분, 조회수, 게시물 링크). 정보 글은 브랜드 인기와 무관해 뺀다."""
     import threads_metrics as TM
-    return [(r.get("first_line") or "", TM.views_of(r), link)
+    return [(r.get("head") or r.get("first_line") or "", TM.views_of(r), link)
             for link, r in TM.load()["posts"].items() if r.get("kind") in ("딜", "기타")]
 
 

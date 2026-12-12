@@ -165,7 +165,7 @@ def collect(uid: str | None = None, token: str | None = None) -> str:
         rec = m["posts"].setdefault(link, {})
         fl = first_line(p.get("text", ""))
         k, sub = kind(link, fl)
-        rec.update({"at": at.isoformat(timespec="seconds"), "first_line": fl[:80], "media": p.get("media_type"),
+        rec.update({"at": at.isoformat(timespec="seconds"), "first_line": fl[:80], "head": " ".join((p.get("text") or "").split())[:160], "media": p.get("media_type"),
                     "kind": rec.get("kind") if rec.get("kind") and k == "기타" else k,
                     "sub": rec.get("sub") or sub})
         if age > 24 * 8 and rec.get("last"):
@@ -285,7 +285,7 @@ def report_text(now: dt.datetime | None = None, days: int = 7) -> str:
     if ang:
         names = {"speed": "속도", "code": "코드", "compare": "국내비교", "record": "최저가", "brand": "브랜드",
                  "season": "시즌", "size": "사이즈", "practical": "실용", "basic": "기본", "roundup": "모아보기",
-                 "short": "짧게", "check": "체크리스트", "tip": "직구 팁", "math": "계산", "judge": "판단", "story": "설명형", "ask": "질문 먼저"}
+                 "short": "짧게", "check": "체크리스트", "tip": "직구 팁", "math": "계산", "judge": "판단", "story": "설명형", "ask": "질문 먼저"}   # 그 뒤 글은 말투 이름이 그대로 sub 에 남는다
         L += ["", "딜 글 소개 방식별 중간값: " + " · ".join(
             f"{names.get(a, a)} {_med(v)}({len(v)})" for a, v in sorted(ang.items(), key=lambda kv: -statistics.median(kv[1])))]
     hours: dict[str, list[int]] = {}

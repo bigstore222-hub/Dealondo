@@ -174,7 +174,7 @@ def compose_post(d: dict, seen_kst: dt.datetime | None = None, recent_drafts: li
     recent_drafts: 최근 미리보기 [{'angle':…, 'text':…}] — 여러 링크를 연달아 보내도 같은 느낌이 안 나도록.
     """
     rd = recent_drafts or []
-    rp = recent_posts()
+    rp = recent_posts(30)      # 글 모음에서 최근 쓴 것을 피하려면 넉넉히 본다
     if country(d) == "JP":
         import jp
         return jp.compose(d, recent_hooks=[x.get("hook") or "-" for x in rd] + [x.get("hook") or "-" for x in rp])

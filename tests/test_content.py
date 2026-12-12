@@ -5,36 +5,58 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scraper"))
 import deal_writer as W
 import ig_post as IG
 
+ITEMS = ("Wool Coat", "Leather Belt", "Aviator Sunglasses", "Running Shoes", "Crossbody Bag", "Wireless Mouse")
+ALL_IDS = [f"{v}{i}" for v, posts in W.VOICES.items() for i in range(len(posts))]
+
 
 def deal(title, brand="Vince", now=70.0, was=350.0, **kw):
     return {"url": f"https://www.zappos.com/product/{abs(hash(title))}", "source": "zappos.com", "brand": brand,
             "title": title, "price_current": now, "price_list": was, "brand_tier": "premium", **kw}
 
 
-def test_every_hook_and_style_names_product():
-    for title in ("Wool Coat", "Leather Belt", "Aviator Sunglasses", "Running Shoes", "Crossbody Bag", "Wireless Mouse"):
-        f = W.facts(deal(title), 1400)
-        for h in W.hook_eligible(f):
-            for s in W.eligible_styles(f):
-                t = W.write(s, h, f, title)
-                assert f["name"] in t.split("\n")[0] and len(t) <= 500 and "{" not in t and "None" not in t, (h, s, t)
+def rich(title, **kw):
+    """모든 조건(국내가·코드·반응·기록)을 켠 딜 — 어떤 글이든 자리표가 다 채워지는지 본다."""
+    d = deal(title, kr_lowest_price=600000, krw_effective=100000, coupon_code="SAVE10",
+             signals={"sd_hot_origin": True, "sd_votes": 20, "sd_age_min": 60}, history=[["a", 100], ["b", 70]], **kw)
+    return W.facts(d, 1400)
+
+
+def test_many_posts_and_all_render():
+    assert len(ALL_IDS) >= 60
+    for title in ITEMS:
+        for f in (rich(title), rich(title, now=400.0, was=900.0), W.facts(deal(title, was=None), 1400)):
+            for i in ALL_IDS:
+                need = W.VOICES[i.rstrip("0123456789")][int(i.lstrip("".join(W.VOICES)))][0].split()
+                if not set(need) <= W.flags(f):
+                    continue
+                t = W.write(i, f, title)
+                assert t and len(t) <= 500 and "{" not in t and "None" not in t, (i, t)
+                assert f["free"] or "관부가세" in t or "관세" in t, (i, t)
+
+
+def test_no_invented_experience():
+    import re
+    for posts in W.VOICES.values():
+        for _, t in posts:
+            assert not re.search(r"써 ?봤|입어 ?봤|신어 ?봤|샀어요|구매했|후기 남", t), t
 
 
 def test_tips_match_product():
     for title in ("Aviator Sunglasses", "Leather Belt", "Crossbody Bag"):
         f = W.facts(deal(title), 1400)
-        for s in W.eligible_styles(f):
-            t = W.write(s, "scene", f, title)
+        for _, i in W.eligible(f):
+            t = W.write(i, f, title)
             assert "신발" not in t and "입어" not in t, t
 
 
-def test_hooks_and_styles_rotate():
-    hooks, styles = [], []
-    for i in range(6):
-        r = W.compose(deal("Wool Coat"), 1400, styles, [], recent_hooks=hooks)
-        styles.insert(0, r["angle"])
-        hooks.insert(0, r["hook"])
-    assert len(set(hooks)) == 6 and len(set(styles[:5])) == 5
+def test_posts_and_voices_rotate():
+    ids, voices = [], []
+    for _ in range(25):
+        r = W.compose(deal("Wool Coat"), 1400, voices, [], recent_hooks=ids)
+        assert r["angle"] not in voices[:3]
+        voices.insert(0, r["angle"])
+        ids.insert(0, r["hook"])
+    assert len(set(ids)) == 25
 
 
 def test_non_usd_price_is_blocked():

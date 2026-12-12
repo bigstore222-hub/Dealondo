@@ -379,7 +379,7 @@ def preview_text(dr: dict) -> str:
     tag = TD.topic_tag()
     if dr.get("angle"):
         parts += ["", f"소개 방식: {ANGLE_KR.get(dr['angle'], dr['angle'])}"
-                  + (f" · 첫 줄: {_hook_kr(dr['hook'])}" if dr.get("hook") else "")]
+                  + (f" · 문형: {dr['hook']}" if dr.get("hook") else "")]
     parts += ["", (f"주제 태그 #{tag} · " if tag else "") + f"본문 {len(dr['text'])}/500자 · 답장으로 \"19.99 495\" → 가격 수정, 다른 글 → 본문 교체",
               "✅ 를 누르면 바로 올려요." if GAP_H <= 0 and DAY_MAX <= 0 and not QUIET else
               (f"✅ 를 누르면 바로 올려요. 오늘 딜 글이 {DAY_MAX}개를 넘으면 한 번 더 물어봐요."
@@ -388,11 +388,8 @@ def preview_text(dr: dict) -> str:
     return "\n".join(parts)[:4000]
 
 
-ANGLE_KR = {"short": "짧게", "check": "체크리스트", "tip": "직구 팁", "math": "계산", "judge": "딜온도 판단", "story": "설명형",
-            "ask": "질문 먼저", "roundup": "모아보기"}
-def _hook_kr(h: str) -> str:
-    import deal_writer as W
-    return W.HOOK_KR.get(h, h)
+# 말투 이름(deal_writer.VOICES)은 그대로 보여준다. 아래는 그 밖의 글 종류.
+ANGLE_KR = {"roundup": "모아보기", "jp": "일본직구"}
 
 
 # 딜 글 간격·하루 상한·쉬는 시간 — 11/6 새벽 20분 동안 같은 형식 6개가 올라가 노출이 0에 가까웠다
