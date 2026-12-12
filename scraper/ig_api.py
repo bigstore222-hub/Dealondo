@@ -129,6 +129,22 @@ def post_carousel(uid: str, token: str, media_urls: list[str], caption: str) -> 
     return r["id"]
 
 
+def post_reel(uid: str, token: str, path, caption: str) -> str:
+    """로컬 MP4 를 릴스로 올리고 게시물 id 를 돌려준다. 직접 업로드(rupload)라 공개 주소가 필요 없다(Unified/Facebook Login 만)."""
+    c = _req("POST", f"{uid}/media", {"media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
+                                      "caption": caption[:2200], "access_token": token})
+    data = open(path, "rb").read()
+    req = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}", data=data, method="POST",
+                                 headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        raise IGError(f"영상 업로드 {e.code}: {e.read().decode('utf-8', 'replace')[:200]}")
+    _wait(c["id"], token, tries=75)
+    return _req("POST", f"{uid}/media_publish", {"creation_id": c["id"], "access_token": token})["id"]
+
+
 def permalink(media_id: str, token: str) -> str:
     try:
         return _req("GET", media_id, {"fields": "permalink", "access_token": token}).get("permalink", "")

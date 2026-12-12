@@ -88,3 +88,17 @@ def test_join_wavs_durations():
     assert [round(x, 2) for x in durs] == [1.25, round(2.25 + S.TAIL_SEC, 2)]
     with wave.open(str(tmp / "all.wav")) as w:
         assert round(w.getnframes() / w.getframerate(), 2) == 3.5
+
+
+def test_reel_caption_and_upload_flow(monkeypatch, tmp_path):
+    import io, ig_api as IG
+    cap = S.reel_caption("A 80% 할인 #shorts", "문장.\n\n상품 링크: https://x.com/a\n이 링크는 제휴 링크로, 수수료를 받습니다.\n#직구")
+    assert cap.startswith("[광고]") and "https://" not in cap and "#shorts" not in cap and "프로필 링크" in cap
+    calls = []
+    monkeypatch.setattr(IG, "_req", lambda m, path, p, **k: calls.append((path, p)) or {"id": "C1", "status_code": "FINISHED"})
+    monkeypatch.setattr(IG.urllib.request, "urlopen", lambda req, timeout: calls.append((req.full_url, req.headers)) or io.BytesIO(b"{}"))
+    f = tmp_path / "v.mp4"; f.write_bytes(b"12345")
+    assert IG.post_reel("U", "T", f, cap) == "C1"
+    assert calls[0][1]["media_type"] == "REELS" and calls[0][1]["upload_type"] == "resumable"
+    assert calls[1][0].endswith("/C1") and calls[1][1]["File_size"] == "5"
+    assert calls[-1] == ("U/media_publish", {"creation_id": "C1", "access_token": "T"})

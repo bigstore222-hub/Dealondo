@@ -1,5 +1,5 @@
 """
-shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들기 → 공개 업로드 → 텔레그램 알림.
+shorts.py — 오늘의 딜 1개로 유튜브 쇼츠(9:16, 나레이션) 만들기 → 공개 업로드(+인스타 릴스) → 텔레그램 알림.
 
 역할 나눔(제안서 P2): 딜 고르기·문장·숫자는 코드, 음성은 Google Cloud TTS, 받아쓰기 대조는 Whisper,
 합성은 ffmpeg, 업로드는 YouTube Data API. 사람은 스튜디오에서 보고 '공개'로 바꾼다.
@@ -105,6 +105,29 @@ def meta(d: dict, f: dict, sents: list[str], now: dt.datetime) -> tuple[str, str
     lines += [f"가격·재고는 {now.astimezone(KST):%m/%d %H시} 기준이며 수시로 바뀝니다. 배대지 배송비는 무게에 따라 달라집니다.",
               "", "#해외직구 #직구 #핫딜 #딜온도"]
     return title, re.sub(r"[<>]", "", "\n".join(lines))[:4900]
+
+
+def reel_caption(title: str, desc: str) -> str:
+    """인스타 캡션: 링크가 안 눌리니 프로필 안내로 바꾸고, 제휴면 광고 표시를 맨 앞에 둔다."""
+    lines = desc.split("\n")
+    ad = [x for x in lines if "제휴 링크" in x]
+    body = ["구매 링크는 프로필 링크의 딜 목록에서 확인하세요." if x.startswith("상품 링크:") else x
+            for x in lines if x not in ad]
+    head = ["[광고] 구매 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.", ""] if ad else []
+    return "\n".join(head + [title.removesuffix(" #shorts"), ""] + body)[:2200]
+
+
+def post_reel(path: Path, title: str, desc: str) -> None:
+    """유튜브에 올린 뒤 같은 영상을 릴스로. 켜기는 캐러셀과 같은 IG_POSTS=1. 실패해도 유튜브 결과는 그대로."""
+    if not (os.environ.get("IG_POSTS") == "1" and os.environ.get("IG_ACCESS_TOKEN") and os.environ.get("IG_USER_ID")):
+        return
+    try:
+        import ig_api as IG
+        tok = os.environ["IG_ACCESS_TOKEN"]
+        mid = IG.post_reel(os.environ["IG_USER_ID"], tok, path, reel_caption(title, desc))
+        _tg(f"📸 [릴스] 인스타에도 올렸어요\n{IG.permalink(mid, tok)}")
+    except Exception as e:
+        _tg(f"🔴 [릴스] 인스타 게시 실패(유튜브는 올라감) — {type(e).__name__}: {html.escape(str(e)[:300])}")
 
 
 # ── 숫자 읽기 ─────────────────────────────────────────────────────────────────
@@ -415,6 +438,7 @@ def main() -> int:
     save(d["id"], "uploaded", video=vid)
     _tg(f"🎬 [쇼츠] 공개로 올렸어요 — 확인해 주세요. 잘못됐으면 스튜디오에서 비공개로 바꾸면 돼요.\n{title}\n"
         f"https://youtube.com/shorts/{vid}")
+    post_reel(out, title, desc)
     return 0
 
 
