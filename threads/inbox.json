@@ -2370,6 +2370,96 @@
    "msg": 7055,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dg204hio7tp"
+  },
+  "bdf2330a": {
+   "created": "2026-12-13T03:51:06+09:00",
+   "url": "https://www.6pm.com/product/10013614",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10013614",
+    "title": "Freedom Insulated Jacket (Little Kid/Big Kid)",
+    "brand": "The North Face",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/617dZKTOyWL._AC_SR255,340_.jpg",
+    "price_current": 32.0,
+    "price_list": 160.0,
+    "price_baseline": 160.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 42416,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10013614",
+    "discount_pct": 80.0,
+    "score": 87,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-12T18:44:29.617074+00:00",
+    "last_seen": "2026-12-12T18:44:32.206558+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 60960.0,
+    "total_krw_max": 80776.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-12",
+    "checked_at": "2026-12-12T18:44:31+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 0,
+    "title_kr": "노스페이스 아동용 재킷",
+    "id": "f5963d054c",
+    "history": [
+     [
+      "2026-12-12",
+      32.0
+     ]
+    ]
+   },
+   "seen": "2026-12-13T03:50:53.979605+09:00",
+   "text": "🇺🇸 메모\n· 노스페이스 재킷\n· $32 (원래 $160)\n· 6pm\n\n※ 아동용",
+   "reply": "상품 링크: https://www.6pm.com/product/10013614\n놓치기 싫으면 팔로우!",
+   "notes": [],
+   "angle": "메모",
+   "hook": "메모0",
+   "already": false,
+   "img_ok": false,
+   "msg": 7061,
+   "status": "capped"
   }
  },
  "done_updates": [
@@ -2572,7 +2662,8 @@
   303763586,
   303763587,
   303763588,
-  303763589
+  303763589,
+  303763590
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2729,11 +2820,6 @@
   "shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-11T17:56:33+09:00",
-   "updates": 1,
-   "errors": []
-  },
   {
    "at": "2026-12-11T17:58:43+09:00",
    "updates": 0,
@@ -2935,6 +3021,11 @@
   {
    "at": "2026-12-13T03:10:01+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T03:52:50+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -8108,6 +8199,86 @@
      [
       "2026-12-12",
       58.48
+     ]
+    ]
+   }
+  },
+  "6pm.com/product/10013614": {
+   "created": "2026-12-13T03:51:06+09:00",
+   "url": "https://www.6pm.com/product/10013614",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10013614",
+    "title": "Freedom Insulated Jacket (Little Kid/Big Kid)",
+    "brand": "The North Face",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/617dZKTOyWL._AC_SR255,340_.jpg",
+    "price_current": 32.0,
+    "price_list": 160.0,
+    "price_baseline": 160.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 42416,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10013614",
+    "discount_pct": 80.0,
+    "score": 87,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-12T18:44:29.617074+00:00",
+    "last_seen": "2026-12-12T18:44:32.206558+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 60960.0,
+    "total_krw_max": 80776.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-12",
+    "checked_at": "2026-12-12T18:44:31+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 0,
+    "title_kr": "노스페이스 아동용 재킷",
+    "id": "f5963d054c",
+    "history": [
+     [
+      "2026-12-12",
+      32.0
      ]
     ]
    }
