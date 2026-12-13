@@ -2563,12 +2563,23 @@
    "hint": {
     "at": 1797124527
    },
-   "status": "waiting_price",
+   "status": "replaced",
    "msg": 7080
+  },
+  "f364dc53": {
+   "created": "2026-12-13T10:37:44+09:00",
+   "url": "https://ebay.io/m/ezk1PN",
+   "hint": {
+    "at": 1797124527,
+    "price_current": 34.95,
+    "price_list": 120.0,
+    "typed": true
+   },
+   "status": "waiting_price",
+   "msg": 7084
   }
  },
  "done_updates": [
-  303763395,
   303763396,
   303763397,
   303763398,
@@ -2768,7 +2779,8 @@
   303763594,
   303763595,
   303763596,
-  303763597
+  303763597,
+  303763598
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2925,11 +2937,6 @@
   "shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-11T20:58:47+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-11T21:02:32+09:00",
    "updates": 0,
@@ -3122,6 +3129,11 @@
   },
   {
    "at": "2026-12-13T10:24:48+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T10:46:30+09:00",
    "updates": 1,
    "errors": []
   }
