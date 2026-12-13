@@ -1950,6 +1950,111 @@
    "photo_msg": 7102,
    "msg": 7103,
    "status": "canceled"
+  },
+  "c91dfd1d": {
+   "created": "2026-12-13T18:30:29+09:00",
+   "url": "https://www.6pm.com/product/10041797",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10041797",
+    "title": "Vilma Slide Sandals",
+    "brand": "Vince",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/61twPp-SdCL._AC_SR255,340_.jpg",
+    "price_current": 67.0,
+    "price_list": 335.0,
+    "price_baseline": 335.0,
+    "price_alltime_low": 67.0,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 88812,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10041797",
+    "discount_pct": 80.0,
+    "score": 100,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": 25,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-09T19:44:24.551732+00:00",
+    "last_seen": "2026-12-13T07:45:48.889301+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 107356.0,
+    "total_krw_max": 127173.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-13",
+    "checked_at": "2026-12-13T07:45:48+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 274,
+    "title_kr": "빈스 샌들",
+    "id": "570ac36cc8",
+    "history": [
+     [
+      "2026-12-09",
+      67.0
+     ],
+     [
+      "2026-12-10",
+      67.0
+     ],
+     [
+      "2026-12-11",
+      67.0
+     ],
+     [
+      "2026-12-12",
+      67.0
+     ],
+     [
+      "2026-12-13",
+      67.0
+     ]
+    ]
+   },
+   "seen": "2026-12-13T18:30:18.392881+09:00",
+   "text": "🇺🇸 정가로 샀으면 약 35만 5천 원 더 나갔을 빈스 샌들.\n그 돈이면 배대지비 내고도 남죠?",
+   "reply": "상품 링크: https://www.6pm.com/product/10041797\n가격 달라졌으면 말해주세요.",
+   "notes": [],
+   "angle": "계산",
+   "hook": "계산2",
+   "already": false,
+   "photo_msg": 7109,
+   "msg": 7110,
+   "status": "waiting"
   }
  },
  "done_updates": [
@@ -2230,7 +2335,8 @@
   "2026-12-11-저녁": "f1fed25f",
   "2026-12-12-점심": "105c8e98",
   "2026-12-12-저녁": "413384d9",
-  "2026-12-13-점심": "5093e366"
+  "2026-12-13-점심": "5093e366",
+  "2026-12-13-저녁": "c91dfd1d"
  },
  "picked_urls": [
   "6pm.com/product/9961271",
@@ -2308,14 +2414,10 @@
   "zappos.com/product/10046000",
   "nordstromrack.com/s/cole-haan-microsuede-venetian-with-plaid/9160886",
   "shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag",
-  "shop.simon.com/products/jet-set-large-saffiano-leather-shoulder-bag"
+  "shop.simon.com/products/jet-set-large-saffiano-leather-shoulder-bag",
+  "6pm.com/product/10041797"
  ],
  "runs": [
-  {
-   "at": "2026-12-12T08:59:17+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-12T09:01:57+09:00",
    "updates": 0,
@@ -2508,6 +2610,11 @@
   },
   {
    "at": "2026-12-13T18:03:06+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T18:39:12+09:00",
    "updates": 0,
    "errors": []
   }
@@ -3300,80 +3407,6 @@
   }
  },
  "board_picks": {
-  "6pm.com/product/10032144": {
-   "created": "2026-12-06T18:30:16+09:00",
-   "url": "https://www.6pm.com/product/10032144",
-   "deal": {
-    "source": "6pm.com",
-    "source_tier": "T3",
-    "url": "https://www.6pm.com/product/10032144",
-    "title": "Tribex Matte Jacket",
-    "brand": "AllSaints",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/71MUjTjdKJL._AC_SR255,340_.jpg",
-    "price_current": 65.8,
-    "price_list": 329.0,
-    "price_baseline": 329.0,
-    "price_alltime_low": 65.8,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 86781,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.6pm.com/product/10032144",
-    "discount_pct": 80.0,
-    "score": 100,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": 25,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-03T07:50:12.819360+00:00",
-    "last_seen": "2026-12-06T09:26:34.754146+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "올세인츠 재킷",
-    "id": "8d6cbf2600",
-    "history": [
-     [
-      "2026-12-03",
-      65.8
-     ],
-     [
-      "2026-12-04",
-      65.8
-     ],
-     [
-      "2026-12-05",
-      65.8
-     ],
-     [
-      "2026-12-06",
-      65.8
-     ]
-    ]
-   }
-  },
   "6pm.com/p/womens-rockport-piper-dark-natural/product/10037530/color/59269": {
    "created": "2026-12-06T18:46:07+09:00",
    "url": "https://www.6pm.com/p/womens-rockport-piper-dark-natural/product/10037530/color/59269",
@@ -7738,6 +7771,101 @@
     "buy_url": "https://www.nordstromrack.com/s/tommy-hilfiger-non-hooded-packable/9202535?origin=bag",
     "discount_pct": 75,
     "krw_effective": 64899
+   }
+  },
+  "6pm.com/product/10041797": {
+   "created": "2026-12-13T18:30:29+09:00",
+   "url": "https://www.6pm.com/product/10041797",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10041797",
+    "title": "Vilma Slide Sandals",
+    "brand": "Vince",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/61twPp-SdCL._AC_SR255,340_.jpg",
+    "price_current": 67.0,
+    "price_list": 335.0,
+    "price_baseline": 335.0,
+    "price_alltime_low": 67.0,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 88812,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10041797",
+    "discount_pct": 80.0,
+    "score": 100,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": 25,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-09T19:44:24.551732+00:00",
+    "last_seen": "2026-12-13T07:45:48.889301+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 107356.0,
+    "total_krw_max": 127173.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-13",
+    "checked_at": "2026-12-13T07:45:48+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 274,
+    "title_kr": "빈스 샌들",
+    "id": "570ac36cc8",
+    "history": [
+     [
+      "2026-12-09",
+      67.0
+     ],
+     [
+      "2026-12-10",
+      67.0
+     ],
+     [
+      "2026-12-11",
+      67.0
+     ],
+     [
+      "2026-12-12",
+      67.0
+     ],
+     [
+      "2026-12-13",
+      67.0
+     ]
+    ]
    }
   }
  }
