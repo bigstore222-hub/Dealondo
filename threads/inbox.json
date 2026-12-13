@@ -1888,8 +1888,6 @@
   }
  },
  "done_updates": [
-  303763406,
-  303763407,
   303763408,
   303763409,
   303763410,
@@ -2251,11 +2249,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-12T10:22:15+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-12T11:45:56+09:00",
    "updates": 1,
    "errors": []
@@ -2448,6 +2441,11 @@
   {
    "at": "2026-12-13T19:06:54+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T20:21:28+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2764,6 +2762,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dg2LsbMCeAF",
     "error": ""
+   },
+   "2026-12-13-evening": {
+    "tries": 1,
+    "at": "2026-12-13T20:20:04+09:00",
+    "id": "Q02",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg4wc-eid7B",
+    "error": ""
    }
   },
   "log": [
@@ -3078,6 +3084,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dg2LsbMCeAF",
     "first_line": "일본 직구할 때 원화 결제, 절대 누르지 마세요."
+   },
+   {
+    "at": "2026-12-13T20:20:04+09:00",
+    "id": "Q02",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg4wc-eid7B",
+    "first_line": "직구하다 울었던 썰, 하나씩 풀어볼까요?"
    }
   ]
  },
