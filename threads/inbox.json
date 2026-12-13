@@ -2556,6 +2556,15 @@
    "msg": 7072,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dg3iMpKEhqC"
+  },
+  "1b1352ab": {
+   "created": "2026-12-13T10:16:01+09:00",
+   "url": "https://ebay.io/m/ezk1PN",
+   "hint": {
+    "at": 1797124527
+   },
+   "status": "waiting_price",
+   "msg": 7080
   }
  },
  "done_updates": [
@@ -2758,7 +2767,8 @@
   303763593,
   303763594,
   303763595,
-  303763596
+  303763596,
+  303763597
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2915,11 +2925,6 @@
   "shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-11T20:55:46+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-11T20:58:47+09:00",
    "updates": 0,
@@ -3113,6 +3118,11 @@
   {
    "at": "2026-12-13T09:01:26+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T10:24:48+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -3904,138 +3914,6 @@
   }
  },
  "board_picks": {
-  "zappos.com/product/10056221": {
-   "created": "2026-12-06T09:09:26+09:00",
-   "url": "https://www.zappos.com/product/10056221",
-   "deal": {
-    "source": "zappos.com",
-    "source_tier": "T2",
-    "url": "https://www.zappos.com/product/10056221",
-    "title": "Cloudspun Tech Long Sleeve Golf Hoodie",
-    "brand": "PUMA",
-    "category": "sports_outdoor",
-    "image": "https://m.media-amazon.com/images/I/61CkJ1eegiL._AC_SR255,340_.jpg",
-    "price_current": 19.0,
-    "price_list": 95.0,
-    "price_baseline": 95.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 25185,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "known",
-    "buy_url": "https://www.zappos.com/product/10056221",
-    "discount_pct": 80.0,
-    "score": 77,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": null,
-     "category": 17,
-     "bonus": 4,
-     "brand": 6,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-11T13:16:50.186186+00:00",
-    "last_seen": "2026-12-11T13:58:29.611025+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 43729.0,
-    "total_krw_max": 63546.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-11",
-    "checked_at": "2026-12-11T13:58:28+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 1,
-    "title_kr": "푸마 후드티",
-    "id": "eedd5c492e",
-    "history": [
-     [
-      "2026-12-05",
-      28.5
-     ],
-     [
-      "2026-12-06",
-      28.5
-     ],
-     [
-      "2026-12-08",
-      28.5
-     ],
-     [
-      "2026-12-11",
-      19.0
-     ]
-    ]
-   }
-  },
-  "dealsofamerica.com/the-north-face-borealis-convertible-backpack/843167.htm": {
-   "created": "2026-12-06T09:11:14+09:00",
-   "url": "https://www.dealsofamerica.com/the-north-face-borealis-convertible-backpack/843167.htm",
-   "deal": {
-    "url": "https://www.dealsofamerica.com/the-north-face-borealis-convertible-backpack/843167.htm",
-    "source": "dealsofamerica.com",
-    "store_name": "Dealsofamerica",
-    "title": "17.5L Borealis Convertible Laptop Backpack",
-    "brand": "The North Face",
-    "category": "electronics",
-    "price_current": 50.72,
-    "price_list": 100.0,
-    "image": "https://d16f00g4zitf8i.cloudfront.net/images/the-north-face-borealis-convertible-backpack.jpg",
-    "gender": null,
-    "buy_url": "https://www.dealsofamerica.com/the-north-face-borealis-convertible-backpack/843167.htm",
-    "discount_pct": 49,
-    "krw_effective": 66892,
-    "kr_lowest_price": null
-   }
-  },
-  "macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat": {
-   "created": "2026-12-06T09:44:02+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat?cjdata=MXxOfDB8WXww&ID=26219133&swatchColor=Dune+Tan&cjevent=c0bbc3e1f10d11f1836c03380a1981a0&clickid=c0bbc3e1f10d11f1836c03380a1981a0&m_sc=aff&m_sb=affau&m_pl=Skimlinks&m_si=100025421",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat?cjdata=MXxOfDB8WXww&ID=26219133&swatchColor=Dune+Tan&cjevent=c0bbc3e1f10d11f1836c03380a1981a0&clickid=c0bbc3e1f10d11f1836c03380a1981a0&m_sc=aff&m_sb=affau&m_pl=Skimlinks&m_si=100025421",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Mens The Southland Water Repellent Active Coat",
-    "brand": "Polo Ralph Lauren",
-    "category": "etc",
-    "price_current": 149.0,
-    "price_list": 298.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-the-southland-water-repellent-active-coat?cjdata=MXxOfDB8WXww&ID=26219133&swatchColor=Dune+Tan&cjevent=c0bbc3e1f10d11f1836c03380a1981a0&clickid=c0bbc3e1f10d11f1836c03380a1981a0&m_sc=aff&m_sb=affau&m_pl=Skimlinks&m_si=100025421",
-    "discount_pct": 50,
-    "krw_effective": 196509,
-    "kr_lowest_price": null
-   }
-  },
   "6pm.com/product/9966749": {
    "created": "2026-12-06T11:40:17+09:00",
    "url": "https://www.6pm.com/product/9966749",
@@ -8530,6 +8408,98 @@
      [
       "2026-12-12",
       89.96
+     ]
+    ]
+   }
+  },
+  "zappos.com/product/10056221": {
+   "created": "2026-12-11T23:13:10+09:00",
+   "url": "https://www.zappos.com/product/10056221",
+   "deal": {
+    "source": "zappos.com",
+    "source_tier": "T2",
+    "url": "https://www.zappos.com/product/10056221",
+    "title": "Cloudspun Tech Long Sleeve Golf Hoodie",
+    "brand": "PUMA",
+    "category": "sports_outdoor",
+    "image": "https://m.media-amazon.com/images/I/61CkJ1eegiL._AC_SR255,340_.jpg",
+    "price_current": 19.0,
+    "price_list": 95.0,
+    "price_baseline": 95.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 25185,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "known",
+    "buy_url": "https://www.zappos.com/product/10056221",
+    "discount_pct": 80.0,
+    "score": 77,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 17,
+     "bonus": 4,
+     "brand": 6,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "HOT",
+    "detected_at": "2026-12-11T13:16:50.186186+00:00",
+    "last_seen": "2026-12-11T13:58:29.611025+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 43729.0,
+    "total_krw_max": 63546.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-11",
+    "checked_at": "2026-12-11T13:58:28+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 1,
+    "title_kr": "푸마 후드티",
+    "id": "eedd5c492e",
+    "history": [
+     [
+      "2026-12-05",
+      28.5
+     ],
+     [
+      "2026-12-06",
+      28.5
+     ],
+     [
+      "2026-12-08",
+      28.5
+     ],
+     [
+      "2026-12-11",
+      19.0
      ]
     ]
    }
