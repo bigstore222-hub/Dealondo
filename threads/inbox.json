@@ -2559,7 +2559,6 @@
   }
  },
  "done_updates": [
-  303763394,
   303763395,
   303763396,
   303763397,
@@ -2917,15 +2916,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-11T20:52:26+09:00",
-   "updates": 5,
-   "errors": [
-    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
-    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
-    "getUpdates: 409 Conflict: terminated by other getUpdates request; make sure that only one bot instance is running"
-   ]
-  },
-  {
    "at": "2026-12-11T20:55:46+09:00",
    "updates": 2,
    "errors": []
@@ -3118,6 +3108,11 @@
   {
    "at": "2026-12-13T08:58:28+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T09:01:26+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
