@@ -698,20 +698,24 @@ def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
         since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%d-%b-%Y")
         typ, data = M.search(None, "SINCE", since, "FROM", "slickdeals.net")
         ids = data[0].split()[-limit:] if data and data[0] else []
-        for i in reversed(ids):                              # 최신 메일부터
-            typ, msg_data = M.fetch(i, "(BODY.PEEK[])")
-            if typ != "OK" or not msg_data or not msg_data[0]:
+        # 본문은 명령 1번에 받는다 — 한 통씩 받으면 Gmail 응답이 느릴 때 수 분이 걸려 알림이 늦는다
+        msgs = M.fetch(b",".join(ids), "(BODY.PEEK[])")[1] if ids else []
+        for part in reversed(msgs or []):                    # 최신 메일부터
+            if not isinstance(part, tuple):
                 continue
-            mobj = email.message_from_bytes(msg_data[0][1])
-            d = parse_slickdeals_alert(mobj)
-            if d and d.url not in seen:
-                seen.add(d.url)
-                deals.append(d)
-            for x in parse_slickdeals_more(mobj):           # 2026-12-04: 추천 딜(정가·추천 수 포함)도 수집
-                if x.url not in seen:
-                    seen.add(x.url)
-                    deals.append(x)
-                    n_more += 1
+            try:
+                mobj = email.message_from_bytes(part[1])
+                d = parse_slickdeals_alert(mobj)
+                if d and d.url not in seen:
+                    seen.add(d.url)
+                    deals.append(d)
+                for x in parse_slickdeals_more(mobj):       # 2026-12-04: 추천 딜(정가·추천 수 포함)도 수집
+                    if x.url not in seen:
+                        seen.add(x.url)
+                        deals.append(x)
+                        n_more += 1
+            except Exception as e:                           # 메일 한 통 실패가 나머지를 막지 않게
+                print(f"[sd-alert] 메일 해석 오류: {type(e).__name__}: {str(e)[:120]}")
     except Exception as e:
         print(f"[sd-alert] 읽기 오류: {type(e).__name__}: {str(e)[:120]}")
         state = "읽기 오류"

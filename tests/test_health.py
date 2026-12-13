@@ -107,3 +107,44 @@ def test_source_summary_last_run_short_error():
               (NOW.isoformat(timespec="seconds"),))
     s = scheduler.source_summary(c, NOW)
     assert set(s) == {"email:naver", "x"} and s["email:naver"]["ok"] is False and s["x"]["err"] == "URLError"
+
+
+def test_sd_alert_silent_for_a_day():
+    # 12/13: 알림 메일이 열흘 넘게 0건이었는데 '정상'으로만 남아 핫딜을 놓쳤다
+    def keys(c):
+        return [k for k, _ in scheduler.health_problems(c, NOW, inbox=tempfile.mkdtemp())]
+    def run(c, hours_ago, n):
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES ('email:sd_alert',?,1,?,'')",
+                  ((NOW - timedelta(hours=hours_ago)).isoformat(timespec="seconds"), n))
+    c = db()
+    for h in (24, 12, 0):
+        run(c, h, 0)
+    assert "sd-alert:silent" in keys(c)
+    run(c, 6, 3)
+    assert "sd-alert:silent" not in keys(c)
+    c = db()                       # 방금 켠 직후에는 조용히
+    run(c, 1, 0)
+    assert "sd-alert:silent" not in keys(c)
+
+
+def test_sd_mail_deal_sent_at_night_and_once(monkeypatch):
+    # 새벽(KST 0~8시)은 미국 낮 — 내가 건 알림 메일 딜을 8시까지 미루면 품절된다. 같은 딜이 RSS 로도 오면 1번만.
+    from types import SimpleNamespace as NS
+    import alert_gate, curate, membership
+    def deal(url, source, method):
+        return NS(url=url, source=source, collection_method=method, urgency="HOT", title=url)
+    rss = deal("https://slickdeals.net/f/1", "slickdeals", "rss")
+    mail = deal("https://slickdeals.net/f/1", "slickdeals:amazon.com", "email")
+    other = deal("https://x.example/2", "macys.com", "email")          # 뉴스레터는 지금처럼 슬롯 대기
+    sent = []
+    monkeypatch.setattr(curate, "curate", lambda ds: ds)
+    monkeypatch.setattr("dataclasses.asdict", lambda x: {"url": x.url})
+    monkeypatch.setattr(alert_gate, "select", lambda fresh, *a: fresh)
+    monkeypatch.setattr(alert_gate, "sent_today", lambda con: 0)
+    monkeypatch.setattr(alert_gate, "flush_digest", lambda *a: 0)
+    monkeypatch.setattr(membership, "publish", lambda ds, con: sent.extend(ds))
+    monkeypatch.setattr(store, "mark_notified", lambda con, ds: None)
+    monkeypatch.setattr(scheduler, "in_publish_slot", lambda now=None: False)
+    pending = scheduler.dispatch([rss, mail, other], db(), [])
+    assert [d.url for d in sent] == [rss.url]
+    assert [d.url for d in pending] == [other.url]

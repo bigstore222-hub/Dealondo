@@ -158,6 +158,13 @@ def health_problems(con, now: datetime | None = None, inbox: str | None = None) 
             why = ("페이지는 열렸는데(차단 아님) 상품을 못 읽었어요. 노트북에서 collect_blocked.py --probe 로 확인해 주세요."
                    if src.startswith("laptop:") else "페이지 구조가 바뀌었을 수 있어요.")
             out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. {why}"))
+    # 슬릭딜 알림은 하루 여러 통 온다. 하루 내내 0건이면 메일함 설정이 틀린 것 (email: 은 위의 0건 감시에서 빠진다)
+    first, total = con.execute("SELECT MIN(started_at), SUM(n_deals) FROM source_run WHERE source='email:sd_alert' "
+                               "AND started_at >= ?", ((now - timedelta(hours=25)).astimezone(timezone.utc)
+                                                       .isoformat(timespec="seconds"),)).fetchone()
+    if first and not total and now - datetime.fromisoformat(first) >= timedelta(hours=23):
+        out.append(("sd-alert:silent", "슬릭딜 알림 메일이 24시간째 0건이에요. NAS 가 읽는 Gmail 계정에 "
+                    "알림 메일이 도착하는지(전달 설정·RADAR_IMAP_USER) 확인해 주세요."))
     for host, hb in sources.laptop_heartbeats(inbox).items():
         age = (now - datetime.fromisoformat(hb["mtime"])).total_seconds() / 60
         if age > LAPTOP_STALE_MIN:
@@ -372,9 +379,13 @@ def run_tier(tier: str, con) -> tuple[list, list]:
 
 def dispatch(fresh: list, con, pending: list, force: bool = False) -> list:
     """
-    FLASH는 즉시, 나머지는 슬롯에 맞춰 발송. 남은 건 pending 으로 돌려준다.
+    FLASH와 슬릭딜 알림 메일 딜은 즉시, 나머지는 슬롯에 맞춰 발송. 남은 건 pending 으로 돌려준다.
     force=True 면 슬롯을 무시하고 즉시 발송한다(수동 테스트 실행용).
     """
+    # 사용자가 직접 건 슬릭딜 알림의 딜. 새벽(KST)은 미국 낮이라 슬롯까지 미루면 품절된다(12/13).
+    mail_keys = {store.deal_key(d) for d in fresh
+                 if getattr(d, "collection_method", "") == "email" and (d.source or "").startswith("slickdeals:")}
+
     # 알림도 변형·도배를 정리해서 보낸다(한 번에 Adornia 10건 쏟지 않도록).
     try:
         import curate
@@ -397,11 +408,16 @@ def dispatch(fresh: list, con, pending: list, force: bool = False) -> list:
     except Exception as e:
         print(f"[알림 게이트] 오류 — 이번 실행은 게이트 없이 진행: {type(e).__name__}: {e}")
 
-    flash = [d for d in fresh if d.urgency == "FLASH"]
-    rest = [d for d in fresh if d.urgency != "FLASH"]
+    flash, rest, seen = [], [], set()
+    for d in fresh:
+        k = store.deal_key(d)
+        if k in seen:                       # 같은 글이 RSS 와 알림 메일 양쪽에서 옴 → 1번만
+            continue
+        seen.add(k)
+        (flash if d.urgency == "FLASH" or k in mail_keys else rest).append(d)
 
     if flash:
-        print(f"[FLASH]  {len(flash)}건 즉시 발송")
+        print(f"[FLASH·알림메일]  {len(flash)}건 즉시 발송")
         membership.publish(flash, con)      # 유료 즉시 / 무료 지연
         store.mark_notified(con, flash)
 

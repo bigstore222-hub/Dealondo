@@ -105,3 +105,23 @@ def test_ignored_promo_senders_are_counted_but_not_personal_mail():
     SE.parse_message(_mail("Shop <x@news.unknownshop.com>", "Up to 70% off everything"))
     SE.parse_message(_mail("Friend <me@naver.com>", "점심 약속"))
     assert SE.IGNORED == {"news.unknownshop.com": 1}
+
+
+def test_sd_alert_bodies_fetched_in_one_command(monkeypatch):
+    # 메일을 한 통씩 받으면 Gmail 응답이 느릴 때 수 분이 걸려 핫딜 알림이 늦는다
+    made = []
+    def imap(h, timeout=None):
+        made.append(FakeIMAP(h, timeout=timeout)); return made[-1]
+    seen = []
+    def parse(msg):
+        seen.append(msg["Subject"])
+        if msg["Subject"] == "s2":
+            raise ValueError("bad mail")
+        return None
+    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", imap)
+    monkeypatch.setattr(SE, "imap_accounts", lambda: [("gmail", "h", "u", "p")])
+    monkeypatch.setattr(SE, "parse_slickdeals_alert", parse)
+    monkeypatch.setattr(SE, "parse_slickdeals_more", lambda m: [])
+    SE.fetch_slickdeals_alert_deals()
+    assert made[0].fetched == [(b"1,2", "(BODY.PEEK[])")]
+    assert seen == ["s2", "s1"]      # 최신부터, 한 통 실패해도 나머지는 읽는다
