@@ -31,6 +31,7 @@ REPEAT_DAYS = 30
 GAP_SEC = 0.2                     # 문장 사이 쉼
 TAIL_SEC = 0.6                    # 마지막 장면 여유
 VOICE = os.environ.get("SHORTS_VOICE") or "ko-KR-Neural2-C"
+ASK_VOICE = "ko-KR-Neural2-A"    # 묻는 쪽 목소리(VOICE 는 답하는 쪽)
 RATE = float(os.environ.get("SHORTS_RATE") or 1.14)
 BGM = Path(__file__).with_name("shorts_bgm.mp3")     # 있으면 깔고, 없으면 목소리만
 BGM_VOLUME = 0.07
@@ -71,35 +72,40 @@ def landed(d: dict, f: dict) -> tuple[float | None, float | None]:
     return None, None
 
 
-def script(d: dict, f: dict) -> list[tuple[str, str]]:
-    """장면마다 (화면 자막, 읽을 대본). 자막은 눈으로 보는 표기($), 대본은 귀로 듣는 표기(달러·센트)."""
+def script(d: dict, f: dict) -> list[tuple[str, str, str]]:
+    """장면마다 (화면 자막, 읽을 대본, 화자). 'q'=따져 묻는 사람, 'a'=답하는 사람. 단점을 먼저 꺼낸다(12/13 사용자 결정).
+    자막은 눈으로 보는 표기($), 대본은 귀로 듣는 표기(달러·센트). 직접 사 본 척하는 말은 넣지 않는다."""
     name = " ".join(x for x in (f["brand"], f["item"]) if x)
     lo, hi = landed(d, f)
     top = hi or lo or f["krw_eff"]
     cheaper = bool(f["kr"] and top and f["kr"] - top >= 10_000)
-    s = []
     if cheaper:                                  # 첫 3초: 국내가 대비 차이가 있으면 그것부터
         diff = won_plain(f["kr"] - top)
-        s.append((f"{name}\n국내보다 {diff} 넘게 싸요", f"{name}, 국내보다 {diff} 넘게 싸요."))
+        cap, say = f"국내보다 {diff} 넘게 싸다고?", f"{name}, 국내보다 {diff} 넘게 싸대."
     else:
-        s.append((f"{name}\n{f['pct']}% 할인", f"{name}, {f['pct']}% 할인 떴어요."))
+        cap, say = f"{f['pct']}% 할인이라고?", f"{name}, {f['pct']}% 할인이래."
+    worry, admit = (("근데 배대지 배송비는?", "배송비는 더 들어.") if lo
+                    else ("근데 해외직구라 번거롭지 않아?", "좀 번거롭긴 해."))
+    s = [(f"{name}\n{cap}\n{worry}", f"{say} {worry}", "q")]
     if f["was"]:
-        s.append((f"{W.usd(f['was'])} → {W.usd(f['now'])}",
-                  f"정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}예요."))
+        s.append((f"{admit}\n그래도 {W.usd(f['was'])} → {W.usd(f['now'])}",
+                  f"{admit} 그래도 정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}야.", "a"))
     else:
-        s.append((f"지금 {W.usd(f['now'])}", f"지금 가격은 {usd_spoken(f['now'])}예요."))
+        s.append((f"{admit}\n그래도 지금 {W.usd(f['now'])}", f"{admit} 그래도 지금 가격이 {usd_spoken(f['now'])}야.", "a"))
+    s.append(("그럼 다 해서 얼마야?", "그럼 다 해서 얼마야?", "q"))
     if lo:
         rng = f"{won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else won_plain(lo)
-        say = f"{won_plain(lo)}에서 {won_plain(hi)} 사이예요" if hi else f"{won_plain(lo)} 정도예요"
-        s.append((f"도착가 약 {rng}\n배대지 배송비 포함", f"배대지 배송비까지 넣으면, 약 {say}."))
+        said = f"{won_plain(lo)}에서 {won_plain(hi)} 사이야" if hi else f"{won_plain(lo)} 정도야"
+        s.append((f"배대지 배송비 포함 도착가\n약 {rng}", f"배대지 배송비까지 넣으면, 약 {said}.", "a"))
     else:
-        s.append((f"관부가세 포함 약 {won_plain(f['krw_eff'])}", f"관부가세까지 약 {won_plain(f['krw_eff'])}이에요."))
-    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"{f['limit']}달러 이하라, 관부가세는 없어요.") if f["free"]
-             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"{f['limit']}달러 넘어서, 관부가세는 붙어요."))
+        s.append((f"관부가세 포함 약 {won_plain(f['krw_eff'])}", f"관부가세까지 약 {won_plain(f['krw_eff'])}이야.", "a"))
+    s.append(("관세는 안 붙어?", "관세는 안 붙어?", "q"))
+    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"{f['limit']}달러 이하라, 관부가세는 없어.", "a") if f["free"]
+             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"{f['limit']}달러 넘어서, 관부가세는 붙어.", "a"))
     if f["kr"] and top and not cheaper and (lo or top) > f["kr"]:
         kr = won_plain(f["kr"])
-        s.append((f"국내 최저가 약 {kr}\n국내 구매가 더 나아요", f"근데 국내 최저가가 약 {kr}이라, 국내가 더 나아요."))
-    s.append(("가격은 수시로 바뀌어요\n설명란 링크에서 확인", "가격은 금방 바뀌니까, 링크에서 확인해 보세요."))
+        s.append((f"국내 최저가 약 {kr}\n국내 구매가 더 나아요", f"솔직히 국내 최저가가 약 {kr}이라, 국내가 더 나아.", "a"))
+    s.append(("가격은 수시로 바뀌어요\n설명란 링크에서 확인", "가격은 금방 바뀌니까, 링크에서 확인해 봐.", "a"))
     return s
 
 
@@ -240,12 +246,12 @@ def missing_in_transcript(sents: list[str], transcript: str) -> list[float]:
 
 
 # ── 음성 ─────────────────────────────────────────────────────────────────────
-def tts(text: str, out: Path) -> None:
+def tts(text: str, out: Path, voice: str = VOICE) -> None:
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     cred = service_account.Credentials.from_service_account_info(
         json.loads(os.environ["GCP_TTS_KEY"]), scopes=["https://www.googleapis.com/auth/cloud-platform"])
-    body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": VOICE},
+    body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": voice},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": RATE}}
     r = AuthorizedSession(cred).post("https://texttospeech.googleapis.com/v1/text:synthesize", json=body, timeout=60)
     if not r.ok:                                # 본문에 이유가 있다(API 미사용·결제 미연결 등)
@@ -300,12 +306,13 @@ def card_fields(d: dict, f: dict, now: dt.datetime) -> dict:
             "PCT": f"-{f['pct']}%", "LAND_LABEL": label, "LAND": land, "DUTY": duty}
 
 
-def page(fields: dict, thumb: str, caption: str, step: int, total: int) -> str:
+def page(fields: dict, thumb: str, caption: str, step: int, total: int, who: str) -> str:
     esc = {k: html.escape(str(v)) for k, v in fields.items()}
     esc["WAS"] = f"<s>{esc['WAS']}</s>" if esc["WAS"] else ""
     esc["PCT"] = f'<span class="pct">{esc["PCT"]}</span>'
     esc["THUMB"] = html.escape(quote(thumb, safe=":/?&=%#,+;@~"))
     esc["CAPTION"] = html.escape(caption)
+    esc["WHO"] = who
     esc["STEP"] = "".join('<i class="on"></i>' if i <= step else "<i></i>" for i in range(total))
     out = TEMPLATE.read_text(encoding="utf-8")
     for k, v in esc.items():
@@ -313,7 +320,7 @@ def page(fields: dict, thumb: str, caption: str, step: int, total: int) -> str:
     return out
 
 
-def render(d: dict, f: dict, caps: list[str], durs: list[float], wav: Path | None,
+def render(d: dict, f: dict, caps: list[str], whos: list[str], durs: list[float], wav: Path | None,
            out: Path, now: dt.datetime) -> Path:
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="shorts_"))
@@ -323,7 +330,7 @@ def render(d: dict, f: dict, caps: list[str], durs: list[float], wav: Path | Non
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         for i, s in enumerate(caps):
             src = tmp / f"s{i}.html"
-            src.write_text(page(fields, d["image"], s, i, len(caps)), encoding="utf-8")
+            src.write_text(page(fields, d["image"], s, i, len(caps), whos[i]), encoding="utf-8")
             pg.goto(src.as_uri(), wait_until="networkidle", timeout=30000)
             pg.screenshot(path=str(tmp / f"s{i}.png"))
         b.close()
@@ -423,7 +430,7 @@ def main() -> int:
         print("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
         return 0
     d, f = cands[0]
-    caps, says = map(list, zip(*script(d, f)))
+    caps, says, whos = map(list, zip(*script(d, f)))
     title, desc = meta(d, f, caps, now)
     card = card_fields(d, f, now)
     bad = gate([*caps, *says, title, desc, *map(str, card.values())], allowed_numbers(d, f))
@@ -438,7 +445,7 @@ def main() -> int:
         parts = []
         for i, s in enumerate(says):
             raw, p = tmp / f"r{i}.wav", tmp / f"t{i}.wav"
-            tts(s, raw)
+            tts(s, raw, ASK_VOICE if whos[i] == "q" else VOICE)
             trim_silence(raw, p)
             parts.append(p)
         wav = tmp / "voice.wav"
@@ -452,7 +459,7 @@ def main() -> int:
     else:
         wav, durs = None, [max(2.0, len(s) / 7) for s in says]      # 시험 실행: 무음, 글자 수로 길이 추정
         print("[쇼츠] GCP_TTS_KEY 없음 — 무음 미리보기만 만들어요.")
-    render(d, f, caps, durs, wav, out, now)
+    render(d, f, caps, whos, durs, wav, out, now)
     print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(says))
 
     if not (wav and os.environ.get("YT_REFRESH_TOKEN")):

@@ -23,6 +23,7 @@ body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans 
 .land .d{font-size:34px;color:#A7ABB8;margin-top:14px;word-break:keep-all}
 .cap{margin-top:auto;font-size:56px;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;
      white-space:pre-line;border-left:12px solid #F28C28;padding-left:36px}
+.cap.q{color:#F5C542;border-left-color:#F5C542}
 .step{margin-top:40px;display:flex;gap:14px}
 .step i{flex:1;height:10px;border-radius:5px;background:#333849}
 .step i.on{background:#F28C28}
@@ -34,7 +35,7 @@ body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans 
   <div><div class="b">{{BRAND}}</div><div class="i">{{ITEM}}</div></div></div>
 <div class="price">{{WAS}}<b>{{NOW}}</b>{{PCT}}</div>
 <div class="land"><div class="l">{{LAND_LABEL}}</div><div class="v">{{LAND}}</div><div class="d">{{DUTY}}</div></div>
-<div class="cap">{{CAPTION}}</div>
+<div class="cap {{WHO}}">{{CAPTION}}</div>
 <div class="step">{{STEP}}</div>
 <div class="foot"><div>딜온도 D°</div><small>가격은 수시로 바뀌어요</small></div>
 </body></html>

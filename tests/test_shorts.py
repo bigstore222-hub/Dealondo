@@ -38,13 +38,15 @@ def test_hangul_numbers_from_transcript():
 def test_script_passes_gate_and_wrong_number_fails():
     d = deal()
     f = S.W.facts(d, 1319.3, NOW)
-    caps, sents = map(list, zip(*S.script(d, f)))
+    caps, sents, whos = map(list, zip(*S.script(d, f)))
     title, desc = S.meta(d, f, caps, NOW)
     card = S.card_fields(d, f, NOW)
     allowed = S.allowed_numbers(d, f)
     assert S.gate([*caps, *sents, title, desc, *map(str, card.values())], allowed) == []
-    assert caps[1] == "$498 → $79" and "498달러" in sents[1]          # 자막과 대본 분리
-    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[2]
+    assert caps[1].endswith("$498 → $79") and "498달러" in sents[1]         # 자막과 대본 분리
+    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[3]
+    assert whos == ["q", "a", "q", "a", "q", "a", "a"]                  # 묻고 답한다
+    assert "배대지 배송비" in sents[0] and sents[1].startswith("배송비는 더 들어")   # 단점 먼저
     assert S.gate(["지금 85% 할인이에요."], allowed) == [85]            # 원본에 없는 할인율
     assert S.gate(["한국 도착가는 약 9만 원"], allowed) == [90000]
 
@@ -53,8 +55,8 @@ def test_kr_compare_line_and_model_numbers_allowed():
     d = deal(kr_lowest_price=260000, title="Nike Air Max 90", brand="Nike", price_current=60.0, price_list=130.0,
              discount_pct=54.0, total_krw_min=110000.0, total_krw_max=110000.0)
     f = S.W.facts(d, 1319.3, NOW)
-    caps, sents = map(list, zip(*S.script(d, f)))
-    assert "국내보다 15만 원 넘게 싸요" in sents[0]                     # 첫 문장에 국내가 차이
+    caps, sents, _ = map(list, zip(*S.script(d, f)))
+    assert "국내보다 15만 원 넘게 싸" in sents[0]                     # 첫 문장에 국내가 차이
     title, desc = S.meta(d, f, caps, NOW)
     assert S.gate([*caps, *sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
 
