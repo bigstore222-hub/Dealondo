@@ -2312,11 +2312,10 @@
    "already": false,
    "photo_msg": 7102,
    "msg": 7103,
-   "status": "waiting"
+   "status": "canceled"
   }
  },
  "done_updates": [
-  303763404,
   303763405,
   303763406,
   303763407,
@@ -2516,7 +2515,8 @@
   303763603,
   303763604,
   303763605,
-  303763606
+  303763606,
+  303763607
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2675,11 +2675,6 @@
   "shop.simon.com/products/jet-set-large-saffiano-leather-shoulder-bag"
  ],
  "runs": [
-  {
-   "at": "2026-12-12T05:59:16+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-12T08:47:30+09:00",
    "updates": 0,
@@ -2872,6 +2867,11 @@
   },
   {
    "at": "2026-12-13T16:13:13+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-13T16:31:26+09:00",
    "updates": 1,
    "errors": []
   }
@@ -8122,25 +8122,6 @@
     "buy_url": "https://www.nordstromrack.com/s/tommy-hilfiger-non-hooded-packable/9202535?origin=bag",
     "discount_pct": 75,
     "krw_effective": 64899
-   }
-  },
-  "a.co/d/0hp7ktd3": {
-   "created": "2026-12-13T16:04:38+09:00",
-   "url": "https://a.co/d/0hp7kTd3",
-   "deal": {
-    "url": "https://a.co/d/0hp7kTd3",
-    "source": "a.co",
-    "store_name": "Amazon",
-    "title": "Marshall Acton III Bluetooth Home Speaker",
-    "brand": "",
-    "category": "electronics",
-    "price_current": 198142.49,
-    "price_list": null,
-    "image": "https://m.media-amazon.com/images/I/910OcKeMw1L._AC_SL1500_.jpg",
-    "gender": null,
-    "buy_url": "https://a.co/d/0hp7kTd3",
-    "discount_pct": null,
-    "krw_effective": 288912857
    }
   }
  }
