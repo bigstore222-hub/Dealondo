@@ -32,7 +32,6 @@ CARD_DIR = ROOT / "threads" / "info"
 TEMPLATE = Path(__file__).with_name("info_card.html")
 KST = dt.timezone(dt.timedelta(hours=9))
 REPO = os.environ.get("GITHUB_REPOSITORY", "bigstore222-hub/Dealondo")
-SITE = "https://bigstore222-hub.github.io/Dealondo/"
 ON = (os.environ.get("INFO_POSTS") or "1").strip() not in ("0", "off", "false")
 REPOST_MIN = int(os.environ.get("INFO_REPOST_MIN", "50"))
 REPOST_DAYS = int(os.environ.get("INFO_REPOST_DAYS", "21"))
@@ -178,10 +177,7 @@ def _repost_item(no, sched: dict, reply: str | None = None) -> dict | None:
     if after_bf() and bf_card(it["image"]):
         return None
     return {"id": f"S{no}", "type": "repost", "text": season_text(it["text"]), "image": it["image"],
-            "reply": reply or REPLY_CALC, "label": f"다시 올리기 · {it.get('title', '')}"}
-
-
-REPLY_CALC = f"관부가세까지 넣은 한국 도착가는 여기서 바로 계산돼요.\n{SITE}calc.html"
+            "reply": reply or "", "label": f"다시 올리기 · {it.get('title', '')}"}
 
 
 def _data_days(now: dt.datetime) -> float:
@@ -217,7 +213,7 @@ def winners(st: dict, now: dt.datetime) -> list[dict]:
     for it in lib.values():
         if it.get("text") and it.get("evergreen") and it.get("image"):
             cands.append({"id": it["id"], "type": "repost", "text": it["text"], "image": it["image"],
-                          "reply": it.get("reply") or REPLY_CALC, "label": f"다시 올리기 · {it['id']}"})
+                          "reply": it.get("reply") or "", "label": f"다시 올리기 · {it['id']}"})
     for c in cands:
         if not c:
             continue
@@ -241,7 +237,7 @@ def library_item(it: dict) -> dict:
     if after_bf() and bf_card(it.get("image")):
         return None
     return {"id": it["id"], "type": "library", "text": season_text(it["text"]), "image": it.get("image"),
-            "card": it.get("card"), "reply": it.get("reply") or REPLY_CALC, "label": f"정보 글 {it['id']}"}
+            "card": it.get("card"), "reply": it.get("reply") or "", "label": f"정보 글 {it['id']}"}
 
 
 def choose(st: dict, key: str, kind: str, now: dt.datetime | None = None) -> dict | None:

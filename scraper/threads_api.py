@@ -136,6 +136,8 @@ def publish_post(uid: str, token: str, text: str, image_url: str | None = None,
     images 에 2~20장을 주면 넘겨보는 이미지(캐러셀)로 올린다.
     주제 태그 때문에 거절되면 태그 없이 한 번 더 시도한다(게시 자체가 막히지 않게).
     """
+    if "bigstore222-hub.github.io" in text.lower():   # 사용자 지시: 허락 없이 딜보드 링크 게시 금지
+        raise ThreadsError("딜보드 링크가 들어 있어 게시하지 않았습니다")
     if len(text) > 500:
         raise ThreadsError(f"본문이 500자를 넘습니다 ({len(text)}자)")
     def make(tag):
