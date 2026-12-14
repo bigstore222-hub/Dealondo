@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated_at": "2026-12-09",
+ "updated_at": "2026-12-14",
  "_doc": "딜온도 큐레이션 기준의 유일한 원본. Python(scraper/rules.py)과 JS(dealondo-ops/scripts/ego/curation.mjs)가 둘 다 이 파일을 읽는다. 숫자·사전은 여기서만 고친다.",
  "thresholds": {
   "known_min_discount": 50.0,
@@ -1232,14 +1232,6 @@
    "tier": "known",
    "match_terms": [
     "paul smith"
-   ],
-   "hits": 0
-  },
-  {
-   "canonical": "Free People",
-   "tier": "known",
-   "match_terms": [
-    "free people"
    ],
    "hits": 0
   },
