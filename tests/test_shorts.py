@@ -44,9 +44,9 @@ def test_script_passes_gate_and_wrong_number_fails():
     allowed = S.allowed_numbers(d, f)
     assert S.gate([*caps, *sents, title, desc, *map(str, card.values())], allowed) == []
     assert caps[1].endswith("$498 → $79") and "498달러" in sents[1]         # 자막과 대본 분리
-    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[3]
-    assert whos == ["q", "a", "q", "a", "q", "a", "a"]                  # 묻고 답한다
-    assert "배대지 배송비" in sents[0] and sents[1].startswith("배송비는 더 들어")   # 단점 먼저
+    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[5]
+    assert whos == ["q", "a"] * 5                                       # 번갈아 말한다
+    assert "뒤통수" in sents[2] and "따로" in sents[3]                   # 총액보다 단점 먼저
     assert S.gate(["지금 85% 할인이에요."], allowed) == [85]            # 원본에 없는 할인율
     assert S.gate(["한국 도착가는 약 9만 원"], allowed) == [90000]
 
@@ -88,9 +88,9 @@ def test_join_wavs_durations():
             w.writeframes(b"\x00\x00" * int(24000 * sec))
         parts.append(p)
     durs = S.join_wavs(parts, tmp / "all.wav")
-    assert [round(x, 2) for x in durs] == [1.2, round(2.2 + S.TAIL_SEC, 2)]
+    assert [round(x, 2) for x in durs] == [round(1 + S.GAP_SEC, 2), round(2 + S.GAP_SEC + S.TAIL_SEC, 2)]
     with wave.open(str(tmp / "all.wav")) as w:
-        assert round(w.getnframes() / w.getframerate(), 2) == 3.4
+        assert round(w.getnframes() / w.getframerate(), 2) == round(3 + 2 * S.GAP_SEC, 2)
 
 
 def test_trim_and_assemble_audio(tmp_path):
@@ -124,3 +124,13 @@ def test_reel_caption_and_upload_flow(monkeypatch, tmp_path):
     assert calls[0][1]["media_type"] == "REELS" and calls[0][1]["upload_type"] == "resumable"
     assert calls[1][0].endswith("/C1") and calls[1][1]["File_size"] == "5"
     assert calls[-1] == ("U/media_publish", {"creation_id": "C1", "access_token": "T"})
+
+
+def test_preview_sends_video_to_telegram(monkeypatch, tmp_path):
+    import io
+    sent = []
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "T"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "7")
+    monkeypatch.setattr(S.urllib.request, "urlopen", lambda req, timeout: sent.append(req) or io.BytesIO())
+    f = tmp_path / "p.mp4"; f.write_bytes(b"MP4DATA")
+    S.send_video(f, "미리보기")
+    assert sent[0].full_url.endswith("/botT/sendVideo") and b"MP4DATA" in sent[0].data and "미리보기".encode() in sent[0].data

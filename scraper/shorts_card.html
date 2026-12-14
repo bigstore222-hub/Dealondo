@@ -21,9 +21,11 @@ body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans 
 .land{margin-bottom:56px}
 .land .v{font-size:60px;font-weight:900;letter-spacing:-.03em;margin-top:8px;white-space:nowrap}
 .land .d{font-size:34px;color:#A7ABB8;margin-top:14px;word-break:keep-all}
-.cap{margin-top:auto;font-size:56px;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;
-     white-space:pre-line;border-left:12px solid #F28C28;padding-left:36px}
-.cap.q{color:#F5C542;border-left-color:#F5C542}
+/* 말풍선: 묻는 친구는 왼쪽 노랑, 답하는 친구는 오른쪽 어두운 색 */
+.cap{margin-top:auto;max-width:90%;font-size:56px;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;
+     white-space:pre-line;padding:34px 42px;border-radius:44px}
+.cap.q{align-self:flex-start;background:#F5C542;color:#1C1F2B;border-bottom-left-radius:8px}
+.cap.a{align-self:flex-end;background:#3A4054;border-bottom-right-radius:8px}
 .step{margin-top:40px;display:flex;gap:14px}
 .step i{flex:1;height:10px;border-radius:5px;background:#333849}
 .step i.on{background:#F28C28}
