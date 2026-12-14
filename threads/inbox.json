@@ -1699,14 +1699,12 @@
    "hook": "한줄0",
    "already": false,
    "img_ok": false,
-   "msg": 7211,
-   "status": "waiting",
+   "msg": 7212,
+   "status": "capped",
    "error": "TimeoutError: The read operation timed out"
   }
  },
  "done_updates": [
-  303763430,
-  303763431,
   303763432,
   303763433,
   303763434,
@@ -1906,7 +1904,8 @@
   303763630,
   303763631,
   303763632,
-  303763633
+  303763633,
+  303763634
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2069,11 +2068,6 @@
   "shop.simon.com/products/coach-outlet-double-zip-wallet-2"
  ],
  "runs": [
-  {
-   "at": "2026-12-13T03:52:50+09:00",
-   "updates": 1,
-   "errors": []
-  },
   {
    "at": "2026-12-13T06:10:18+09:00",
    "updates": 0,
@@ -2267,6 +2261,11 @@
   {
    "at": "2026-12-14T13:37:05+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-14T13:46:53+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
