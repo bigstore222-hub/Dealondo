@@ -134,3 +134,10 @@ def test_preview_sends_video_to_telegram(monkeypatch, tmp_path):
     f = tmp_path / "p.mp4"; f.write_bytes(b"MP4DATA")
     S.send_video(f, "미리보기")
     assert sent[0].full_url.endswith("/botT/sendVideo") and b"MP4DATA" in sent[0].data and "미리보기".encode() in sent[0].data
+
+
+def test_whisper_writes_cent_as_cm():
+    sents = ["지금 65달러 80센트야."]
+    for heard in ("지금 65달러 80cm야.", "지금 65달러 80센치야"):
+        assert S.missing_in_transcript(sents, heard) == [], heard
+    assert S.missing_in_transcript(sents, "지금 65달러 8cm야") == [65.8]
