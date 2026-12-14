@@ -1,16 +1,5 @@
 {
  "drafts": {
-  "8a52b322": {
-   "created": "2026-12-12T10:13:32+09:00",
-   "url": "https://a.co/d/0hsFYxw6",
-   "hint": {
-    "at": 1797037995,
-    "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation",
-    "image": "https://m.media-amazon.com/images/I/61solmQSSlL._AC_SL1500_.jpg"
-   },
-   "status": "waiting_price",
-   "msg": 6968
-  },
   "105c8e98": {
    "created": "2026-12-12T11:40:15+09:00",
    "url": "https://www.nordstromrack.com/s/cole-haan-microsuede-venetian-with-plaid/9160886",
@@ -1713,6 +1702,16 @@
    "msg": 7168,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dg5-urHEvE5"
+  },
+  "fbac8a7c": {
+   "created": "2026-12-14T11:38:33+09:00",
+   "url": "https://www.macys.com/shop/product/villeroy-boch-toys-delight-20-piece-flatware-set-service-for-4?ID=27433989&upc_ID=58385728&Quantity=1&seqNo=6&EXTRA_PARAMETER=BAG&pickInStore=false&sameDay=false&swatchColor=Stainless+Steel",
+   "hint": {
+    "at": 1797215903,
+    "title": "Villeroy & Boch Toys Delight Piece Flatware Set Service For"
+   },
+   "status": "waiting_price",
+   "msg": 7183
   }
  },
  "done_updates": [
@@ -1915,7 +1914,8 @@
   303763621,
   303763622,
   303763623,
-  303763624
+  303763624,
+  303763625
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2076,11 +2076,6 @@
   "6pm.com/product/10041797"
  ],
  "runs": [
-  {
-   "at": "2026-12-12T21:08:51+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-13T00:09:50+09:00",
    "updates": 0,
@@ -2274,6 +2269,11 @@
   {
    "at": "2026-12-14T10:13:50+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-14T11:47:21+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -3095,104 +3095,6 @@
   }
  },
  "board_picks": {
-  "a.co/d/04mng0fp": {
-   "created": "2026-12-07T10:44:00+09:00",
-   "url": "https://a.co/d/04MnG0Fp",
-   "deal": {
-    "url": "https://a.co/d/04MnG0Fp",
-    "source": "a.co",
-    "store_name": "Amazon",
-    "title": "OO9245 Frogskins Low Bridge Fit Square Sunglasses",
-    "brand": "Oakley",
-    "category": "etc",
-    "price_current": 80.0,
-    "price_list": 160.0,
-    "image": "https://m.media-amazon.com/images/I/51KTOIG2nTL._AC_SL1500_.jpg",
-    "gender": null,
-    "buy_url": "https://a.co/d/04MnG0Fp",
-    "discount_pct": 50,
-    "krw_effective": 105411,
-    "kr_lowest_price": null
-   }
-  },
-  "6pm.com/product/9953813": {
-   "created": "2026-12-07T11:41:56+09:00",
-   "url": "https://www.6pm.com/product/9953813",
-   "deal": {
-    "source": "6pm.com",
-    "source_tier": "T3",
-    "url": "https://www.6pm.com/product/9953813",
-    "title": "Sofia 45 Slide",
-    "brand": "Stuart Weitzman",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/71cv602C3+L._AC_SR255,340_.jpg",
-    "price_current": 118.75,
-    "price_list": 475,
-    "price_baseline": 475.0,
-    "price_alltime_low": 95.0,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": 4.0,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 156469,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.6pm.com/product/9953813",
-    "discount_pct": 75,
-    "score": 100,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": 25,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-03T07:50:12.819360+00:00",
-    "last_seen": "2026-12-07T00:36:38.232047+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "스튜어트 와이츠먼 슬리퍼",
-    "id": "88a69fd6f0",
-    "history": [
-     [
-      "2026-12-03",
-      95.0
-     ],
-     [
-      "2026-12-04",
-      95.0
-     ],
-     [
-      "2026-12-05",
-      95.0
-     ],
-     [
-      "2026-12-06",
-      95.0
-     ],
-     [
-      "2026-12-07",
-      95.0
-     ]
-    ]
-   }
-  },
   "nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943": {
    "created": "2026-12-07T13:27:26+09:00",
    "url": "https://www.nordstromrack.com/s/ugg-highmel-lace-up-boot-women/7457943",
