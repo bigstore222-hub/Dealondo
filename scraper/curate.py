@@ -36,6 +36,8 @@ BRAND_CAP = {
     "unknown": int(os.environ.get("RADAR_CAP_UNKNOWN", "1")),
     "": int(os.environ.get("RADAR_CAP_ETC", "6")),   # 전자제품 등(브랜드 무관)
 }
+# 브랜드를 못 읽은 딜(dealnews·DoA 다수)은 서로 다른 상품이라 따로 센다. 6건 상한이 통과 딜 대부분을 버렸다(12/14).
+UNBRANDED_CAP = int(os.environ.get("RADAR_CAP_UNBRANDED", "40"))
 
 
 def _norm_title(brand: str, title: str) -> str:
@@ -89,7 +91,7 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
         if brand == "?" and d.get("country") == "JP":
             brand = "jp:" + (d.get("title") or "")[:40].lower()     # 일본 딜은 대개 브랜드 칸이 비어 있다 → 상품별로 센다
         tier = d.get("brand_tier", "")
-        cap = caps.get(tier, caps.get("", 6))
+        cap = UNBRANDED_CAP if brand == "?" else caps.get(tier, caps.get("", 6))
         n = seen.get(brand, 0)
         if n >= cap:
             continue
