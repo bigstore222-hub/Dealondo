@@ -46,8 +46,28 @@ TRANSFORMER_MAX_W = int(os.environ.get("RADAR_TRANSFORMER_MAX_W", T["transformer
 HIGH_POWER_120V = rules.rx(R["voltage"]["high_power"])
 LOW_POWER_120V = rules.rx(R["voltage"]["low_power"])
 NO_MAINS = rules.rx(R["voltage"]["no_mains"])
+ACCESSORY = rules.rx(R["voltage"]["accessory"])
+# 여기부터 뒤는 동봉품·호환 대상 설명이다. 부속품·소모품 단어는 그 앞(파는 물건)에서만 본다
+_BUNDLED = re.compile(r"\s(?:w/|with\b|\+|includ\w*)", re.I)
+_FOR = re.compile(r"\sfor\b", re.I)
+CONSUMABLE = rules.rx(R["voltage"]["consumable"])
 FASHION_NO_VOLT = rules.rx(R["voltage"]["fashion_no_volt"])
 _WATTS = re.compile(r"(\d{3,4})\s?-?\s?w(?:att)?s?\b", re.I)
+
+
+def _sells_accessory(title: str) -> bool:
+    """파는 물건이 부속품·소모품인가. 'K-Cup Pod Coffee Maker' 처럼 부속품 단어 뒤에 가전명이 오면 가전이다."""
+    main = _BUNDLED.split(title, maxsplit=1)[0]
+    if CONSUMABLE.search(main):
+        return True
+    head = ""
+    for part in re.split(r"([,(])", _FOR.split(main, maxsplit=1)[0]):
+        head += part
+        if HIGH_POWER_120V.search(part) or LOW_POWER_120V.search(part):
+            break                        # 가전명이 나온 마디까지만: 뒤는 사양 나열
+    acc = [m.start() for m in ACCESSORY.finditer(head)]
+    app = [m.start() for p in (HIGH_POWER_120V, LOW_POWER_120V) for m in p.finditer(head)]
+    return bool(acc) and (not app or max(acc) >= max(app))
 
 
 def us_voltage(deal) -> str:
@@ -57,7 +77,7 @@ def us_voltage(deal) -> str:
     if FASHION_NO_VOLT.search(title) or (deal.category or "") == "premium_fashion":
         return ""
     sdc = (getattr(deal, "signals", None) or {}).get("sd_cat") or ""
-    if DUAL_VOLTAGE.search(title) or NO_MAINS.search(title):
+    if DUAL_VOLTAGE.search(title) or NO_MAINS.search(title) or _sells_accessory(title):
         return ""
     high = HIGH_POWER_120V.search(title) or HIGH_POWER_120V.search(sdc)
     low = LOW_POWER_120V.search(title)
