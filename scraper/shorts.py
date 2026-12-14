@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse, base64, datetime as dt, html, json, os, re, shutil, subprocess, tempfile, wave
 from pathlib import Path
 from urllib.parse import quote
+import urllib.request
 
 import deal_writer as W
 
@@ -28,11 +29,11 @@ KST = W.KST
 TEMPLATE = Path(__file__).with_name("shorts_card.html")
 MIN_PCT = 30
 REPEAT_DAYS = 30
-GAP_SEC = 0.2                     # 문장 사이 쉼
+GAP_SEC = 0.08                    # 말 주고받는 사이(길면 낭독처럼 들린다)
 TAIL_SEC = 0.6                    # 마지막 장면 여유
-VOICE = os.environ.get("SHORTS_VOICE") or "ko-KR-Neural2-C"
-ASK_VOICE = "ko-KR-Neural2-A"    # 묻는 쪽 목소리(VOICE 는 답하는 쪽)
-RATE = float(os.environ.get("SHORTS_RATE") or 1.14)
+VOICE = os.environ.get("SHORTS_VOICE") or "ko-KR-Chirp3-HD-Charon"     # 답하는 쪽(남)
+ASK_VOICE = "ko-KR-Chirp3-HD-Aoede"                                    # 묻는 쪽(여)
+RATE = float(os.environ.get("SHORTS_RATE") or 1.08)
 BGM = Path(__file__).with_name("shorts_bgm.mp3")     # 있으면 깔고, 없으면 목소리만
 BGM_VOLUME = 0.07
 UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
@@ -73,39 +74,45 @@ def landed(d: dict, f: dict) -> tuple[float | None, float | None]:
 
 
 def script(d: dict, f: dict) -> list[tuple[str, str, str]]:
-    """장면마다 (화면 자막, 읽을 대본, 화자). 'q'=따져 묻는 사람, 'a'=답하는 사람. 단점을 먼저 꺼낸다(12/13 사용자 결정).
-    자막은 눈으로 보는 표기($), 대본은 귀로 듣는 표기(달러·센트). 직접 사 본 척하는 말은 넣지 않는다."""
+    """장면마다 (화면 자막, 읽을 대본, 화자). 친구 둘이 주고받는 말투. 'q'=솔깃해서 따져 묻는 친구, 'a'=아는 친구.
+    단점을 먼저 꺼낸다(12/13 사용자 결정). 자막은 눈으로 보는 표기($), 대본은 귀로 듣는 표기(달러·센트).
+    직접 사 본 척하는 말은 넣지 않는다."""
     name = " ".join(x for x in (f["brand"], f["item"]) if x)
     lo, hi = landed(d, f)
     top = hi or lo or f["krw_eff"]
     cheaper = bool(f["kr"] and top and f["kr"] - top >= 10_000)
     if cheaper:                                  # 첫 3초: 국내가 대비 차이가 있으면 그것부터
         diff = won_plain(f["kr"] - top)
-        cap, say = f"국내보다 {diff} 넘게 싸다고?", f"{name}, 국내보다 {diff} 넘게 싸대."
+        s = [(f"{name}\n국내보다 {diff} 넘게 싸다고?",
+              f"야, 잠깐만. {name}, 국내보다 {diff} 넘게 싸대. 이거 진짜야?", "q")]
     else:
-        cap, say = f"{f['pct']}% 할인이라고?", f"{name}, {f['pct']}% 할인이래."
-    worry, admit = (("근데 배대지 배송비는?", "배송비는 더 들어.") if lo
-                    else ("근데 해외직구라 번거롭지 않아?", "좀 번거롭긴 해."))
-    s = [(f"{name}\n{cap}\n{worry}", f"{say} {worry}", "q")]
+        s = [(f"{name}\n{f['pct']}% 할인 실화야?", f"야, 잠깐만. {name}, {f['pct']}% 할인이래. 이거 실화야?", "q")]
     if f["was"]:
-        s.append((f"{admit}\n그래도 {W.usd(f['was'])} → {W.usd(f['now'])}",
-                  f"{admit} 그래도 정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}야.", "a"))
+        s.append((f"어, {W.usd(f['was'])} → {W.usd(f['now'])}",
+                  f"어, 맞아. 정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}.", "a"))
     else:
-        s.append((f"{admit}\n그래도 지금 {W.usd(f['now'])}", f"{admit} 그래도 지금 가격이 {usd_spoken(f['now'])}야.", "a"))
-    s.append(("그럼 다 해서 얼마야?", "그럼 다 해서 얼마야?", "q"))
+        s.append((f"어, 지금 {W.usd(f['now'])}", f"어, 맞아. 지금 {usd_spoken(f['now'])}야.", "a"))
     if lo:
+        s.append(("에이, 배송비에서 뒤통수치는 거 아냐?", "에이… 또 배송비에서 뒤통수치는 거 아냐?", "q"))
         rng = f"{won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else won_plain(lo)
-        said = f"{won_plain(lo)}에서 {won_plain(hi)} 사이야" if hi else f"{won_plain(lo)} 정도야"
-        s.append((f"배대지 배송비 포함 도착가\n약 {rng}", f"배대지 배송비까지 넣으면, 약 {said}.", "a"))
+        said = f"{won_plain(lo)}에서 {won_plain(hi)} 사이" if hi else f"{won_plain(lo)} 정도"
+        s.append(("배대지 배송비는 따로 들어", "음, 배대지 배송비는 따로 드는 거 맞아.", "a"))
+        s.append(("그래서 다 합치면?", "그래서, 다 합치면 얼만데?", "q"))
+        s.append((f"배송비까지 약 {rng}", f"배송비까지 넣어서, 약 {said}.", "a"))
     else:
-        s.append((f"관부가세 포함 약 {won_plain(f['krw_eff'])}", f"관부가세까지 약 {won_plain(f['krw_eff'])}이야.", "a"))
-    s.append(("관세는 안 붙어?", "관세는 안 붙어?", "q"))
-    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"{f['limit']}달러 이하라, 관부가세는 없어.", "a") if f["free"]
-             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"{f['limit']}달러 넘어서, 관부가세는 붙어.", "a"))
+        s.append(("해외직구는 좀 번거롭잖아", "근데 해외직구는… 좀 번거롭잖아.", "q"))
+        s.append((f"그건 맞아\n관부가세까지 약 {won_plain(f['krw_eff'])}",
+                  f"그건 맞아. 대신 관부가세까지 쳐도 약 {won_plain(f['krw_eff'])}이야.", "a"))
+    s.append(("관세 폭탄은?", "관세는? 나중에 또 내라 그러는 거 아니지?", "q"))
+    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"아니야. {f['limit']}달러 이하라서 관부가세 없어.", "a") if f["free"]
+             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"아, 그건 붙어. {f['limit']}달러 넘거든.", "a"))
     if f["kr"] and top and not cheaper and (lo or top) > f["kr"]:
         kr = won_plain(f["kr"])
-        s.append((f"국내 최저가 약 {kr}\n국내 구매가 더 나아요", f"솔직히 국내 최저가가 약 {kr}이라, 국내가 더 나아.", "a"))
-    s.append(("가격은 수시로 바뀌어요\n설명란 링크에서 확인", "가격은 금방 바뀌니까, 링크에서 확인해 봐.", "a"))
+        s.append((f"솔직히 국내가 더 나아\n국내 최저 약 {kr}", f"근데 솔직히 말하면, 국내 최저가가 약 {kr}이야. 이건 국내가 나아.", "a"))
+        s.append(("아, 그럼 패스!", "아, 뭐야. 그럼 패스!", "q"))
+    else:
+        s.append(("오케이, 링크 어디 있어?", "오, 괜찮은데? 링크 어디 있어?", "q"))
+        s.append(("설명란! 가격은 금방 바뀌어", "설명란에. 가격 금방 바뀌니까 꼭 확인하고 사.", "a"))
     return s
 
 
@@ -403,6 +410,21 @@ def _tg(msg: str) -> None:
     notify.send(msg, True)
 
 
+def send_video(path: Path, caption: str) -> None:
+    """미리보기를 텔레그램으로. 아티팩트는 로그인해서 zip 을 받아야 해 폰에서 들을 수 없다."""
+    token, chat = (re.sub(r"\s", "", os.environ.get(k) or "") for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
+    if not (token and chat):
+        return
+    b = "dealondo-preview"
+    fields = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'
+                     for k, v in (("chat_id", chat), ("caption", caption[:1000])))
+    head = f'--{b}\r\nContent-Disposition: form-data; name="video"; filename="{path.name}"\r\nContent-Type: video/mp4\r\n\r\n'
+    body = (fields + head).encode() + path.read_bytes() + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendVideo", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    urllib.request.urlopen(req, timeout=120).close()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deals", default="../deals.json")
@@ -418,16 +440,19 @@ def main() -> int:
     made = {k: v for k, v in (state.get("made") or {}).items()
             if now.date() - dt.date.fromisoformat(v["date"]) < dt.timedelta(days=REPEAT_DAYS)}
     state["made"] = made
+    preview = os.environ.get("SHORTS_PREVIEW") == "1"      # 업로드·기록 없이, 이미 만든 딜도 다시 만든다
 
     def save(deal_id: str, status: str, **extra) -> None:
+        if preview:
+            return
         made[deal_id] = {"date": now.date().isoformat(), "status": status, **extra}
         os.makedirs(os.path.dirname(a.state) or ".", exist_ok=True)
         with open(a.state, "w", encoding="utf-8") as fh:
             json.dump(state, fh, ensure_ascii=False)
 
-    cands = candidates(board, made, now)
+    cands = candidates(board, {} if preview else made, now)
     if not cands:
-        print("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
+        (_tg if preview else print)("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
         return 0
     d, f = cands[0]
     caps, says, whos = map(list, zip(*script(d, f)))
@@ -462,6 +487,9 @@ def main() -> int:
     render(d, f, caps, whos, durs, wav, out, now)
     print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(says))
 
+    if preview:
+        send_video(out, f"[쇼츠 미리보기 · 업로드 안 함] {title}" + ("" if wav else " (무음: TTS 키 없음)"))
+        return 0
     if not (wav and os.environ.get("YT_REFRESH_TOKEN")):
         run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
         _tg(f"🎬 [쇼츠 시험] {title}\n업로드 설정 전이라 올리지 않았어요. 영상은 실행 기록의 아티팩트에서 받으세요.\n{run}")
