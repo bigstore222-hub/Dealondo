@@ -1699,13 +1699,12 @@
    "hook": "한줄0",
    "already": false,
    "img_ok": false,
-   "msg": 7212,
-   "status": "capped",
+   "msg": 7214,
+   "status": "waiting",
    "error": "TimeoutError: The read operation timed out"
   }
  },
  "done_updates": [
-  303763432,
   303763433,
   303763434,
   303763435,
@@ -1905,7 +1904,8 @@
   303763631,
   303763632,
   303763633,
-  303763634
+  303763634,
+  303763635
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2068,11 +2068,6 @@
   "shop.simon.com/products/coach-outlet-double-zip-wallet-2"
  ],
  "runs": [
-  {
-   "at": "2026-12-13T06:10:18+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-13T08:49:23+09:00",
    "updates": 5,
@@ -2265,6 +2260,11 @@
   },
   {
    "at": "2026-12-14T13:46:53+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-14T13:55:32+09:00",
    "updates": 1,
    "errors": []
   }
@@ -3087,26 +3087,6 @@
   }
  },
  "board_picks": {
-  "a.co/d/0h4xsoyq": {
-   "created": "2026-12-07T13:52:27+09:00",
-   "url": "https://a.co/d/0h4xsoyQ",
-   "deal": {
-    "url": "https://a.co/d/0h4xsoyQ",
-    "source": "a.co",
-    "store_name": "Amazon",
-    "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation",
-    "brand": "",
-    "category": "electronics",
-    "price_current": 149.0,
-    "price_list": 249.0,
-    "image": "https://m.media-amazon.com/images/I/61solmQSSlL._AC_SL1500_.jpg",
-    "gender": null,
-    "buy_url": "https://a.co/d/0h4xsoyQ",
-    "discount_pct": 40,
-    "krw_effective": 196328,
-    "kr_lowest_price": null
-   }
-  },
   "nordstrom.com/s/polo-ralph-lauren-2-15-80-20-w-cs-rws-long-sleev/9179811": {
    "created": "2026-12-07T14:53:59+09:00",
    "url": "https://www.nordstrom.com/s/polo-ralph-lauren-2-15-80-20-w-cs-rws-long-sleev/9179811",
