@@ -239,13 +239,9 @@ def parse_alert(msg: dict) -> dict:
 
 def split_brand(title: str) -> tuple[str, str]:
     import brands
-    brands._load()
-    t = brands._norm(title)
-    for term, _tier, canon in brands._TERMS:
-        if t.startswith(term + " ") and canon:
-            # 별칭만 잘라내면 'Lauren Mens …' 처럼 브랜드 조각이 남는다 → 남은 조각까지 걷어낸다(12/04)
-            return canon, brands.clean_title(title[len(term):].lstrip(" -·,").strip(), canon)
-    return "", title
+    brand, rest = brands.lead_brand(title)
+    # 별칭만 잘라내면 'Lauren Mens …' 처럼 브랜드 조각이 남는다 → 남은 조각까지 걷어낸다(12/04)
+    return (brand, brands.clean_title(rest, brand)) if brand else ("", title)
 
 
 # ── 초안 만들기 ───────────────────────────────────────────────────────────────

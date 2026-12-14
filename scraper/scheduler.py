@@ -698,6 +698,8 @@ def write_board(all_deals: list) -> None:
                 # 12/04: 일본 딜 — 일본어 제목은 한국어로 번역, 가격·세일 문구는 걷어낸다
                 r["title_kr"] = jp.title_kr(r.get("title") or "")
                 continue
+            if not r.get("brand"):      # 픽·피드에 브랜드가 비면 카드에 '백팩'만 남는다(12/14)
+                r["brand"] = brands.lead_brand(r.get("title") or "")[0]
             r["title_kr"] = kr_names.board_title(r.get("brand") or "", r.get("title") or "")
     except Exception as e:
         print(f"[딜보드] 한글 제목 오류: {type(e).__name__}: {e}")

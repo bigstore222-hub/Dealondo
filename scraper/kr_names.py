@@ -50,7 +50,9 @@ BRAND_KR = {
     "gobi cashmere": "고비 캐시미어", "villeroy & boch": "빌레로이앤보흐", "lenox": "레녹스",
     "allbirds": "올버즈", "apple": "애플", "samsung": "삼성", "sony": "소니", "bose": "보스",
     "beats": "비츠", "anker": "앤커", "jbl": "JBL", "dyson": "다이슨", "garmin": "가민",
-    "le creuset": "르크루제", "staub": "스타우브", "zwilling": "즈윌링", "yeti": "예티",
+    "le creuset": "르크루제",
+    "harman kardon": "하만카돈", "marshall": "마샬", "logitech": "로지텍", "sennheiser": "젠하이저",
+    "sonos": "소노스", "acer": "에이서", "lenovo": "레노버", "asus": "에이수스", "nintendo": "닌텐도", "staub": "스타우브", "zwilling": "즈윌링", "yeti": "예티",
     "stanley": "스탠리", "hydro flask": "하이드로플라스크", "kith": "키스", "stussy": "스투시",
     "j.crew": "제이크루", "j crew": "제이크루", "banana republic": "바나나리퍼블릭", "gap": "갭",
     "uniqlo": "유니클로", "frye": "프라이", "sorel": "소렐", "hugo boss": "휴고보스", "boss": "보스",
@@ -120,7 +122,7 @@ def brand_kr(brand: str) -> str:
         return hit
     # "Calvin Klein Two", "Kenneth Cole Reaction" 처럼 하위 라인 이름이 붙은 경우 앞부분으로 찾는다
     for k in sorted(BRAND_KR, key=len, reverse=True):
-        if len(k) > 3 and b.startswith(k + " "):
+        if len(k) > 2 and b.startswith(k + " "):
             return BRAND_KR[k]
     return (brand or "").strip()
 

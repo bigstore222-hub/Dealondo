@@ -128,3 +128,22 @@ def tech_brand(text: str) -> str:
         if (re.match(pat, t) if b in _GENERIC else re.search(pat, t)):
             return b
     return ""
+
+
+# 흔한 낱말이라 제목 첫머리에 있어도 브랜드로 단정하지 않는 이름
+_NOT_LEAD = {"energy", "energy speaker", "nothing", "polar", "ring", "echo", "framework", "fellow",
+             "brother", "rode", "ember", "lodge", "sigma", "pixel", "galaxy"}
+
+
+def lead_brand(title: str) -> tuple[str, str]:
+    """제목 첫머리의 브랜드 → (브랜드, 남은 제목). 없으면 ("", 제목). 중간에 나오는 이름은 호환 대상일 수 있어 보지 않는다."""
+    _load()
+    t = re.sub(r"\s+", " ", title or "").strip()
+    t = re.sub(r"^open box\s+", "", t, flags=re.I)
+    low = t.lower().replace("’", "'")
+    terms = [(term, canon) for term, _tier, canon in _TERMS] + [(b, "") for b in _TECH if b not in _NOT_LEAD]
+    for term, canon in sorted(terms, key=lambda x: len(x[0]), reverse=True):
+        m = re.match(rf"(?:the )?{re.escape(term)}(?![a-z])", low)
+        if m:
+            return canon or t[:m.end()], t[m.end():].lstrip(" -·,:")
+    return "", title

@@ -260,6 +260,14 @@ _CS_NEW2 = re.compile(
     r'class="[^"]*price[^"]*(?:new|sale|final|special|current|now)[^"]*"[^>]*>'
     r'[^\d<]{0,6}([\d,]+(?:\.\d+)?)', re.I)
 _CS_IMG = re.compile(r'<img[^>]+(?:data-)?src="(https?://[^"]{10,300})"')
+def alt_title(body: str) -> str:
+    """첫 상품 이미지의 alt. 'arrow icon' 같은 화면 아이콘 설명은 건너뛴다."""
+    for m in re.finditer(r'alt="([^"]{5,120})"', body):
+        if not re.search(r"(?i)\b(arrow|chevron|heart|close|search|play|pause)[ -]icon\b", m.group(1)):
+            return _txt(m.group(1))
+    return ""
+
+
 _CS_ALT = re.compile(r'alt="([^"]{5,140})"')
 
 # data-test-id 방식도 같은 링크 블록 안에서 처리한다.
@@ -369,9 +377,7 @@ def from_card_blocks(html: str, base_url: str) -> list[dict]:
 
         # 제목: alt 속성이나 링크 텍스트에서
         title = ""
-        am = re.search(r'alt="([^"]{5,120})"', body)
-        if am:
-            title = _txt(am.group(1))
+        title = alt_title(body)
         if not title:
             tm = re.search(r'>([^<>{}]{8,120})<', _TAG.sub(lambda x: x.group(0), body))
             title = _txt(tm.group(1)) if tm else ""
