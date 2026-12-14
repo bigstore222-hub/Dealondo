@@ -206,8 +206,12 @@ def hangul_number(word: str) -> float | None:
     return float(total + section + digit)
 
 
+# Whisper 가 '80센트'를 '80cm'·'80센치'로 받아 적는다(12/14 실측 → 멀쩡한 영상 폐기). 받아쓰기에만 적용.
+HEARD_CENT_RE = re.compile(r"(\d\s*달러\s*\d{1,2})\s*(?:cm|센치|센티|쎈트)", re.I)
+
+
 def heard_numbers(transcript: str) -> list[float]:
-    got = numbers(transcript)
+    got = numbers(HEARD_CENT_RE.sub(r"\1센트", transcript))
     for w in re.findall(r"[가-힣]+", transcript):
         prev = None
         while prev != w:                      # 조사·단위를 여러 겹 떼어 낸다
@@ -466,6 +470,7 @@ def main() -> int:
 
     out = Path(a.out) / f"short_{now:%Y%m%d}_{d['id']}.mp4"
     tmp = Path(tempfile.mkdtemp(prefix="shorts_tts_"))
+    note = ""
     if os.environ.get("GCP_TTS_KEY"):
         parts = []
         for i, s in enumerate(says):
@@ -477,10 +482,12 @@ def main() -> int:
         durs = join_wavs(parts, wav)
         heard = transcribe(wav)
         miss = missing_in_transcript(says, heard)
-        if miss:
+        if miss and not preview:           # 미리보기는 사람이 듣고 판단한다 → 보내되 표시
             _tg(f"⛔ [쇼츠] 받아쓰기 대조에서 폐기: 대본 숫자 {miss[:5]} 이(가) 음성에서 안 들려요.\n받아쓴 문장: {heard[:300]}")
             save(d["id"], "rejected", why=f"whisper {miss[:5]}")
             return 0
+        if miss:
+            note = f" ⚠ 받아쓰기에서 {miss[:5]} 이(가) 안 들림"
     else:
         wav, durs = None, [max(2.0, len(s) / 7) for s in says]      # 시험 실행: 무음, 글자 수로 길이 추정
         print("[쇼츠] GCP_TTS_KEY 없음 — 무음 미리보기만 만들어요.")
@@ -488,7 +495,7 @@ def main() -> int:
     print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(says))
 
     if preview:
-        send_video(out, f"[쇼츠 미리보기 · 업로드 안 함] {title}" + ("" if wav else " (무음: TTS 키 없음)"))
+        send_video(out, f"[쇼츠 미리보기 · 업로드 안 함] {title}{note}" + ("" if wav else " (무음: TTS 키 없음)"))
         return 0
     if not (wav and os.environ.get("YT_REFRESH_TOKEN")):
         run = f"{os.environ.get('GITHUB_SERVER_URL', '')}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
