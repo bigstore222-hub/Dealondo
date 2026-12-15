@@ -796,6 +796,11 @@ def main() -> None:
             weekly_ops.maybe_send(con)
         except Exception as e:
             print(f"[주간 리포트] 오류: {type(e).__name__}: {e}")
+        try:                            # 매일 23시(KST) 이후 첫 회차 1번: 오늘 수집·SNS 게시 요약
+            import weekly_ops
+            weekly_ops.maybe_send_daily(con)
+        except Exception as e:
+            print(f"[일일 리포트] 오류: {type(e).__name__}: {e}")
         return
     print(wl.summary())
     print(store.stats(con))

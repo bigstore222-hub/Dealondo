@@ -57,7 +57,7 @@ def report_text(con, now: datetime, days: int = 7) -> str:
         L.append("실패 많은 곳: " + ", ".join(f"{html.escape(r[0])} {r[2]}/{r[1]}" for r in bad))
     dead = [r[0] for r in runs if not r[3] and not r[0].startswith(("email:", "laptop:"))]
     if dead:
-        L.append("한 주 내내 0건: " + ", ".join(html.escape(x) for x in sorted(dead)))
+        L.append(("한 주 내내" if days == 7 else f"{label} 내내") + " 0건: " + ", ".join(html.escape(x) for x in sorted(dead)))
 
     new, passed = con.execute("""SELECT COUNT(*), SUM(v2_publish = 1) FROM deal_log
                                  WHERE first_seen >= ? AND origin != 'git'""", (s,)).fetchone()
@@ -79,21 +79,46 @@ def report_text(con, now: datetime, days: int = 7) -> str:
     return "\n".join(L)
 
 
-def maybe_send(con, now: datetime | None = None, send=None) -> str | None:
-    now = now or datetime.now(timezone.utc)
-    key = due(con, now)
+def _send_once(con, now: datetime, key: str | None, text, send, label: str) -> str | None:
+    """key 가 있을 때만 text() 를 만들어 보내고, 성공하면 health_alert 에 남겨 같은 key 는 다시 안 보낸다."""
     if not key:
         return None
     if send is None:
         import notify
         send = lambda t: notify.send(t, True)  # noqa: E731
-    if send(report_text(con, now)) is False:
-        print("[주간 리포트] 전송 실패 — 다음 회차에 다시")
+    if send(text()) is False:
+        print(f"[{label}] 전송 실패 — 다음 회차에 다시")
         return None
     con.execute("INSERT OR REPLACE INTO health_alert(key, sent_at) VALUES (?, ?)",
                 (key, now.isoformat(timespec="seconds")))
     con.commit()
     return key
+
+
+def maybe_send(con, now: datetime | None = None, send=None) -> str | None:
+    now = now or datetime.now(timezone.utc)
+    return _send_once(con, now, due(con, now), lambda: report_text(con, now), send, "주간 리포트")
+
+
+DAILY_FROM_HOUR = 23             # 매일 이 시각(KST) 이후 첫 회차에 1번
+
+
+def daily_due(con, now: datetime) -> str | None:
+    k = now.astimezone(KST)
+    if k.hour < DAILY_FROM_HOUR:
+        return None
+    key = f"daily:{k:%Y-%m-%d}"
+    return None if con.execute("SELECT 1 FROM health_alert WHERE key=?", (key,)).fetchone() else key
+
+
+def daily_text(con, now: datetime) -> str:
+    """수집 현황 + 스레드·인스타 게시 결과. Actions 이력은 네트워크 호출이라 감시 루프에서는 뺀다(CLI briefing 에만 있다)."""
+    return "\n".join([report_text(con, now, 1), "", "📣 SNS", sns_text(now, 1)])
+
+
+def maybe_send_daily(con, now: datetime | None = None, send=None) -> str | None:
+    now = now or datetime.now(timezone.utc)
+    return _send_once(con, now, daily_due(con, now), lambda: daily_text(con, now), send, "일일 리포트")
 
 
 # ── 수동 현황 브리핑(CLI 전용): 수집 리포트 + SNS 게시 결과 + Actions 실행 이력 ─────────────────

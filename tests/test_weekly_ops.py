@@ -33,6 +33,24 @@ def test_due_only_monday_morning_once():
     assert len(sent) == 1
 
 
+def test_daily_once_after_23_kst():
+    c = db()
+    day = datetime(2026, 12, 15, 14, 0, tzinfo=timezone.utc)                # 12/15 23:00 KST
+    sent = []
+    assert W.maybe_send_daily(c, day - timedelta(minutes=1), sent.append) is None   # 22:59
+    assert W.maybe_send_daily(c, day, sent.append) == "daily:2026-12-15"
+    assert W.maybe_send_daily(c, day + timedelta(minutes=30), sent.append) is None  # 같은 날 두 번 안 보냄
+    assert W.maybe_send_daily(c, day + timedelta(days=1), sent.append) == "daily:2026-12-16"
+    assert len(sent) == 2 and "SNS" in sent[0] and "최근 1일" in sent[0]
+
+
+def test_daily_send_failure_retries():
+    c = db()
+    day = datetime(2026, 12, 15, 14, 0, tzinfo=timezone.utc)
+    assert W.maybe_send_daily(c, day, lambda t: False) is None
+    assert W.maybe_send_daily(c, day, lambda t: True) == "daily:2026-12-15"
+
+
 def test_report_counts_and_topics():
     c = db()
     for i in range(10):
