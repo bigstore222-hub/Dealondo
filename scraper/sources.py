@@ -1462,6 +1462,12 @@ def fetch_woot() -> list[Deal]:
         return []
 
 
+def fetch_camel() -> list[Deal]:
+    """CamelCamelCamel 아마존 가격 하락 RSS (키 불필요). 실패는 예외로 올려 source_run 에 남긴다."""
+    from sources_camel import fetch_camel as _fetch
+    return _fetch()
+
+
 ACTIVE_SOURCES = [
     ("watchlist_retailers", fetch_watchlist),   # 주력: 리테일러 직접 감시
     ("woot_api", fetch_woot),                   # Woot 공식 API (키 있을 때만)
