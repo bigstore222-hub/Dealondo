@@ -192,7 +192,7 @@ def _line(row: dict, prev: dict, st: dict) -> str:
         what = f"가격 ${a:,.2f} → ${b:,.2f}"
     else:
         what = f"{label[was]} → {label[st['status']]}" + (f" (${st['price']:,.2f})" if st["price"] else "")
-    mark = "🔔 재입고 " if was == SOLD_OUT and st["status"] == AVAILABLE else "• "
+    mark = "🔔 재입고 " if was in (SOLD_OUT, ENDED) and st["status"] == AVAILABLE else "• "
     sig = f", {esc(st['signal'])}" if st.get("signal") else ""
     return f"{mark}{name}: {what}{sig}\n  {esc(row.get('url') or '')}"
 
@@ -230,7 +230,8 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
                     (k, row["url"], status, price, signal, fails, now, changed_at, price_at))
         state[k] = {"status": status, "price": price, "signal": signal, "fail_count": fails,
                     "checked_at": now, "changed_at": changed_at, "price_changed_at": price_at}
-        if changed:
+        # 품절·가격변동은 딜보드에만 반영(_apply). 운영자 알림은 품절에서 풀린 재입고만.
+        if changed and prev.get("status") in (SOLD_OUT, ENDED) and status == AVAILABLE:
             lines.append(_line(row, prev, state[k]))
         if fails == ALERT_FAIL:
             broken.append(urlparse(row["url"]).netloc)

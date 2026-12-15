@@ -115,11 +115,11 @@ def test_judge_foreign_currency_price_ignored():
 
 
 # ---- watch() ----
-def test_sold_out_confirmed_twice_updates_row_and_alerts():
+def test_sold_out_confirmed_twice_updates_row_without_alert():
     con, sent, r = db(), [], row()
     lines = dw.watch([r], con, send=lambda t, p=False: sent.append(t), now=NOW,
                      check_fn=feeder(res(dw.SOLD_OUT), res(dw.SOLD_OUT)))
-    assert len(lines) == 1 and "구매가능 → 품절" in lines[0] and len(sent) == 1
+    assert lines == [] and sent == []                  # 품절은 딜보드에만 반영, 알림 없음
     assert r["stock_status"] == "out_of_stock" and r["watch_status"] == "sold_out"
 
 
@@ -156,7 +156,7 @@ def test_price_change_sets_watch_price_for_a_day(monkeypatch):
     dw.watch([r], con, now=NOW, check_fn=feeder(res(dw.AVAILABLE, 79.5)))             # 기준 잡기
     assert "watch_price" not in r
     lines = dw.watch([r], con, now=NOW + 7200, check_fn=feeder(res(dw.AVAILABLE, 99.0), res(dw.AVAILABLE, 99.0)))
-    assert len(lines) == 1 and "$79.50 → $99.00" in lines[0]
+    assert lines == []                                                                 # 가격 변동은 알림 없이 칩만
     assert r["watch_price"] == 99.0 and r["stock_status"] == "in_stock"
     monkeypatch.setattr(dw.time, "time", lambda: NOW + 7200 + 25 * 3600)
     dw.watch([r], con, now=NOW + 7300, check_fn=lambda u: (_ for _ in ()).throw(AssertionError("주기 전")))
