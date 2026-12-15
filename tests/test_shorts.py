@@ -61,6 +61,26 @@ def test_kr_compare_line_and_model_numbers_allowed():
     assert S.gate([*caps, *sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
 
 
+def test_intro_outro_variants():
+    cases = {"buy": deal(), "cheaper": deal(kr_lowest_price=400000), "pass": deal(kr_lowest_price=100000)}
+    for name, d in cases.items():
+        f = S.W.facts(d, 1319.3, NOW)
+        seen = []
+        for turn in range(12):
+            caps, sents, whos = map(list, zip(*S.script(d, f, turn)))
+            title, desc = S.meta(d, f, caps, NOW)
+            assert S.gate([*caps, *sents, title, desc], S.allowed_numbers(d, f)) == [], (name, turn, sents)
+            tail = ["a", "q"] if name == "pass" else ["q", "a"]
+            assert whos == ["q", "a"] * 4 + tail and not any("{" in t for t in caps + sents), (name, turn)
+            seen.append((sents[0], sents[-2]))
+        assert all(a[0] != b[0] and a[1] != b[1] for a, b in zip(seen, seen[1:])), name   # 연달아 같은 틀 없음
+        assert len(set(seen)) == 12, name
+
+
+def test_gate_ignores_date_like_url_path():
+    assert S.gate(["상품 링크: https://x.com/s/a-roon2/9297892"], set()) == []
+
+
 def test_missing_in_transcript():
     sents = ["지금 84% 할인이에요.", "정가 498달러에서 79달러로 내려왔어요."]
     assert S.missing_in_transcript(sents, "지금 84% 할인이에요. 정가 498달러에서 79달러로 내려왔어요.") == []
