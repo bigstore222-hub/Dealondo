@@ -135,7 +135,7 @@ def test_trim_and_assemble_audio(tmp_path):
 def test_reel_caption_and_upload_flow(monkeypatch, tmp_path):
     import io, ig_api as IG
     cap = S.reel_caption("A 80% 할인 #shorts", "문장.\n\n상품 링크: https://x.com/a\n이 링크는 제휴 링크로, 수수료를 받습니다.\n#직구")
-    assert cap.startswith("[광고]") and "https://" not in cap and "#shorts" not in cap and "프로필 링크" in cap
+    assert cap.startswith("[광고]") and "https://" not in cap and "#shorts" not in cap and "프로필" not in cap
     assert "A 80% 할인 · 미국 직구" in cap and "저장해 두고, 필요한 분께 공유해 주세요." in cap
     calls = []
     monkeypatch.setattr(IG, "_req", lambda m, path, p, **k: calls.append((path, p)) or {"id": "C1", "status_code": "FINISHED"})

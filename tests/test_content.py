@@ -73,7 +73,7 @@ def test_instagram_prefers_viewed_brand():
     assert IG.interest(a, fa, posts, {}) > IG.interest(b, fb, posts, {})
 
 
-def test_instagram_card_shows_landed_total_and_caption_guides_search():
+def test_instagram_card_shows_landed_total():
     d = dict(deal("Shirt", brand="Vince", was=100.0), total_krw_min=91711.0, total_krw_max=111527.0,
              cost_basis="category_default")
     f = W.facts(d, 1400)
@@ -83,4 +83,4 @@ def test_instagram_card_shows_landed_total_and_caption_guides_search():
     assert "배송비 별도" not in body
     assert "배송비 별도" in IG.deal_body(deal("Shirt", brand="Vince"), f, 1, 3, now)
     cap = IG.caption([(d, f)], now)
-    assert "예: Vince" in cap and "저장해 두고" in cap
+    assert "예: Vince" not in cap and "저장해 두고" in cap

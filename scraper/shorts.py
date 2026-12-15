@@ -151,11 +151,10 @@ def meta(d: dict, f: dict, caps: list[str], now: dt.datetime) -> tuple[str, str]
 
 
 def reel_caption(title: str, desc: str) -> str:
-    """인스타 캡션: 링크가 안 눌리니 프로필 안내로 바꾸고, 제휴면 광고 표시를 맨 앞에 둔다."""
+    """인스타 캡션: 상품 링크 줄은 빼고(프로필 안내도 넣지 않음), 제휴면 광고 표시를 맨 앞에 둔다."""
     lines = desc.split("\n")
     ad = [x for x in lines if "제휴 링크" in x]
-    body = ["구매 링크는 프로필 링크의 딜 목록에서 확인하세요." if x.startswith("상품 링크:") else x
-            for x in lines if x not in ad]
+    body = [x for x in lines if x not in ad and not x.startswith("상품 링크:")]
     head = ["[광고] 구매 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.", ""] if ad else []
     return "\n".join(head + [title.removesuffix(" #shorts") + " · 미국 직구", "저장해 두고, 필요한 분께 공유해 주세요.", ""] + body)[:2200]
 
