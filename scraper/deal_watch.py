@@ -24,6 +24,8 @@ from urllib.parse import urlparse
 
 import polite
 import product_page as pp
+import watch_adapters as wa
+from watch_adapters import AVAILABLE, ENDED, SOLD_OUT, UNKNOWN, result as _result
 
 WATCH_MAX = int(os.environ.get("RADAR_WATCH_MAX", "8"))        # 한 번 실행에서 확인하는 딜 수 상한
 WATCH_SECS = int(os.environ.get("RADAR_WATCH_SECS", "100"))    # 한 번 실행 시간 상한(초)
@@ -32,26 +34,16 @@ DEFAULT_INTERVAL_H = 6.0
 MAX_BACKOFF = 16                                               # 연속 실패 3회마다 주기 ×2, 최대 ×16
 ALERT_FAIL = 10                                                # 연속 실패가 이 횟수가 되면 점검 알림 한 번
 PRICE_EPS = (0.5, 0.02)                                        # 가격 변동 기준: $0.5 와 2% 중 큰 쪽
-LINES_MAX = 12                                                 # 알림 한 통에 싣는 줄 수
+PRICE_CHIP_H = 24                                              # 가격 변동 칩을 다는 시간
+LINES_MAX = 12                                                # 알림 한 통에 싣는 줄 수
 
 # 딜 모음 사이트(상품 페이지가 아님)와 자체 API 로 재고를 아는 곳은 직접 확인하지 않는다.
 SKIP_HOSTS = ("dealnews", "slickdeals", "techbargains", "dealsofamerica", "woot.com", "reddit.com", "a.co")
 
-AVAILABLE, SOLD_OUT, ENDED, UNKNOWN = "available", "sold_out", "ended", "unknown"
-
 STOCK_SIGNAL = re.compile(
     r"Only [1-5] left|Only a few left|Low stock|Almost gone|품절\s*임박|잔여\s*[1-5]\s*개|\b[1-5]\s*개\s*남음", re.I)  # 'Only 401 left' 는 임박이 아니다
-_IN = ("instock", "limitedavailability", "preorder", "onlineonly", "instoreonly")
-_OUT = ("outofstock", "soldout", "discontinued")
-
-
-def _avail(raw) -> str | None:
-    a = re.sub(r"[\s_\-]", "", str(raw or "").lower())
-    if any(k in a for k in _OUT):
-        return SOLD_OUT
-    if any(k in a for k in _IN):
-        return AVAILABLE
-    return None
+_avail = wa.avail
+PRICE_SANE = (0.1, 10)      # 통화를 모르는 가격(Shopify .js 등)이 딜보드 가격의 0.1~10배 밖이면 다른 통화로 보고 무시
 
 
 def _meta(html: str, prop: str) -> str | None:
@@ -63,13 +55,19 @@ def _meta(html: str, prop: str) -> str | None:
     return None
 
 
-def _result(status=UNKNOWN, price=None, currency=None, signal=None, how="") -> dict:
-    return {"status": status, "price": price, "currency": currency, "signal": signal, "how": how}
+def _signal(html: str) -> str | None:
+    visible = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    m = STOCK_SIGNAL.search(re.sub(r"<[^>]+>", " ", visible))
+    return m.group(0) if m else None
 
 
 def parse(html: str, url: str = "") -> dict:
     """페이지 하나에서 {status, price, currency, signal, how}. 근거가 없으면 status=unknown."""
-    out = _result()
+    site = wa.for_url(url)                          # 사이트 전용 추출기 먼저, 못 읽으면 범용으로
+    out = (site and site(html, url)) or _result()
+    if out["status"] != UNKNOWN:
+        out["signal"] = out["signal"] or (_signal(html) if out["status"] == AVAILABLE and out["how"] != "state" else None)
+        return out
     for prod in pp._main_products(html, url):       # 추천 상품이 섞인 몰에서 '이 상품'만 고른다
         offers = prod.get("offers") or []
         offers = offers if isinstance(offers, list) else [offers]
@@ -87,19 +85,22 @@ def parse(html: str, url: str = "") -> dict:
                       how="json-ld")
         break
     if out["status"] == UNKNOWN:
+        out = wa.jsonld_group(html, url) or _result()      # 변형마다 offers 가 달린 구조(ProductGroup)
+    if out["status"] == UNKNOWN:
         st = _avail(_meta(html, "product:availability") or _meta(html, "og:availability"))
         if st:
             out = _result(st, pp._num(_meta(html, "product:price:amount") or _meta(html, "og:price:amount")),
                           _meta(html, "product:price:currency") or _meta(html, "og:price:currency"), how="meta")
     if out["status"] == AVAILABLE:
-        visible = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
-        m = STOCK_SIGNAL.search(re.sub(r"<[^>]+>", " ", visible))
-        out["signal"] = m.group(0) if m else None
+        out["signal"] = _signal(html)
     return out
 
 
 def check(url: str) -> dict:
     """한 번 읽어서 판정. 요청하지 않았거나(robots·쉬는 중) 차단·오류면 unknown."""
+    shop = wa.shopify(url)                              # Shopify 는 공식 JSON 이 가장 정확하다
+    if shop:
+        return shop
     st, body, final = polite.get(url)
     if st in (404, 410):
         return _result(ENDED, how=f"HTTP {st}")
@@ -117,11 +118,16 @@ def _price_moved(old: float | None, new: float | None) -> bool:
 def judge(prev: dict, row: dict, res: dict) -> tuple[str, float | None, bool]:
     """(확정할 상태, 확정할 가격, 변화 여부). 미확인이면 기존 상태·가격 유지, 변화 없음.
 
-    prev: 저장된 상태 {status, price}. 처음 보는 딜은 '딜보드에 올라 있으니 살아 있음'으로 시작한다."""
+    prev: 저장된 상태 {status, price}. 처음 보는 딜은 '딜보드에 올라 있으니 살아 있음'으로 시작한다.
+    가격은 워처가 처음 읽은 값을 기준으로만 비교한다. 딜보드 가격은 특정 색상·사이즈 가격이라
+    페이지 대표 가격(Zappos·6pm 실측: 보드 $51.8 ↔ 페이지 $194.25)과 다를 수 있어 기준으로 못 쓴다."""
     if res["status"] == UNKNOWN:
         return prev.get("status") or AVAILABLE, prev.get("price"), False
-    base = prev.get("price") or row.get("price_current")
+    base = prev.get("price")
     cur = res["price"] if res["currency"] in (None, row.get("currency")) else None   # 통화가 다르면 가격은 보지 않는다
+    if cur and res["currency"] is None and row.get("price_current"):                 # 통화를 모르면 범위로 거른다
+        if not PRICE_SANE[0] <= cur / row["price_current"] <= PRICE_SANE[1]:
+            cur = None
     moved = res["status"] == AVAILABLE and _price_moved(base, cur)
     new_price = cur if (cur and (moved or not prev.get("price"))) else prev.get("price") or cur
     changed = res["status"] != (prev.get("status") or AVAILABLE) or moved
@@ -139,7 +145,7 @@ def _watchable(row: dict) -> bool:
 
 
 def _load(con, keys: list) -> dict:
-    cols = ("status", "price", "signal", "fail_count", "checked_at", "changed_at")
+    cols = ("status", "price", "signal", "fail_count", "checked_at", "changed_at", "price_changed_at")
     out = {}
     for k in keys:
         r = con.execute(f"SELECT {','.join(cols)} FROM deal_watch WHERE deal_key=?", (k,)).fetchone()
@@ -169,9 +175,8 @@ def _apply(row: dict, st: dict) -> None:
         elif row.get("stock_status") in ("out_of_stock", "low"):
             row["stock_status"] = "in_stock"
     row["stock_signal"] = st.get("signal") or ""
-    price = st.get("price")
-    if price and _price_moved(row.get("price_current"), price):
-        row["watch_price"] = price
+    if st.get("price") and st["status"] == AVAILABLE and time.time() - (st.get("price_changed_at") or 0) < PRICE_CHIP_H * 3600:
+        row["watch_price"] = st["price"]
     else:
         row.pop("watch_price", None)
     row["watch_at"] = datetime.fromtimestamp(float(st["checked_at"]), timezone.utc).isoformat(timespec="seconds")
@@ -218,11 +223,13 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
         fails = prev["fail_count"] + 1 if res["status"] == UNKNOWN else 0
         signal = prev.get("signal") if res["status"] == UNKNOWN else res["signal"]
         changed_at = now if changed else prev.get("changed_at")
+        moved = status == AVAILABLE and _price_moved(prev.get("price"), price)
+        price_at = now if moved else prev.get("price_changed_at")
         con.execute("INSERT OR REPLACE INTO deal_watch(deal_key, url, status, price, signal, fail_count, "
-                    "checked_at, changed_at) VALUES (?,?,?,?,?,?,?,?)",
-                    (k, row["url"], status, price, signal, fails, now, changed_at))
+                    "checked_at, changed_at, price_changed_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                    (k, row["url"], status, price, signal, fails, now, changed_at, price_at))
         state[k] = {"status": status, "price": price, "signal": signal, "fail_count": fails,
-                    "checked_at": now, "changed_at": changed_at}
+                    "checked_at": now, "changed_at": changed_at, "price_changed_at": price_at}
         if changed:
             lines.append(_line(row, prev, state[k]))
         if fails == ALERT_FAIL:

@@ -53,7 +53,8 @@ CREATE TABLE IF NOT EXISTS deal_watch (
     signal      TEXT,       -- 재고 임박 문구 원문 ("Only 1 left")
     fail_count  INTEGER DEFAULT 0,
     checked_at  REAL,
-    changed_at  REAL
+    changed_at  REAL,
+    price_changed_at REAL   -- 가격이 (워처가 처음 읽은 값 대비) 바뀐 시각. 24시간 동안 '가격 변동' 칩을 단다
 );
 CREATE TABLE IF NOT EXISTS price_history (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -157,6 +158,7 @@ def deal_key(deal) -> str:
 # 그래서 접속할 때마다 누락된 컬럼을 채워 넣는다.
 _MIGRATIONS = [
     ("promo_codes", "kind", "TEXT DEFAULT 'unknown'"),
+    ("deal_watch", "price_changed_at", "REAL"),
 ]
 
 
