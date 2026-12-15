@@ -44,6 +44,17 @@ CREATE TABLE IF NOT EXISTS notified (
     first_seen    TEXT,
     last_notified TEXT
 );
+-- 딜보드 딜 재확인(deal_watch.py) 상태: 품절/종료/가격 변동을 프로세스가 바뀌어도 이어서 본다.
+CREATE TABLE IF NOT EXISTS deal_watch (
+    deal_key    TEXT PRIMARY KEY,
+    url         TEXT,
+    status      TEXT,       -- available / sold_out / ended
+    price       REAL,
+    signal      TEXT,       -- 재고 임박 문구 원문 ("Only 1 left")
+    fail_count  INTEGER DEFAULT 0,
+    checked_at  REAL,
+    changed_at  REAL
+);
 CREATE TABLE IF NOT EXISTS price_history (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     deal_key   TEXT,

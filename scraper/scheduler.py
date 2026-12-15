@@ -678,6 +678,15 @@ def write_board(all_deals: list) -> None:
     except Exception as e:
         print(f"[딜보드] 슬릭딜 재확인 오류: {type(e).__name__}: {e}")
 
+    # 품절·종료·가격 변동 재확인 (설계 Phase 1). 실패해도 딜보드 갱신은 계속한다.
+    try:
+        import deal_watch
+        con_w = store.connect()
+        deal_watch.watch(curated, con_w, send=notify.send)
+        con_w.close()
+    except Exception as e:
+        print(f"[딜보드] 상태 재확인 오류: {type(e).__name__}: {e}")
+
     # 카드 표시용 한글 제목(영어 원제는 title 에 그대로 둔다)
     try:
         import kr_names
@@ -711,7 +720,7 @@ def write_board(all_deals: list) -> None:
     except Exception as e:
         print(f"[딜보드] 한글 제목 오류: {type(e).__name__}: {e}")
 
-    deals = sorted(curated, key=lambda d: d.get("score", 0), reverse=True)
+    deals = sorted(curated, key=lambda d: (d.get("stock_status") == "out_of_stock", -d.get("score", 0)))
     # 수집 공백 감시: 직전 갱신과의 간격이 길면(=실행이 멈춰 있었다면) 한 번 알린다.
     gap_min = None
     try:
