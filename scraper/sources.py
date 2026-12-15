@@ -1468,6 +1468,12 @@ def fetch_camel() -> list[Deal]:
     return _fetch()
 
 
+def fetch_reddit_fashion() -> list[Deal]:
+    """r/frugalmalefashion·r/SneakerDeals (REDDIT_CLIENT_ID/SECRET 없으면 빈 리스트)."""
+    from sources_reddit import fetch_reddit_fashion as _fetch
+    return _fetch()
+
+
 ACTIVE_SOURCES = [
     ("watchlist_retailers", fetch_watchlist),   # 주력: 리테일러 직접 감시
     ("woot_api", fetch_woot),                   # Woot 공식 API (키 있을 때만)
