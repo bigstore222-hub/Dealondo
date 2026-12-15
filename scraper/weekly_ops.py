@@ -36,12 +36,14 @@ def _brand(b: str) -> str:
     return K.brand_kr(b) or b
 
 
-def report_text(con, now: datetime) -> str:
+def report_text(con, now: datetime, days: int = 7) -> str:
     end = now.astimezone(timezone.utc)
-    start = end - timedelta(days=7)
+    start = end - timedelta(days=days)
     s = start.isoformat(timespec="seconds")
     k0, k1 = start.astimezone(KST), end.astimezone(KST)
-    L = [f"📦 딜온도 주간 운영 리포트 ({k0:%m/%d}~{k1:%m/%d})", ""]
+    label = "주간" if days == 7 else f"최근 {days}일"
+    L = [f"📦 딜온도 {label} 운영 리포트 ({k0:%m/%d %H:%M}~{k1:%m/%d %H:%M})" if days < 7
+         else f"📦 딜온도 {label} 운영 리포트 ({k0:%m/%d}~{k1:%m/%d})", ""]
 
     runs = con.execute("""SELECT source, COUNT(*), SUM(ok = 0), SUM(n_deals) FROM source_run
                           WHERE started_at >= ? GROUP BY source""", (s,)).fetchall()
@@ -90,3 +92,11 @@ def maybe_send(con, now: datetime | None = None, send=None) -> str | None:
                 (key, now.isoformat(timespec="seconds")))
     con.commit()
     return key
+
+
+if __name__ == "__main__":
+    # 수동 현황 조회: python scraper/weekly_ops.py [일수=1]   (전송 없이 출력만)
+    import sys
+    import store
+    sys.stdout.reconfigure(encoding="utf-8")   # 윈도우 cp949 콘솔에서 이모지 출력 오류 방지
+    print(report_text(store.connect(), datetime.now(timezone.utc), int(sys.argv[1]) if len(sys.argv) > 1 else 1))

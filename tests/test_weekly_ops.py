@@ -54,3 +54,12 @@ def test_report_counts_and_topics():
     lines = [ln for ln in t.splitlines() if ln[:2] in ("1.", "2.", "3.")]
     assert len(lines) == 2 and "통과 3건, 최대 42%" in lines[0] and "누적 관측 딜 4건" in lines[0]
     assert "Coach" not in t and "코치" not in t
+
+
+def test_report_days_param_narrows_window():
+    c = db()
+    add_deal(c, "a", "Nike", 60, h=10)          # 10시간 전
+    add_deal(c, "b", "Adidas", 60, h=30)        # 30시간 전
+    assert "새로 본 딜 2건" in W.report_text(c, MON)
+    day = W.report_text(c, MON, days=1)
+    assert "새로 본 딜 1건" in day and "최근 1일" in day
