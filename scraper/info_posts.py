@@ -8,7 +8,7 @@ info_posts.py — 정보 글 자동 게시 (스레드 @deal_ondo)
 
 언제 올리나 (KST, 텔레그램 접수 워크플로가 2분마다 깨울 때 확인)
   · 저녁 20:20~21:40  매일 1개
-  · 점심 12:10~13:20  블프 시즌(11/18~12/1)에만 1개 — '오늘의 면세 딜 3' 데이터 글
+  · 점심 12:10~13:20  매일 1개 — '오늘의 면세 딜 3' 데이터 글(12/16부터 시즌 제한 해제: 후보 3개가 안 모이면 건너뜀)
   · 시각 지정 글       라이브러리의 at (예: 11/27 13:50 미국 동부 블프 0시) — 80분 안에
 
 무엇을 올리나 (우선순위)
@@ -41,7 +41,7 @@ MAX_TRIES = 3
 
 SLOTS = {"lunch": ((12, 10), (13, 20)), "evening": ((20, 20), (21, 40))}
 TIMED_WIN_MIN = 80
-SEASON = ((11, 18), (12, 1))          # 블프 시즌: 점심 데이터 글을 더한다
+SEASON = ((11, 18), (12, 1))          # 블프 시즌: 블프 전용 상시 글(SEASONAL_NOS) 노출 기간
 BF_DAY = {2026: dt.date(2026, 11, 27)}
 # 예전 예약 글 중 블프 시즌에만 다시 올릴 수 있는 글(날짜가 박힌 내용)
 SEASONAL_NOS = {5, 6, 15, 18, 19}
@@ -151,8 +151,6 @@ def due(st: dict, now: dt.datetime | None = None) -> tuple[str, str] | None:
             if at <= now < at + dt.timedelta(minutes=TIMED_WIN_MIN) and open_(f"T:{it['id']}"):
                 return f"T:{it['id']}", "timed"
     for name, (a, b) in SLOTS.items():
-        if name == "lunch" and not in_season(now.date()):
-            continue
         if dt.time(*a) <= now.time() < dt.time(*b):
             key = f"{now:%Y-%m-%d}-{name}"
             if open_(key):
@@ -526,8 +524,6 @@ def today_plan(st: dict, now: dt.datetime | None = None) -> list[str]:
         if it.get("at", "")[:10] == now.strftime("%Y-%m-%d") and f"T:{it['id']}" not in s["slots"]:
             out.append(f"{it['at'][11:16]} 시각 지정 · {it['id']} {first_line(it.get('text', ''))[:30]}")
     for name, (a, b) in SLOTS.items():
-        if name == "lunch" and not in_season(now.date()):
-            continue
         key = f"{now:%Y-%m-%d}-{name}"
         if key in s["slots"]:
             continue
