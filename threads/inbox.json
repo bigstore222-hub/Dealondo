@@ -1127,8 +1127,6 @@
   }
  },
  "done_updates": [
-  303763450,
-  303763451,
   303763452,
   303763453,
   303763454,
@@ -1498,11 +1496,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-13T23:47:57+09:00",
-   "updates": 7,
-   "errors": []
-  },
-  {
    "at": "2026-12-14T00:03:51+09:00",
    "updates": 0,
    "errors": []
@@ -1695,6 +1688,11 @@
   {
    "at": "2026-12-15T20:01:34+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-15T20:22:17+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2027,6 +2025,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dg7VmFTieax",
     "error": ""
+   },
+   "2026-12-15-evening": {
+    "tries": 1,
+    "at": "2026-12-15T20:20:17+09:00",
+    "id": "J04",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg96EV9iZZ0",
+    "error": ""
    }
   },
   "log": [
@@ -2357,6 +2363,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dg7VmFTieax",
     "first_line": "이래서 미국 기준으로 일본 직구하면 안 됩니다."
+   },
+   {
+    "at": "2026-12-15T20:20:17+09:00",
+    "id": "J04",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg96EV9iZZ0",
+    "first_line": "일본 아마존 빅세일이 시작되는 시간대는?! 보통 오전 9시예요."
    }
   ]
  },
