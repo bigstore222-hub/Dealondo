@@ -63,3 +63,28 @@ def test_report_days_param_narrows_window():
     assert "새로 본 딜 2건" in W.report_text(c, MON)
     day = W.report_text(c, MON, days=1)
     assert "새로 본 딜 1건" in day and "최근 1일" in day
+
+
+def test_sns_text_counts_recent_and_reports_last(tmp_path):
+    import json
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps({
+        "last": {"at": "2026-12-14T09:00:00+09:00", "result": "게시"},
+        "history": [{"at": "2026-12-14T09:00:00+09:00", "result": "게시"},
+                    {"at": "2026-11-01T09:00:00+09:00", "result": "게시"}],
+        "ig": {"days": {"2026-12-14": {"result": "게시"}, "2026-10-01": {"result": "실패"}}}}), encoding="utf-8")
+    t = W.sns_text(MON, 1, p)
+    assert "기록 1건" in t and "게시 1" in t and "실패" not in t
+    assert "읽지 못했어요" in W.sns_text(MON, 1, tmp_path / "none.json")
+
+
+def test_actions_text_groups_and_survives_errors():
+    runs = {"workflow_runs": [
+        {"name": "Dealondo 쇼츠", "conclusion": "success", "status": "completed", "created_at": "2026-12-14T00:00:00Z"},
+        {"name": "Dealondo 쇼츠", "conclusion": "failure", "status": "completed", "created_at": "2026-12-14T01:00:00Z"},
+        {"name": "pages build and deployment", "conclusion": "success", "status": "completed", "created_at": "2026-12-14T01:00:00Z"},
+        {"name": "Dealondo Radar", "conclusion": "success", "status": "completed", "created_at": "2026-11-01T00:00:00Z"}]}
+    t = W.actions_text(MON, 1, fetch=lambda url: runs)
+    assert "쇼츠 failure 1/success 1" in t and "pages" not in t and "Radar" not in t
+    def boom(url): raise OSError("x")
+    assert "조회 실패" in W.actions_text(MON, 1, fetch=boom)

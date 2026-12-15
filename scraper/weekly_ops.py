@@ -10,7 +10,9 @@ deal_log 중 origin='git'(과거분 채우기) 행은 first_seen 이 실제 관�
 """
 from __future__ import annotations
 import html
+import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import kr_names as K
 
@@ -94,9 +96,65 @@ def maybe_send(con, now: datetime | None = None, send=None) -> str | None:
     return key
 
 
+# ── 수동 현황 브리핑(CLI 전용): 수집 리포트 + SNS 게시 결과 + Actions 실행 이력 ─────────────────
+REPO = "bigstore222-hub/Dealondo"
+STATUS_JSON = Path(__file__).resolve().parents[1] / "threads_status.json"
+
+
+def sns_text(now: datetime, days: int, path: Path = STATUS_JSON) -> str:
+    """threads_status.json(스레드·인스타 게시 결과)에서 최근 days 일 요약. 파일 시각이 낡았으면 그대로 드러낸다."""
+    try:
+        st = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "SNS: threads_status.json 을 읽지 못했어요."
+    since = now - timedelta(days=days)
+    hist = [h for h in st.get("history", []) if (_ts(h.get("at")) or since) >= since]
+    last = st.get("last") or {}
+    out = [f"스레드: 최근 {days}일 기록 {len(hist)}건 · 마지막 '{last.get('result', '-')}' ({str(last.get('at', '-'))[:16]})"]
+    ig = [v.get("result", "?") for d, v in (st.get("ig") or {}).get("days", {}).items()
+          if (_ts(d + "T00:00:00+09:00") or since) >= since - timedelta(days=1)]
+    out.append("인스타: " + (", ".join(f"{r} {ig.count(r)}" for r in sorted(set(ig))) if ig else f"최근 {days}일 기록 없음"))
+    return "\n".join(out)
+
+
+def _ts(v) -> datetime | None:
+    try:
+        return datetime.fromisoformat(v).astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def actions_text(now: datetime, days: int, fetch=None) -> str:
+    """공개 GitHub API(인증 없음, 시간당 60회)로 워크플로별 최근 실행 결과. 실패해도 브리핑은 계속한다."""
+    try:
+        if fetch is None:
+            import urllib.request
+            def fetch(url):  # noqa: E306
+                with urllib.request.urlopen(url, timeout=15) as r:
+                    return json.load(r)
+        runs = fetch(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=100")["workflow_runs"]
+    except Exception as e:  # noqa: BLE001
+        return f"Actions: 조회 실패 ({type(e).__name__})"
+    since = now - timedelta(days=days)
+    by: dict[str, dict] = {}
+    for r in runs:
+        if r["name"] == "pages build and deployment" or (_ts(r["created_at"]) or since) < since:
+            continue
+        b = by.setdefault(r["name"], {})
+        b[r["conclusion"] or r["status"]] = b.get(r["conclusion"] or r["status"], 0) + 1
+    if not by:
+        return f"Actions: 최근 {days}일 실행 기록 없음 (최근 100건 기준)"
+    return "Actions (최근 100건 중): " + " · ".join(
+        f"{n} " + "/".join(f"{k} {v}" for k, v in sorted(c.items())) for n, c in sorted(by.items()))
+
+
+def briefing(con, now: datetime, days: int = 1) -> str:
+    return "\n".join([report_text(con, now, days), "", "📣 SNS", sns_text(now, days), "", "⚙️ " + actions_text(now, days)])
+
+
 if __name__ == "__main__":
     # 수동 현황 조회: python scraper/weekly_ops.py [일수=1]   (전송 없이 출력만)
     import sys
     import store
     sys.stdout.reconfigure(encoding="utf-8")   # 윈도우 cp949 콘솔에서 이모지 출력 오류 방지
-    print(report_text(store.connect(), datetime.now(timezone.utc), int(sys.argv[1]) if len(sys.argv) > 1 else 1))
+    print(briefing(store.connect(), datetime.now(timezone.utc), int(sys.argv[1]) if len(sys.argv) > 1 else 1))
