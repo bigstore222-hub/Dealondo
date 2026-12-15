@@ -157,7 +157,7 @@ def reel_caption(title: str, desc: str) -> str:
     body = ["구매 링크는 프로필 링크의 딜 목록에서 확인하세요." if x.startswith("상품 링크:") else x
             for x in lines if x not in ad]
     head = ["[광고] 구매 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.", ""] if ad else []
-    return "\n".join(head + [title.removesuffix(" #shorts"), ""] + body)[:2200]
+    return "\n".join(head + [title.removesuffix(" #shorts") + " · 미국 직구", "저장해 두고, 필요한 분께 공유해 주세요.", ""] + body)[:2200]
 
 
 def post_reel(path: Path, title: str, desc: str) -> None:
