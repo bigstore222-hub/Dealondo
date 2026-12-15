@@ -73,9 +73,13 @@ def _fetch_feed() -> list[dict]:
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:200]
             print(f"[woot_api] feed 호출 실패(page {page}, HTTP {e.code}): {body}")
+            if page == 1:
+                raise   # 첫 페이지 실패를 '0건 성공'으로 기록하지 않는다(source_run 에 실패로 남게)
             break
         except Exception as e:
             print(f"[woot_api] feed 호출 실패(page {page}): {type(e).__name__}: {e}")
+            if page == 1:
+                raise
             break
         batch = res.get("Items") if isinstance(res, dict) else res
         if not batch:

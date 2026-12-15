@@ -148,3 +148,9 @@ def test_sd_mail_deal_sent_at_night_and_once(monkeypatch):
     pending = scheduler.dispatch([rss, mail, other], db(), [])
     assert [d.url for d in sent] == [rss.url]
     assert [d.url for d in pending] == [other.url]
+
+
+def test_watchlist_t1_zero_is_expected():
+    c = db()
+    runs(c, "watchlist:T1", [(1, 0)] * 3)
+    assert scheduler.health_problems(c, NOW) == []

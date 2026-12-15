@@ -260,7 +260,8 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         raw += _collect(con, tier, "slickdeals_rss", "Slickdeals RSS",
                         _enriched_slickdeals(con, sources.fetch_slickdeals, tier, "Slickdeals"))
         # Woot 공식 API (WOOT_API_KEY 있을 때만). 키가 있으면 fetch_watchlist 가 woot.com 렌더 경로를 건너뛴다.
-        raw += _collect(con, tier, "woot_api", "Woot API", sources.fetch_woot)
+        if os.environ.get("WOOT_API_KEY"):   # 키가 없으면 수집 자체가 없으니 기록도 남기지 않는다(0건 오경보 방지)
+            raw += _collect(con, tier, "woot_api", "Woot API", sources.fetch_woot)
         # 슬릭딜 딜 알림 메일 — 사용자가 슬릭딜에 걸어둔 키워드 알림. 시간 민감해서 T1 주기.
         raw += _collect(con, tier, "email:sd_alert", "슬릭딜 알림 메일",
                         _enriched_slickdeals(con, sources.fetch_slickdeals_alerts, tier, "슬릭딜 알림"))
