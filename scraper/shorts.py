@@ -40,20 +40,51 @@ UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
 
 # ── 딜 고르기 ─────────────────────────────────────────────────────────────────
+# 계절: 우선 품목군은 앞에 세우고, 철 지난 품목군(겨울의 샌들·여름의 아우터)은 아예 뺀다. 봄·가을은 따로 가리지 않는다.
+SEASON_GROUPS = {
+    "winter": ({"outer", "knit", "boot", "bag", "acc"}, {"sandal"}),
+    "summer": ({"sandal", "top", "bottom", "dress", "eyewear"}, {"outer", "knit", "boot"}),
+}
+SIMILAR_RECENT = 3       # 최근 올린 이만큼과 브랜드·품목군이 겹치면 뒤로 민다(알고리즘이 한쪽만 밀어주는 걸 피함)
+
+
+def season_groups(now: dt.datetime) -> tuple[set, set]:
+    m = now.astimezone(KST).month
+    if m in (11, 12, 1, 2):
+        return SEASON_GROUPS["winter"]
+    return SEASON_GROUPS["summer"] if m in (6, 7, 8) else (set(), set())
+
+
+def product_key(d: dict) -> str:
+    """같은 상품이면 딜 번호가 달라도(출처·색상) 같은 값. 모델 코드가 없으면 영문 상품명."""
+    return str(d.get("model_code") or re.sub(r"[^a-z0-9]+", " ", (d.get("title") or "").lower()).strip())
+
+
+def ident(d: dict, f: dict) -> dict:
+    return {"brand": f["brand"], "group": W.group(f), "key": product_key(d)}
+
+
 def candidates(board: dict, made: dict, now: dt.datetime) -> list[tuple[dict, dict]]:
     fx = board.get("fx_usd_krw")
+    prefer, avoid = season_groups(now)
+    done = [v for v in made.values() if isinstance(v, dict)]
+    seen = {v["key"] for v in done if v.get("key")}
+    recent = [v for v in done if v.get("status") == "uploaded"][-SIMILAR_RECENT:]
+    brands, groups = {v.get("brand") for v in recent} - {None, ""}, {v.get("group") for v in recent[-2:]} - {None, "etc"}
     out = []
     for d in board.get("deals") or []:
-        if not d.get("v2_publish") or not d.get("image") or d.get("id") in made:
+        if not d.get("v2_publish") or not d.get("image") or d.get("id") in made or product_key(d) in seen:
             continue
         f = W.facts(d, fx, now)
-        if W.problems(f) or (f["pct"] or 0) < MIN_PCT:
+        g = W.group(f)
+        if g in avoid or W.problems(f) or (f["pct"] or 0) < MIN_PCT:
             continue
         if not (d.get("total_krw_min") or f["krw_eff"]):
             continue
-        out.append((d, f))
-    out.sort(key=lambda x: (x[0].get("score") or 0, x[1]["pct"] or 0), reverse=True)
-    return out
+        similar = f["brand"] in brands or g in groups
+        out.append(((similar, g not in prefer, -(d.get("score") or 0), -(f["pct"] or 0)), d, f))
+    out.sort(key=lambda x: x[0])
+    return [(d, f) for _, d, f in out]
 
 
 # ── 대본 (숫자는 facts 값만) ────────────────────────────────────────────────────
@@ -140,7 +171,9 @@ def meta(d: dict, f: dict, caps: list[str], now: dt.datetime) -> tuple[str, str]
     name = " ".join(x for x in (f["brand"], f["item"]) if x)
     lo, hi = landed(d, f)
     land = won_plain(lo or f["krw_eff"])
-    title = re.sub(r"[<>]", "", f"{name} {f['pct']}% 할인 · 한국 도착가 약 {land} #shorts")[:100]
+    # 피드에선 앞 몇 글자만 보인다 → 도착가·할인율을 맨 앞에, 긴 상품명은 뒤에서 잘리게 한다
+    head, tag = f"한국 도착가 약 {land} · {f['pct']}% 할인", " #shorts"
+    title = re.sub(r"[<>]", "", f"{head} · {name}"[:100 - len(tag)].rstrip(" ·") + tag)
     link = d.get("buy_url") or d.get("url")
     lines = [*(c.replace("\n", " · ") for c in caps), "", f"상품 링크: {link}"]
     if d.get("buy_url") and d.get("buy_url") != d.get("url"):
@@ -322,24 +355,24 @@ def transcribe(wav: Path) -> str:
 
 # ── 화면 ─────────────────────────────────────────────────────────────────────
 def card_fields(d: dict, f: dict, now: dt.datetime) -> dict:
+    """첫 프레임에서 가장 크게 보일 것: 할인율(PCT)과 한국 도착가(LAND). 범위는 아래 작은 줄(RANGE)."""
     lo, hi = landed(d, f)
     if lo:
-        label = "배대지 배송비 포함 한국 도착가"
-        land = f"약 {won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else f"약 {won_plain(lo)}"
+        label, land = "배대지 배송비 포함 한국 도착가", f"약 {won_plain(lo)}"
+        rng = f"도착가 범위 약 {won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else ""
     else:
-        label, land = "관부가세 포함 원화", W.won(f["krw_eff"])
+        label, land, rng = "관부가세 포함 한국 도착가", W.won(f["krw_eff"]), ""
     duty = (f"{f['limit']}달러 이하 · 관부가세 없음" if f["free"] else f"{f['limit']}달러 초과 · 관부가세 포함")
     if f["kr"]:
         duty += f" · 국내 최저 약 {won_plain(f['kr'])}"
     return {"DATE": f"{now.astimezone(KST):%m/%d %H시}", "BRAND": f["brand"], "ITEM": f["item"] or f["title"],
             "WAS": W.usd(f["was"]) if f["was"] else "", "NOW": W.usd(f["now"]),
-            "PCT": f"-{f['pct']}%", "LAND_LABEL": label, "LAND": land, "DUTY": duty}
+            "PCT": f"-{f['pct']}%", "LAND_LABEL": label, "LAND": land, "RANGE": rng, "DUTY": duty}
 
 
 def page(fields: dict, thumb: str, caption: str, step: int, total: int, who: str) -> str:
     esc = {k: html.escape(str(v)) for k, v in fields.items()}
     esc["WAS"] = f"<s>{esc['WAS']}</s>" if esc["WAS"] else ""
-    esc["PCT"] = f'<span class="pct">{esc["PCT"]}</span>'
     esc["THUMB"] = html.escape(quote(thumb, safe=":/?&=%#,+;@~"))
     esc["CAPTION"] = html.escape(caption)
     esc["WHO"] = who
@@ -484,7 +517,7 @@ def main() -> int:
     bad = gate([*caps, *says, title, desc, *map(str, card.values())], allowed_numbers(d, f))
     if bad:
         _tg(f"⛔ [쇼츠] 숫자 게이트에서 폐기: {f['brand']} {f['item']} — 원본에 없는 숫자 {bad[:5]}")
-        save(d["id"], "rejected", why=f"gate {bad[:5]}")
+        save(d["id"], "rejected", why=f"gate {bad[:5]}", **ident(d, f))
         return 0
 
     out = Path(a.out) / f"short_{now:%Y%m%d}_{d['id']}.mp4"
@@ -503,7 +536,7 @@ def main() -> int:
         miss = missing_in_transcript(says, heard)
         if miss and not preview:           # 미리보기는 사람이 듣고 판단한다 → 보내되 표시
             _tg(f"⛔ [쇼츠] 받아쓰기 대조에서 폐기: 대본 숫자 {miss[:5]} 이(가) 음성에서 안 들려요.\n받아쓴 문장: {heard[:300]}")
-            save(d["id"], "rejected", why=f"whisper {miss[:5]}")
+            save(d["id"], "rejected", why=f"whisper {miss[:5]}", **ident(d, f))
             return 0
         if miss:
             note = f" ⚠ 받아쓰기에서 {miss[:5]} 이(가) 안 들림"
@@ -521,7 +554,7 @@ def main() -> int:
         _tg(f"🎬 [쇼츠 시험] {title}\n업로드 설정 전이라 올리지 않았어요. 영상은 실행 기록의 아티팩트에서 받으세요.\n{run}")
         return 0
     vid = upload(out, title, desc)
-    save(d["id"], "uploaded", video=vid)
+    save(d["id"], "uploaded", video=vid, **ident(d, f))
     _tg(f"🎬 [쇼츠] 공개로 올렸어요 — 확인해 주세요. 잘못됐으면 스튜디오에서 비공개로 바꾸면 돼요.\n{title}\n"
         f"https://youtube.com/shorts/{vid}")
     post_reel(out, title, desc)

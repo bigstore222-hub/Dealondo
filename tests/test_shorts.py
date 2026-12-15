@@ -162,3 +162,40 @@ def test_whisper_writes_cent_as_cm():
     for heard in ("지금 65달러 80cm야.", "지금 65달러 80센치야"):
         assert S.missing_in_transcript(sents, heard) == [], heard
     assert S.missing_in_transcript(sents, "지금 65달러 8cm야") == [65.8]
+
+
+def test_title_leads_with_landed_price_and_keeps_it_when_long():
+    d = deal(title="Sorel Joan Of Arctic Boots " + "Waterproof Insulated " * 8, brand="Sorel")
+    f = S.W.facts(d, 1319.3, NOW)
+    caps = [c for c, _, _ in S.script(d, f)]
+    title, _ = S.meta(d, f, caps, NOW)
+    assert title.startswith("한국 도착가 약 12만 3천 원 · 84% 할인") and title.endswith(" #shorts") and len(title) <= 100
+
+
+def test_card_first_frame_leads_with_pct_and_landed_price():
+    d = deal()
+    c = S.card_fields(d, S.W.facts(d, 1319.3, NOW), NOW)
+    assert c["PCT"] == "-84%" and c["LAND"] == "약 12만 3천 원" and c["RANGE"] == "도착가 범위 약 12만 3천 ~ 14만 2천 원"
+    html_ = S.page(c, "https://x/i.jpg", "캡션", 0, 3, "q")
+    assert html_.index("-84%") < html_.index("약 12만 3천 원") < html_.index("https://x/i.jpg") and not __import__("re").search(r"\{\{[A-Z_]+\}\}", html_)
+
+
+def test_candidates_season_and_variety():
+    def sd(id, title, brand, **kw):
+        return deal(id=id, title=title, brand=brand, **kw)
+    board = {"fx_usd_krw": 1319.3, "deals": [
+        sd("sandal", "Birkenstock Arizona Sandals", "Birkenstock", score=99),       # 겨울엔 뺀다
+        sd("etc", "Nike Air Max 90", "Nike", score=98),                             # 철 상관없음 → 뒤로
+        sd("boot", "Sorel Joan Of Arctic Boots", "Sorel", score=70),
+        sd("bag", "Michael Kors Leather Crossbody Bag", "Michael Kors", score=60),
+        sd("bag2", "Michael Kors Leather Crossbody Bag", "Michael Kors", score=59)]}   # 같은 상품(제목 동일)
+    got = [d["id"] for d, _ in S.candidates(board, {}, NOW)]
+    assert got == ["boot", "bag", "bag2", "etc"]       # 겨울: 부츠·가방이 앞, 샌들은 빠짐
+    assert "sandal" not in got
+    summer = dt.datetime(2026, 7, 10, tzinfo=S.KST)
+    assert "sandal" in [d["id"] for d, _ in S.candidates(board, {}, summer)]
+    # 방금 올린 게 소렐 부츠·같은 가방이면: 같은 상품은 빠지고, 같은 브랜드·품목군은 뒤로 밀린다
+    made = {"old": {"date": "2026-12-09", "status": "uploaded", "brand": "소렐", "group": "boot", "key": "x"},
+            "m": {"date": "2026-12-09", "status": "uploaded", "brand": "마이클 코어스", "group": "bag",
+                  "key": S.product_key(board["deals"][3])}}
+    assert [d["id"] for d, _ in S.candidates(board, made, NOW)] == ["etc", "boot"]
