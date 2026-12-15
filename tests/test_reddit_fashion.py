@@ -52,6 +52,32 @@ def test_filters_drop_weak_posts():
     assert sr.parse_listing(posts, "SneakerDeals", NOW) == []
 
 
+def test_pullpush_opt_in_uses_wrapped_listing(monkeypatch):
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    monkeypatch.delenv("REDDIT_CLIENT_SECRET", raising=False)
+    monkeypatch.setattr(sr.time, "sleep", lambda s: None)
+    fresh = _post("[Zappos] Hoka Clifton 9 - $90 (orig $145)", ts=datetime.now(timezone.utc).timestamp() - 600)
+    monkeypatch.setattr(sr, "_get_pullpush", lambda sub: _listing(fresh))
+    monkeypatch.delenv("REDDIT_PULLPUSH", raising=False)
+    assert sr.fetch_reddit_fashion() == []            # 기본 꺼짐
+    monkeypatch.setenv("REDDIT_PULLPUSH", "1")
+    rows = sr.fetch_reddit_fashion()
+    assert {d.source for d in rows} == {"reddit:frugalmalefashion", "reddit:sneakerdeals"}
+    assert all(d.price_list == 145.0 for d in rows)
+
+
+def test_all_subs_failing_raises(monkeypatch):
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    monkeypatch.setenv("REDDIT_PULLPUSH", "1")
+    monkeypatch.setattr(sr.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sr, "_get_pullpush", lambda sub: (_ for _ in ()).throw(TimeoutError("t")))
+    try:
+        sr.fetch_reddit_fashion()
+    except TimeoutError:
+        return
+    raise AssertionError("전부 실패하면 예외로 올라가야 source_run 에 실패가 남는다")
+
+
 def test_no_keys_returns_empty_without_network(monkeypatch):
     monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
     monkeypatch.delenv("REDDIT_CLIENT_SECRET", raising=False)

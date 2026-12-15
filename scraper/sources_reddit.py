@@ -28,6 +28,7 @@ MIN_SCORE = 10
 MAX_AGE_HOURS = 24
 LIMIT = 50
 REQUEST_TIMEOUT_SEC = 12
+PULLPUSH_TIMEOUT_SEC = 20
 
 _PRICE = re.compile(r"\$\s?(\d[\d,]*(?:\.\d{1,2})?)")
 _PCT = re.compile(r"(\d{1,2})\s?%\s*off", re.I)
@@ -119,19 +120,40 @@ def _get_listing(sub: str, token: str) -> dict:
         return json.loads(r.read())
 
 
+def pullpush_enabled() -> bool:
+    return os.environ.get("REDDIT_PULLPUSH") == "1"
+
+
+def _get_pullpush(sub: str) -> dict:
+    """Pullpush(Pushshift 미러, 무인증)의 최신 글을 Reddit 리스팅 모양으로 감싸 parse_listing 을 재사용한다.
+    shortcut: 2026-12-15 실측에서 검색 엔드포인트가 응답하지 않았다(루트만 200) → 기본 꺼짐(REDDIT_PULLPUSH=1 로 켠다).
+    켠 뒤 source_run 에 posted_at 이 24시간 안인 글이 실제로 들어오는지 확인하고, 계속 0건이면 끈다."""
+    q = urllib.parse.urlencode({"subreddit": sub, "size": LIMIT, "sort": "desc", "sort_type": "created_utc"})
+    req = urllib.request.Request(f"https://api.pullpush.io/reddit/search/submission/?{q}",
+                                 headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=PULLPUSH_TIMEOUT_SEC) as r:
+        posts = json.loads(r.read()).get("data") or []
+    return {"data": {"children": [{"data": p} for p in posts]}}
+
+
 def fetch_reddit_fashion() -> list:
-    """키 없으면 []. 서브 하나라도 성공하면 그 결과를 쓰고, 전부 실패하면 예외(source_run 에 실패로 남김)."""
-    if not (os.environ.get("REDDIT_CLIENT_ID") and os.environ.get("REDDIT_CLIENT_SECRET")):
-        return []
-    import reddit_price
-    token = reddit_price._auth_token()
-    if not token:
+    """OAuth 키가 있으면 공식 API, 없고 REDDIT_PULLPUSH=1 이면 Pullpush, 둘 다 아니면 [].
+    서브 하나라도 성공하면 그 결과를 쓰고, 전부 실패하면 예외(source_run 에 실패로 남김)."""
+    token = None
+    if os.environ.get("REDDIT_CLIENT_ID") and os.environ.get("REDDIT_CLIENT_SECRET"):
+        import reddit_price
+        token = reddit_price._auth_token()
+    if token:
+        get = lambda sub: _get_listing(sub, token)   # noqa: E731
+    elif pullpush_enabled():
+        get = _get_pullpush
+    else:
         return []
     rows: list = []
     ok, last_err = 0, None
     for sub in SUBS:
         try:
-            rows += parse_listing(_get_listing(sub, token), sub)
+            rows += parse_listing(get(sub), sub)
             ok += 1
         except Exception as e:
             last_err = e

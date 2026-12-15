@@ -288,7 +288,7 @@ def run_tier(tier: str, con) -> tuple[list, list]:
             return sources_shopify.fetch_shopify_deals()
         raw += _collect(con, tier, "shopify", "Shopify 스토어", _shopify)
         # 패션·스니커즈 딜 서브레딧(공식 OAuth). 키가 없으면 수집도 기록도 하지 않는다(0건 오경보 방지).
-        if os.environ.get("REDDIT_CLIENT_ID") and os.environ.get("REDDIT_CLIENT_SECRET"):
+        if (os.environ.get("REDDIT_CLIENT_ID") and os.environ.get("REDDIT_CLIENT_SECRET")) or os.environ.get("REDDIT_PULLPUSH") == "1":
             raw += _collect(con, tier, "reddit_fashion", "Reddit 패션 딜", sources.fetch_reddit_fashion)
         # CamelCamelCamel 아마존 가격 하락 RSS — 429 방지로 2시간 주기(T3)에 한 번만 부른다. CAMEL_RSS=0 으로 끈다.
         if os.environ.get("CAMEL_RSS", "1") != "0":
