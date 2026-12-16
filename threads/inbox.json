@@ -923,6 +923,120 @@
    "msg": 7365,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dg_k79SCR_G"
+  },
+  "cc00c51f": {
+   "created": "2026-12-16T18:30:13+09:00",
+   "url": "https://www.6pm.com/product/10004058",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10004058",
+    "title": "Evolution Simple Dome Regular Shorts",
+    "brand": "The North Face",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/61J3r3vSk5L._AC_SR255,340_.jpg",
+    "price_current": 50,
+    "price_list": 50.0,
+    "price_baseline": 50.0,
+    "price_alltime_low": 10.0,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 67036,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10004058",
+    "discount_pct": null,
+    "score": 97,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": 25,
+     "category": 20,
+     "bonus": 0,
+     "brand": 12
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-11T23:15:15.128153+00:00",
+    "last_seen": "2026-12-16T09:28:09.160297+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 32164.0,
+    "total_krw_max": 52207.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-16",
+    "checked_at": "2026-12-16T09:28:07+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 7,
+    "stock_signal": "",
+    "watch_at": "2026-12-16T08:58:32+00:00",
+    "title_kr": "노스페이스 반바지",
+    "id": "a61b7583e8",
+    "history": [
+     [
+      "2026-12-11",
+      10.0
+     ],
+     [
+      "2026-12-12",
+      10.0
+     ],
+     [
+      "2026-12-13",
+      10.0
+     ],
+     [
+      "2026-12-14",
+      10.0
+     ],
+     [
+      "2026-12-15",
+      10.0
+     ],
+     [
+      "2026-12-16",
+      10.0
+     ]
+    ]
+   },
+   "seen": "2026-12-16T18:30:03.375861+09:00",
+   "text": "🇺🇸 노스페이스 반바지 50불. 끝.",
+   "reply": "상품 링크: https://www.6pm.com/product/10004058\n품절이면 댓글로 알려주세요.",
+   "notes": [
+    "가격이 바뀌었어요: $10 → $50 (상품 페이지 기준)",
+    "[품질] 정가($50)보다 싸지 않아요. 가격이 안 내렸거나 올랐어요."
+   ],
+   "angle": "한줄",
+   "hook": "한줄3",
+   "already": false,
+   "photo_msg": 7378,
+   "msg": 7379,
+   "status": "canceled"
   }
  },
  "done_updates": [
@@ -1125,7 +1239,8 @@
   303763658,
   303763659,
   303763660,
-  303763661
+  303763661,
+  303763662
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1209,7 +1324,8 @@
   "2026-12-14-저녁": "e0ace02c",
   "2026-12-15-점심": "3044d54a",
   "2026-12-15-저녁": "d6ba1ec9",
-  "2026-12-16-점심": "22a726b4"
+  "2026-12-16-점심": "22a726b4",
+  "2026-12-16-저녁": "cc00c51f"
  },
  "picked_urls": [
   "6pm.com/product/9961271",
@@ -1293,14 +1409,10 @@
   "nordstromrack.com/s/ferragamo-55mm-gancini-teacup-sunglasses/8760353",
   "zappos.com/product/10056471",
   "shop.simon.com/products/jet-set-small-signature-logo-camera-crossbody-bag-3",
-  "shop.simon.com/products/greta-small-leather-satchel"
+  "shop.simon.com/products/greta-small-leather-satchel",
+  "6pm.com/product/10004058"
  ],
  "runs": [
-  {
-   "at": "2026-12-14T12:23:11+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-14T13:37:05+09:00",
    "updates": 2,
@@ -1494,6 +1606,11 @@
   {
    "at": "2026-12-16T18:02:29+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-16T18:33:50+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -2391,76 +2508,6 @@
   }
  },
  "board_picks": {
-  "shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag": {
-   "created": "2026-12-09T18:30:11+09:00",
-   "url": "https://shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag",
-   "deal": {
-    "source": "shop.simon.com",
-    "source_tier": "T3",
-    "url": "https://shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag",
-    "title": "Ashton Extra-Small Signature Logo Camera Crossbody Bag",
-    "brand": "Michael Kors",
-    "category": "premium_fashion",
-    "image": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7e619ab2446c43279031b38cc756b380.jpg?v=1785357354",
-    "price_current": 69.0,
-    "price_list": 328.0,
-    "price_baseline": null,
-    "price_alltime_low": 69.0,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 91004,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "api",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag",
-    "discount_pct": 79.0,
-    "score": 96,
-    "score_breakdown": {
-     "discount_depth": 35,
-     "price_history": 25,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-04T03:14:42.701126+00:00",
-    "last_seen": "2026-12-09T09:01:23.325421+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "마이클 코어스 크로스백",
-    "id": "66da6ac1ed",
-    "history": [
-     [
-      "2026-12-04",
-      69.0
-     ],
-     [
-      "2026-12-08",
-      69.0
-     ],
-     [
-      "2026-12-09",
-      69.0
-     ]
-    ]
-   }
-  },
   "nordstrom.com/s/leather-logo-fleece-hoodie/7942881": {
    "created": "2026-12-09T21:20:29+09:00",
    "url": "https://www.nordstrom.com/s/leather-logo-fleece-hoodie/7942881?color=444444RBCM&size=small",
