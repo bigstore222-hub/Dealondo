@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       preview:
-        description: '미리보기만(유튜브·인스타에 올리지 않고 아티팩트로)'
+        description: '미리보기만(올리지 않고 텔레그램으로만). 끄면 바로 업로드'
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: dealondo-shorts
