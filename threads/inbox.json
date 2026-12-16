@@ -1432,11 +1432,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-14T12:02:16+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-14T12:04:33+09:00",
    "updates": 0,
    "errors": []
@@ -1628,6 +1623,11 @@
   },
   {
    "at": "2026-12-16T12:02:01+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-16T12:11:31+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1969,6 +1969,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dg96EV9iZZ0",
     "error": ""
+   },
+   "2026-12-16-lunch": {
+    "tries": 1,
+    "at": "2026-12-16T12:10:11+09:00",
+    "id": "D202612161210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg_mxmOiQDF",
+    "error": ""
    }
   },
   "log": [
@@ -2307,6 +2315,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dg96EV9iZZ0",
     "first_line": "일본 아마존 빅세일이 시작되는 시간대는?! 보통 오전 9시예요."
+   },
+   {
+    "at": "2026-12-16T12:10:11+09:00",
+    "id": "D202612161210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/Dg_mxmOiQDF",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
  },
