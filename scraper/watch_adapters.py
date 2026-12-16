@@ -7,7 +7,9 @@ watch_adapters.py — 판매처별 상태 추출기 (deal_watch.py 가 쓴다)
   Shopify 계열           /products/<handle>.js 공식 JSON (simon·dkny·endclothing 등)
   ProductGroup JSON-LD   변형마다 offers 가 달린 구조(endclothing·dkny)
 안 만드는 곳(데이터를 받을 수 없음 — 우회하지 않는다)
-  nordstromrack.com · nordstrom.com   Imperva 챌린지 화면(빈 title + istlWasHere 스크립트)만 온다
+  nordstromrack.com                   상품 페이지는 Imperva 챌린지 화면(빈 title + istlWasHere)만 온다
+                                      → 세일 목록(/clearance)에 아직 있는지로만 확인한다(listing). 우회하지 않는다.
+  nordstrom.com
   macys.com                           robots.txt 가 이 UA 를 막는다(polite.get → -1)
   jomashop.com                        상품 데이터가 없는 SPA 껍데기
   → 이들은 계속 '미확인'이다. 제휴 피드(watchlist.py 의 affiliate_feed 전략)로만 풀 수 있다.
@@ -22,6 +24,9 @@ import polite
 import product_page as pp
 
 AVAILABLE, SOLD_OUT, ENDED, UNKNOWN = "available", "sold_out", "ended", "unknown"
+BLIND_HOSTS = ("nordstromrack.com", "nordstrom.com", "macys.com", "jomashop.com")   # 상품 페이지로 확인 불가 → 연속 실패 점검 알림 제외
+LISTING_HOSTS = ("nordstromrack.com",)
+_listing_cache: dict = {}
 SIGNAL_MAX = 5          # 남은 수량이 이 이하일 때만 '재고 임박'
 
 
@@ -141,3 +146,37 @@ def shopify(url: str) -> dict | None:
         return result(SOLD_OUT, how="shopify")
     cents = [v["price"] for v in live if isinstance(v.get("price"), (int, float))]
     return result(AVAILABLE, min(cents) / 100 if cents else None, None, how="shopify")   # .js 는 통화를 안 준다
+
+
+def _host(url: str) -> str:
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def is_blind(url: str) -> bool:
+    h = _host(url)
+    return any(h == d or h.endswith("." + d) for d in BLIND_HOSTS)
+
+
+def _listing_prices(host: str) -> dict:
+    """세일 목록 페이지를 프로세스당 한 번만 읽어 {상품 경로: 현재가}. 실패해도 빈 표를 캐시한다(재시도 폭주 방지)."""
+    if host not in _listing_cache:
+        import parsers
+        import watchlist
+        prices: dict = {}
+        site = next((s for s in watchlist.load() if s.domain == host), None)
+        for u in (site.sale_urls if site else []):
+            st, body, _ = polite.get(u)
+            if st == 200 and body:
+                for r in parsers.nordstrom(body, site):
+                    prices[urlparse(r["url"]).path.rstrip("/")] = r["price_current"]
+        _listing_cache[host] = prices
+    return _listing_cache[host]
+
+
+def listing(url: str) -> dict | None:
+    """상품 페이지가 막힌 판매처: 세일 목록에 있으면 구매가능(+가격), 없으면 판정 불가(품절 단정 안 함)."""
+    host = _host(url)
+    if host not in LISTING_HOSTS:
+        return None
+    price = _listing_prices(host).get(urlparse(url).path.rstrip("/"))
+    return result(AVAILABLE, price, "USD", how="listing") if price else result(how="listing: 목록에 없음")

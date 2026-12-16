@@ -101,7 +101,12 @@ def check(url: str) -> dict:
     shop = wa.shopify(url)                              # Shopify 는 공식 JSON 이 가장 정확하다
     if shop:
         return shop
+    lst = wa.listing(url)                               # 상품 페이지가 챌린지인 곳(노드스트롬랙)은 세일 목록으로 확인
+    if lst:
+        return lst
     st, body, final = polite.get(url)
+    if final and "oosRedirected=true" in final:         # 6pm·Zappos: 품절 상품은 검색 화면으로 돌려보낸다(사이트가 주는 명시 신호)
+        return _result(SOLD_OUT, how="oos-redirect")
     if st in (404, 410):
         return _result(ENDED, how=f"HTTP {st}")
     if st != 200 or not body:
@@ -233,7 +238,7 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
         # 품절·가격변동은 딜보드에만 반영(_apply). 운영자 알림은 품절에서 풀린 재입고만.
         if changed and prev.get("status") in (SOLD_OUT, ENDED) and status == AVAILABLE:
             lines.append(_line(row, prev, state[k]))
-        if fails == ALERT_FAIL:
+        if fails == ALERT_FAIL and not wa.is_blind(row["url"]):   # 구조적으로 못 읽는 곳은 매번 '미확인'이 정상
             broken.append(urlparse(row["url"]).netloc)
     con.commit()
     for r in targets:

@@ -275,3 +275,26 @@ def test_unknown_currency_price_far_off_is_ignored():
     # endclothing 처럼 .js 가 통화를 안 주고 지역 통화(KRW)로 오면 가격 변동으로 보지 않는다
     r = dw._result(dw.AVAILABLE, 58000.0, None)
     assert dw.judge({}, row(price=42.0), r) == (dw.AVAILABLE, None, False)
+
+
+# ---- 6pm 품절 리다이렉트 · 노드스트롬랙 목록 기반 ----
+def test_oos_redirect_is_sold_out(monkeypatch):
+    monkeypatch.setattr(dw.polite, "get", lambda u: (200, "<html>search</html>", "https://www.6pm.com/search?oosRedirected=true&term=x"))
+    assert dw.check("https://www.6pm.com/product/1")["status"] == dw.SOLD_OUT
+
+
+def test_nordstromrack_uses_listing_not_product_page(monkeypatch):
+    monkeypatch.setattr(dw.wa, "_listing_cache", {"nordstromrack.com": {"/s/a-b/1": 49.9}})
+    monkeypatch.setattr(dw.polite, "get", lambda u: (_ for _ in ()).throw(AssertionError("상품 페이지는 읽지 않는다")))
+    r = dw.check("https://www.nordstromrack.com/s/a-b/1?x=1")
+    assert (r["status"], r["price"]) == (dw.AVAILABLE, 49.9)
+    assert dw.check("https://www.nordstromrack.com/s/gone/2")["status"] == dw.UNKNOWN   # 목록에 없다고 품절로 단정하지 않는다
+
+
+def test_blind_host_failures_do_not_alert():
+    con, sent, r = db(), [], row(urgency="FLASH", url="https://www.nordstromrack.com/s/x/9")
+    t = NOW
+    for _ in range(dw.ALERT_FAIL):
+        t += 3600 * 16
+        dw.watch([r], con, send=lambda x, p=False: sent.append(x), now=t, check_fn=lambda u: res(dw.UNKNOWN))
+    assert not sent
