@@ -84,3 +84,17 @@ def test_instagram_card_shows_landed_total():
     assert "배송비 별도" in IG.deal_body(deal("Shirt", brand="Vince"), f, 1, 3, now)
     cap = IG.caption([(d, f)], now)
     assert "예: Vince" not in cap and "저장해 두고" in cap
+
+
+def test_instagram_hot_brand_filter():
+    assert all(IG.is_hot(deal("x", brand=b)) for b in ("Nike", "UGG", "Coach", "The North Face", "Lululemon"))
+    assert not any(IG.is_hot(deal("x", brand=b)) for b in ("Vince", "AllSaints", "Stuart Weitzman", "Free People"))
+    assert IG.is_hot(deal("Bose QC Headphones", brand=""))
+
+
+def test_instagram_pick_puts_hot_brands_first():
+    import json
+    data = json.loads((IG.ROOT / "deals.json").read_text(encoding="utf-8"))
+    now = dt.datetime.fromisoformat(max(d.get("last_seen") or d["detected_at"] for d in data["deals"]))
+    out = IG.pick(None, 5, now)
+    assert out and all(IG.is_hot(d) for d, _ in out[:3]) or len(out) < 3

@@ -27,6 +27,19 @@ REPEAT_DAYS = 7
 TAGS = "#미국직구 #해외직구 #직구꿀팁 #직구추천 #딜온도"
 
 FASHION = {"premium_fashion", "sports_outdoor", "watch_misc", "kids"}
+
+# 직구족이 실제로 찾아 사는 브랜드(brands.py 의 canonical 이름). 사전에 있다는 것만으로는 부족하다 —
+# Vince·AllSaints 처럼 할인율만 큰 컨템포러리가 5장을 채우면 "무명 브랜드만 모았다"는 말을 듣는다.
+HOT_BRANDS = {
+    "Nike", "Adidas", "New Balance", "Asics", "Puma", "Under Armour", "Hoka", "On Running", "Salomon",
+    "Lululemon", "The North Face", "Patagonia", "Arc'teryx", "Columbia", "Canada Goose", "Moncler",
+    "UGG", "Birkenstock", "Dr. Martens", "Converse", "Vans", "Crocs", "Timberland", "Levi's", "Carhartt",
+    "Polo Ralph Lauren", "Lauren Ralph Lauren", "Calvin Klein", "Tommy Hilfiger",
+    "Coach", "Michael Kors", "Kate Spade", "Tory Burch", "Longchamp", "Tumi",
+    "Gucci", "Prada", "Burberry", "Balenciaga", "Saint Laurent", "Bottega Veneta", "Ferragamo",
+    "Ray-Ban", "Oakley", "Seiko", "Casio", "Lego", "Yeti",
+}
+HOT_TECH = ("apple", "airpods", "sony", "bose", "dyson", "samsung", "nintendo", "logitech", "anker", "garmin")
 DEAL_SITES = ("slickdeals.net", "dealnews.com", "dealsofamerica", "/search", "/sale")
 
 
@@ -94,6 +107,16 @@ def interest(d: dict, f: dict, posts: list, product_views: dict) -> float:
     return pop + own + tier + value + (f["pct"] or 0) / 10
 
 
+def is_hot(d: dict) -> bool:
+    """직구족이 관심 가질 브랜드인가 (HOT_BRANDS, 테크는 이름 포함 여부)."""
+    import brands
+    name = d.get("brand") or ""
+    if brands.lookup(name)[1] in HOT_BRANDS:
+        return True
+    t = f"{name} {d.get('title') or ''}".lower()
+    return any(re.search(rf"(?<![a-z]){x}(?![a-z])", t) for x in HOT_TECH)
+
+
 def _posted_drafts(st: dict) -> list[dict]:
     """텔레그램으로 보내 스레드에 올린 딜(딜보드에 없을 수 있다). 확인 시각 = 미리보기를 만든 때."""
     import brands
@@ -140,15 +163,17 @@ def pick(st: dict | None = None, n: int = N_DEALS, now: dt.datetime | None = Non
         urls.add(f["url_key"])
         cands.append((d, f))
     cands.sort(key=lambda x: (interest(x[0], x[1], posts, product_views), x[0].get("score") or 0), reverse=True)
-    out, brands = [], set()
-    for d, f in cands:
-        keys = {re.sub(r"[\s\-_.'&]", "", x.lower()) for x in (d.get("brand") or "", f.get("brand") or "") if x}
-        if keys & brands:                      # 'AllSaints'·'All Saints'·'올세인츠' 를 같은 브랜드로
-            continue
-        brands |= keys
-        out.append((d, f))
-        if len(out) >= n:
-            break
+    out, seen = [], set()
+    # 인기 브랜드 딜을 먼저 n개까지 채우고, 모자라면 MIN_DEALS 까지만 그 밖의 딜로 메운다.
+    for hot, limit in ((True, n), (False, MIN_DEALS)):
+        for d, f in cands:
+            if len(out) >= limit:
+                break
+            keys = {re.sub(r"[\s\-_.'&]", "", x.lower()) for x in (d.get("brand") or "", f.get("brand") or "") if x}
+            if is_hot(d) != hot or keys & seen:        # 'AllSaints'·'All Saints'·'올세인츠' 를 같은 브랜드로
+                continue
+            seen |= keys
+            out.append((d, f))
     return out
 
 
