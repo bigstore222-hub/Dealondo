@@ -146,24 +146,23 @@ def script(d: dict, f: dict, turn: int = 0) -> list[tuple[str, str, str]]:
                   f"어, 맞아. 정가 {usd_spoken(f['was'])}짜리가, 지금 {usd_spoken(f['now'])}.", "a"))
     else:
         s.append((f"어, 지금 {W.usd(f['now'])}", f"어, 맞아. 지금 {usd_spoken(f['now'])}야.", "a"))
+    # 15~18초 목표: 장면마다 2~3초. 배송비·관부가세 문답을 한 쌍으로 합친다(12/16 YouTube 분석: 22초는 길다)
+    duty_say = f"{f['limit']}달러 {'이하라서 관부가세는 없어' if f['free'] else '넘어서 관부가세는 붙어'}"
     if lo:
-        s.append(("에이, 배송비에서 뒤통수치는 거 아냐?", "에이… 또 배송비에서 뒤통수치는 거 아냐?", "q"))
         rng = f"{won_plain(lo).removesuffix(' 원')} ~ {won_plain(hi)}" if hi else won_plain(lo)
         said = f"{won_plain(lo)}에서 {won_plain(hi)} 사이" if hi else f"{won_plain(lo)} 정도"
-        s.append(("배대지 배송비는 따로 들어", "음, 배대지 배송비는 따로 드는 거 맞아.", "a"))
-        s.append(("그래서 다 합치면?", "그래서, 다 합치면 얼만데?", "q"))
-        s.append((f"배송비까지 약 {rng}", f"배송비까지 넣어서, 약 {said}.", "a"))
+        s.append(("배대지 배송비는\n따로 붙지 않아?", "근데 배대지 배송비는 따로 붙잖아?", "q"))
+        s.append((f"배송비까지 약 {rng}", f"맞아. 배송비까지 넣으면 약 {said}. {duty_say}.", "a"))
     else:
-        s.append(("해외직구는 좀 번거롭잖아", "근데 해외직구는… 좀 번거롭잖아.", "q"))
-        s.append((f"그건 맞아\n관부가세까지 약 {won_plain(f['krw_eff'])}",
-                  f"그건 맞아. 대신 관부가세까지 쳐도 약 {won_plain(f['krw_eff'])}이야.", "a"))
-    s.append(("관세 폭탄은?", "관세는? 나중에 또 내라 그러는 거 아니지?", "q"))
-    s.append((f"{f['limit']}달러 이하 · 관부가세 없음", f"아니야. {f['limit']}달러 이하라서 관부가세 없어.", "a") if f["free"]
-             else (f"{f['limit']}달러 초과 · 관부가세 있음", f"아, 그건 붙어. {f['limit']}달러 넘거든.", "a"))
+        s.append(("관부가세까지\n하면 얼마야?", "관부가세까지 하면 얼마야?", "q"))
+        s.append((f"관부가세까지 약 {won_plain(f['krw_eff'])}",
+                  f"약 {won_plain(f['krw_eff'])}이야. {duty_say}.", "a"))
     worse = bool(f["kr"] and top and not cheaper and (lo or top) > f["kr"])
     pool, who = (OUTRO_PASS, "aq") if worse else (OUTRO_BUY, "qa")
     kr = won_plain(f["kr"]) if worse else ""
     s += [(cap.format(kr=kr), say.format(kr=kr), w) for (cap, say), w in zip(pool[turn % len(pool)], who)]
+    if not worse:      # 마지막 장면에 댓글 유도(반응 신호 0 이었다). 자막만, 읽지는 않는다
+        s[-1] = (s[-1][0] + "\n살까, 패스? 댓글로!", *s[-1][1:])
     return s
 
 

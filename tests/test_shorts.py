@@ -44,9 +44,10 @@ def test_script_passes_gate_and_wrong_number_fails():
     allowed = S.allowed_numbers(d, f)
     assert S.gate([*caps, *sents, title, desc, *map(str, card.values())], allowed) == []
     assert caps[1].endswith("$498 → $79") and "498달러" in sents[1]         # 자막과 대본 분리
-    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[5]
-    assert whos == ["q", "a"] * 5                                       # 번갈아 말한다
-    assert "뒤통수" in sents[2] and "따로" in sents[3]                   # 총액보다 단점 먼저
+    assert "84% 할인" in sents[0] and "12만 3천 원에서 14만 2천 원" in sents[3]
+    assert whos == ["q", "a"] * 3 and len(sents) == 6                   # 번갈아 말한다, 6장면(15초대)
+    assert "따로" in sents[2] and "관부가세" in sents[3]                 # 총액보다 단점 먼저, 관부가세는 같은 장면
+    assert caps[-1].endswith("댓글로!") and "댓글" not in sents[-1]      # 댓글 유도는 자막만
     assert S.gate(["지금 85% 할인이에요."], allowed) == [85]            # 원본에 없는 할인율
     assert S.gate(["한국 도착가는 약 9만 원"], allowed) == [90000]
 
@@ -71,7 +72,7 @@ def test_intro_outro_variants():
             title, desc = S.meta(d, f, caps, NOW)
             assert S.gate([*caps, *sents, title, desc], S.allowed_numbers(d, f)) == [], (name, turn, sents)
             tail = ["a", "q"] if name == "pass" else ["q", "a"]
-            assert whos == ["q", "a"] * 4 + tail and not any("{" in t for t in caps + sents), (name, turn)
+            assert whos == ["q", "a"] * 2 + tail and not any("{" in t for t in caps + sents), (name, turn)
             seen.append((sents[0], sents[-2]))
         assert all(a[0] != b[0] and a[1] != b[1] for a, b in zip(seen, seen[1:])), name   # 연달아 같은 틀 없음
         assert len(set(seen)) == 12, name

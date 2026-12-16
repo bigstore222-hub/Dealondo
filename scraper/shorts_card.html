@@ -10,38 +10,33 @@ body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans 
 .k span{color:#80869A;font-weight:500}
 /* 첫 프레임: 할인율과 한국 도착가가 가장 크다. 상품 사진은 작게 */
 .hero{margin-top:36px}
-.hero .p{font-size:200px;font-weight:900;line-height:1;letter-spacing:-.04em;color:#F5C542}
+.hero .p{font-size:170px;font-weight:900;line-height:1;letter-spacing:-.04em;color:#F5C542}
 .hero .l{font-size:38px;color:#A7ABB8;margin-top:10px}
-.hero .v{font-size:100px;font-weight:900;line-height:1.1;letter-spacing:-.04em;white-space:nowrap;color:#F28C28}
-.top{display:flex;gap:32px;margin-top:32px;align-items:center}
-.thumb{width:170px;height:170px;border-radius:24px;background:#fff center/contain no-repeat;flex:none}
-.b{font-size:42px;font-weight:900;color:#F5C542;word-break:keep-all}
-.i{font-size:38px;font-weight:700;margin-top:6px;line-height:1.3;word-break:keep-all}
-.price{margin-top:24px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.price s{font-size:38px;color:#80869A}
-.price b{font-size:68px;font-weight:900;letter-spacing:-.03em}
-.land{margin:24px 0 28px;padding:22px 34px;border-radius:26px;background:#262A38}
-.land .r{font-size:36px;font-weight:700;white-space:nowrap}
-.land .r:empty{display:none}
-.land .d{font-size:32px;color:#A7ABB8;margin-top:8px;word-break:keep-all}
+.hero .v{font-size:88px;font-weight:900;line-height:1.1;letter-spacing:-.04em;white-space:nowrap;color:#F28C28}
+/* 상품 사진을 크게(화면의 약 1/5) — 글자는 줄인다 */
+.thumb{width:100%;height:360px;margin-top:28px;border-radius:28px;background:#fff center/contain no-repeat}
+.top{display:flex;gap:20px;margin-top:20px;align-items:baseline}
+.b{font-size:42px;font-weight:900;color:#F5C542;word-break:keep-all;flex:none}
+.i{font-size:38px;font-weight:700;line-height:1.3;word-break:keep-all;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.price{margin-top:8px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.price s{font-size:36px;color:#80869A}
+.price b{font-size:60px;font-weight:900;letter-spacing:-.03em}
+.land{margin:14px 0 28px}
+.land .d{font-size:32px;color:#A7ABB8;word-break:keep-all}
 /* 말풍선: 묻는 친구는 왼쪽 노랑, 답하는 친구는 오른쪽 어두운 색 */
 .cap{margin-top:auto;max-width:90%;font-size:56px;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;
      white-space:pre-line;padding:34px 42px;border-radius:44px}
 .cap.q{align-self:flex-start;background:#F5C542;color:#1C1F2B;border-bottom-left-radius:8px}
 .cap.a{align-self:flex-end;background:#3A4054;border-bottom-right-radius:8px}
-.step{margin-top:40px;display:flex;gap:14px}
-.step i{flex:1;height:10px;border-radius:5px;background:#333849}
-.step i.on{background:#F28C28}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;font-size:38px;font-weight:900}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font-size:38px;font-weight:900}
 .foot small{font-size:32px;font-weight:500;color:#8A8F9E}
 </style></head><body>
 <div class="k">해외직구 실제 도착가<span>{{DATE}} 기준</span></div>
 <div class="hero"><div class="p">{{PCT}}</div><div class="l">{{LAND_LABEL}}</div><div class="v">{{LAND}}</div></div>
-<div class="top"><div class="thumb" style="background-image:url('{{THUMB}}')"></div>
-  <div><div class="b">{{BRAND}}</div><div class="i">{{ITEM}}</div></div></div>
+<div class="thumb" style="background-image:url('{{THUMB}}')"></div>
+<div class="top"><div class="b">{{BRAND}}</div><div class="i">{{ITEM}}</div></div>
 <div class="price">{{WAS}}<b>{{NOW}}</b></div>
-<div class="land"><div class="r">{{RANGE}}</div><div class="d">{{DUTY}}</div></div>
+<div class="land"><div class="d">{{DUTY}}</div></div>
 <div class="cap {{WHO}}">{{CAPTION}}</div>
-<div class="step">{{STEP}}</div>
 <div class="foot"><div>딜온도 D°</div><small>가격은 수시로 바뀌어요</small></div>
 </body></html>
