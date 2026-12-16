@@ -932,6 +932,48 @@
    },
    "status": "waiting_price",
    "msg": 7395
+  },
+  "e8c781de": {
+   "created": "2026-12-17T03:25:29+09:00",
+   "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+   "hint": {
+    "at": 1797445507,
+    "title": "Polo Ralph Lauren Matte Perpetual Wvn Puffer Jac"
+   },
+   "status": "replaced",
+   "msg": 7400
+  },
+  "cbc8850b": {
+   "created": "2026-12-17T03:26:08+09:00",
+   "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+   "deal": {
+    "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+    "source": "nordstrom.com",
+    "store_name": "Nordstrom",
+    "title": "Matte Perpetual Wvn Puffer Jac",
+    "brand": "Polo Ralph Lauren",
+    "category": "etc",
+    "price_current": 160.79,
+    "price_list": 268.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+    "discount_pct": 40,
+    "krw_effective": 215573
+   },
+   "seen": "2026-12-17T03:26:00.220376+09:00",
+   "text": "🇺🇸 폴로 랄프로렌 패딩 21만 원대. 사요, 말아요?",
+   "reply": "상품 링크: https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium\n링크 여기요.",
+   "notes": [
+    "직접 알려주신 가격으로 썼어요."
+   ],
+   "angle": "질문",
+   "hook": "질문2",
+   "already": false,
+   "img_ok": false,
+   "msg": 7401,
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DhBPnPzEqNe"
   }
  },
  "done_updates": [
@@ -1134,7 +1176,9 @@
   303763663,
   303763664,
   303763665,
-  303763666
+  303763666,
+  303763667,
+  303763668
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1307,11 +1351,6 @@
   "6pm.com/product/10004058"
  ],
  "runs": [
-  {
-   "at": "2026-12-14T20:25:08+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-14T21:01:31+09:00",
    "updates": 0,
@@ -1505,6 +1544,11 @@
   {
    "at": "2026-12-17T03:04:50+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-17T03:28:34+09:00",
+   "updates": 2,
    "errors": []
   }
  ],
@@ -5894,6 +5938,25 @@
     "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247&upc_ID=54797285&Quantity=1&seqNo=6&EXTRA_PARAMETER=BAG&pickInStore=false&sameDay=false&swatchColor=Office+Blue+Heather",
     "discount_pct": 66,
     "krw_effective": 53615
+   }
+  },
+  "nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892": {
+   "created": "2026-12-17T03:26:08+09:00",
+   "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+   "deal": {
+    "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+    "source": "nordstrom.com",
+    "store_name": "Nordstrom",
+    "title": "Matte Perpetual Wvn Puffer Jac",
+    "brand": "Polo Ralph Lauren",
+    "category": "etc",
+    "price_current": 160.79,
+    "price_list": 268.0,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
+    "discount_pct": 40,
+    "krw_effective": 215573
    }
   }
  }
