@@ -1297,11 +1297,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-14T12:15:35+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-14T12:23:11+09:00",
    "updates": 2,
    "errors": []
@@ -1493,6 +1488,11 @@
   },
   {
    "at": "2026-12-16T15:02:08+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-16T18:02:29+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2391,179 +2391,6 @@
   }
  },
  "board_picks": {
-  "nordstromrack.com/s/vince-dress-cardigan/9373020": {
-   "created": "2026-12-09T15:27:57+09:00",
-   "url": "https://www.nordstromrack.com/s/vince-dress-cardigan/9373020",
-   "deal": {
-    "url": "https://www.nordstromrack.com/s/vince-dress-cardigan/9373020",
-    "source": "nordstromrack.com",
-    "store_name": "Nordstrom Rack",
-    "title": "Dress Cardigan",
-    "brand": "Vince",
-    "category": "etc",
-    "price_current": 103.96,
-    "price_list": 348.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.nordstromrack.com/s/vince-dress-cardigan/9373020",
-    "discount_pct": 70,
-    "krw_effective": 137113,
-    "kr_lowest_price": null
-   }
-  },
-  "nordstromrack.com/s/gucci-novelty-sunglasses/9229568": {
-   "created": "2026-12-09T17:23:34+09:00",
-   "url": "https://www.nordstromrack.com/s/gucci-novelty-sunglasses/9229568",
-   "deal": {
-    "source": "nordstromrack.com",
-    "source_tier": "T2",
-    "url": "https://www.nordstromrack.com/s/gucci-novelty-sunglasses/9229568",
-    "title": "57mm Cat Eye Sunglasses",
-    "brand": "Gucci Novelty Sunglasses",
-    "category": "watch_misc",
-    "image": "https://n.nordstrommedia.com/it/6418f84e-d62a-4b53-8c07-9efea1d70a25.jpeg?h=368&w=240&dpr=2",
-    "price_current": 99.99,
-    "price_list": 590.0,
-    "price_baseline": 590.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 131877,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.nordstromrack.com/s/gucci-novelty-sunglasses/9229568",
-    "discount_pct": 83.1,
-    "score": 82,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": null,
-     "category": 15,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-09T08:17:39.128434+00:00",
-    "last_seen": "2026-12-11T02:18:52.153398+00:00",
-    "posted_at": "",
-    "signals": {
-     "editor_pick": true
-    },
-    "total_krw_min": null,
-    "total_krw_max": null,
-    "cost_basis": "",
-    "duty_free_status": "",
-    "rate_version": "",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "",
-    "checked_at": "",
-    "v2_publish": null,
-    "pass_reason": "",
-    "rules_version": "",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "",
-    "obs_n": 0,
-    "title_kr": "구찌 선글라스",
-    "id": "bc5e5e3439",
-    "history": [
-     [
-      "2026-12-09",
-      99.99
-     ],
-     [
-      "2026-12-10",
-      99.99
-     ],
-     [
-      "2026-12-11",
-      99.99
-     ]
-    ]
-   }
-  },
-  "nordstromrack.com/s/ugg-m-knit-tech-glove-and-hat-gift/9205349": {
-   "created": "2026-12-09T17:23:42+09:00",
-   "url": "https://www.nordstromrack.com/s/ugg-m-knit-tech-glove-and-hat-gift/9205349",
-   "deal": {
-    "source": "nordstromrack.com",
-    "source_tier": "T2",
-    "url": "https://www.nordstromrack.com/s/ugg-m-knit-tech-glove-and-hat-gift/9205349",
-    "title": "Knit Beanie and Tech Gloves Set",
-    "brand": "Ugg M Knit",
-    "category": "premium_fashion",
-    "image": "https://n.nordstrommedia.com/it/9cbf7cb0-30cd-478f-99b7-67309872bc36.jpeg?h=368&w=240&dpr=2",
-    "price_current": 37.47,
-    "price_list": 95.0,
-    "price_baseline": 95.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 49419,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.nordstromrack.com/s/ugg-m-knit-tech-glove-and-hat-gift/9205349",
-    "discount_pct": 60.6,
-    "score": 76,
-    "score_breakdown": {
-     "discount_depth": 30,
-     "price_history": null,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-09T08:17:39.128434+00:00",
-    "last_seen": "2026-12-09T08:17:43.291368+00:00",
-    "posted_at": "",
-    "signals": {},
-    "title_kr": "Ugg M Knit 장갑",
-    "id": "0321ea0eb0",
-    "history": [
-     [
-      "2026-12-09",
-      37.47
-     ]
-    ]
-   }
-  },
   "shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag": {
    "created": "2026-12-09T18:30:11+09:00",
    "url": "https://shop.simon.com/products/ashton-extra-small-signature-logo-camera-crossbody-bag",
