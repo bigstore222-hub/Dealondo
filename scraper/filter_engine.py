@@ -784,7 +784,9 @@ def score_deal(deal: Deal) -> Deal:
     #   프론트페이지 진입 → +6 (이미 뜬 딜이라 '확신' 신호. 늦었을 수 있어 가점만)
     r = sd_rising(deal)
     sig = deal.signals or {}
-    if r:
+    # 할인율 40%+ 일 때만 하한 적용(투표 하한과 동일). 정가 미상·소폭 할인 딜은 반응이 빨라도 가격 근거가 없다
+    # (12/16 ASUS ROG 데스크톱: 할인율 null 인데 18표만으로 28→74점 HOT).
+    if r and (deal.discount_pct or 0) >= 40:
         floor_ = 86 if r == "surge" else 74
         if deal.score < floor_:
             deal.score = floor_

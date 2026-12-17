@@ -42,12 +42,26 @@ def test_sd_surge_low_discount_not_alerted():
         title="Nike Men's Air Trainer Huarache Shoes (Challenge Red/Black) $67.50 + Free S&H",
         price_current=67.5, price_list=90, frontpage=True,
         signals={"sd_hot_origin": True, "sd_votes": 60, "sd_velocity": 40, "sd_age_min": 60}))
-    assert (d.score, d.urgency, d.discount_pct) == (92, "FLASH", 25)
+    # 12/17 이후: 할인 40% 미만이면 급상승 하한 자체를 적용하지 않는다(점수 46, 긴급도 없음)
+    assert (d.score, d.urgency, d.discount_pct) == (46, "", 25)
+    assert "slickdeals" not in d.score_breakdown
+    d.score, d.urgency = 92, "FLASH"        # 알림 게이트(2차 방어)는 예전 점수로도 막히는지 따로 확인
     assert ag.worth_alert(d) == (False, "할인 25% < 40%")
     d.discount_pct = 40
     assert ag.worth_alert(d) == (True, "")
     d.discount_pct = None
     assert ag.worth_alert(d) == (False, "할인율 모름")
+
+
+def test_sd_rising_floor_needs_discount():
+    # 12/16 ASUS ROG 데스크톱: 정가 없음(할인율 null) + 18표/83분 급상승 + 프론트페이지 = 80점 HOT 이었다
+    sig = {"sd_hot_origin": True, "sd_votes": 18, "sd_velocity": 13, "sd_age_min": 83}
+    kw = dict(source="slickdeals:slickdeals.net", source_tier="T1", brand="ASUS", frontpage=True,
+              title="ASUS ROG Desktop: Ryzen 9 9950X3D, RX 9070 XT 16GB $2800 + Free S&H", price_current=2800.0)
+    d = fe.score_deal(fe.Deal(url="http://x/rog", signals=dict(sig), **kw))
+    assert d.score < 60 and "slickdeals" not in d.score_breakdown
+    d = fe.score_deal(fe.Deal(url="http://x/rog2", price_list=5000, signals=dict(sig), **kw))   # 44% 할인이면 하한 74 + 6
+    assert d.score == 80 and "slickdeals" in d.score_breakdown
 
 
 def test_digest_once_and_not_counted():
