@@ -1401,11 +1401,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-15T09:01:37+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-15T11:49:04+09:00",
    "updates": 1,
    "errors": []
@@ -1597,6 +1592,11 @@
   },
   {
    "at": "2026-12-17T12:01:46+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-17T12:11:24+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1954,6 +1954,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhAe35yCR4n",
     "error": ""
+   },
+   "2026-12-17-lunch": {
+    "tries": 1,
+    "at": "2026-12-17T12:10:03+09:00",
+    "id": "D202612171210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhCLjcsCZCA",
+    "error": ""
    }
   },
   "log": [
@@ -2308,6 +2316,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhAe35yCR4n",
     "first_line": "일본 전자제품 직구 전에, 빨리 알았으면 좋았을 3가지."
+   },
+   {
+    "at": "2026-12-17T12:10:03+09:00",
+    "id": "D202612171210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhCLjcsCZCA",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
