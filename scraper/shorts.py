@@ -308,13 +308,13 @@ def missing_in_transcript(sents: list[str], transcript: str) -> list[float]:
 
 
 # ── 음성 ─────────────────────────────────────────────────────────────────────
-def tts(text: str, out: Path, voice: str = VOICE) -> None:
+def tts(text: str, out: Path, voice: str = VOICE, rate: float = RATE) -> None:
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     cred = service_account.Credentials.from_service_account_info(
         json.loads(os.environ["GCP_TTS_KEY"]), scopes=["https://www.googleapis.com/auth/cloud-platform"])
     body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": voice},
-            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": RATE}}
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": rate}}
     r = AuthorizedSession(cred).post("https://texttospeech.googleapis.com/v1/text:synthesize", json=body, timeout=60)
     if not r.ok:                                # 본문에 이유가 있다(API 미사용·결제 미연결 등)
         raise RuntimeError(f"TTS {r.status_code}: {r.text[:200]}")
@@ -523,16 +523,22 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="shorts_tts_"))
     note = ""
     if os.environ.get("GCP_TTS_KEY"):
-        parts = []
-        for i, s in enumerate(says):
-            raw, p = tmp / f"r{i}.wav", tmp / f"t{i}.wav"
-            tts(s, raw, ASK_VOICE if whos[i] == "q" else VOICE)
-            trim_silence(raw, p)
-            parts.append(p)
-        wav = tmp / "voice.wav"
-        durs = join_wavs(parts, wav)
-        heard = transcribe(wav)
-        miss = missing_in_transcript(says, heard)
+        # '사만 삼천'↔'삼만 삼천' 처럼 비슷하게 들려 받아쓰기가 틀리는 일이 있다(12/17: 4만 3천 → 33,000).
+        # 곧바로 폐기하지 않고 말을 늦춰 다시 읽혀 본다. 끝까지 안 들리면 그때 폐기.
+        for attempt, rate in enumerate((RATE, RATE - 0.12, RATE - 0.22)):
+            parts = []
+            for i, s in enumerate(says):
+                raw, p = tmp / f"r{i}.wav", tmp / f"t{i}.wav"
+                tts(s, raw, ASK_VOICE if whos[i] == "q" else VOICE, rate)
+                trim_silence(raw, p)
+                parts.append(p)
+            wav = tmp / "voice.wav"
+            durs = join_wavs(parts, wav)
+            heard = transcribe(wav)
+            miss = missing_in_transcript(says, heard)
+            if not miss:
+                break
+            print(f"[쇼츠] 받아쓰기에서 {miss[:5]} 안 들림 (속도 {rate:.2f}) → 다시 읽기 {attempt + 1}")
         if miss and not preview:           # 미리보기는 사람이 듣고 판단한다 → 보내되 표시
             _tg(f"⛔ [쇼츠] 받아쓰기 대조에서 폐기: 대본 숫자 {miss[:5]} 이(가) 음성에서 안 들려요.\n받아쓴 문장: {heard[:300]}")
             save(d["id"], "rejected", why=f"whisper {miss[:5]}", **ident(d, f))
