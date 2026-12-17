@@ -33,7 +33,7 @@ BRAND_KR = {
     "under armour": "언더아머", "columbia": "컬럼비아", "merrell": "머렐", "keen": "킨",
     "timberland": "팀버랜드", "crocs": "크록스", "vans": "반스", "converse": "컨버스", "clarks": "클락스",
     "ecco": "에코", "sperry": "스페리", "marmot": "마모트", "fjallraven": "피엘라벤",
-    "fjällräven": "피엘라벤", "carhartt": "칼하트", "carhartt wip": "칼하트 WIP", "levi's": "리바이스",
+    "fjällräven": "피엘라벤", "carhartt": "칼하트", "carhartt wip": "칼하트 WIP", "levi's": "리바이스", "lee": "리",
     "levis": "리바이스", "champion": "챔피온", "fila": "휠라", "skechers": "스케쳐스", "vionic": "바이오닉",
     "tommy hilfiger": "타미힐피거", "calvin klein": "캘빈클라인", "lacoste": "라코스테", "diesel": "디젤",
     "guess": "게스", "ted baker": "테드베이커", "paul smith": "폴스미스", "free people": "프리피플",
