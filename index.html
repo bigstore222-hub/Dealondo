@@ -103,6 +103,7 @@
 
   /* 가격 위계: ① 원화 체감가 28/800 ② 국내최저 대비 할인율(채운 pill) ③ 현지가·정가 12px 보조 */
   .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
+  .spark{margin-left:auto;color:var(--sub);flex:none}
   .krwmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
   .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--deal);color:var(--on-deal);
     padding:4px 9px;border-radius:var(--r-chip);font-size:15px;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -459,6 +460,14 @@ function judgeLine(d,domPct){
   return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
 }
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
+// 최근 가격 기록(날짜별 최저가) 미니 그래프. 3점 미만이거나 값이 모두 같으면 그리지 않는다(평평한 선은 정보가 없다).
+function spark(h){
+  const v=(h||[]).map(x=>+x[1]).filter(x=>x>0); if(v.length<3)return '';
+  const lo=Math.min(...v),hi=Math.max(...v); if(hi<=lo)return '';
+  const W=64,H=22,pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(y-lo)/(hi-lo)*(H-4)).toFixed(1)}`).join(' ');
+  const last=pts.split(' ').pop().split(',');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="최근 ${v.length}일 가격 추이"><title>최근 ${v.length}일 가격 추이</title><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2" fill="currentColor"/></svg>`;
+}
 function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
 const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
 function placeholder(d){return `<div class="thumb ph"><span class="ic">${CAT_ICON[dispCat(d)]||'🛍️'}</span>${d.brand?`<span class="nm">${esc(d.brand)}</span>`:''}</div>`;}
@@ -499,7 +508,8 @@ function render(){
     if(d.coupon_stackable)tags.push('🎟️ 쿠폰중복');
     if(d.off_season)tags.push('❄️ 역시즌');
     if(d.free_gift)tags.push('🎁 사은품');
-    const recLow=d.price_alltime_low!=null && d.price_current!=null && d.price_current<=d.price_alltime_low && (d.history||[]).length>=3;
+    // 12/17: '역대가' 표현 폐기(관측 기간이 짧아 표시광고 위험). 서버(deal_log.badge_for, 설계 G4)가 판정한 '관측 최저 (날짜 이후, n회)'만 쓴다.
+    const obsLow=(d.badge||'').startsWith('관측 최저');
     // 할인율 기준: 국내최저가가 있고 체감가가 더 싸면 그 대비, 아니면 정가 대비
     const tk=totalKRW(d), domPct=tk&&d.kr_lowest_price>tk?Math.round((1-tk/d.kr_lowest_price)*100):0;
     const savePct=domPct||(d.discount_pct?Math.round(d.discount_pct):0), saveLbl=domPct?'국내최저 대비':'정가 대비';
@@ -523,7 +533,7 @@ function render(){
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
         ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
-        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
+        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.">📉 ${esc(d.badge)}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
@@ -537,6 +547,7 @@ function render(){
       </div>`:`<div class="hero">
         <span class="krwmain"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>${d.krw_effective?fmtKRW(d.krw_effective):fmtPrice(d.price_current,d)}</span>
         ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
+        ${spark(d.history)}
       </div>
       <div class="local">${d.krw_effective?'<span class="lx">예상 체감가 · </span>':''}현지가 ${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?`<span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</span>`:''}</div>`}
       </div>
