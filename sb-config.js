@@ -8,3 +8,5 @@ window.DEALONDO_SUPABASE = {
   anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4amZrZWFjeGdzcXJneGpqcHppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5ODU0ODAsImV4cCI6MjExMTU2MTQ4MH0.a18JFPJRLwAXdeBD2s8JdRK8q0wDRUr9iu2-rsNwFEs",
   providers: ["google"],
 };
+// 목표가 알림 텔레그램 봇 아이디(@ 없이). 비워 두면 딜 페이지에 알림 버튼이 나오지 않는다.
+window.DEALONDO_WATCH_BOT = "";

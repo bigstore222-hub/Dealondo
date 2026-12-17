@@ -381,6 +381,7 @@ function render(d, fx){
     <div class="price"><span class="now">${money(d,d.price_current)}</span>${d.price_list?`<span class="was">${money(d,d.price_list)}</span>`:''}${d.discount_pct?`<span class="off">${Math.round(d.discount_pct)}% OFF</span>`:''}</div>
     ${(codeChip||shipChip)?`<div class="chips">${codeChip}${shipChip}</div>`:''}
     <div class="cta">
+      ${(window.DEALONDO_WATCH_BOT||"").replace(/[^A-Za-z0-9_]/g,"")?`<a class="btn" href="https://t.me/${(window.DEALONDO_WATCH_BOT||"").replace(/[^A-Za-z0-9_]/g,"")}" target="_blank" rel="noopener" title="텔레그램에서 /watch 검색어 상한가 로 등록">🔔 목표가 알림</a>`:''}
       <button type="button" class="btn share" id="share">↗ 공유</button>
     </div>
   </div>
