@@ -132,6 +132,7 @@ def _posted_drafts(st: dict) -> list[dict]:
 def pick(st: dict | None = None, n: int = N_DEALS, now: dt.datetime | None = None) -> list[tuple[dict, dict]]:
     """한국으로 들여올 만한 딜 n개 (알려진 브랜드·면세 가격대·40%↑·브랜드 중복 없음), 관심도(interest) 순."""
     import deal_writer as W
+    import filter_engine as fe
     import threads_deal as TD
     now = now or now_kst()
     data = json.loads((ROOT / "deals.json").read_text(encoding="utf-8"))
@@ -153,6 +154,8 @@ def pick(st: dict | None = None, n: int = N_DEALS, now: dt.datetime | None = Non
         if d.get("brand_tier") not in ("premium", "known") or not d.get("passed_hard_filter", True):
             continue
         if any(x in url for x in DEAL_SITES) or not d.get("image"):
+            continue
+        if fe.TRAVEL_TITLE.search(d.get("title") or ""):   # 텔레그램 접수 딜은 하드필터를 안 거친다
             continue
         if TD.norm(url) in skip or TD.norm(url) in urls:
             continue

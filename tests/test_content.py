@@ -98,3 +98,13 @@ def test_instagram_pick_puts_hot_brands_first():
     now = dt.datetime.fromisoformat(max(d.get("last_seen") or d["detected_at"] for d in data["deals"]))
     out = IG.pick(None, 5, now)
     assert out and all(IG.is_hot(d) for d, _ in out[:3]) or len(out) < 3
+
+
+def test_instagram_pick_skips_flights(monkeypatch):
+    """텔레그램 접수 딜(drafts)은 하드필터를 안 거치므로 캐러셀 고르기에서 직접 항공권을 뺀다."""
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=IG.KST)
+    seen = now.isoformat()
+    flight = deal("Frontier Airlines Round Trip Nonstop Flights: Las Vegas to Dallas $37", brand="Nike",
+                  now=37.0, was=300.0, image="https://x/y.jpg", discount_pct=88.0, last_seen=seen)
+    monkeypatch.setattr(IG, "_posted_drafts", lambda st: [flight])
+    assert not any("Flights" in d["title"] for d, _ in IG.pick(None, 5, now))
