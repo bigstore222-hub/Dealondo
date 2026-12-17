@@ -284,8 +284,17 @@ def enrich(deals: list) -> list:
             # 일본 직구 — 소비세 제외·직배송비·$150 면세한도 기준 (jp.landed)
             import jp
             sig = getattr(d, "signals", None) or {}
-            d.krw_effective = jp.landed(d.price_current, d.url, tax_included=bool(sig.get("jp_tax_included")),
-                                        category=d.category or "etc")["krw"]
+            info = jp.landed(d.price_current, d.url, tax_included=bool(sig.get("jp_tax_included")),
+                             category=d.category or "etc")
+            d.krw_effective = info["krw"]
+            # 총액 필드(_attach_totals)는 비USD 딜을 signals.landed 로 받는다. 비워 두면 JUDGE_V2=1 에서
+            # 일본 딜이 전부 cost_unavailable 로 떨어진다. 도착가(배송비·세금 포함)를 그대로 총액으로 쓴다.
+            if not isinstance(getattr(d, "signals", None), dict):
+                d.signals = {}
+            d.signals["landed"] = {"platform": "jp", "tax_model": "JP_DIRECT", "direct": info["direct"],
+                                   "ship_krw": None, "tax_krw": None, "total_krw": info["krw"],
+                                   "duty_free": info["duty_free"], "warn": []}
+            d.duty_free_status = "under" if info["duty_free"] else "over"
         else:
             # 규칙이 있는 플랫폼(data/platform_rules.json)은 사이트별 결제·통관 구조로, 나머지는 기존 미국 근사식으로.
             plat = _platform_landed(d, cur)

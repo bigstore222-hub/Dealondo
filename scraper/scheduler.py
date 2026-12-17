@@ -277,6 +277,12 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         raw += _collect(con, tier, "dealnews", "DealNews", sources.fetch_dealnews)
         raw += _collect(con, tier, "techbargains", "TechBargains", sources.fetch_techbargains)
 
+        # 일본 직구 딜(jp.py) — 커뮤니티 모음 사이트는 '발견용', 판매처 상품 주소가 있는 딜만 공개한다.
+        # 12/12 landed-judge 에서 호출이 빠졌던 것을 되살렸다. JP_ENABLE=0 이면 수집도 기록도 하지 않는다(0건 오경보 방지).
+        if os.environ.get("JP_ENABLE", "1").strip() not in ("0", "off", "false"):
+            import jp
+            raw += _collect(con, tier, "jp", "일본 딜", jp.fetch_all)
+
         import sources_feed
         if sources_feed._load_config():      # 등록된 피드가 없으면 회차를 남기지 않는다(매번 0건 → 헛경보)
             raw += _collect(con, tier, "affiliate_feed", "제휴 상품피드", sources_feed.fetch_feeds)
