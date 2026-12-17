@@ -609,6 +609,33 @@ def slickdeals_canonical(url: str) -> str:
     return f"https://slickdeals.net/f/{m.group(1)}" if m else url
 
 
+_RSS_SKIP_HOSTS = ("slickdeals.net", "slickdealscdn.com", "feedburner.com", "feeds.feedburner.com")
+_RSS_ASIN_ATTR = re.compile(r'data-aps-asin="([A-Z0-9]{10})"')
+_RSS_ANCHOR_TEXT = re.compile(r'<a\b[^>]*>\s*(https?://[^\s<]+)\s*</a>', re.I)
+_RSS_BARE_URL = re.compile(r'https?://[^\s<>"\']+')
+
+
+def rss_direct_url(desc: str, content: str) -> str:
+    """RSS 항목(이미 받은 본문)에 들어 있는 판매처 상품 주소. 추가 요청 없음, 슬릭딜 /click 을 따라가지 않는다.
+    1) 링크 속성 data-aps-asin → amazon.com/dp/ASIN  2) 링크의 보이는 글자가 판매처 URL  3) 설명 문장 속 URL.
+    못 찾으면 ''."""
+    import html as _html
+    c = _html.unescape(content or "")
+    m = _RSS_ASIN_ATTR.search(c)
+    if m:
+        return f"https://www.amazon.com/dp/{m.group(1)}"
+    for pat, src in ((_RSS_ANCHOR_TEXT, c), (_RSS_BARE_URL, _html.unescape(desc or ""))):
+        for mm in pat.finditer(src):
+            u = (mm.group(1) if pat is _RSS_ANCHOR_TEXT else mm.group(0)).rstrip(".,);]")
+            host = (urlparse(u).hostname or "").lower().removeprefix("www.")
+            if "..." in u or "\u2026" in u:
+                continue                      # 슬릭딜이 보이는 글자만 줄여 둔 주소는 깨진 URL 이다
+            if host and not host.endswith(_RSS_SKIP_HOSTS):
+                a = asin_of(u)
+                return f"https://www.amazon.com/dp/{a}" if a else u.split("#")[0]
+    return ""
+
+
 def parse_slickdeals_item(title: str, link: str, desc: str, content: str,
                           frontpage: bool) -> Deal:
     import html as _html
@@ -652,8 +679,13 @@ def parse_slickdeals_item(title: str, link: str, desc: str, content: str,
     rm = _SD_RETAILER.search(f"<description>{desc}")
     retailer = rm.group(1).lower() if rm else "slickdeals.net"
     im = _SD_IMG.search(content)
+    direct = rss_direct_url(desc, content)
+    signals = {"direct_url": direct, "direct_src": "rss"} if direct else {}
+    if direct and asin_of(direct):
+        signals["asin"] = asin_of(direct)
 
     return Deal(
+        signals=signals,
         source=f"slickdeals:{retailer}", source_tier="T1",
         url=slickdeals_canonical(link.split("?")[0]) if link else link,
         title=title[:140], brand=_brand_from_title(title),
