@@ -816,6 +816,11 @@ def main() -> None:
             weekly_ops.maybe_send_daily(con)
         except Exception as e:
             print(f"[일일 리포트] 오류: {type(e).__name__}: {e}")
+        try:                            # 매일 09시(KST) 이후 첫 회차 1번: 환율 + 관측 최저·국내가 차익 시황(MARKET_BRIEFING=1 일 때만)
+            import market_briefing
+            market_briefing.maybe_send(con)
+        except Exception as e:
+            print(f"[시황 브리핑] 오류: {type(e).__name__}: {e}")
         return
     print(wl.summary())
     print(store.stats(con))
