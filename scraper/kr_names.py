@@ -321,6 +321,7 @@ def general_item(title: str) -> str:
 _ACCESSORY_TAIL = re.compile(r"\s(?:\+|w/|with|&\s*more|incl\.?|including|bundle)\s.*$", re.I)
 
 
+_COLOR_LIKE = {"커피", "주스"}
 _WEAK_FASHION = {"벨트", "모자", "상의", "플랫슈즈", "크루넥 상의", "나시", "반지", "슬리퍼", "스니커즈", "가방"}
 
 
@@ -332,9 +333,13 @@ def board_title(brand: str, title: str) -> str:
         t = t[len(brand):].lstrip(" -·,")
     head = _ACCESSORY_TAIL.sub("", t) or t
     b = brand_kr(brand) if brand else ""
-    n = _norm(head)
+    # 괄호 안은 색상·옵션 설명('(Black Coffee or British Tan)')이라 품목 판정에서 뺀다. 닫히지 않은 괄호도 끝까지 뺀다.
+    n = _norm(re.sub(r"\([^)]*\)?", " ", head))
     fa = _last_match(n, _ITEMS, ITEM_KR)
     ge = _last_match(n, _GENERAL, GENERAL_KR)
+    # 'coffee'·'juice'는 색상명으로도 쓰이므로 패션 품목이 이미 잡혔다면 패션을 우선한다
+    if fa and ge and ge[2] in _COLOR_LIKE:
+        ge = None
     # 두 사전 중 '더 뒤에서 끝나는'(=본품 명사) 쪽을 쓴다. 'Laptop Backpack' → 백팩
     pick = max((x for x in (fa, ge) if x), key=lambda x: x[:2], default=None)
     # 패션 사전의 짧은 일반 단어(belt·cap·top…)가 생활용품 제목 끝에 붙은 경우는 생활 품목을 쓴다

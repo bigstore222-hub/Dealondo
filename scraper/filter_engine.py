@@ -90,6 +90,11 @@ def us_voltage(deal) -> str:
     # 저전력 기기라도 제목 와트가 변압기 용량을 넘으면 제외(예: 1000W RMS 서브우퍼 앰프)
     return "high" if (w and max(w) > TRANSFORMER_MAX_W * 2) else "low"
 EXCLUDED_TITLE = rules.rx(R["excluded"]["title"])
+# 항공권·숙박·크루즈 — 해외직구(물건 배송) 보드에 맞지 않는다. 출처 불문 제외(H0).
+TRAVEL_TITLE = re.compile(
+    r"\bairfare\b|\b(?:round[- ]?trip|one[- ]way|nonstop)\b.*\bflights?\b|\bairlines\b.*\b(?:flights?|fares?)\b|"
+    r"\bflights?\s+(?:to|from)\b|\bcruises?\b.*\b(?:fare|deal|sail)|\bhotel\s+(?:stays?|rooms?)\b|"
+    r"\bvacation packages?\b|\bresort stays?\b", re.I)
 AGGREGATOR_SOURCES = tuple(R["aggregator_sources"])
 
 # 발행 최소 실질 할인(H8). 이 미만은 카테고리 불문 '핫딜'이 아니다.
@@ -264,6 +269,10 @@ def compute_discount_pct(deal: Deal) -> Optional[float]:
 # 2단계. 하드필터 — 하나라도 걸리면 탈락 (H1~H5)
 # ---------------------------------------------------------------------------
 def hard_filter(deal: Deal) -> tuple[bool, str]:
+    # H0: 항공권·숙박 등 배송되는 물건이 아닌 딜
+    if TRAVEL_TITLE.search(deal.title or ""):
+        return False, "H0: 항공권·숙박 등 여행 상품(직구 대상 아님)"
+
     # H1: 한국 직배송 불가 + 배대지 불가
     if not deal.ships_to_kr and not deal.forwarding_ok:
         return False, "H1: 한국 직배송/배대지 모두 불가"
