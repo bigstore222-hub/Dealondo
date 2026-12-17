@@ -23,6 +23,8 @@ _NOT_CODE = re.compile(
     r"^(\d+(\.\d+)?(GB|TB|MB|W|WH|V|MAH|ML|OZ|LB|LBS|MM|CM|IN|FT|KG|G|L|HZ|GHZ|MHZ|K|PC|PCS|PK|CT|X|OFF|PACK|INCH|MP|FPS|DB)"
     r"|(19|20)\d\d|\d+(ST|ND|RD|TH)|\d+X\d+(FT|IN|MM|CM)?|(SIZE|SZ)-?\d+|USB-?[A-Z0-9]*|HDMI\d*|WI-?FI\d*"
     r"|BLUETOOTH\d*|COVID-?19|[A-Z]{1,2}-?\d{1,2}|\d+[A-Z]{0,2}"
+    r"|\d+(RPM|CFM|PSI|SQFT|SQ|LUMENS?|BTU|WATTS?|AMPS?)|(UPF|SPF|MERV|IPX?|USB|HDMI|HDR|DDR|DOLBY)\d+[A-Z]*|\d+X\d+-?(INCH|IN|CM|MM)|\d+-\d+MM|\d+X\d+X\d+"
+    r"|I[3579]-\d{4,5}[A-Z]*|(CORE|RYZEN)-?[A-Z0-9]+"
     r"|\d+-[A-Z]+(-\d+)?|[A-Z]+-\d+-[A-Z]+|\d+-?(STRIPES?|PIECES?|PORTS?|CORES?|TIERS?|PERSON|SPEEDS?|COLORS?))$", re.I)
 
 

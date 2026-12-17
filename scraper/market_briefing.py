@@ -43,9 +43,15 @@ def _link(d: dict) -> str:
     return f"{BASE}deal.html?id={d['id']}" if d.get("id") else d.get("url") or ""
 
 
+def _kr(d: dict):
+    # JUDGE_V2=0(그림자 모드)에서는 kr_lowest_price 를 채우지 않고 signals.kr_price 에만 남긴다
+    return d.get("kr_lowest_price") or ((d.get("signals") or {}).get("kr_price") or {}).get("krw")
+
+
 def _gap(d: dict):
     """국내가 - 체감가(원). 둘 다 있을 때만."""
-    kr, eff = d.get("kr_lowest_price"), d.get("total_krw_max") or d.get("krw_effective")
+    kr = _kr(d)
+    eff = d.get("total_krw_max") or d.get("krw_effective")
     return (kr - eff) if kr and eff and kr > eff else None
 
 
@@ -73,7 +79,7 @@ def briefing_text(doc: dict, now: datetime) -> str:
     if gap:
         L += ["", "🇰🇷 국내가 대비 차익 TOP"]
         for i, (g, d) in enumerate(gap, 1):
-            L.append(f"{i}. {_name(d)} — 국내 {_won(d['kr_lowest_price'])} → 체감가 {_won(d.get('total_krw_max') or d['krw_effective'])} "
+            L.append(f"{i}. {_name(d)} — 국내 {_won(_kr(d))} → 체감가 {_won(d.get('total_krw_max') or d['krw_effective'])} "
                      f"(−{_won(g)}) {_link(d)}")
     L += ["", f"보드 {len(deals)}건 기준 · 체감가는 관부가세·배대지비 예상 포함"]
     return "\n".join(L)

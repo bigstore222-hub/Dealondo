@@ -101,5 +101,34 @@ class ProductLevelHistoryTest(unittest.TestCase):
         self.assertEqual(product_id.sibling_keys(con, "zzz"), ["zzz"])
 
 
+class KrPriceGenericTest(unittest.TestCase):
+    def _deal(self, title, cat):
+        from types import SimpleNamespace as N
+        return N(title=title, brand="", category=cat, model_code="")
+
+    def test_generic_code_only_for_electronics_and_home(self):
+        import kr_price
+        self.assertEqual(kr_price.resolve_model_code(self._deal("Vizio V4K55M-08 50'' 4K HDR Smart TV", "electronics")),
+                         ("V4K55M-08", "title_generic"))
+        self.assertEqual(kr_price.resolve_model_code(self._deal("Vizio V4K55M-08 50'' 4K HDR Smart TV", "")), (None, ""))
+        self.assertEqual(kr_price.resolve_model_code(self._deal("Nike shirt", "electronics")), (None, ""))
+
+    def test_units_and_cpus_are_not_codes(self):
+        from product_id import model_code
+        for t in ("Cowsar 60RPM Juicer", "WorkPro 3000PSI Sprayer", "Vagkri 2800CFM Cooler", "Filtrete 16x25x1 Filters",
+                  "Dell Intel Core i5-1355U Laptop", "Rash Guard UPF50+", "4K HDR10+ Smart TV", "Cabinet 20x26-inch", "Lens 12-60mm"):
+            self.assertIsNone(model_code(t), t)
+
+    def test_gap_does_not_sleep(self):
+        import time
+        import kr_price
+        kr_price._last.clear()
+        self.assertTrue(kr_price._gap("danawa"))
+        t0 = time.time()
+        self.assertFalse(kr_price._gap("danawa"))          # 간격 안 찼으면 기다리지 않고 건너뜀
+        self.assertLess(time.time() - t0, 1)
+        kr_price._last.clear()
+
+
 if __name__ == "__main__":
     unittest.main()

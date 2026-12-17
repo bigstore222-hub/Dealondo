@@ -26,6 +26,7 @@ CACHE_DAYS = 7
 MIN_GAP_SEC = 60.0
 MAX_PER_RUN = int(os.environ.get("KR_PRICE_MAX_PER_RUN", "10"))
 BLOCK_STATUS = (403, 429, 503)
+GENERIC_CODE_CATEGORIES = ("electronics", "home")      # 일반 모델코드 추출을 허용하는 카테고리(국내가 비교가 의미 있는 곳)
 
 # 같은 모델 코드를 제목에 달고 나오는 액세서리(케이스·이어패드 등)는 본품 가격이 아니다
 ACCESSORY = re.compile(r"케이스|커버|이어패드|파우치|필름|호환|거치대|스트랩|케이블|보호|스킨|용\b|\bcase\b|\bcover\b", re.I)
@@ -62,6 +63,13 @@ def resolve_model_code(deal) -> tuple:
             m = rx.search(title)
             if m:
                 return m.group(0), "title_regex"
+    # 브랜드별 패턴 파일이 사실상 비어 있어(실측: 딜 8,993건 중 3건) 가전·가정용품은 제목의 일반 모델코드를 쓴다.
+    # 틀려도 pick() 이 '결과 제목에 같은 코드가 있을 때만' 채택하므로 오매칭은 생기지 않고 못 찾을 뿐이다.
+    if (getattr(deal, "category", "") or "") in GENERIC_CODE_CATEGORIES:
+        import product_id
+        code = product_id.model_code(title)
+        if code:
+            return code, "title_generic"
     return None, ""
 
 
@@ -139,13 +147,14 @@ def _cached(con, code: str, src: str):
     return r[0], r[1]
 
 
-def _gap(src: str) -> None:
+def _gap(src: str) -> bool:
+    """출처별 최소 간격. 아직 간격이 안 찼으면 기다리지 않고 False — 판정 단계가 60초씩 멈추면 수집 회차가 시간 초과된다.
+    이번 회차에 못 한 조회는 다음 회차(캐시에 없으니 다시 시도)에 한다."""
     last = _last.get(src)
-    if last:
-        rest = MIN_GAP_SEC - (time.time() - last)
-        if rest > 0:
-            time.sleep(rest)
+    if last and MIN_GAP_SEC - (time.time() - last) > 0:
+        return False
     _last[src] = time.time()
+    return True
 
 
 def _log_run(con, src: str, ok: bool, n: int, error: str) -> None:
@@ -170,8 +179,9 @@ def lookup(con, model_code: str):
             continue                                     # 7일 안에 '없음'으로 확인됨 → 다음 출처
         if _run["n"] >= MAX_PER_RUN:
             return None
+        if not _gap(src):
+            continue                                     # 이번 회차엔 이미 이 출처를 불렀다 → 캐시하지 않고 다음 회차에
         _run["n"] += 1
-        _gap(src)
         status, body, _ = polite.get(url_of(code))
         if status != 200:
             if status in BLOCK_STATUS:
