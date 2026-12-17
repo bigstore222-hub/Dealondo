@@ -66,5 +66,40 @@ class StoreAndLinkTest(unittest.TestCase):
         self.assertTrue(pids["2.html"].startswith("model:"))     # 다른 판매처는 건드리지 않음
 
 
+class ProductLevelHistoryTest(unittest.TestCase):
+    def _con(self):
+        import sqlite3
+        import deal_log
+        import store
+        con = sqlite3.connect(":memory:")
+        con.executescript(store.SCHEMA)
+        deal_log.ensure(con)
+        return con
+
+    def test_siblings_and_badge_use_whole_product(self):
+        from datetime import datetime, timezone, timedelta
+        import deal_log
+        con = self._con()
+        now = datetime(2026, 12, 20, 3, 0, tzinfo=timezone.utc)
+        for k, days, n, pmin in (("a", 30, 5, 50.0), ("b", 3, 2, 40.0)):
+            first = (now - timedelta(days=days)).isoformat()
+            con.execute("INSERT INTO deal_log(deal_key, first_seen, last_seen, seen_count, price_min, price_max) "
+                        "VALUES (?,?,?,?,?,?)", (k, first, now.isoformat(), n, pmin, 60.0))
+            con.execute("INSERT INTO deal_obs(deal_key, at, price, origin) VALUES (?,?,?,'live')", (k, first, pmin))
+            con.execute("INSERT INTO product_map(deal_key, product_id, store_domain) VALUES (?, 'amz:B0AAAAAAAA', 'amazon.com')", (k,))
+        # b 만 보면 3일·2회라 '이력 부족'이지만 a 와 한 상품이라 30일·7회, 최저 40
+        b, n = deal_log.badge_for(con, "b", 40.0, now=now)
+        self.assertTrue(b.startswith("관측 최저"), b)
+        self.assertEqual(n, 7)
+
+    def test_model_keys_only_same_store(self):
+        con = self._con()
+        for k, dom in (("a", "amazon.com"), ("b", "amazon.com"), ("c", "bestbuy.com")):
+            con.execute("INSERT INTO product_map(deal_key, product_id, store_domain) VALUES (?, 'model:LG:S6FTR', ?)", (k, dom))
+        import product_id
+        self.assertEqual(sorted(product_id.sibling_keys(con, "a")), ["a", "b"])
+        self.assertEqual(product_id.sibling_keys(con, "zzz"), ["zzz"])
+
+
 if __name__ == "__main__":
     unittest.main()

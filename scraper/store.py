@@ -356,9 +356,10 @@ def enrich_with_history(con: sqlite3.Connection, deals: list) -> list:
     """
     for d in deals:
         k = deal_key(d)
+        keys = product_id.sibling_keys(con, k)
         row = con.execute(
             "SELECT MIN(price), COUNT(*), MIN(scraped_at) FROM price_history "
-            "WHERE deal_key=?", (k,)
+            f"WHERE deal_key IN ({','.join('?' * len(keys))})", keys
         ).fetchone()
         if not row or row[0] is None or row[1] < MIN_OBSERVATIONS:
             continue
@@ -391,10 +392,11 @@ def history_series(con: sqlite3.Connection, row: dict, days: int = 30) -> list:
     d = _D()
     d.url, d.source, d.title = row.get("url"), row.get("source"), row.get("title")
     since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    keys = product_id.sibling_keys(con, deal_key(d))
     rows = con.execute(
         "SELECT substr(scraped_at,1,10) AS day, MIN(price) FROM price_history "
-        "WHERE deal_key=? AND scraped_at>=? AND price IS NOT NULL GROUP BY day ORDER BY day",
-        (deal_key(d), since)).fetchall()
+        f"WHERE deal_key IN ({','.join('?' * len(keys))}) AND scraped_at>=? AND price IS NOT NULL "
+        "GROUP BY day ORDER BY day", (*keys, since)).fetchall()
     return [[r[0], round(r[1], 2)] for r in rows if r[1]]
 
 

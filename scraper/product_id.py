@@ -75,6 +75,28 @@ def store_hint(text: str) -> str:
     return ""
 
 
+def sibling_keys(con, deal_key: str) -> list:
+    """같은 상품의 deal_key 들(자기 포함). 가격 이력·관측 최저 배지를 상품 단위로 잇는 데 쓴다.
+    amz:/wmt:/url: 은 상품 id 가 곧 판매처 상품이라 그대로 묶고, model: 은 판매처가 같을 때만 묶는다
+    (다른 몰 가격을 한 줄로 섞으면 '최저'가 틀어진다). 모르면 [deal_key]."""
+    try:
+        r = con.execute("SELECT product_id, store_domain FROM product_map WHERE deal_key=?", (deal_key,)).fetchone()
+        if not r or not r[0]:
+            return [deal_key]
+        pid, dom = r
+        if pid.startswith(("amz:", "wmt:", "url:")):
+            rows = con.execute("SELECT deal_key FROM product_map WHERE product_id=?", (pid,)).fetchall()
+        elif dom:
+            rows = con.execute("SELECT deal_key FROM product_map WHERE product_id=? AND store_domain=?",
+                               (pid, dom)).fetchall()
+        else:
+            return [deal_key]
+    except Exception:          # product_map 이 없는 DB(옛 DB·테스트)
+        return [deal_key]
+    keys = [k for (k,) in rows]
+    return keys if deal_key in keys else keys + [deal_key]
+
+
 def link_products(con) -> int:
     """같은 (판매처, 모델코드)에 확정 id(amz:/wmt:)가 정확히 하나뿐이면, 아직 id 가 없거나 model: 인 딜에 그 id 를 준다.
     모음 사이트 3곳이 같은 상품을 다른 글로 올려도 한 상품 시계열로 이어진다. 확정 id 가 둘 이상(색상·옵션 변형)이면 건드리지 않는다."""
