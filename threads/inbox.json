@@ -1386,9 +1386,6 @@
   }
  },
  "done_updates": [
-  303763498,
-  303763499,
-  303763500,
   303763501,
   303763502,
   303763503,
@@ -1766,11 +1763,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-16T00:03:03+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-16T03:03:22+09:00",
    "updates": 0,
    "errors": []
@@ -1963,6 +1955,11 @@
   {
    "at": "2026-12-17T20:22:31+09:00",
    "updates": 3,
+   "errors": []
+  },
+  {
+   "at": "2026-12-17T20:24:47+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2327,6 +2324,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhCLjcsCZCA",
     "error": ""
+   },
+   "2026-12-17-evening": {
+    "tries": 1,
+    "at": "2026-12-17T20:23:25+09:00",
+    "id": "L17",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhDEBDiiSSa",
+    "error": ""
    }
   },
   "log": [
@@ -2689,6 +2694,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhCLjcsCZCA",
     "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-17T20:23:25+09:00",
+    "id": "L17",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhDEBDiiSSa",
+    "first_line": "미국 W32, 한국 32랑 똑같다고요? W32 L30이 뭘 뜻하는지부터 볼게요."
    }
   ]
  },
