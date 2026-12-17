@@ -13,6 +13,7 @@ store.py — 상태 저장소 (SQLite)
 """
 from __future__ import annotations
 import sqlite3, os, hashlib, re
+import product_id
 from datetime import datetime, timezone, timedelta
 
 def _default_db_path() -> str:
@@ -65,6 +66,20 @@ CREATE TABLE IF NOT EXISTS price_history (
 );
 CREATE INDEX IF NOT EXISTS idx_ph_key  ON price_history(deal_key);
 CREATE INDEX IF NOT EXISTS idx_ph_time ON price_history(scraped_at);
+-- deal_key(딜 단위) -> product_id(상품 단위). price_history 는 키만 남아 나중에 상품을 알 수 없었다.
+CREATE TABLE IF NOT EXISTS product_map (
+    deal_key   TEXT PRIMARY KEY,
+    product_id TEXT,
+    title      TEXT,
+    url        TEXT,
+    direct_url TEXT,
+    brand      TEXT,
+    store_domain TEXT,   -- 판매처 도메인(슬릭딜 sd_store·제목/본문 문구에서)
+    model      TEXT,     -- 제목에서 뽑은 모델코드(모음 사이트 간 연결 키)
+    first_seen TEXT,
+    last_seen  TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_pm_pid ON product_map(product_id);
 
 -- 이메일에서 확보한 리테일러별 활성 프로모션 코드.
 -- 크롤링으로 잡은 상품에 이 코드를 적용하면
@@ -217,6 +232,28 @@ def record_prices(con: sqlite3.Connection, deals: list) -> None:
         [(deal_key(d), d.source, d.price_current, now)
          for d in deals if d.price_current],
     )
+    rows = []
+    for d in deals:
+        if not d.price_current:
+            continue
+        sig = d.signals if isinstance(d.signals, dict) else {}
+        direct = sig.get("direct_url") or ""
+        brand = getattr(d, "brand", "") or ""
+        title = d.title or ""
+        dom = sig.get("store_hint") or ""
+        if not dom and sig.get("sd_store"):
+            from sources import store_domain
+            dom = store_domain(sig["sd_store"])
+        dom = dom or product_id.store_hint(title)
+        rows.append((deal_key(d), product_id.product_id(d.url or "", title, brand, direct),
+                     title, d.url, direct, brand, dom, product_id.model_code(title) or "", now, now))
+    con.executemany(
+        "INSERT INTO product_map(deal_key, product_id, title, url, direct_url, brand, store_domain, model, "
+        "first_seen, last_seen) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(deal_key) DO UPDATE SET "
+        "last_seen=excluded.last_seen, product_id=COALESCE(excluded.product_id, product_id), "
+        "store_domain=CASE WHEN excluded.store_domain<>'' THEN excluded.store_domain ELSE store_domain END, "
+        "direct_url=CASE WHEN excluded.direct_url<>'' THEN excluded.direct_url ELSE direct_url END", rows)
+    product_id.link_products(con)
     con.commit()
 
 

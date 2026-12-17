@@ -539,6 +539,9 @@ def fetch_dealsofamerica(limit: int = 600, enrich_top: int = 10,
                 r["price_list"] = round(r["price_current"] / (1 - pct / 100), 2)
         dm = _DOA_DESC.search(dh)
         desc = dm.group(1) if dm else ""
+        sm = re.search(r'\bat ([A-Za-z0-9.&\' ]{2,30})">', dh)   # 구매 버튼 title="… at Amazon.com"
+        if sm:
+            r["store_hint"] = store_domain(sm.group(1))
         codes = _pc.extract(f"{r['title']} {desc}", subject=r["title"], public_source=True)
         best = _pc.best(codes, shareable_only=True)
         if best:
@@ -563,6 +566,7 @@ def fetch_dealsofamerica(limit: int = 600, enrich_top: int = 10,
             price_current=r["price_current"], price_list=r["price_list"],
             coupon_code=r.get("coupon_code", ""), code_kind=r.get("code_kind", ""),
             collection_method="scrape",
+            signals={"store_hint": r["store_hint"]} if r.get("store_hint") else {},
         ))
     print(f"[dealsofamerica] {len(DOA_PAGES)}개 카테고리에서 {len(deals)}건 "
           f"(상위 {min(enrich_top, len(deals))}건 코드 확인)")
