@@ -9,4 +9,4 @@ window.DEALONDO_SUPABASE = {
   providers: ["google"],
 };
 // 목표가 알림 텔레그램 봇 아이디(@ 없이). 비워 두면 딜 페이지에 알림 버튼이 나오지 않는다.
-window.DEALONDO_WATCH_BOT = "";
+window.DEALONDO_WATCH_BOT = "Dealondo_Call_bot";
