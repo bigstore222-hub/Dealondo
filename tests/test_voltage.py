@@ -14,6 +14,7 @@ HIGH = [
     "Breville Espresso Machine + Coffee Beans",
     "Instant Pot Duo Crisp + Air Fryer with Extra Cover",
     "Instant Vortex Air Fryer for $60 at Amazon",
+    "De'Longhi Dedica Maestro 50oz Espresso Machine with Milk Frother",
 ]
 NOT_HIGH = [
     "Keurig K-Cup Pods, 96 Count",
