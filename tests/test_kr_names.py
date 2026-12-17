@@ -27,3 +27,10 @@ def test_real_parts_and_jewelry_unchanged():
     assert K.item_kr("Swissgear 17 inch Laptop Backpack") == "백팩"
     assert K.item_kr("Apple iPad Air 11-inch M2 128GB Tablet") == "태블릿"
     assert K.board_title("Dell", "Dell Slim Desktop ECS1250 w/Core i3, 512GB SSD, 8GB RAM").endswith("데스크톱 PC")
+
+
+def test_roll_top_pack_is_backpack_not_top():
+    title = "Patagonia Fieldsmith Roll-Top Pack for $47 for members"
+    assert K.item_kr(title) == "백팩"
+    assert K.board_title("Patagonia", title).endswith("백팩")
+    assert K.item_kr("Nike Crop Top") == "상의"   # 진짜 상의는 그대로

@@ -86,7 +86,7 @@ ITEM_KR = {
     "slipper": "슬리퍼", "slippers": "슬리퍼", "heel": "힐", "wedge": "웨지힐",
     "crossbody bag": "크로스백", "crossbody": "크로스백", "shoulder bag": "숄더백", "tote bag": "토트백",
     "tote": "토트백", "hobo bag": "호보백", "hobo": "호보백", "satchel": "사첼백", "clutch": "클러치",
-    "belt bag": "벨트백", "backpack": "백팩", "duffel": "더플백", "weekender": "여행 가방",
+    "belt bag": "벨트백", "backpack": "백팩", "roll-top": "백팩", "rolltop": "백팩", "roll top": "백팩", "duffel": "더플백", "weekender": "여행 가방",
     "carry-on": "기내용 캐리어", "luggage": "캐리어", "suitcase": "캐리어", "bag": "가방",
     "wallet": "지갑", "card case": "카드지갑", "cardholder": "카드지갑", "belt": "벨트",
     "scarf": "머플러", "beanie": "비니", "cap": "모자", "hat": "모자", "gloves": "장갑",
