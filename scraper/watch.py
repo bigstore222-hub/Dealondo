@@ -157,7 +157,7 @@ def maybe_run(con, token: str | None = None, path: Path = DEALS_JSON, api=None) 
 
     off = con.execute("SELECT v FROM watch_state WHERE k='offset'").fetchone()
     try:
-        updates = api("getUpdates", offset=int(off[0]) if off else 0, timeout=0) or []
+        updates = api("getUpdates", offset=int(off[0]) if off else 0) or []
     except Exception as e:
         print(f"[워치] 업데이트 읽기 실패: {type(e).__name__}")
         updates = []

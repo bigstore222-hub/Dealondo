@@ -71,6 +71,7 @@ class WatchTest(unittest.TestCase):
 
         def api(method, **kw):
             if method == "getUpdates":
+                self.assertNotIn("timeout", kw)                              # _api 의 접속 제한 시간(0이면 연결 실패)
                 return [{"update_id": 5, "message": {"chat": {"id": 10, "type": "private"}, "text": "/watch 소니 헤드폰 300000"}},
                         {"update_id": 6, "message": {"chat": {"id": -99, "type": "group"}, "text": "/watch 소니 헤드폰 300000"}}]
             return True
