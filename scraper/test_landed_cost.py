@@ -225,8 +225,10 @@ class Estimate(unittest.TestCase):
         e = self.est(category="nope")
         self.assertEqual(e["total_krw_max"], 140000 + 50 * 1400)    # _unknown 15lb → 20lb 구간
         self.assertIn("category_unknown", e["fit_tags"])
-        e = self.est(category="electronics")                         # 맵에는 있지만 무게표에 없음 → _unknown
-        self.assertIn("category_unknown", e["fit_tags"])
+        e = self.est(category="electronics")                         # 분류는 알지만 무게표에 없음 → _unknown 범위, 태그 없음
+        self.assertEqual(e["total_krw_max"], 140000 + 50 * 1400)
+        self.assertNotIn("category_unknown", e["fit_tags"])
+        self.assertIn("category_unknown", self.est(category="etc")["fit_tags"])
 
     def test_duty_free_status_and_near(self):
         self.assertEqual(self.est(price_current=250.0)["duty_free_status"], "over")

@@ -388,6 +388,8 @@ const SOURCE_HOSTS=/(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i;
 function storeName(d){const s=String(d.source||'');const k=s.split(':').pop();
   const n=STORES[k]||STORES[s]||k;
   return SOURCE_HOSTS.test(n)||SOURCE_HOSTS.test(k)&&!STORES[k]?'':n;}
+// 같은 상품을 다른 판매처에서도 판다면(curate.merge_same_product) 몇 곳인지. 대표 판매처와 같은 이름·커뮤니티 출처는 세지 않는다.
+function alsoN(d){const me=storeName(d);return new Set((d.also_sources||[]).map(s=>storeName({source:s})).filter(n=>n&&n!==me)).size;}
 function host(u){const m=/^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(u||'');return m?m[1].toLowerCase():'';}
 function buyLabel(d,href){return '구매하기 →';}   // 판매처·출처와 상관없이 같은 문구(11/25)
 // 리튬배터리·향수·스프레이 등은 배대지 항공 운송이 제한되는 경우가 많다(배대지마다 기준이 다름)
@@ -519,7 +521,7 @@ function render(){
       ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="body">
       <div class="chips">
-        <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}</span>`:''}</span>
+        <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
         ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
         <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${recLow?'<span class="chip HOT" title="수집한 가격 이력 중 가장 낮아요">📉 역대가</span>':''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
       </div>

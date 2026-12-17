@@ -80,6 +80,58 @@ def collapse_variants(deals: list[dict]) -> list[dict]:
     return out
 
 
+# 같은 브랜드·같은 모델이 판매처만 달라서 따로 뜨는 걸 한 장으로 합친다. 제목 문구는 판매처마다 달라(Add-On / w/ Sync Module)
+# 앞 6단어 비교로는 못 묶는다 → 판매처가 서로 다른 딜끼리만(같은 판매처의 다른 상품 오병합 방지) 브랜드 뒤 두 단어 + 앞쪽 숫자(모델 번호)가 같고 가격이 비슷하면 같은 상품으로 본다.
+PRICE_BAND = 0.35
+
+
+def _core_sig(brand: str, title: str) -> str:
+    b = (brand or "").strip().lower()
+    if not b:
+        return ""
+    t = _WS.sub(" ", _PUNCT.sub(" ", _NOISE.sub(" ", (title or "").lower()))).strip().split()
+    bw = b.split()
+    if t[:len(bw)] == bw:
+        t = t[len(bw):]
+    if len(t) < 2:
+        return ""
+    return f"{b}|{' '.join(t[:2])}|{' '.join(w for w in t[:5] if w.isdigit())}"
+
+
+def _price_close(a, b) -> bool:
+    if not a or not b:
+        return False
+    return abs(a - b) / max(a, b) <= PRICE_BAND
+
+
+def merge_same_product(deals: list[dict]) -> list[dict]:
+    """같은 상품의 다른 판매처 딜을 대표 1건(할인 깊은 것)으로 합치고 also_sources 에 나머지 판매처를 남긴다."""
+    clusters: list[list[dict]] = []
+    index: dict[str, list[list[dict]]] = {}
+    for d in deals:
+        sig = _core_sig(d.get("brand", ""), d.get("title", ""))
+        home = None
+        if sig:
+            home = next((c for c in index.get(sig, []) if _price_close(c[0].get("price_current"), d.get("price_current"))
+                                              and all(m.get("source") != d.get("source") for m in c)), None)
+        if home is None:
+            home = [d]
+            clusters.append(home)
+            if sig:
+                index.setdefault(sig, []).append(home)
+        else:
+            home.append(d)
+    out = []
+    for c in clusters:
+        best = max(c, key=lambda x: (_disc(x), x.get("score", 0)))
+        if len(c) > 1:
+            best = dict(best)
+            best["also_sources"] = sorted({x.get("source") for x in c if x is not best and x.get("source") != best.get("source")} - {None})
+            best["merged_count"] = len(c)
+        out.append(best)
+    return out
+
+
 def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
     """한 브랜드가 도배하지 못하게 티어별 상한 적용. 점수 높은 것부터 남긴다."""
     caps = caps or BRAND_CAP
@@ -102,7 +154,7 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
 
 def curate(deals: list[dict]) -> list[dict]:
     """변형 묶기 → 브랜드 도배 상한. 딜보드/알림 공통 진입점."""
-    collapsed = collapse_variants(deals)
+    collapsed = merge_same_product(collapse_variants(deals))
     capped = cap_per_brand(collapsed)
     return capped
 

@@ -357,7 +357,7 @@ def estimate(deal: Any, fx: float, rules: Optional[Dict[str, Dict[str, Any]]] = 
     if not deal_cat:
         from filter_engine import infer_category      # 채점 전엔 비어 있다(_platform_landed 와 같은 처리)
         deal_cat = infer_category(deal)[0] or ""
-    unknown = deal_cat not in DEAL_CATEGORY_MAP
+    unknown = deal_cat not in DEAL_CATEGORY_MAP or deal_cat == "etc"   # 분류 미상 = 분류 자체를 못 한 딜(무게표 유무와 무관)
     tax_cat = tax_category(deal_cat)
 
     listing = getattr(deal, "weight_lb", None)
@@ -365,9 +365,7 @@ def estimate(deal: Any, fx: float, rules: Optional[Dict[str, Dict[str, Any]]] = 
         w_min = w_max = float(listing)
         basis = "listing_weight"
     else:
-        w = weights.get(tax_cat) if not unknown else None
-        w = w or weights["_unknown"]
-        unknown = unknown or tax_cat not in weights
+        w = weights.get(tax_cat) or weights["_unknown"]      # 무게표에 없는 분류는 _unknown 범위(태그는 안 붙임: 분류는 알고 있음)
         w_min, w_max = float(w["min_lb"]), float(w["max_lb"])
         basis = "category_default"
 
