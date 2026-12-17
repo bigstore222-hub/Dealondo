@@ -170,10 +170,38 @@ def test_aggregators_and_jp_not_fetched():
 
 def test_budget_and_priority():
     con = db()
-    rows = [row(f"https://www.zappos.com/p/a/product/{i}00000") for i in range(12)]
+    rows = [row(f"https://shop{i}.example.com/p/{i}") for i in range(12)]
     seen = []
     dw.watch(rows, con, now=NOW, check_fn=lambda u: seen.append(u) or res(dw.AVAILABLE))
     assert len(seen) == dw.WATCH_MAX
+
+
+def test_one_host_is_capped_per_run():
+    rows = [row(f"https://www.zappos.com/p/a/product/{i}00000") for i in range(12)]
+    seen = []
+    dw.watch(rows, db(), now=NOW, check_fn=lambda u: seen.append(u) or res(dw.AVAILABLE))
+    assert len(seen) == dw.PER_HOST_MAX
+
+
+def test_resting_site_is_not_counted_as_failure(monkeypatch):
+    monkeypatch.setattr(dw.polite, "get", lambda u: (-3, "", u))
+    assert dw.check("https://www.zappos.com/product/1")["how"] == "skip:-3"
+    con, sent, r = db(), [], row(urgency="FLASH")
+    t = NOW
+    for _ in range(dw.ALERT_FAIL * 2):
+        t += 3600 * 16
+        dw.watch([r], con, send=lambda x, p=False: sent.append(x), now=t, check_fn=dw.check)
+    assert not sent and con.execute("SELECT fail_count FROM deal_watch").fetchone()[0] == 0
+
+
+def test_alert_names_the_failure_reason():
+    con, sent, r = db(), [], row(urgency="FLASH")
+    t = NOW
+    for _ in range(dw.ALERT_FAIL):
+        t += 3600 * 16
+        dw.watch([r], con, send=lambda x, p=False: sent.append(x), now=t,
+                 check_fn=lambda u: dw._result(how="HTTP 403"))
+    assert "zappos.com [HTTP 403]" in sent[0]
 
 
 def test_repeated_failures_back_off_and_alert_once():

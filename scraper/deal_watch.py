@@ -33,6 +33,7 @@ INTERVAL_H = {"FLASH": 0.5, "HOT": 2.0}                        # 그 외(STEADY 
 DEFAULT_INTERVAL_H = 6.0
 MAX_BACKOFF = 16                                               # 연속 실패 3회마다 주기 ×2, 최대 ×16
 ALERT_FAIL = 10                                                # 연속 실패가 이 횟수가 되면 점검 알림 한 번
+PER_HOST_MAX = int(os.environ.get("RADAR_WATCH_PER_HOST", "2"))  # 한 번 실행에서 같은 사이트는 이만큼만(Zappos 58건이 몰려 차단 부르는 것 방지)
 PRICE_EPS = (0.5, 0.02)                                        # 가격 변동 기준: $0.5 와 2% 중 큰 쪽
 PRICE_CHIP_H = 24                                              # 가격 변동 칩을 다는 시간
 LINES_MAX = 12                                                # 알림 한 통에 싣는 줄 수
@@ -109,8 +110,10 @@ def check(url: str) -> dict:
         return _result(SOLD_OUT, how="oos-redirect")
     if st in (404, 410):
         return _result(ENDED, how=f"HTTP {st}")
+    if st < 0:                                          # 요청하지 않음(robots·수집 거부·쉬는 중): 사이트 실패가 아니다
+        return _result(how=f"skip:{st}")
     if st != 200 or not body:
-        return _result(how=f"HTTP {st}")
+        return _result(how=f"HTTP {st}" if st else f"error {body[:60]}")
     return parse(body, final or url)
 
 
@@ -209,7 +212,12 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
     state = _load(con, [_key(r) for r in targets])
     ranked = sorted(((_overdue(r, state.get(_key(r)), now), i, r) for i, r in enumerate(targets)),
                     key=lambda t: (-t[0], t[1]))
-    due = [r for o, _, r in ranked if o >= 1][:WATCH_MAX]
+    due, per_host = [], {}
+    for o, _, r in ranked:
+        h = urlparse(r["url"]).netloc.lower()
+        if o >= 1 and per_host.get(h, 0) < PER_HOST_MAX and len(due) < WATCH_MAX:
+            per_host[h] = per_host.get(h, 0) + 1
+            due.append(r)
     lines, broken, t0 = [], [], time.time()
     for row in due:
         if time.time() - t0 > WATCH_SECS:
@@ -225,7 +233,8 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
             else:                                      # 엇갈리면 미확인으로 보고 기존 상태 유지
                 res = _result(how="판정 불일치")
                 status, price, changed = judge(prev, row, res)
-        fails = prev["fail_count"] + 1 if res["status"] == UNKNOWN else 0
+        skipped = res["how"].startswith("skip:")        # 쉬는 중이라 요청을 안 한 것 — 실패로 세지 않는다(쉬는 동안 알림 오탐 방지)
+        fails = 0 if res["status"] != UNKNOWN else prev["fail_count"] + (0 if skipped else 1)
         signal = prev.get("signal") if res["status"] == UNKNOWN else res["signal"]
         changed_at = now if changed else prev.get("changed_at")
         moved = status == AVAILABLE and _price_moved(prev.get("price"), price)
@@ -239,7 +248,7 @@ def watch(rows: list, con, send=None, now: float | None = None, check_fn=check) 
         if changed and prev.get("status") in (SOLD_OUT, ENDED) and status == AVAILABLE:
             lines.append(_line(row, prev, state[k]))
         if fails == ALERT_FAIL and not wa.is_blind(row["url"]):   # 구조적으로 못 읽는 곳은 매번 '미확인'이 정상
-            broken.append(urlparse(row["url"]).netloc)
+            broken.append(urlparse(row["url"]).netloc + (f" [{res['how']}]" if res["how"] else ""))
     con.commit()
     for r in targets:
         if _key(r) in state:
