@@ -821,6 +821,13 @@ def main() -> None:
             market_briefing.maybe_send(con)
         except Exception as e:
             print(f"[시황 브리핑] 오류: {type(e).__name__}: {e}")
+        try:                            # 목표가 알림 봇(WATCH_BOT_TOKEN 이 있을 때만): 명령 처리 + 조건에 맞는 딜 알림
+            import watch
+            r = watch.maybe_run(con)
+            if r:
+                print(f"[워치] 명령 {r['commands']}건 · 알림 {r['alerts']}건")
+        except Exception as e:
+            print(f"[워치] 오류: {type(e).__name__}: {e}")
         return
     print(wl.summary())
     print(store.stats(con))
