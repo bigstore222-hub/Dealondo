@@ -705,6 +705,11 @@ def parse_slickdeals_page(html_text: str) -> dict:
     out["expired"] = (meta.get("expired") or "").lower() == "yes"
     out["store_domain"] = store_domain(out["store"])
     out["direct"] = direct_store_url(html_text, out["store_domain"])
+    out["asin"] = asin_of(out["direct"])
+    # 진단: 아마존 글인데 ASIN 을 못 잡았을 때 '0개(링크 없음)'인지 '여럿(모호)'인지 구분한다.
+    if out["store_domain"] == "amazon.com":
+        import urllib.parse as _up
+        out["asin_n"] = len(set(_ASIN.findall(_up.unquote(_html.unescape(html_text or "")))))
     return out
 
 
@@ -733,7 +738,13 @@ _STORE_DOMAINS = {
 }
 _U2 = re.compile(r'u2=([^&"\'\s<>]+)')
 _WALMART_REV = re.compile(r"walmart\.com/reviews/product/(\d+)")
-_ASIN = re.compile(r"amazon\.com/(?:[^\s\"'<>]*/)?(?:dp|gp/product)/(B0[A-Z0-9]{8})")
+_ASIN = re.compile(r"amazon\.com/(?:[^\s\"'<>]*/)?(?:dp|gp/product|gp/aw/d|exec/obidos/ASIN)/(B0[A-Z0-9]{8})")
+
+
+def asin_of(url: str) -> str:
+    """아마존 상품 URL 에서 ASIN. 아니면 빈 문자열."""
+    m = _ASIN.search(url or "")
+    return m.group(1) if m else ""
 
 
 def store_domain(store: str) -> str:
@@ -763,7 +774,10 @@ def direct_store_url(html_text: str, dom: str) -> str:
         if len(ids) == 1:
             return f"https://www.walmart.com/ip/{ids.pop()}"
     if dom == "amazon.com":
-        asins = set(_ASIN.findall(t))
+        # 'Get Deal' 목적지(u2=)에 든 ASIN 이 하나면 그게 이 딜의 상품이다. 글 본문에 다른 ASIN 이
+        # 섞여 있어도(관련 딜·댓글 링크) 흔들리지 않는다. u2 에 없으면 본문 전체에서 하나일 때만.
+        u2 = {a for raw in _U2.findall(_html.unescape(html_text or "")) if (a := asin_of(_up.unquote(raw)))}
+        asins = u2 if len(u2) == 1 else set(_ASIN.findall(t))
         if len(asins) == 1:
             return f"https://www.amazon.com/dp/{asins.pop()}"
     for raw in _U2.findall(_html.unescape(html_text or "")):
@@ -1097,6 +1111,11 @@ def apply_slickdeals_meta(d, meta: dict) -> None:
         d.source = f"slickdeals:{dom}"
     if meta.get("direct"):
         sig["direct_url"] = meta["direct"]
+    asin = meta.get("asin") or asin_of(meta.get("direct") or "")   # 옛 캐시는 direct 에서 뽑는다
+    if asin:
+        sig["asin"] = asin
+    if meta.get("asin_n") is not None:
+        sig["asin_n"] = meta["asin_n"]
 
 
 # ---------------------------------------------------------------------------
