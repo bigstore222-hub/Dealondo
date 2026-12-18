@@ -1658,11 +1658,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-16T19:52:16+09:00",
-   "updates": 2,
-   "errors": []
-  },
-  {
    "at": "2026-12-16T20:22:24+09:00",
    "updates": 0,
    "errors": []
@@ -1854,6 +1849,11 @@
   },
   {
    "at": "2026-12-18T12:01:33+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-18T12:11:30+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2227,6 +2227,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhDEBDiiSSa",
     "error": ""
+   },
+   "2026-12-18-lunch": {
+    "tries": 1,
+    "at": "2026-12-18T12:10:12+09:00",
+    "id": "D202612181210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhEwXblicvT",
+    "error": ""
    }
   },
   "log": [
@@ -2597,6 +2605,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhDEBDiiSSa",
     "first_line": "미국 W32, 한국 32랑 똑같다고요? W32 L30이 뭘 뜻하는지부터 볼게요."
+   },
+   {
+    "at": "2026-12-18T12:10:12+09:00",
+    "id": "D202612181210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhEwXblicvT",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
  },
@@ -2828,25 +2844,6 @@
   }
  },
  "board_picks": {
-  "slickdeals.net/f/20513034": {
-   "created": "2026-12-11T12:05:30+09:00",
-   "url": "https://slickdeals.net/f/20513034",
-   "deal": {
-    "url": "https://slickdeals.net/f/20513034",
-    "source": "slickdeals.net",
-    "store_name": "Slickdeals",
-    "title": "x coca-cola samba og shoes men & women's shoes",
-    "brand": "Adidas",
-    "category": "etc",
-    "price_current": 39.0,
-    "price_list": 130.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://slickdeals.net/f/20513034",
-    "discount_pct": 70,
-    "krw_effective": 51696
-   }
-  },
   "zappos.com/p/mens-barbour-baywick-showerproof-jacket/product/10034647": {
    "created": "2026-12-11T16:39:29+09:00",
    "url": "https://www.zappos.com/p/mens-barbour-baywick-showerproof-jacket/product/10034647",
