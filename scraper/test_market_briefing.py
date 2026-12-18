@@ -11,7 +11,7 @@ import store
 
 DOC = {"fx_usd_krw": 1400.0, "fx_jpy_krw": 9.1, "deals": [
     {"id": "a1", "title": "Sony WH-1000XM5", "title_kr": "소니 헤드폰", "krw_effective": 300000, "score": 90,
-     "badge": "관측 최저 (2026-12-04 이후, 12회)", "kr_lowest_price": 380000},
+     "badge": "관측 최저 (2026-12-04 이후 14일 중)", "kr_lowest_price": 380000},
     {"id": "b2", "title": "Soldout", "krw_effective": 1000, "badge": "관측 최저 (x)", "stock_status": "out_of_stock"},
     {"id": "c3", "title": "Plain", "krw_effective": 50000, "badge": "이력 부족", "kr_lowest_price": 60000},
 ]}

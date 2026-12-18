@@ -173,7 +173,7 @@ BADGE_SHORT = "이력 부족"
 
 def badge_for(con: sqlite3.Connection, deal_key: str, current_price, now: datetime | None = None) -> tuple:
     """(badge, n). 지난 회차까지의 deal_log 로 판정한다(이번 회차 기록 전에 부른다).
-    N≥3·D≥14·실수집(live) 관측 1개 이상·현재가 ≤ 관측 최저가 → '관측 최저 (YYYY-MM-DD 이후, n회)'
+    N≥3·D≥14·실수집(live) 관측 1개 이상·현재가 ≤ 관측 최저가 → '관측 최저 (YYYY-MM-DD 이후 d일 중)' (d = 관측 기간 일수; 수집 횟수는 날짜 수로 읽혀 오해돼 쓰지 않는다)
     단, 관측 기간 내내 가격이 같았던 딜(price_max ≤ price_min)은 현재가가 그보다 내려갔을 때만 단다 —
     몇 달째 같은 값인 상시 딜이 '최저'로 보이지 않게(2026-12-10 작성자 결정).
     N·D·실수집 중 하나라도 모자라면 '이력 부족', 이력은 충분한데 최저가가 아니면 ''."""
@@ -195,7 +195,7 @@ def badge_for(con: sqlite3.Connection, deal_key: str, current_price, now: dateti
         return BADGE_SHORT, n
     varied = pmin is not None and pmax is not None and pmax > pmin
     if current_price is not None and pmin is not None and (current_price < pmin or (current_price <= pmin and varied)):
-        return f"관측 최저 ({first_kst:%Y-%m-%d} 이후, {n}회)", n
+        return f"관측 최저 ({first_kst:%Y-%m-%d} 이후 {days}일 중)", n
     return "", n
 
 

@@ -80,7 +80,7 @@ def test_badge_text_uses_first_seen_kst_date():
     c = con()
     c.execute("INSERT INTO deal_log(deal_key, first_seen, seen_count, price_min, price_max) VALUES ('k','2026-11-30T16:00:00+00:00',4,40,55)")
     c.execute("INSERT INTO deal_obs(deal_key, at, origin) VALUES ('k','2026-12-01','live')")
-    assert DL.badge_for(c, "k", 40.0, now=NOW)[0] == "관측 최저 (2026-12-01 이후, 4회)"   # UTC 11-30 16시 = KST 12-01
+    assert DL.badge_for(c, "k", 40.0, now=NOW)[0] == "관측 최저 (2026-12-01 이후 19일 중)"   # UTC 11-30 16시 = KST 12-01
 
 
 def test_badge_needs_price_change():
