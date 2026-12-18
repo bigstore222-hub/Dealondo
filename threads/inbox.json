@@ -1619,7 +1619,6 @@
   }
  },
  "done_updates": [
-  303763510,
   303763511,
   303763512,
   303763513,
@@ -1999,11 +1998,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-17T01:02:21+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-17T03:04:50+09:00",
    "updates": 0,
    "errors": []
@@ -2196,6 +2190,11 @@
   {
    "at": "2026-12-18T17:54:44+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-18T18:02:07+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -3185,86 +3184,6 @@
   }
  },
  "board_picks": {
-  "zappos.com/product/9948874": {
-   "created": "2026-12-11T17:54:49+09:00",
-   "url": "https://www.zappos.com/product/9948874",
-   "deal": {
-    "source": "zappos.com",
-    "source_tier": "T2",
-    "url": "https://www.zappos.com/product/9948874",
-    "title": "Barbour Readhead",
-    "brand": "Barbour",
-    "category": "sports_outdoor",
-    "image": "https://m.media-amazon.com/images/I/71Ol3EWYZjL._AC_SR255,340_.jpg",
-    "price_current": 154,
-    "price_list": 220,
-    "price_baseline": 220.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 204135,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.zappos.com/product/9948874",
-    "discount_pct": 30,
-    "score": 79,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": null,
-     "category": 13,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-11T08:53:37.643750+00:00",
-    "last_seen": "2026-12-11T08:53:38.823235+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 76868.0,
-    "total_krw_max": 96685.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-11",
-    "checked_at": "2026-12-11T08:53:38+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 0,
-    "title_kr": "바버 Readhead",
-    "id": "03c533e4cc",
-    "history": [
-     [
-      "2026-12-11",
-      44.0
-     ]
-    ]
-   }
-  },
   "zappos.com/product/10046000": {
    "created": "2026-12-11T18:31:25+09:00",
    "url": "https://www.zappos.com/product/10046000",
