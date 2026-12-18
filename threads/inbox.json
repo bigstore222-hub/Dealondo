@@ -1,17 +1,5 @@
 {
  "drafts": {
-  "e18a0ee0": {
-   "created": "2026-12-17T00:53:34+09:00",
-   "url": "https://ebay.io/m/8XCv3P",
-   "hint": {
-    "at": 1797432803,
-    "price_current": 69.15,
-    "price_list": 91.0,
-    "typed": true
-   },
-   "status": "waiting_price",
-   "msg": 7395
-  },
   "e8c781de": {
    "created": "2026-12-17T03:25:29+09:00",
    "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
@@ -1956,11 +1944,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-17T10:39:49+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-17T11:38:49+09:00",
    "updates": 1,
    "errors": []
@@ -2152,6 +2135,11 @@
   },
   {
    "at": "2026-12-19T00:03:37+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-19T03:03:49+09:00",
    "updates": 0,
    "errors": []
   }
@@ -3172,115 +3160,6 @@
   }
  },
  "board_picks": {
-  "zappos.com/product/10041798": {
-   "created": "2026-12-12T02:19:04+09:00",
-   "url": "https://www.zappos.com/product/10041798",
-   "deal": {
-    "source": "zappos.com",
-    "source_tier": "T2",
-    "url": "https://www.zappos.com/product/10041798",
-    "title": "Salma Strappy Sandals",
-    "brand": "Vince",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/71sHCgHgW7L._AC_SR255,340_.jpg",
-    "price_current": 70.0,
-    "price_list": 350.0,
-    "price_baseline": 350.0,
-    "price_alltime_low": 70.0,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 94006,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.zappos.com/product/10041798",
-    "discount_pct": 80.0,
-    "score": 100,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": 25,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-11T11:47:40.740335+00:00",
-    "last_seen": "2026-12-18T07:14:18.181386+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 112794.0,
-    "total_krw_max": 132871.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-18",
-    "checked_at": "2026-12-18T07:14:10+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 29,
-    "stock_signal": "",
-    "watch_at": "2026-12-18T09:17:23+00:00",
-    "title_kr": "빈스 샌들",
-    "id": "6550903f5e",
-    "history": [
-     [
-      "2026-12-11",
-      70.0
-     ],
-     [
-      "2026-12-12",
-      70.0
-     ],
-     [
-      "2026-12-13",
-      70.0
-     ],
-     [
-      "2026-12-14",
-      70.0
-     ],
-     [
-      "2026-12-15",
-      70.0
-     ],
-     [
-      "2026-12-16",
-      70.0
-     ],
-     [
-      "2026-12-17",
-      70.0
-     ],
-     [
-      "2026-12-18",
-      70.0
-     ]
-    ]
-   }
-  },
   "nordstromrack.com/s/cole-haan-microsuede-venetian-with-plaid/9160886": {
    "created": "2026-12-12T11:40:15+09:00",
    "url": "https://www.nordstromrack.com/s/cole-haan-microsuede-venetian-with-plaid/9160886",
@@ -6258,6 +6137,115 @@
      [
       "2026-12-18",
       47.22
+     ]
+    ]
+   }
+  },
+  "zappos.com/product/10041798": {
+   "created": "2026-12-18T18:30:14+09:00",
+   "url": "https://www.zappos.com/product/10041798",
+   "deal": {
+    "source": "zappos.com",
+    "source_tier": "T2",
+    "url": "https://www.zappos.com/product/10041798",
+    "title": "Salma Strappy Sandals",
+    "brand": "Vince",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/71sHCgHgW7L._AC_SR255,340_.jpg",
+    "price_current": 70.0,
+    "price_list": 350.0,
+    "price_baseline": 350.0,
+    "price_alltime_low": 70.0,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 94006,
+    "kr_lowest_price": null,
+    "stock_status": "in_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.zappos.com/product/10041798",
+    "discount_pct": 80.0,
+    "score": 100,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": 25,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-11T11:47:40.740335+00:00",
+    "last_seen": "2026-12-18T07:14:18.181386+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 112794.0,
+    "total_krw_max": 132871.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-18",
+    "checked_at": "2026-12-18T07:14:10+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 29,
+    "stock_signal": "",
+    "watch_at": "2026-12-18T09:17:23+00:00",
+    "title_kr": "빈스 샌들",
+    "id": "6550903f5e",
+    "history": [
+     [
+      "2026-12-11",
+      70.0
+     ],
+     [
+      "2026-12-12",
+      70.0
+     ],
+     [
+      "2026-12-13",
+      70.0
+     ],
+     [
+      "2026-12-14",
+      70.0
+     ],
+     [
+      "2026-12-15",
+      70.0
+     ],
+     [
+      "2026-12-16",
+      70.0
+     ],
+     [
+      "2026-12-17",
+      70.0
+     ],
+     [
+      "2026-12-18",
+      70.0
      ]
     ]
    }
