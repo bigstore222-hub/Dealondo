@@ -368,6 +368,15 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     except Exception as e:
         print(f"[신선도] first_seen 설정 오류: {type(e).__name__}: {e}")
 
+    try:                            # 모음 사이트 글에 판매처 주소가 없으면 판매처 공식 API(베스트바이·이베이, 키가 있을 때만)로 찾는다
+        import retailer_lookup
+        retailer_lookup.new_run()
+        n_rl = retailer_lookup.apply(con, scored)
+        if n_rl:
+            print(f"[판매처조회] 직접 주소 {n_rl}건 확보")
+    except Exception as e:
+        print(f"[판매처조회] 오류: {type(e).__name__}: {e}")
+
     # 제휴 추적 링크로 변환(수익화). 원본 url은 중복제거에 쓰이므로 보존하고,
     # 표시·발송용 buy_url 만 채운다. 제휴 설정이 없으면 원본과 동일하다.
     try:
