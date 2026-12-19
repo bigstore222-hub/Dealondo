@@ -675,7 +675,11 @@ def parse_slickdeals_more(msg) -> list[Deal]:
 
 
 def fetch_slickdeals_alert_deals(days: int = 1, limit: int = 40) -> list[Deal]:
-    gmail = next((a for a in imap_accounts() if a[0] == "gmail"), None)     # 슬릭딜 알림은 Gmail 로만 온다
+    # 알림은 개인 Gmail 로 온다. 전달이 안 될 때를 위해 전용 계정(RADAR_IMAP_SD_USER/PASS)을 우선한다.
+    # 이 계정에서는 슬릭딜 발신 메일만 검색·해석한다(다른 메일은 읽지 않는다).
+    sd_user, sd_pw = os.environ.get("RADAR_IMAP_SD_USER"), os.environ.get("RADAR_IMAP_SD_PASS")
+    gmail = ("sd", os.environ.get("RADAR_IMAP_SD_HOST") or IMAP_HOST, sd_user, sd_pw) if sd_user and sd_pw \
+        else next((a for a in imap_accounts() if a[0] == "gmail"), None)
     if not gmail:
         print("[sd-alert] gmail 계정 미설정 → 건너뜀")
         _status("sd_alert", "미설정")

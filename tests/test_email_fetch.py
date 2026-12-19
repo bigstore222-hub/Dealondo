@@ -125,3 +125,18 @@ def test_sd_alert_bodies_fetched_in_one_command(monkeypatch):
     SE.fetch_slickdeals_alert_deals()
     assert made[0].fetched == [(b"1,2", "(BODY.PEEK[])")]
     assert seen == ["s2", "s1"]      # 최신부터, 한 통 실패해도 나머지는 읽는다
+
+
+def test_sd_alert_prefers_dedicated_account(monkeypatch):
+    made = []
+    class Rec(FakeIMAP):
+        def login(self, u, p): made.append(u)
+    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", lambda h, timeout=None: Rec(h))
+    monkeypatch.setattr(SE, "imap_accounts", lambda: [("gmail", "h", "nas@x", "p")])
+    monkeypatch.setattr(SE, "parse_slickdeals_alert", lambda m: None)
+    monkeypatch.setattr(SE, "parse_slickdeals_more", lambda m: [])
+    monkeypatch.setenv("RADAR_IMAP_SD_USER", "me@x"); monkeypatch.setenv("RADAR_IMAP_SD_PASS", "pw")
+    SE.fetch_slickdeals_alert_deals()
+    monkeypatch.delenv("RADAR_IMAP_SD_USER")
+    SE.fetch_slickdeals_alert_deals()
+    assert made == ["me@x", "nas@x"]
