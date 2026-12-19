@@ -61,6 +61,7 @@ import sources
 import filter_engine as fe
 import brands
 import store
+import parse_stats
 import notify
 import pricing
 import membership
@@ -85,6 +86,9 @@ PIPELINE: dict = {"tier_last_run": {}}
 GAP_ALERT_MIN = int(os.environ.get("RADAR_GAP_ALERT_MIN", "60"))
 # 감시 기준값(설계 5-1) — 한 곳에 둔다.
 FAIL_STREAK_K = 3          # 수집처 연속 실패 횟수
+SKIP_WINDOW_H = 24         # 형식 오류 건너뜀 비율을 보는 기간(시간)
+SKIP_MIN_TOTAL = 10        # 이 개수 미만이면 비율이 의미 없어 경보하지 않는다
+SKIP_RATIO = 0.3           # 읽은 것 + 건너뛴 것 중 건너뛴 비율이 이보다 크면 경보
 ZERO_STREAK = 3            # 성공했지만 0건 연속 횟수(store.EXPECTED_ZERO_OK 출처 제외) — 파서 고장 신호
 LAPTOP_STALE_MIN = 120     # 노트북 생존 파일 최대 공백
 BANNER_RATIO = 0.5         # 최근 3회차에 한 번이라도 성공한 수집처가 활성 수집처의 이 비율 미만이면 배너
@@ -158,6 +162,16 @@ def health_problems(con, now: datetime | None = None, inbox: str | None = None) 
             why = ("페이지는 열렸는데(차단 아님) 상품을 못 읽었어요. 노트북에서 collect_blocked.py --probe 로 확인해 주세요."
                    if src.startswith("laptop:") else "페이지 구조가 바뀌었을 수 있어요.")
             out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. {why}"))
+    # 일부 항목만 형식이 깨지는 경우(연속 0건 감시가 못 잡는다): 최근 24시간 읽은 것 대비 건너뛴 비율
+    since = (now - timedelta(hours=SKIP_WINDOW_H)).astimezone(timezone.utc).isoformat(timespec="seconds")
+    for src, sk, tot in con.execute(
+            "SELECT source, SUM(COALESCE(n_skipped,0)), SUM(n_deals + COALESCE(n_skipped,0)) FROM source_run "
+            "WHERE started_at >= ? GROUP BY source "
+            "HAVING SUM(n_deals + COALESCE(n_skipped,0)) >= ? "
+            "AND SUM(COALESCE(n_skipped,0)) * 1.0 / SUM(n_deals + COALESCE(n_skipped,0)) > ?",
+            (since, SKIP_MIN_TOTAL, SKIP_RATIO)).fetchall():
+        out.append((f"skip:{src}", f"수집처 {src} 에서 최근 {SKIP_WINDOW_H}시간 항목 {tot}개 중 {sk}개를 형식 오류로 "
+                                    f"못 읽었어요. 페이지·피드 형식이 바뀌었을 수 있어요."))
     # 슬릭딜 알림은 하루 여러 통 온다. 하루 내내 0건이면 메일함 설정이 틀린 것 (email: 은 위의 0건 감시에서 빠진다)
     first, total = con.execute("SELECT MIN(started_at), SUM(n_deals) FROM source_run WHERE source='email:sd_alert' "
                                "AND started_at >= ?", ((now - timedelta(hours=25)).astimezone(timezone.utc)
@@ -224,15 +238,16 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
 def _collect(con, tier: str, source: str, label: str, fn, log: bool = True) -> list:
     """수집처 하나를 부르고 source_run 에 결과를 남긴다. 예외는 실패로 기록하고 빈 목록을 돌려준다.
     log=False 는 함수가 스스로 세분된 기록을 남기는 경우(메일 계정별, 노트북 파일별)."""
+    parse_stats.take()                      # 앞선 수집의 잔여를 비운다
     try:
         got = fn() or []
     except Exception as e:
         print(f"[{tier}] {label} 수집 오류: {type(e).__name__}: {e}")
         if log:
-            store.log_run(con, source, False, 0, f"{type(e).__name__}: {e}")
+            store.log_run(con, source, False, 0, f"{type(e).__name__}: {e}", skipped=parse_stats.take())
         return []
     if log:
-        store.log_run(con, source, True, len(got))
+        store.log_run(con, source, True, len(got), skipped=parse_stats.take())
     if got:
         print(f"[{tier}] {label} {len(got)}건 추가")
     return got

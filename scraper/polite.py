@@ -33,7 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OPTOUT_FILE = ROOT / "data" / "optout.txt"
 
 _state: dict | None = None
-_robots: dict = {}
+_stamp_seen = None
+_robots: dict = {}                       # 호스트 → (robots 판정, 만료 시각)
+_ROBOTS_OK_TTL, _ROBOTS_FAIL_TTL = 24 * 3600, 15 * 60
 _last: dict = {}
 
 
@@ -48,27 +50,43 @@ def _state_path() -> str:
     return os.path.join(base, "polite_state.json")
 
 
+def _stamp(p: str):
+    """상태 파일이 바뀌었는지 보는 표지(수정 시각 ns, 크기). 파일이 없으면 None."""
+    try:
+        s = os.stat(p)
+        return (s.st_mtime_ns, s.st_size)
+    except OSError:
+        return None
+
+
 def _load() -> dict:
-    global _state
-    if _state is None:
+    """다른 프로세스(NAS 루프·노트북·텔레그램 봇)가 파일을 바꿨으면 다시 읽는다.
+    변경은 항상 _load() 직후에 하고 _save() 로 바로 쓴다 → 다른 프로세스가 남긴 백오프가 덮어써져 사라지지 않는다."""
+    global _state, _stamp_seen
+    p = _state_path()
+    stamp = _stamp(p)
+    if _state is None or stamp != _stamp_seen:
         try:
-            with open(_state_path(), encoding="utf-8") as f:
+            with open(p, encoding="utf-8") as f:
                 _state = json.load(f)
         except Exception:
             _state = {}
         _state.setdefault("backoff", {})
         _state.setdefault("cond", {})
+        _stamp_seen = stamp
     return _state
 
 
 def _save() -> None:
+    global _stamp_seen
     try:
         p = _state_path()
         with open(p + ".tmp", "w", encoding="utf-8") as f:
             json.dump(_state, f, ensure_ascii=False)
         os.replace(p + ".tmp", p)
-    except Exception:
-        pass
+        _stamp_seen = _stamp(p)
+    except Exception as e:
+        print(f"[polite] 상태 저장 실패: {type(e).__name__}")      # 예전엔 조용히 삼켰다(백오프가 사라지는 줄 몰랐다)
 
 
 def host(url: str) -> str:
@@ -128,26 +146,27 @@ def _clear_block(url: str) -> None:
 
 
 def allowed(url: str) -> bool:
-    """robots.txt 기준 허용 여부(이 UA). robots 를 못 읽으면 허용으로 본다(표준 관행)."""
+    """robots.txt 기준 허용 여부(이 UA). RFC 9309: 파일이 없으면(4xx) 허용, 읽을 수 없으면(5xx·네트워크 오류) 금지.
+    401·403 은 기존대로 금지(더 보수적). 성공은 24시간, 실패는 15분 캐시한다."""
     p = urlparse(url)
     h = p.netloc
-    rp = _robots.get(h)
-    if rp is None:
+    ent = _robots.get(h)
+    if ent is None or time.time() > ent[1]:
+        ttl = _ROBOTS_OK_TTL
         rp = urllib.robotparser.RobotFileParser()
         try:
             req = urllib.request.Request(f"{p.scheme}://{h}/robots.txt", headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=8) as r:
                 rp.parse(r.read().decode("utf-8", "replace").splitlines())
         except urllib.error.HTTPError as e:
-            rp = True if e.code in (404, 410) else False     # robots 자체가 401/403 이면 전체 금지로 본다
+            rp = e.code not in (401, 403, 429) and e.code < 500      # 429 = 우리가 제한당하는 중 → 금지로 보고 잠시 뒤 재시도
+            if e.code >= 500 or e.code == 429:
+                ttl = _ROBOTS_FAIL_TTL
         except Exception:
-            rp = True
-        _robots[h] = rp
-    if rp is True:
-        return True
-    if rp is False:
-        return False
-    return rp.can_fetch(UA, url)
+            rp, ttl = False, _ROBOTS_FAIL_TTL
+        ent = _robots[h] = (rp, time.time() + ttl)
+    rp = ent[0]
+    return rp if isinstance(rp, bool) else rp.can_fetch(UA, url)
 
 
 def _wait(url: str) -> None:
@@ -175,9 +194,8 @@ def get(url: str, timeout: int = 15, conditional: bool = False, accept: str = "t
         return -1, "", url
     _wait(url)
     h = {"User-Agent": UA, "Accept": accept, "Accept-Language": "ko-KR,ko;q=0.9,ja;q=0.8,en;q=0.7"}
-    st = _load()
     if conditional:
-        c = st["cond"].get(url) or {}
+        c = _load()["cond"].get(url) or {}
         if c.get("etag"):
             h["If-None-Match"] = c["etag"]
         if c.get("lm"):
@@ -193,7 +211,7 @@ def get(url: str, timeout: int = 15, conditional: bool = False, accept: str = "t
                 _mark_blocked(url, 403)              # 봇 확인 화면 = 차단으로 본다(누르지도, 풀지도 않는다)
                 return 403, "", final
             if conditional:
-                st["cond"][url] = {"etag": r.headers.get("ETag") or "", "lm": r.headers.get("Last-Modified") or ""}
+                _load()["cond"][url] = {"etag": r.headers.get("ETag") or "", "lm": r.headers.get("Last-Modified") or ""}
                 _save()
             _clear_block(url)
             return r.status, body, final

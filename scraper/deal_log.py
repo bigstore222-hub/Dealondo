@@ -14,7 +14,8 @@
 """
 from __future__ import annotations
 
-import argparse, hashlib, json, os, sqlite3, subprocess, sys
+import argparse, hashlib, json, os, re, sqlite3, subprocess, sys
+from urllib.parse import urlsplit
 from datetime import datetime, timedelta, timezone
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,9 +60,21 @@ def ensure(con: sqlite3.Connection) -> None:
             con.execute(f"ALTER TABLE deal_log ADD COLUMN {col} {'INTEGER' if col == 'v2_publish' else 'TEXT'}")
 
 
-def _key(url: str, source: str, title: str) -> str:
-    base = (url or "").split("?")[0].rstrip("/") or f"{source}:{title}"     # store.deal_key 와 같은 규칙
+def key_for(url: str, source: str, title: str) -> str:
+    """딜 식별자의 유일한 구현(store.deal_key·deal_watch 가 이걸 부른다). 추적 파라미터(쿼리)는 뺀다.
+    경로에 영문·숫자가 없는 주소(홈페이지·'https://www.macys.com/)' 같은 메일 링크)는 같은 주소에
+    서로 다른 세일 공지가 올라오므로 제목을 키에 넣어 구분한다(12/14 백업: 이 때문에 한 키에 가격이 30/35/50 으로 섞였다)."""
+    url = url or ""
+    base = url.split("?")[0].rstrip("/")
+    if not base:
+        base = f"{source}:{title}"
+    elif not re.search(r"[A-Za-z0-9]", urlsplit(url).path):
+        norm = re.sub(r"\s+", " ", (title or "").lower()).strip()
+        base = f"{base}|{norm}"
     return hashlib.sha1(base.encode("utf-8")).hexdigest()[:16]
+
+
+_key = key_for
 
 
 def _row(d: dict) -> dict:

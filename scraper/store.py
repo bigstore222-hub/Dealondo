@@ -12,7 +12,7 @@ store.py — 상태 저장소 (SQLite)
    90일치가 모이면 '역대 최저가/1년 최저가/90일 최저가' 판정이 자동으로 켜진다.
 """
 from __future__ import annotations
-import sqlite3, os, hashlib, re
+import sqlite3, os, hashlib, re, math
 import product_id
 from datetime import datetime, timezone, timedelta
 
@@ -62,10 +62,18 @@ CREATE TABLE IF NOT EXISTS price_history (
     deal_key   TEXT,
     source     TEXT,
     price      REAL,
+    currency   TEXT,          -- NULL = 통화 기록 도입 전 행(USD 로 취급). 비교는 같은 통화끼리만 한다
     scraped_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_ph_key  ON price_history(deal_key);
 CREATE INDEX IF NOT EXISTS idx_ph_time ON price_history(scraped_at);
+-- 키별 마지막으로 '적재한' 가격. record_prices 가 변동이 없는 재관측을 건너뛰는 기준(하루 1회 + 변동 시만 적재).
+CREATE TABLE IF NOT EXISTS price_last (
+    deal_key TEXT PRIMARY KEY,
+    price    REAL,
+    currency TEXT,
+    at       TEXT
+);
 -- deal_key(딜 단위) -> product_id(상품 단위). price_history 는 키만 남아 나중에 상품을 알 수 없었다.
 CREATE TABLE IF NOT EXISTS product_map (
     deal_key   TEXT PRIMARY KEY,
@@ -117,7 +125,8 @@ CREATE TABLE IF NOT EXISTS source_run (
     started_at TEXT,
     ok         INTEGER,
     n_deals    INTEGER,
-    error      TEXT
+    error      TEXT,
+    n_skipped  INTEGER DEFAULT 0   -- 파서가 형식이 깨져 못 읽고 건너뛴 항목 수(parse_stats). 감시가 비율로 경보한다
 );
 CREATE INDEX IF NOT EXISTS idx_sr_src ON source_run(source, started_at);
 -- 감시 알림 중복 방지(같은 key 는 scheduler.ALERT_DEDUPE_HOURS 에 1번)
@@ -143,13 +152,13 @@ CREATE INDEX IF NOT EXISTS idx_kpc_time ON kr_price_cache(fetched_at);
 EXPECTED_ZERO_OK = ("email:", "watchlist:T1")
 
 
-def log_run(con, source: str, ok: bool, n: int, error: str = "") -> None:
+def log_run(con, source: str, ok: bool, n: int, error: str = "", skipped: int = 0) -> None:
     """source_run 한 행. 기록 실패가 수집을 멈추지 않게 예외는 삼키고 로그만 남긴다."""
     if con is None:
         return
     try:
-        con.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)",
-                    (source, datetime.now(timezone.utc).isoformat(timespec="seconds"), int(ok), n, error[:200]))
+        con.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error, n_skipped) VALUES (?,?,?,?,?,?)",
+                    (source, datetime.now(timezone.utc).isoformat(timespec="seconds"), int(ok), n, error[:200], skipped))
         con.commit()
     except Exception as e:
         print(f"[source_run] 기록 실패({source}): {type(e).__name__}")
@@ -160,11 +169,9 @@ PROMO_TTL_DAYS = 5
 
 
 def deal_key(deal) -> str:
-    """상품 식별자. URL의 쿼리스트링(추적 파라미터)을 제외해 안정적으로 만든다."""
-    base = (deal.url or "").split("?")[0].rstrip("/")
-    if not base:
-        base = f"{deal.source}:{deal.title}"
-    return hashlib.sha1(base.encode("utf-8")).hexdigest()[:16]
+    """상품 식별자. URL의 쿼리스트링(추적 파라미터)을 제외해 안정적으로 만든다. 규칙은 deal_log.key_for 하나뿐이다."""
+    from deal_log import key_for      # deal_log 가 store 를 지연 import 하므로 순환을 피해 함수 안에서 가져온다
+    return key_for(deal.url, deal.source, deal.title)
 
 
 # 나중에 추가된 컬럼들.
@@ -174,6 +181,9 @@ def deal_key(deal) -> str:
 _MIGRATIONS = [
     ("promo_codes", "kind", "TEXT DEFAULT 'unknown'"),
     ("deal_watch", "price_changed_at", "REAL"),
+    ("price_history", "currency", "TEXT"),
+    ("price_last", "currency", "TEXT"),
+    ("source_run", "n_skipped", "INTEGER DEFAULT 0"),
 ]
 
 
@@ -189,12 +199,50 @@ def _migrate(con: sqlite3.Connection) -> None:
     con.commit()
 
 
+def _migrate_v2(con: sqlite3.Connection) -> None:
+    """price_history 압축·중복 제거 + price_last 채움 + UNIQUE 인덱스(검증: refactor_proposal/migrate_v2.py).
+    키별 MIN(price)·MIN(scraped_at) 은 보존된다(중복이면 가장 싼 행을 남김). 윈도 함수(SQLite 3.25+)가 없으면 건너뛴다."""
+    if sqlite3.sqlite_version_info < (3, 25, 0):
+        print(f"[store] SQLite {sqlite3.sqlite_version} 은 윈도 함수 미지원 → price_history 압축 건너뜀")
+        return
+    before = con.execute("SELECT COUNT(*) FROM price_history").fetchone()[0]
+    con.execute("""DELETE FROM price_history WHERE id NOT IN (
+        SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY deal_key, scraped_at ORDER BY price, id) AS rn
+                        FROM price_history) WHERE rn = 1)""")
+    # 직전 행과 가격·통화가 같고 같은 날(UTC)이면 제거 → 가격 변동 + 하루 1번만 남는다
+    con.execute("""DELETE FROM price_history WHERE id IN (
+        SELECT id FROM (
+          SELECT id, price, COALESCE(currency,'') AS c, substr(scraped_at,1,10) AS d,
+                 LAG(price) OVER w AS p, LAG(COALESCE(currency,'')) OVER w AS pc, LAG(substr(scraped_at,1,10)) OVER w AS pd
+          FROM price_history WINDOW w AS (PARTITION BY deal_key ORDER BY scraped_at, id))
+        WHERE p = price AND pc = c AND pd = d)""")
+    con.execute("DELETE FROM price_last")
+    con.execute("INSERT INTO price_last(deal_key, price, currency, at) SELECT deal_key, price, currency, scraped_at "
+                "FROM price_history WHERE id IN (SELECT MAX(id) FROM price_history GROUP BY deal_key)")
+    con.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_ph_key_at ON price_history(deal_key, scraped_at)")
+    con.commit()
+    after = con.execute("SELECT COUNT(*) FROM price_history").fetchone()[0]
+    if after != before:
+        print(f"[store] price_history 정리: {before}행 → {after}행")
+
+
+_SCHEMA_VERSION = 3   # SCHEMA·_MIGRATIONS 를 고치면 올린다(안 올리면 기존 DB 에 적용되지 않는다)
+
+
 def connect(path: str = DB_PATH) -> sqlite3.Connection:
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=60)
+    con.execute("PRAGMA busy_timeout=60000")    # 동시 쓰기 대기(기본 5초). 락 때문에 log_run 이 조용히 빠지는 것을 막는다
     con.execute("PRAGMA journal_mode=WAL")      # NAS 단일 작성자 + 읽기 도구 동시 접근
-    con.executescript(SCHEMA)
-    _migrate(con)
+    con.execute("PRAGMA synchronous=NORMAL")    # WAL 에서 안전하고 fsync 가 줄어든다
+    ver = con.execute("PRAGMA user_version").fetchone()[0]
+    if ver < _SCHEMA_VERSION:
+        con.executescript(SCHEMA)
+        _migrate(con)
+        if ver < 2:
+            _migrate_v2(con)        # 이력 압축은 한 번만(v3 의 n_skipped 컬럼 추가는 _migrate 가 한다)
+        con.execute(f"PRAGMA user_version={_SCHEMA_VERSION}")
+        con.commit()
     return con
 
 
@@ -225,13 +273,44 @@ def set_tier_last_run(con: sqlite3.Connection, tier: str, ts: float) -> None:
 # ---------------------------------------------------------------------------
 # 가격 이력
 # ---------------------------------------------------------------------------
+_CAP = {"USD": 1e5, "KRW": 1e8, "JPY": 1e7}     # 통화별 상한. 모르는 통화는 USD 상한
+_SENTINELS = {99999.0}                           # dealnews 가 반복해 넣던 값(12/08) — 센티넬로 추정
+
+
+def _usable(p, cur: str) -> bool:
+    return bool(p) and math.isfinite(p) and 0 < p < _CAP.get(cur, 1e5) and p not in _SENTINELS
+
+
+def _chunks(seq, n=500):
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]
+
+
 def record_prices(con: sqlite3.Connection, deals: list) -> None:
     now = _now()
+    day = now[:10]
+    # 이력은 '가격(통화)이 바뀌었거나 그날 첫 관측'일 때만 쌓는다. 15분마다 같은 값을 쌓으면 97%가 중복이었다.
+    cur: dict = {}                               # 한 회차 안 같은 딜은 최저가 1개
+    for d in deals:
+        c = (getattr(d, "currency", None) or "USD").upper()
+        p = d.price_current
+        if not _usable(p, c):                    # 입력 게이트: 0·NaN·센티넬·통화별 상한 초과는 넣지 않는다
+            continue
+        k = deal_key(d)
+        if k not in cur or p < cur[k][1]:
+            cur[k] = (d.source, p, c)
+    last: dict = {}
+    for ks in _chunks(list(cur)):
+        last.update({k: (p, c, at) for k, p, c, at in con.execute(
+            f"SELECT deal_key, price, currency, at FROM price_last WHERE deal_key IN ({','.join('?' * len(ks))})", ks)})
+    new = [(k, s, p, c, now) for k, (s, p, c) in cur.items()
+           if k not in last or last[k][0] != p or (last[k][1] or "USD") != c or (last[k][2] or "")[:10] != day]
     con.executemany(
-        "INSERT INTO price_history(deal_key, source, price, scraped_at) VALUES (?,?,?,?)",
-        [(deal_key(d), d.source, d.price_current, now)
-         for d in deals if d.price_current],
-    )
+        "INSERT OR IGNORE INTO price_history(deal_key, source, price, currency, scraped_at) VALUES (?,?,?,?,?)", new)
+    con.executemany(
+        "INSERT INTO price_last(deal_key, price, currency, at) VALUES (?,?,?,?) "
+        "ON CONFLICT(deal_key) DO UPDATE SET price=excluded.price, currency=excluded.currency, at=excluded.at",
+        [(r[0], r[2], r[3], r[4]) for r in new])
     rows = []
     for d in deals:
         if not d.price_current:
@@ -357,9 +436,10 @@ def enrich_with_history(con: sqlite3.Connection, deals: list) -> list:
     for d in deals:
         k = deal_key(d)
         keys = product_id.sibling_keys(con, k)
+        cur = (getattr(d, "currency", None) or "USD").upper()      # 다른 통화 행은 최저가 비교에서 뺀다
         row = con.execute(
             "SELECT MIN(price), COUNT(*), MIN(scraped_at) FROM price_history "
-            f"WHERE deal_key IN ({','.join('?' * len(keys))})", keys
+            f"WHERE deal_key IN ({','.join('?' * len(keys))}) AND COALESCE(currency,'USD')=?", [*keys, cur]
         ).fetchone()
         if not row or row[0] is None or row[1] < MIN_OBSERVATIONS:
             continue
@@ -395,8 +475,10 @@ def history_series(con: sqlite3.Connection, row: dict, days: int = 30) -> list:
     keys = product_id.sibling_keys(con, deal_key(d))
     rows = con.execute(
         "SELECT substr(scraped_at,1,10) AS day, MIN(price) FROM price_history "
-        f"WHERE deal_key IN ({','.join('?' * len(keys))}) AND scraped_at>=? AND price IS NOT NULL "
-        "GROUP BY day ORDER BY day", (*keys, since)).fetchall()
+        f"WHERE deal_key IN ({','.join('?' * len(keys))}) AND COALESCE(currency,'USD')=? "
+        "AND scraped_at>=? AND price IS NOT NULL "
+        "GROUP BY day ORDER BY day",
+        (*keys, (row.get("currency") or "USD").upper(), since)).fetchall()
     return [[r[0], round(r[1], 2)] for r in rows if r[1]]
 
 

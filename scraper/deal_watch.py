@@ -143,8 +143,8 @@ def judge(prev: dict, row: dict, res: dict) -> tuple[str, float | None, bool]:
 
 
 def _key(row: dict) -> str:
-    base = (row.get("url") or "").split("?")[0].rstrip("/")
-    return hashlib.sha1(base.encode("utf-8")).hexdigest()[:16]
+    from deal_log import key_for
+    return key_for(row.get("url") or "", row.get("source") or "", row.get("title") or "")
 
 
 def _watchable(row: dict) -> bool:

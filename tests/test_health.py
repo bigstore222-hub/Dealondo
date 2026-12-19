@@ -18,7 +18,7 @@ def runs(c, src, seq, start=NOW - timedelta(hours=1)):
     """seq: [(ok, n)] 오래된 것부터."""
     for i, (ok, n) in enumerate(seq):
         t = (start + timedelta(minutes=i)).isoformat(timespec="seconds")
-        c.execute("INSERT INTO source_run VALUES (?,?,?,?,?)", (src, t, ok, n, "" if ok else "HTTPError 503"))
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", (src, t, ok, n, "" if ok else "HTTPError 503"))
 
 
 def test_fail_and_zero_streaks_with_dedupe():
@@ -103,7 +103,7 @@ def test_source_summary_last_run_short_error():
     c = db()
     runs(c, "email:naver", [(1, 3), (0, 0)])
     runs(c, "old", [(1, 1)], start=NOW - timedelta(days=3))
-    c.execute("INSERT INTO source_run VALUES ('x', ?, 0, 0, 'URLError: <urlopen error https://secret.example/path?k=v>')",
+    c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES ('x', ?, 0, 0, 'URLError: <urlopen error https://secret.example/path?k=v>')",
               (NOW.isoformat(timespec="seconds"),))
     s = scheduler.source_summary(c, NOW)
     assert set(s) == {"email:naver", "x"} and s["email:naver"]["ok"] is False and s["x"]["err"] == "URLError"

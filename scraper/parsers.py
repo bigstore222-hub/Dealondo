@@ -14,6 +14,8 @@ parsers.py — 사이트별 전용 파서
 from __future__ import annotations
 import re, json, html as htmlmod
 
+import parse_stats
+
 
 def _known_brand(title: str) -> str:
     """제목에서 '사전 등록된 실제 브랜드'만 뽑는다. 없으면 빈 문자열.
@@ -302,6 +304,11 @@ def ebay(html: str, site) -> list[dict]:
 #   주의: 골드박스 그리드는 가격을 지연 로딩해서, 렌더 시점에 가격이 붙은 상품만 잡힌다.
 #         (렌더 후 스크롤로 최대한 끌어내린 뒤 파싱)
 # ---------------------------------------------------------------------------
+# 통화 필드명은 실제 렌더 HTML 로 확인하지 못했다(저장소에 fixture 없음) → 확인 전까지 보수적 방어 두 겹:
+#  1) 상품 조각에 원화 표기가 있으면 건너뜀(한국 지역으로 렌더된 페이지의 원화 값이 USD 로 적재된 사고: 12/03~12/04)
+#  2) USD 딜이 $20,000 을 넘으면 파싱 오류로 본다
+_AMZ_NON_USD = re.compile(r'₩|KRW|&#8361;|\\u20a9')
+_AMZ_MAX_USD = 20000
 _AMZ_ASIN = re.compile(r'"asin":"(?P<asin>[A-Z0-9]{10})"')
 _AMZ_PRICE = re.compile(
     r'"priceToPay":\{[^{}]*?"price":"(?P<cur>[\d,.]+)"')
@@ -339,8 +346,15 @@ def amazon(html: str, site) -> list[dict]:
 
         pm = _AMZ_PRICE.search(chunk)
         if not pm:
+            parse_stats.skip()              # priceToPay 는 있는데 가격 형식이 다르다(구조 변경 신호)
+            continue
+        if _AMZ_NON_USD.search(chunk):
+            parse_stats.skip()
             continue
         cur = _num(pm.group("cur"))
+        if cur and cur > _AMZ_MAX_USD:
+            parse_stats.skip()
+            continue
         bm = _AMZ_BASIS.search(chunk)
         was = _num(bm.group("was")) if bm else None
 

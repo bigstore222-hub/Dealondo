@@ -24,6 +24,7 @@ info_posts.py — 정보 글 자동 게시 (스레드 @deal_ondo)
 from __future__ import annotations
 import datetime as dt, hashlib, html, json, os, re, urllib.request
 from pathlib import Path
+import polite
 
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "data" / "info_library.json"
@@ -398,7 +399,7 @@ def render_card(card: dict, out: Path) -> None:
 
 def _url_ok(u: str) -> bool:
     try:
-        req = urllib.request.Request(u, method="GET", headers={"Range": "bytes=0-512", "User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(u, method="GET", headers={"Range": "bytes=0-512", "User-Agent": polite.UA})
         with urllib.request.urlopen(req, timeout=10) as r:
             return r.status in (200, 206) and (r.headers.get("Content-Type") or "").startswith("image/")
     except Exception:

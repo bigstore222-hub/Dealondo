@@ -24,6 +24,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+import parse_stats
+
 FEED_URL = "https://camelcamelcamel.com/top_drops/feed?t=daily"
 UA = "DealondoBot/1.0 (+https://bigstore222-hub.github.io/Dealondo/bot.html; rss reader)"
 REQUEST_TIMEOUT_SEC = 15
@@ -53,7 +55,10 @@ def parse_feed(xml_text: str, now: datetime | None = None) -> list:
     for item in root.iter("item"):
         m = _TITLE.match((item.findtext("title") or "").strip())
         a = _ASIN.search(item.findtext("link") or "")
-        if not (m and a) or a.group(1) in seen:
+        if not (m and a):
+            parse_stats.skip()              # 제목·링크가 기대한 형식이 아니다(형식 변경 신호)
+            continue
+        if a.group(1) in seen:
             continue
         try:
             posted = parsedate_to_datetime(item.findtext("pubDate") or "")
@@ -62,6 +67,7 @@ def parse_feed(xml_text: str, now: datetime | None = None) -> list:
             cur = float(m["cur"].replace(",", ""))
             prev = float(m["prev"].replace(",", ""))
         except (TypeError, ValueError):
+            parse_stats.skip()
             continue
         if now - posted > timedelta(hours=MAX_AGE_HOURS) or not 0 < cur < prev:
             continue

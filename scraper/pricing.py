@@ -16,9 +16,11 @@ pricing.py — 환율 정규화 · 관부가세 · 도착 총액
 """
 from __future__ import annotations
 import os, json, re, time, urllib.request, urllib.parse, urllib.error
+
+import polite
 from datetime import datetime, timezone
 
-UA = "HotdealRadar/0.1"
+UA = polite.UA                # 연락 페이지가 있는 실명 UA(예전 "HotdealRadar/0.1" 은 누구 것인지 알 수 없었다)
 
 # ---------------------------------------------------------------------------
 # 1. 환율

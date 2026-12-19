@@ -54,10 +54,10 @@ def test_daily_send_failure_retries():
 def test_report_counts_and_topics():
     c = db()
     for i in range(10):
-        c.execute("INSERT INTO source_run VALUES (?,?,?,?,?)", ("dealnews", ago(i), 0 if i < 3 else 1, 5, ""))
-        c.execute("INSERT INTO source_run VALUES (?,?,?,?,?)", ("woot_api", ago(i), 1, 0, ""))
-        c.execute("INSERT INTO source_run VALUES (?,?,?,?,?)", ("email:gmail", ago(i), 1, 0, ""))
-    c.execute("INSERT INTO source_run VALUES (?,?,?,?,?)", ("old", ago(24 * 9), 0, 0, ""))     # 지난주 밖
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", ("dealnews", ago(i), 0 if i < 3 else 1, 5, ""))
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", ("woot_api", ago(i), 1, 0, ""))
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", ("email:gmail", ago(i), 1, 0, ""))
+    c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", ("old", ago(24 * 9), 0, 0, ""))     # 지난주 밖
     for i in range(3):
         add_deal(c, f"n{i}", "Nike", 40 + i)
     add_deal(c, "a1", "Arc'teryx", 60)
