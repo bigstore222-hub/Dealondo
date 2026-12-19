@@ -60,6 +60,7 @@ def test_kr_compare_line_and_model_numbers_allowed():
     assert "국내보다 15만 원 넘게 싸" in sents[0]                     # 첫 문장에 국내가 차이
     title, desc = S.meta(d, f, caps, NOW)
     assert S.gate([*caps, *sents, title, desc, *map(str, S.card_fields(d, f, NOW).values())], S.allowed_numbers(d, f)) == []
+    assert "선정 기준: 국내 최저가 약" in desc and desc.index("선정 기준") < desc.index("상품 링크")
 
 
 def test_intro_outro_variants():

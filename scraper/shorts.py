@@ -174,7 +174,11 @@ def meta(d: dict, f: dict, caps: list[str], now: dt.datetime) -> tuple[str, str]
     head, tag = f"한국 도착가 약 {land} · {f['pct']}% 할인", " #shorts"
     title = re.sub(r"[<>]", "", f"{head} · {name}"[:100 - len(tag)].rstrip(" ·") + tag)
     link = d.get("buy_url") or d.get("url")
-    lines = [*(c.replace("\n", " · ") for c in caps), "", f"상품 링크: {link}"]
+    lines = [*(c.replace("\n", " · ") for c in caps), ""]
+    top = hi or lo or f["krw_eff"]
+    if f["kr"] and top:                    # 고른 이유: 제휴 여부가 아니라 국내가 대비 가격차 (값은 facts 에서만)
+        lines += [f"선정 기준: 국내 최저가 약 {won_plain(f['kr'])} 대비 한국 도착가 약 {won_plain(top)}", ""]
+    lines.append(f"상품 링크: {link}")
     if d.get("buy_url") and d.get("buy_url") != d.get("url"):
         lines.append("이 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.")
     lines += [f"가격·재고는 {now.astimezone(KST):%m/%d %H시} 기준이며 수시로 바뀝니다. 배대지 배송비는 무게에 따라 달라집니다.",
