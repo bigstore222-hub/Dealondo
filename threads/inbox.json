@@ -1390,11 +1390,10 @@
    "already": false,
    "photo_msg": 7752,
    "msg": 7753,
-   "status": "waiting"
+   "status": "canceled"
   }
  },
  "done_updates": [
-  303763546,
   303763547,
   303763548,
   303763549,
@@ -1594,7 +1593,8 @@
   303763743,
   303763744,
   303763745,
-  303763746
+  303763746,
+  303763747
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1783,11 +1783,6 @@
   "nordstromrack.com/s/kate-spade-new-york-madison-saffiano-leather-saddle-bag/8324892"
  ],
  "runs": [
-  {
-   "at": "2026-12-18T18:32:47+09:00",
-   "updates": 2,
-   "errors": []
-  },
   {
    "at": "2026-12-18T20:21:42+09:00",
    "updates": 0,
@@ -1980,6 +1975,11 @@
   },
   {
    "at": "2026-12-20T21:27:51+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-20T21:57:27+09:00",
    "updates": 1,
    "errors": []
   }
@@ -6181,25 +6181,6 @@
       63.36
      ]
     ]
-   }
-  },
-  "a.co/d/02t1n6fr": {
-   "created": "2026-12-20T21:19:15+09:00",
-   "url": "https://a.co/d/02t1n6fr",
-   "deal": {
-    "url": "https://a.co/d/02t1n6fr",
-    "source": "a.co",
-    "store_name": "Amazon",
-    "title": "Deluxe Double-Sided Wooden Standing Art Easel",
-    "brand": "Melissa & Doug",
-    "category": "etc",
-    "price_current": 75109.51,
-    "price_list": null,
-    "image": "https://m.media-amazon.com/images/I/61gRduT+-sL._AC_SL1500_.jpg",
-    "gender": null,
-    "buy_url": "https://a.co/d/02t1n6fr",
-    "discount_pct": null,
-    "krw_effective": 119821945
    }
   }
  }
