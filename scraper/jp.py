@@ -362,7 +362,7 @@ BUDGET_SEC = float(os.environ.get("JP_BUDGET_SEC", "240"))
 DETAIL_MAX = int(os.environ.get("JP_DETAIL_MAX", "15"))         # 회차당 상세 페이지 최대
 MAX_AGE_H = float(os.environ.get("JP_MAX_AGE_HOURS", "72"))      # 이보다 오래된 커뮤니티 글은 받지 않는다
 COMMUNITY_DAY_MAX = int(os.environ.get("JP_COMMUNITY_DAY_MAX", "10"))
-SOURCES = [x.strip() for x in os.environ.get("JP_SOURCES", "dealbago,algumon,hotdealzip,mado").split(",") if x.strip()]
+SOURCES = [x.strip() for x in os.environ.get("JP_SOURCES", "dealbago,algumon,hotdealzip,mado,impress").split(",") if x.strip()]
 KEYWORDS = [k.strip() for k in os.environ.get(
     "JP_KEYWORDS", "일마존,아마존재팬,일본아마존,라쿠텐,일본직구").split(",") if k.strip()]
 STATS: dict = {}
@@ -662,8 +662,75 @@ def fetch_mado(cache: dict, deadline: float, budget: list) -> list:
     return out
 
 
+# 임프레스 와치 계열 '오늘의 특가' 기사 — 단일 상품·엔 가격·아마존 /dp/ 링크가 본문에 있다 ───────────
+IMPRESS_FEEDS = ("https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf",      # 【本日みつけたお買い得品】
+                 "https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf")    # 【Amazonセール】
+_NUM_JP = r"[\d,]+(?:万[\d,]*)?(?:千[\d,]*)?"
+
+
+def jp_amount(s: str) -> float | None:
+    """'1万3,500' '10万4,800' '5千' '1,980' → 엔. 해석할 수 없으면 None."""
+    m = re.fullmatch(r"(?:([\d,]+)万)?(?:([\d,]+)千)?([\d,]*)", (s or "").replace(" ", ""))
+    if not m or not any(m.groups()):
+        return None
+    g = [int(x.replace(",", "")) if x and x.replace(",", "") else 0 for x in m.groups()]
+    v = g[0] * 10000 + g[1] * 1000 + g[2]
+    return float(v) if 50 <= v <= 5_000_000 else None
+
+
+def _impress_info(art: str, title: str) -> dict:
+    text = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", art)))
+    m = re.search(rf"({_NUM_JP})円\s*で(?:販売|買え|入手|購入|発売)", text) or \
+        re.search(rf"({_NUM_JP})円(?!\s*(?:引|値下|オフ|OFF))", title)
+    off = re.search(rf"(?:直近価格|通常価格|従来価格)から({_NUM_JP})円(?:引き|値下)", text)
+    price = jp_amount(m.group(1)) if m else None
+    off_v = jp_amount(off.group(1)) if off else None
+    return {"price": price, "list": price + off_v if price and off_v else None,
+            "shops": [u for u in _shop_links(art) if "/dp/" in u]}
+
+
+def fetch_impress(cache: dict, deadline: float, budget: list) -> list:
+    out, seen = [], 0
+    for feed in IMPRESS_FEEDS:
+        if time.time() > deadline:
+            break
+        st, body, _ = _get(feed)
+        if _blocked("impress", st):
+            continue
+        for about, blk in re.findall(r'<item rdf:about="([^"]+)">(.*?)</item>', body, re.S):
+            title = _txt((re.search(r"<title>(.*?)</title>", blk, re.S) or [None, ""])[1])
+            if "/todays_sales/" not in about and not title.startswith("【Amazonセール】"):
+                continue
+            seen += 1
+            when = (re.search(r"<dc:date>(.*?)</dc:date>", blk) or [None, ""])[1]
+            if when and not _fresh(when):
+                continue
+            key = "impress:" + about.split("?")[0]
+            info = cache.get(key)
+            if not info:
+                if budget[0] <= 0 or time.time() > deadline:
+                    continue
+                budget[0] -= 1
+                st2, art, _ = _get(about.split("?")[0])
+                if _blocked("impress", st2):
+                    break
+                info = {"ts": time.time(), **_impress_info(art, title)}
+                cache[key] = info
+            if not info.get("price") or not info.get("shops"):
+                continue
+            head = re.sub(r"^【[^】]*】", "", title).strip()
+            d = _make(head, info["price"], info["shops"][0], via="article", posted_at=when,
+                      tax_included=True, price_list=info.get("list"))
+            if d:
+                d.signals["single_item"] = True
+                out.append(d)
+    STATS.setdefault("impress", {}).update(n=len(out), seen=seen)
+    return out
+
+
 FETCHERS = {"dealbago": ("딜바고", fetch_dealbago), "algumon": ("알구몬", fetch_algumon),
-            "hotdealzip": ("핫딜모음", fetch_hotdealzip), "mado": ("窓の杜", fetch_mado)}
+            "hotdealzip": ("핫딜모음", fetch_hotdealzip), "mado": ("窓の杜", fetch_mado),
+            "impress": ("임프레스 특가", fetch_impress)}
 
 
 def parsed_count() -> int:

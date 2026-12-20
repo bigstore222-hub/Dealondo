@@ -44,3 +44,16 @@ def test_dealbago_latest_hint_filters_japan_titles():
     import jp
     assert jp.JP_HINT.search("일본직구 닛신 우동") and jp.JP_HINT.search("상품 3,980엔")
     assert not jp.JP_HINT.search("스케쳐스 엔데버 슬립인스") and not jp.JP_HINT.search("카스 맥주")
+
+
+def test_impress_amounts_and_info():
+    import jp
+    assert jp.jp_amount("1万3,500") == 13500 and jp.jp_amount("10万4,800") == 104800 and jp.jp_amount("5千") == 5000
+    assert jp.jp_amount("約") is None
+    art = ('<a href="https://www.amazon.co.jp/dp/B0H2XY5WTN?tag=x&amp;ref=nosim">a</a>'
+           "<p>直近価格から5万5,000円引きの10万4,800円 で販売されている。</p>")
+    i = jp._impress_info(art, "5万5千円値下がり。ノートが10万4,800円")
+    assert i["price"] == 104800 and i["list"] == 159800 and i["shops"] == ["https://www.amazon.co.jp/dp/B0H2XY5WTN"]
+    # 본문에 가격이 없으면 제목에서 — '○○円引き' 은 가격이 아니다
+    assert jp._impress_info("", "5千円引き。モニターが1万2,800円")["price"] == 12800
+    assert jp._impress_info("", "5千円引き")["price"] is None
