@@ -38,3 +38,9 @@ def test_t2_calls_jp(monkeypatch, tmp_path):
     monkeypatch.setenv("JP_ENABLE", "0")
     scheduler.run_tier("T2", con)
     assert calls == []
+
+
+def test_dealbago_latest_hint_filters_japan_titles():
+    import jp
+    assert jp.JP_HINT.search("일본직구 닛신 우동") and jp.JP_HINT.search("상품 3,980엔")
+    assert not jp.JP_HINT.search("스케쳐스 엔데버 슬립인스") and not jp.JP_HINT.search("카스 맥주")

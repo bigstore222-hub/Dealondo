@@ -364,7 +364,7 @@ MAX_AGE_H = float(os.environ.get("JP_MAX_AGE_HOURS", "72"))      # 이보다 오
 COMMUNITY_DAY_MAX = int(os.environ.get("JP_COMMUNITY_DAY_MAX", "10"))
 SOURCES = [x.strip() for x in os.environ.get("JP_SOURCES", "dealbago,algumon,hotdealzip,mado").split(",") if x.strip()]
 KEYWORDS = [k.strip() for k in os.environ.get(
-    "JP_KEYWORDS", "일마존,아마존재팬,일본아마존,라쿠텐").split(",") if k.strip()]
+    "JP_KEYWORDS", "일마존,아마존재팬,일본아마존,라쿠텐,일본직구").split(",") if k.strip()]
 STATS: dict = {}
 SIGNALS: list = []        # 공개하지 않는 글(판매처 주소 없음·가격 통화 애매) — 같은 상품이 다른 곳에 있으면 반응 신호로만
 
@@ -458,20 +458,26 @@ def _blocked(name: str, st: int) -> bool:
 
 
 # 딜바고 ─────────────────────────────────────────────────────────────────────
+JP_HINT = re.compile(r"일본|라쿠텐|요도바시|빅카메라|[¥￥]|円|\d\s?엔(?![가-힣a-z])", re.I)
 _DB_ITEM = re.compile(r'href="/deal/(\d+)".*?<p class="mt-0\.5 line-clamp-2[^>]*>([^<]+)</p>'
                       r'(.*?)dateTime="([^"]+)"', re.S)
 
 
 def fetch_dealbago(cache: dict, deadline: float, budget: list) -> list:
     ids: dict[str, tuple] = {}
-    for kw in KEYWORDS:
+    # 키워드 검색은 색인이 늦고 글이 드물다 → 최신 글 목록(홈 1~2쪽)도 읽되, 제목에 일본 단서가 있는 글만 받는다(상세 호출 예산 보호).
+    pages = [("https://dealbago.com/?q=" + urllib.parse.quote(kw), False) for kw in KEYWORDS] + \
+            [("https://dealbago.com/", True), ("https://dealbago.com/?page=2", True)]
+    for url, latest in pages:
         if time.time() > deadline:
             break
-        st, body, _ = _get("https://dealbago.com/?q=" + urllib.parse.quote(kw))
+        st, body, _ = _get(url)
         if _blocked("dealbago", st):
             break
         for m in _DB_ITEM.finditer(body):
             did, title, mid, when = m.group(1), _html.unescape(m.group(2)), m.group(3), m.group(4)
+            if latest and not (JP_SHOP.search(title) or JP_HINT.search(title)):
+                continue
             st_db = STATS.setdefault("dealbago", {})
             st_db["parsed"] = st_db.get("parsed", 0) + 1
             if did not in ids and _fresh(when):
