@@ -240,7 +240,7 @@ function arrCardJP(d){
   const rows=[rl('일본 판매가',sig.jp_tax_included&&sig.jp_net?`직배송 시 일본 소비세 제외 ${yen(sig.jp_net)}`:'',`${yen(d.price_current)}${g!=null?` <small style="color:var(--sub)">≈ ${krw(g)}</small>`:''}`)];
   if(rest!=null)rows.push(rl('직배송비·관부가세(추정)',`${esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인')} · ${sig.jp_duty_free?'일본발 $150 이하 면세':'일본발 $150 초과 과세'}`,rest>0?'+'+krw(rest):`<span class="ok">₩0</span>`));
   else rows.push(rl('관부가세',esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인'),`<span class="${sig.jp_duty_free?'ok':'warn'}">${sig.jp_duty_free?'면세':'과세'}</span>`));
-  if(FXJ)rows.push(rl('적용 환율','시장 환율 · 갱신 시점 기준',`100엔 = ${krw(FXJ*100)}`,'ref'));
+  if(FXJ)rows.push(rl('적용 환율',fxWhen(d),`100엔 = ${krw(FXJ*100)}`,'ref'));
   rows.push(rl('최종 체감가',`${sig.jp_duty_free?'관부가세 없음':'관부가세 포함'} · 배송비 포함`,krw(eff),'tot'));
   return `<h2 style="margin-bottom:0">한국 도착가 (추정)</h2>
     <div class="rcpt">${rows.join('')}</div>
@@ -303,12 +303,16 @@ const DEF_LB={premium_fashion:2,sports_outdoor:3,kids:2,watch_misc:1,electronics
 const LB_OPTS=[1,2,3,5];
 let ARR={mode:'solo',lb:null};
 function shipUsd(mode,lb){return mode==='combo'?FWD.combo:FWD.base+FWD.perLb*lb;}
+// 환율 기준일: 딜별 fx_date(YYYY-MM-DD). 'fallback'이면 조회 실패로 기본값을 쓴 것이라 예상가가 어긋날 수 있다.
+function fxWhen(d){const t=d.fx_date;
+  if(t==='fallback')return '환율 조회 실패 · 기본값 사용(실제와 다를 수 있어요)';
+  return t?`${esc(t)} 시장 환율`:'시장 환율 · 갱신 시점 기준';}
 function arrCard(d,fx,j,calc){
   if(isJP(d))return arrCardJP(d);
   const base=arrival(d,fx,j.limit);
   const isUsd=String(d.currency||'USD').toUpperCase()==='USD';
   const krRow=`<div class="r"><span>국내 최저가${krSrc(d)}</span><b>${d.kr_lowest_price?krw(d.kr_lowest_price)+(j.save!=null?` <span class="${j.save>=15?'ok':(j.save>0?'warn':'ng')}">(${j.save>0?j.save+'% 싸요':'국내가 더 쌈'})</span>`:''):`<a class="inl" href="${krSearch(d)}" target="_blank" rel="noopener noreferrer">다나와에서 비교 ↗</a>`}</b></div>`;
-  const fxNote=fx&&isUsd?`<div class="fx">적용 환율 $1 = ${krw(fx)} (시장 환율 · 딜보드 갱신 시점). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:'';
+  const fxNote=fx&&isUsd?`<div class="fx">적용 환율 $1 = ${krw(fx)} (${fxWhen(d)}). 실제 관부가세는 관세청 과세환율로 계산돼요.</div>`:'';
   const taxRow=j.dutyFree?'':`<div class="r"><span>관부가세 포함 예상가</span><b>${krw(base)}</b></div>`;
   const usRow=`<div class="r"><span>${CUR_SYM[cur(d)]?'해외 사이트 판매가('+cur(d)+')':'미국 판매가'}</span><b>${money(d,d.price_current)}${fx&&d.price_current&&!isKrw(d)&&!CUR_SYM[cur(d)]?` <small style="color:var(--sub)">≈ ${krw(d.price_current*fx)}</small>`:''}</b></div>`;
   const dutyRow=`<div class="r"><span>면세 여부 (미국발 $${j.limit} 기준)</span><b class="${j.dutyFree?'ok':'warn'}">${j.dutyFree?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`;
@@ -334,7 +338,7 @@ function arrCard(d,fx,j,calc){
       ${rl('상품가',money(d,d.price_current),krw(g))}
       ${rl('배대지 배송비',`${solo?`${FWD.name} 단독 · ${lb}lb 추정`:'합배송 1개 몫'} · ${usd(Math.round(su*100)/100)}`,'+'+krw(ship))}
       ${rl('예상 관부가세',`미국발 면세한도 $${j.limit} ${j.dutyFree?'이하':'초과'}`,tax>0?'+'+krw(tax):'<span class="ok">₩0 · 면세</span>')}
-      ${rl('적용 환율','시장 환율 · 갱신 시점 기준',`$1 = ${krw(fx)}`,'ref')}
+      ${rl('적용 환율',fxWhen(d),`$1 = ${krw(fx)}`,'ref')}
       ${rl('최종 체감가',heavy?`배송비 비중 높음 · 합배송하면 약 ${krw(comboSave)} 절약`:`배송비가 도착가의 ${share}%`,krw(total),'tot')}
     </div>
     ${vsBar(d,total)}

@@ -458,7 +458,7 @@ function judgeLine(d,domPct){
   if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
   else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
   if(d.badge)p.push(esc(d.badge));
-  if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?` · 환율 ${esc(d.fx_date)} 기준`:''}`);
+  if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?(d.fx_date==='fallback'?' · 환율 조회 실패(기본값)':` · 환율 ${esc(d.fx_date)} 기준`):''}`);
   return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
 }
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
