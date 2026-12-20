@@ -1361,10 +1361,6 @@
   }
  },
  "done_updates": [
-  303763542,
-  303763543,
-  303763544,
-  303763545,
   303763546,
   303763547,
   303763548,
@@ -1754,11 +1750,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-18T17:54:44+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-18T18:02:07+09:00",
    "updates": 0,
    "errors": []
@@ -1951,6 +1942,11 @@
   {
    "at": "2026-12-20T20:20:53+09:00",
    "updates": 4,
+   "errors": []
+  },
+  {
+   "at": "2026-12-20T20:23:48+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2363,6 +2359,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhJ58o2if6l",
     "error": ""
+   },
+   "2026-12-20-evening": {
+    "tries": 1,
+    "at": "2026-12-20T20:21:47+09:00",
+    "id": "Q03",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhKyNt_Cdn7",
+    "error": ""
    }
   },
   "log": [
@@ -2773,6 +2777,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhJ58o2if6l",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-20T20:21:47+09:00",
+    "id": "Q03",
+    "type": "library",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhKyNt_Cdn7",
+    "first_line": "연말 선물, 올해는 직구로 뭐 사셨어요?"
    }
   ]
  },
