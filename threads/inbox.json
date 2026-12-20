@@ -1358,6 +1358,39 @@
    "img_ok": false,
    "msg": 7743,
    "status": "duplicate"
+  },
+  "822de1cd": {
+   "created": "2026-12-20T21:19:15+09:00",
+   "url": "https://a.co/d/02t1n6fr",
+   "deal": {
+    "url": "https://a.co/d/02t1n6fr",
+    "source": "a.co",
+    "store_name": "Amazon",
+    "title": "Deluxe Double-Sided Wooden Standing Art Easel",
+    "brand": "Melissa & Doug",
+    "category": "etc",
+    "price_current": 75109.51,
+    "price_list": null,
+    "image": "https://m.media-amazon.com/images/I/61gRduT+-sL._AC_SL1500_.jpg",
+    "gender": null,
+    "buy_url": "https://a.co/d/02t1n6fr",
+    "discount_pct": null,
+    "krw_effective": 119821945
+   },
+   "seen": "2026-12-20T21:18:57.715213+09:00",
+   "text": "🇺🇸 이거 그냥 지나치기 아까워서 올려요.\nMelissa & Doug Deluxe Double-Sided Wooden Standing Art, 원화로 약 11,982만 원 정도예요.\n\n주의: 관부가세 내는 금액대예요. 다 합쳐 약 11,982만 원쯤.",
+   "reply": "상품 링크: https://a.co/d/02t1n6fr\n품절이면 댓글로 알려주세요.",
+   "notes": [
+    "정가를 찾지 못해 할인율이 빠졌어요. 답장으로 \"판매가 정가\"를 보내면 넣어드려요.",
+    "[품질] 가격이 $75,109.51로 읽혔어요. 원화 등 다른 통화일 수 있으니 상품 페이지에서 확인하세요.",
+    "[품질] 정가가 없어 할인 폭을 설명할 수 없어요."
+   ],
+   "angle": "친구",
+   "hook": "친구1",
+   "already": false,
+   "photo_msg": 7752,
+   "msg": 7753,
+   "status": "waiting"
   }
  },
  "done_updates": [
@@ -1560,7 +1593,8 @@
   303763742,
   303763743,
   303763744,
-  303763745
+  303763745,
+  303763746
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1749,11 +1783,6 @@
   "nordstromrack.com/s/kate-spade-new-york-madison-saffiano-leather-saddle-bag/8324892"
  ],
  "runs": [
-  {
-   "at": "2026-12-18T18:12:47+09:00",
-   "updates": 1,
-   "errors": []
-  },
   {
    "at": "2026-12-18T18:32:47+09:00",
    "updates": 2,
@@ -1947,6 +1976,11 @@
   {
    "at": "2026-12-20T21:02:26+09:00",
    "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-20T21:27:51+09:00",
+   "updates": 1,
    "errors": []
   }
  ],
@@ -6147,6 +6181,25 @@
       63.36
      ]
     ]
+   }
+  },
+  "a.co/d/02t1n6fr": {
+   "created": "2026-12-20T21:19:15+09:00",
+   "url": "https://a.co/d/02t1n6fr",
+   "deal": {
+    "url": "https://a.co/d/02t1n6fr",
+    "source": "a.co",
+    "store_name": "Amazon",
+    "title": "Deluxe Double-Sided Wooden Standing Art Easel",
+    "brand": "Melissa & Doug",
+    "category": "etc",
+    "price_current": 75109.51,
+    "price_list": null,
+    "image": "https://m.media-amazon.com/images/I/61gRduT+-sL._AC_SL1500_.jpg",
+    "gender": null,
+    "buy_url": "https://a.co/d/02t1n6fr",
+    "discount_pct": null,
+    "krw_effective": 119821945
    }
   }
  }
