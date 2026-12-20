@@ -101,10 +101,12 @@
 
   .title{font-size:15px;font-weight:500;line-height:1.4;color:var(--txt);letter-spacing:-.01em}
 
-  /* 가격 위계: ① 원화 체감가 28/800 ② 국내최저 대비 할인율(채운 pill) ③ 현지가·정가 12px 보조 */
+  /* 가격 위계: ① 현지가(달러·엔) 28/800 + 정가 취소선 ② 국내최저 대비 할인율(채운 pill) ③ 원화 체감가 12px 보조 */
   .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
   .spark{margin-left:auto;color:var(--sub);flex:none}
-  .krwmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
+  .pmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
+  .hero s{font-size:14px;color:var(--sub);font-weight:600;margin-left:-4px}
+  .krwsub b{color:var(--text,inherit);font-weight:700}
   .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--deal);color:var(--on-deal);
     padding:4px 9px;border-radius:var(--r-chip);font-size:15px;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums;line-height:1.2}
   .save small{font-size:11px;font-weight:600;opacity:.9}
@@ -180,7 +182,7 @@
   .flag{font-size:14px;line-height:1}
   #ctry button{white-space:nowrap}
   .fresh.stale{color:var(--txt)}
-  .card.stale .krwmain,.card.stale .price .now{opacity:.55}
+  .card.stale .pmain,.card.stale .price .now{opacity:.55}
   .body,.extra{display:flex;flex-direction:column;gap:9px;min-width:0}
   .extra:empty{display:none}
 
@@ -211,7 +213,7 @@
     .thumb.ph{padding:0 6px}.thumb.ph .ic{font-size:28px}.thumb.ph .nm{font-size:12px}
     .card .body{grid-column:2;grid-row:1}
     .card .extra,.card .foot{grid-column:1/-1}
-    .krwmain{font-size:26px}
+    .pmain{font-size:26px}
     .foot .src{flex:1 1 auto}
     a.buy{flex:1 1 auto}
   }
@@ -452,7 +454,7 @@ function hhmm(iso){const t=new Date(iso);return isNaN(t)?'':t.toLocaleString('ko
 function judgeLine(d,domPct){
   const p=[];
   if(d.total_krw_min!=null&&d.total_krw_max!=null)
-    p.push(`한국 도착 <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
+    p.push(`예상 총액(배대지비 포함) <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
   if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
   else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
   if(d.badge)p.push(esc(d.badge));
@@ -473,7 +475,7 @@ const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃
 function placeholder(d){return `<div class="thumb ph"><span class="ic">${CAT_ICON[dispCat(d)]||'🛍️'}</span>${d.brand?`<span class="nm">${esc(d.brand)}</span>`:''}</div>`;}
 const SCORE_HELP='딜온도 점수 = 할인 깊이 + 브랜드 + 직구 적합도(면세 가격대 등). 70점↑ 핫딜, 85점↑ 급처.';
 let toastT;function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}
-  t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200);}
+  t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.max(2200,msg.length*70));}
 function copyText(txt,msg){const done=()=>toast(msg);
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,msg));}else fallbackCopy(txt,msg);}
 function fallbackCopy(txt,msg){const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';
@@ -545,11 +547,11 @@ function render(){
         <span class="now evt">${eventPct(d)?`최대 ${eventPct(d)}% 할인`:'세일 이벤트'}</span>
         <span class="evtsub">여러 상품 할인 · 상품별 가격은 판매처에서 확인</span>
       </div>`:`<div class="hero">
-        <span class="krwmain"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>${d.krw_effective?fmtKRW(d.krw_effective):fmtPrice(d.price_current,d)}</span>
+        <span class="pmain">${fmtPrice(d.price_current,d)}</span>${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}
         ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
         ${spark(d.history)}
       </div>
-      <div class="local">${d.krw_effective?'<span class="lx">예상 체감가 · </span>':''}현지가 ${fmtPrice(d.price_current,d)}${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}${d.krw_effective?`<span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 별도'}</span>`:''}</div>`}
+      ${d.krw_effective?`<div class="local"><span class="krwsub"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> 체감가</span><span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):(d.total_krw_min!=null?'총액은 아래 한 줄':'배대지비 별도')}</span></div>`:''}`}
       </div>
       ${d.price_current==null?'':judgeLine(d,domPct)}
       <div class="extra">
@@ -578,6 +580,9 @@ board.addEventListener('click',e=>{
   if(pr){copyText(pr.dataset.code,`코드 ${pr.dataset.code} 복사됨`);return;}
   const sc=e.target.closest('.score[data-help]');
   if(sc){toast(SCORE_HELP);return;}
+  // 모바일엔 hover가 없어 title 툴팁을 못 본다 — 칩·태그를 탭하면 같은 설명을 토스트로
+  const hp=e.target.closest('.chip[title],.tag[title]');
+  if(hp){toast(hp.title);return;}
   const sh=e.target.closest('.share[data-share]');
   if(sh){const url=new URL(sh.dataset.share,location.href).href;
     if(navigator.share){navigator.share({title:'딜온도 · '+sh.dataset.title,url}).catch(()=>{});}
