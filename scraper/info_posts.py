@@ -254,6 +254,10 @@ def choose(st: dict, key: str, kind: str, now: dt.datetime | None = None) -> dic
                 return r
     if kind == "lunch":                              # 점심은 데이터 글만(라이브러리를 아껴 쓴다)
         return data_post(st, now)
+    if now.weekday() in SPOTLIGHT_DAYS:              # 월·수·금 저녁은 스포트라이트 글(없으면 아래 순서로)
+        r = spotlight_post(st, now)
+        if r:
+            return r
     for it in lib:                                   # 2) 상시 글 — 날짜 없거나, 날짜가 지났는데 못 올린 것
         if it.get("evergreen") and it["id"] not in done and (not it.get("date") or it["date"] < today) \
                 and not it.get("at"):
@@ -287,12 +291,10 @@ def _posted_recently(*urls, hours: float = 24) -> bool:
     return False
 
 
-def pick_free_deals(n: int = 3, now: dt.datetime | None = None) -> list[dict]:
+def eligible_deals(now: dt.datetime, min_pct: int = 40, need_free: bool = True) -> list[tuple[dict, dict]]:
+    """지금 글에 쓸 수 있는 딜 (d, facts) — 점수순. 데이터 글·스포트라이트 글이 같은 기준을 쓴다."""
     import deal_writer as W
-    import threads_deal as TD
-    now = now or now_kst()
     data = _board()
-    out, brands = [], set()
     cands = []
     for d in data.get("deals", []):
         url = d.get("url") or ""
@@ -301,21 +303,27 @@ def pick_free_deals(n: int = 3, now: dt.datetime | None = None) -> list[dict]:
         except Exception:
             continue
         p, pct = d.get("price_current"), d.get("discount_pct") or 0
-        if (now - seen).total_seconds() > 8 * 3600 or not p or p < 20 or not d.get("price_list") or pct < 40:
+        if (now - seen).total_seconds() > 8 * 3600 or not p or p < 20 or not d.get("price_list") or pct < min_pct:
             continue
         if d.get("brand_tier") not in ("premium", "known"):
             continue
         if any(x in url for x in ("slickdeals.net", "dealnews.com", "dealsofamerica", "/search", "/sale")):
             continue
         f = W.facts(d, data.get("fx_usd_krw"))
-        if not f["free"] or W.problems(f):
+        if (need_free and not f["free"]) or W.problems(f):
             continue
         if _posted_recently(url, d.get("buy_url")):
             continue
         cands.append((d, f))
     cands.sort(key=lambda x: ((x[0].get("score") or 0) + (10 if x[0].get("brand_tier") == "premium" else 0),
                               x[1]["pct"] or 0), reverse=True)
-    for d, f in cands:
+    return cands
+
+
+def pick_free_deals(n: int = 3, now: dt.datetime | None = None) -> list[dict]:
+    now = now or now_kst()
+    out, brands = [], set()
+    for d, f in eligible_deals(now):
         b = (d.get("brand") or "").lower()
         if b in brands:
             continue
@@ -359,6 +367,90 @@ def data_post(st: dict, now: dt.datetime | None = None) -> dict | None:
             "rows": rows, "note": "미국발 면세한도 $200(무선기기 $150) 안 · 가격은 수시로 바뀌어요."}
     return {"id": f"D{now:%Y%m%d%H%M}", "type": "data", "text": "\n".join(lines)[:500], "reply": reply[:500],
             "card": card, "image": None, "label": "딜보드 데이터 글(면세 딜 3)",
+            "deals": [d.get("url") for d, f in picks], "buy": [d.get("buy_url") or d.get("url") for d, f in picks]}
+
+
+# ── 스포트라이트 글: 브랜드 하나·판매처 하나에 모은 딜 3개 ──────────────────────────────
+# 12/21 사용자 결정: 정보 글과 별도 카테고리. 월·수·금 저녁 슬롯. 필터를 통과한 딜이 3개 안 모이면 건너뛴다.
+# 판매처는 실제 쇼핑몰만(모음 사이트는 제외 — 12/04 결정). 하루 딜 글 한도에는 세지 않는다.
+SPOTLIGHT_DAYS = (0, 2, 4)
+SPOTLIGHT_MIN = 3
+SPOTLIGHT_GAP_DAYS = 14
+RETAIL_HOSTS = {"nordstromrack.com": "Nordstrom Rack", "zappos.com": "Zappos", "6pm.com": "6pm",
+                "macys.com": "Macy's", "nordstrom.com": "Nordstrom", "saksoff5th.com": "Saks OFF 5TH",
+                "bloomingdales.com": "Bloomingdale's"}
+
+
+def _host(url: str) -> str:
+    from urllib.parse import urlparse
+    return re.sub(r"^www\.", "", urlparse(url or "").netloc.lower())
+
+
+def spotlight_post(st: dict, now: dt.datetime | None = None) -> dict | None:
+    import deal_writer as W
+    now = now or now_kst()
+    cands = [(d, f) for d, f in eligible_deals(now, min_pct=30, need_free=False)
+             if (f["krw_now"] if f["free"] else f["krw_eff"])]     # 원화가 없으면 글에 못 쓴다
+    log = [x for x in info_state(st)["log"] if x.get("type") == "spotlight"]
+    cut = now - dt.timedelta(days=SPOTLIGHT_GAP_DAYS)
+    recent = set()
+    for x in log:
+        try:
+            if dt.datetime.fromisoformat(x["at"]) >= cut:
+                recent.add(x.get("group"))
+        except Exception:
+            pass
+    groups: dict[str, list] = {}
+    for d, f in cands:
+        b = (d.get("brand") or "").strip()
+        if b:
+            groups.setdefault(f"brand:{b.lower()}", []).append((d, f))
+        h = _host(d.get("url"))
+        if h in RETAIL_HOSTS:
+            groups.setdefault(f"store:{h}", []).append((d, f))
+    order = ("brand", "store") if len(log) % 2 == 0 else ("store", "brand")
+    for typ in order:
+        best = None
+        for key, items in groups.items():
+            if not key.startswith(typ + ":") or key in recent:
+                continue
+            seen, uniq = set(), []
+            for d, f in items:                         # 같은 브랜드(스토어 글)·같은 상품은 한 번만
+                k = (d.get("brand") or "").lower() if typ == "store" else f["name"]
+                if k in seen:
+                    continue
+                seen.add(k)
+                uniq.append((d, f))
+            if len(uniq) < SPOTLIGHT_MIN:
+                continue
+            score = sum((d.get("score") or 0) for d, _ in uniq[:3])
+            if not best or score > best[0]:
+                best = (score, key, uniq[:3])
+        if best:
+            return _spotlight_item(W, now, best[1], best[2])
+    return None
+
+
+def _spotlight_item(W, now: dt.datetime, key: str, picks: list) -> dict:
+    typ, ident = key.split(":", 1)
+    name = picks[0][0].get("brand").strip() if typ == "brand" else RETAIL_HOSTS[ident]
+    head = (f"지금 {name} 직구 딜 3개, 관부가세까지 넣어 봤어요." if typ == "brand"
+            else f"{name}에서 지금 할인 큰 딜 3개.")
+    lines, rows = [head, ""], []
+    for i, (d, f) in enumerate(picks, 1):
+        krw = f["krw_now"] if f["free"] else f["krw_eff"]
+        lines.append(f"{i}. {f['name']} {W.usd(f['now'])} ({f['pct']}% 할인) · {W.won(krw)}")
+        rows.append([f["name"], f"{W.usd(f['was'])} → {W.usd(f['now'])} · {f['pct']}% 할인 · {W.won(krw)}"])
+    lines += ["", "원화는 관부가세 포함, 배대지 배송비 제외 기준이에요.",
+              "가격·재고는 금방 바뀌니 결제 전에 한 번 더 확인하세요."]
+    reply = "\n".join(f"{i}. {d.get('buy_url') or d.get('url')}" for i, (d, f) in enumerate(picks, 1))
+    if any(d.get("buy_url") and d.get("buy_url") != d.get("url") for d, f in picks):
+        reply = "일부 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.\n" + reply
+    card = {"kicker": f"{'브랜드' if typ == 'brand' else '스토어'} 스포트라이트 · {now:%m/%d}",
+            "head": f"{html.escape(name)}<br><em>직구 딜 3</em>", "sub": "", "rows": rows,
+            "note": "원화는 관부가세 포함·배대지 배송비 제외 · 가격은 수시로 바뀌어요."}
+    return {"id": f"P{now:%Y%m%d%H%M}", "type": "spotlight", "group": key, "text": "\n".join(lines)[:500],
+            "reply": reply[:500], "card": card, "image": None, "label": f"스포트라이트 글({name})",
             "deals": [d.get("url") for d, f in picks], "buy": [d.get("buy_url") or d.get("url") for d, f in picks]}
 
 
@@ -483,11 +575,13 @@ def run(st: dict, chat: str, tg_send, dry: bool = False, now: dt.datetime | None
         return f"{key} 실패"
     rec.update(status="posted", link=link, error="")
     s["log"].append({"at": now.isoformat(timespec="seconds"), "id": item["id"], "type": item["type"],
-                     "slot": kind, "link": link, "first_line": first_line(item["text"])[:80]})
-    if item["type"] == "data":
+                     "slot": kind, "link": link, "first_line": first_line(item["text"])[:80],
+                     **({"group": item["group"]} if item.get("group") else {})})
+    if item["type"] in ("data", "spotlight"):
         import threads_deal as TD
         for u in item.get("deals", []):        # 같은 상품을 24시간 안에 딜 글로 또 올리지 않게
-            TD.record(u, "게시 완료", "정보 글(면세 딜 3)에 포함", link, angle="data3",
+            TD.record(u, "게시 완료", "정보 글(면세 딜 3)에 포함" if item["type"] == "data" else "스포트라이트 글에 포함",
+                      link, angle="data3" if item["type"] == "data" else "spot3",
                       opener=first_line(item["text"])[:80])
     tg_send(f"📰 정보 글 올렸어요 ({item['label']})\n{link}\n{note}\n\n{item['text']}")
     print(f"[정보 글] {key} 게시 완료 — {item['label']} {link}")

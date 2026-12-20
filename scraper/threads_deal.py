@@ -51,9 +51,10 @@ BF_WINDOW = ((11, 20), (12, 1))     # 이 기간엔 주제 태그를 '블랙프�
 # 딜 글 하루 상한 — 11/25 사용자 결정: 하루 5개.
 # 근거(metrics.json 11/17~11/24): 하루 딜 글이 늘수록 글 1개당 조회가 41회 → 11회로 떨어짐.
 # 정보 글·데이터 글(info_posts)은 세지 않는다. 모아보기 글은 1개로 센다. 0 이면 상한 없음.
-DAY_MAX = int(os.environ.get("THREADS_DEAL_DAY_MAX", "5"))
+DAY_MAX = int(os.environ.get("THREADS_DEAL_DAY_MAX", "3"))
 # 12/04 사용자 결정: 미국·일본 딜 글 상한을 따로 센다 — 미국 하루 5개 + 일본 하루 5개.
-DAY_MAX_JP = int(os.environ.get("THREADS_DEAL_DAY_MAX_JP", "5"))
+# 12/21 사용자 결정: 정보 글 비중을 늘리려고 미국 3개 + 일본 2개로 낮춘다(스포트라이트 글은 세지 않는다).
+DAY_MAX_JP = int(os.environ.get("THREADS_DEAL_DAY_MAX_JP", "2"))
 # 글 첫 줄 맨 앞 나라 국기(🇺🇸 / 🇯🇵). 첫 줄은 훅 자리라 따로 줄을 쓰지 않고 국기만 붙인다(12/04). 끄려면 THREADS_COUNTRY_TAG=0
 COUNTRY_TAG = (os.environ.get("THREADS_COUNTRY_TAG") or "1").strip() not in ("0", "off", "false")
 

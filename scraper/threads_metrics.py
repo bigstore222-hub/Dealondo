@@ -26,7 +26,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 EVERY_H = float(os.environ.get("METRICS_EVERY_H", "3"))
 ON = (os.environ.get("THREADS_METRICS") or "1").strip() not in ("0", "off", "false")
 METRICS = "views,likes,replies,reposts,quotes,shares"
-TYPE_KR = {"library": "정보", "repost": "다시 올리기", "data": "데이터"}
+TYPE_KR = {"library": "정보", "repost": "다시 올리기", "data": "데이터", "spotlight": "스포트라이트"}
 # 11/25: 모든 게시 경로가 글마다 링크 답글 1개를 직접 단다(threads_deal·tg_inbox·info_posts·threads_post).
 # API 의 replies 에 이 답글이 들어가 11/25까지 134개 글 전부 '답글 1'로 잡혔다 → 사람 답글 = replies - 1
 OWN_REPLIES = int(os.environ.get("THREADS_OWN_REPLIES", "1"))
