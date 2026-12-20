@@ -57,3 +57,15 @@ def test_impress_amounts_and_info():
     # 본문에 가격이 없으면 제목에서 — '○○円引き' 은 가격이 아니다
     assert jp._impress_info("", "5千円引き。モニターが1万2,800円")["price"] == 12800
     assert jp._impress_info("", "5千円引き")["price"] is None
+
+
+def test_amazon_info_parses_name_brand_image():
+    import jp
+    page = ('<!--indicator id="bylineInfo" brand logo byline-->'
+            '<span id="productTitle" class="a-size-large"> フィリップス 電動シェーバー S9696/31 | 肌への負担 | 72枚刃 </span>'
+            '<a id="bylineInfo" class="x" href="/s">PHILIPSのストアを表示</a>'
+            '"hiRes":"https://m.media-amazon.com/images/I/81Hl5q+K5fL._AC_SL1500_.jpg"')
+    i = jp.amazon_info(page)
+    assert i == {"name": "フィリップス 電動シェーバー S9696/31", "brand": "PHILIPS",
+                 "image": "https://m.media-amazon.com/images/I/81Hl5q+K5fL._AC_SL500_.jpg"}
+    assert jp.amazon_info("<html>ご迷惑をおかけしています</html>") == {}

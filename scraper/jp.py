@@ -738,6 +738,53 @@ def parsed_count() -> int:
     return STATS.get("dealbago", {}).get("parsed", 0)
 
 
+# 아마존 재팬 상품 페이지 → 상품명·브랜드·이미지 (미국 딜처럼 정제된 카드용) ─────────────────────
+AMZ_MAX = int(os.environ.get("JP_AMZ_MAX", "10"))       # 회차당 상품 페이지 최대
+_AMZ_BRAND = re.compile(r"^(?:ブランド\s*[:：]\s*)?(.+?)(?:\s*のストアを表示|\s*のAmazonストアにアクセス|\s*のストアにアクセス)?$", re.S)
+
+
+def amazon_info(page: str) -> dict:
+    """상품 페이지에서 {name, brand, image}. 못 읽으면 빈 dict(로봇 확인 화면 등)."""
+    m = re.search(r'id="productTitle"[^>]*>\s*([^<]+)', page)
+    if not m:
+        return {}
+    name = _html.unescape(m.group(1)).strip()
+    name = re.sub(r"【[^】]*】|［[^］]*］", " ", name.split(" | ")[0])
+    name = re.sub(r"\s{2,}", " ", name).strip()[:70]
+    b = re.search(r'<a[^>]*id="bylineInfo"[^>]*>([^<]+)', page)
+    bm = _AMZ_BRAND.match(" ".join(_html.unescape(b.group(1)).split())) if b else None
+    brand = bm.group(1).strip() if bm else ""
+    img = re.search(r'"hiRes":"(https://m\.media-amazon\.com/images/I/[^"]+)"', page)
+    image = re.sub(r"\._AC_S[LXY]\d+_\.", "._AC_SL500_.", img.group(1)) if img else ""
+    return {"name": name, "brand": brand[:40], "image": image}
+
+
+def enrich_amazon(deals: list, cache: dict, deadline: float) -> None:
+    """딜 제목을 상품명으로, 브랜드·이미지를 채운다. 실패하면 기사 제목을 그대로 둔다(6시간 뒤 재시도)."""
+    left = AMZ_MAX
+    for d in deals:
+        m = re.search(r"amazon\.co\.jp/dp/([A-Z0-9]{10})", d.url or "")
+        if not m:
+            continue
+        key = f"amz:{m.group(1)}"
+        info = cache.get(key)
+        if info and info.get("fail") and time.time() - info.get("ts", 0) > 6 * 3600:
+            info = None
+        if not info:
+            if left <= 0 or time.time() > deadline:
+                continue
+            left -= 1
+            st, page, _ = _get(f"https://www.amazon.co.jp/dp/{m.group(1)}")
+            info = {"ts": time.time(), **(amazon_info(page) if st == 200 else {})}
+            if not info.get("name"):
+                info["fail"] = 1
+            cache[key] = info
+        if info.get("name"):
+            d.title = info["name"]
+            d.brand = d.brand or info.get("brand", "")
+            d.image = d.image or info.get("image", "")
+
+
 def fetch_all() -> list:
     """일본 딜 수집. 사이트 하나가 막혀도 나머지는 계속한다. 판매처 주소가 있는 딜만 돌려준다."""
     if os.environ.get("JP_ENABLE", "1").strip() in ("0", "off", "false"):
@@ -771,6 +818,7 @@ def fetch_all() -> list:
         else:
             by[d.url] = d
     out = list(by.values())
+    enrich_amazon(out, cache, deadline)
     # 공개하지 않는 글(알구몬 등)은 같은 상품이 있으면 '여러 곳에 올라옴' 신호로만
     for a in SIGNALS:
         twin = next((k for k in out if similar(k.title, a["title"]) >= 0.7), None)
