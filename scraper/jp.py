@@ -472,6 +472,8 @@ def fetch_dealbago(cache: dict, deadline: float, budget: list) -> list:
             break
         for m in _DB_ITEM.finditer(body):
             did, title, mid, when = m.group(1), _html.unescape(m.group(2)), m.group(3), m.group(4)
+            st_db = STATS.setdefault("dealbago", {})
+            st_db["parsed"] = st_db.get("parsed", 0) + 1
             if did not in ids and _fresh(when):
                 spans = re.findall(r">([^<>]{1,40})</span>", mid)
                 ids[did] = (title, when, spans)
@@ -656,6 +658,11 @@ def fetch_mado(cache: dict, deadline: float, budget: list) -> list:
 
 FETCHERS = {"dealbago": ("딜바고", fetch_dealbago), "algumon": ("알구몬", fetch_algumon),
             "hotdealzip": ("핫딜모음", fetch_hotdealzip), "mado": ("窓の杜", fetch_mado)}
+
+
+def parsed_count() -> int:
+    """이번 회차에 딜바고 목록에서 구조대로 읽은 글 수(오래된 글 포함). 0 이면 페이지 구조가 바뀌었을 수 있다."""
+    return STATS.get("dealbago", {}).get("parsed", 0)
 
 
 def fetch_all() -> list:

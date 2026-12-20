@@ -158,7 +158,7 @@ def health_problems(con, now: datetime | None = None, inbox: str | None = None) 
         if len(rs) >= FAIL_STREAK_K and not any(ok for ok, _, _ in rs[:FAIL_STREAK_K]):
             out.append((f"fail:{src}", f"수집처 {src} 가 {FAIL_STREAK_K}회 연속 실패했어요. 마지막 오류: {rs[0][2] or '-'}"))
         elif (len(rs) >= ZERO_STREAK and not src.startswith(store.EXPECTED_ZERO_OK)
-              and all(ok and not n for ok, n, _ in rs[:ZERO_STREAK])):
+              and all(ok and not n and not (err or "").startswith("idle") for ok, n, err in rs[:ZERO_STREAK])):
             why = ("페이지는 열렸는데(차단 아님) 상품을 못 읽었어요. 노트북에서 collect_blocked.py --probe 로 확인해 주세요."
                    if src.startswith("laptop:") else "페이지 구조가 바뀌었을 수 있어요.")
             out.append((f"zero:{src}", f"수집처 {src} 가 {ZERO_STREAK}회 연속 0건이에요. {why}"))
@@ -235,9 +235,10 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
     return out
 
 
-def _collect(con, tier: str, source: str, label: str, fn, log: bool = True) -> list:
+def _collect(con, tier: str, source: str, label: str, fn, log: bool = True, idle=None) -> list:
     """수집처 하나를 부르고 source_run 에 결과를 남긴다. 예외는 실패로 기록하고 빈 목록을 돌려준다.
-    log=False 는 함수가 스스로 세분된 기록을 남기는 경우(메일 계정별, 노트북 파일별)."""
+    log=False 는 함수가 스스로 세분된 기록을 남기는 경우(메일 계정별, 노트북 파일별).
+    idle() 이 0 이 아닌 값을 주면(페이지는 정상 파싱했는데 신규 글이 없어 0건) error 에 'idle' 로 남겨 '연속 0건' 경보에서 뺀다."""
     parse_stats.take()                      # 앞선 수집의 잔여를 비운다
     try:
         got = fn() or []
@@ -247,7 +248,8 @@ def _collect(con, tier: str, source: str, label: str, fn, log: bool = True) -> l
             store.log_run(con, source, False, 0, f"{type(e).__name__}: {e}", skipped=parse_stats.take())
         return []
     if log:
-        store.log_run(con, source, True, len(got), skipped=parse_stats.take())
+        seen = 0 if got or idle is None else idle()
+        store.log_run(con, source, True, len(got), f"idle: 파싱 {seen}건·신규 0" if seen else "", skipped=parse_stats.take())
     if got:
         print(f"[{tier}] {label} {len(got)}건 추가")
     return got
@@ -296,7 +298,7 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         # 12/12 landed-judge 에서 호출이 빠졌던 것을 되살렸다. JP_ENABLE=0 이면 수집도 기록도 하지 않는다(0건 오경보 방지).
         if os.environ.get("JP_ENABLE", "1").strip() not in ("0", "off", "false"):
             import jp
-            raw += _collect(con, tier, "jp", "일본 딜", jp.fetch_all)
+            raw += _collect(con, tier, "jp", "일본 딜", jp.fetch_all, idle=jp.parsed_count)
 
         import sources_feed
         if sources_feed._load_config():      # 등록된 피드가 없으면 회차를 남기지 않는다(매번 0건 → 헛경보)

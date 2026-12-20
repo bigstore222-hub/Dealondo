@@ -154,3 +154,21 @@ def test_watchlist_t1_zero_is_expected():
     c = db()
     runs(c, "watchlist:T1", [(1, 0)] * 3)
     assert scheduler.health_problems(c, NOW) == []
+
+
+def test_idle_zero_run_is_not_parser_break():
+    """페이지는 정상 파싱했지만 신규 글이 없어 0건(error='idle…')이면 '구조 변경' 경보를 내지 않는다. 파싱 0건이면 그대로 경보."""
+    c = db()
+    for i in range(3):
+        t = (NOW - timedelta(minutes=10 - i)).isoformat(timespec="seconds")
+        c.execute("INSERT INTO source_run(source, started_at, ok, n_deals, error) VALUES (?,?,?,?,?)", ("jp", t, 1, 0, "idle: 파싱 36건·신규 0"))
+    runs(c, "other", [(1, 0)] * 3)
+    assert [k for k, _ in scheduler.health_problems(c, NOW)] == ["zero:other"]
+
+
+def test_collect_marks_idle_only_when_parsed():
+    c = db()
+    scheduler._collect(c, "T2", "jp", "일본", lambda: [], idle=lambda: 36)
+    scheduler._collect(c, "T2", "jp2", "일본", lambda: [], idle=lambda: 0)
+    got = dict(c.execute("SELECT source, error FROM source_run").fetchall())
+    assert got["jp"].startswith("idle") and got["jp2"] == ""
