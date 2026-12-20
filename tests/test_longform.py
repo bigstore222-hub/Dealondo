@@ -45,7 +45,7 @@ def test_script_passes_gate_and_edits_are_checked():
     allowed = L.allowed_numbers(st)
     assert L.S.gate([s for _, s in lines], allowed) == []
     text = "\n".join(s for _, s in lines)
-    assert "7월부터 9월까지 본 딜 36건" in text and "가장 깊었던 달은 9월, 중간값 79%" in text
+    assert "7월부터 9월까지 수집처에서 본 딜 36건만" in text and "가장 깊었던 달은 9월, 중간값 79%" in text
     assert "20%포인트 더 깊었어요" in text
     edited = L.to_markdown(st, lines).replace("중간값 79%예요", "중간값 85%예요")
     back = L.from_markdown(edited)
@@ -57,3 +57,48 @@ def test_chart_highlights_month():
     st = L.brand_stats(db(), "Nike")
     svg = L.chart_svg(st["months"], "2026-08")
     assert svg.count('fill="#F28C28"') == 1 and "8월" in svg and "12건" in svg
+
+
+def db_mixed():
+    """아동용(Kids) 딜은 깊게, 성인용은 얕게 — 같은 3개월."""
+    c = sqlite3.connect(":memory:")
+    deal_log.ensure(c)
+    i = 0
+    for mi, m in enumerate(("2026-07", "2026-08", "2026-09")):
+        for kid in (True, False):
+            for j in range(12):
+                k = f"k{i}"; i += 1
+                title = "Nike Kids' T-Shirt" if kid else "Nike Club Fleece Hoodie"
+                c.execute("INSERT INTO deal_log(deal_key, brand, title, price_list_max) VALUES (?,?,?,?)", (k, "Nike", title, 100.0))
+                c.execute("INSERT INTO deal_obs(deal_key, at, price, origin) VALUES (?,?,?,?)",
+                          (k, f"{m}-15T00:00:00+00:00", 20.0 if kid else 60.0, "git"))
+    return c
+
+
+def test_segment_splits_kids_and_adult():
+    c = db_mixed()
+    kids, adult, allb = (L.brand_stats(c, "Nike", s) for s in ("kids", "adult", None))
+    assert kids["n"] == 36 and adult["n"] == 36 and allb["n"] == 72
+    assert kids["med"] == 80 and adult["med"] == 40
+    assert kids["brand_kr"].endswith("아동용") and adult["brand_kr"].endswith("아동용 제외")
+    assert kids["segment"] == "kids" and allb["segment"] == ""
+
+
+def test_segment_script_passes_gate():
+    st = L.brand_stats(db_mixed(), "Nike", "kids")
+    text = "\n".join(s for _, s in L.script(st))
+    assert "아동용 직구" in text and L.S.gate([s for _, s in L.script(st)], L.allowed_numbers(st)) == []
+
+
+def test_segment_not_enough_data():
+    with pytest.raises(L.NotEnoughData):
+        L.brand_stats(db(), "Nike", "kids")        # 아동 제목이 없으면 0건
+
+
+def test_deep_month_needs_ten_deals():
+    st = L.brand_stats(db(per=12), "Nike")
+    st["months"][2]["n"] = 6                       # 가장 깊은 9월을 표본 6건으로 줄이면 비교에서 빠진다
+    text = "\n".join(s for _, s in L.script(st))
+    assert "가장 깊었던 달은 9월" not in text and "가장 깊었던 달은 8월" in text
+    st["months"][1]["n"] = 6
+    assert "가장 깊었던 달" not in "\n".join(s for _, s in L.script(st))

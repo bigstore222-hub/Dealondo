@@ -26,6 +26,7 @@ import shorts as S
 TEMPLATE = Path(__file__).with_name("longform_card.html")
 MIN_MONTH_N = 5
 MIN_MONTHS = 3
+MIN_COMPARE_N = 10          # '가장 깊은 달' 같은 비교 문장에 쓸 수 있는 달별 최소 딜 수(5건은 말할 수만 있는 기준)
 MIN_DEALS = 30
 TOP_N = 3
 
@@ -39,14 +40,26 @@ def _pct(price, lst) -> float | None:
     return (1 - price / lst) * 100 if price and lst and lst > price > 0 else None
 
 
-def brand_stats(con, brand: str) -> dict:
-    rows = con.execute("""SELECT o.deal_key, substr(o.at, 1, 7), o.price, l.price_list_max, l.title, l.brand
+SEGMENTS = {"kids": "아동용", "adult": "아동용 제외"}
+
+
+def _in_segment(title: str, url: str, segment: str | None) -> bool:
+    """아동용은 제목·주소에 아동 표시가 있는 것만(kr_names.gender). 키워드가 없는 아동 제품은 '아동용 제외' 쪽에 섞인다."""
+    if not segment:
+        return True
+    kid = K.gender(title or "", url or "") == "아동용"
+    return kid if segment == "kids" else not kid
+
+
+def brand_stats(con, brand: str, segment: str | None = None) -> dict:
+    rows = con.execute("""SELECT o.deal_key, substr(o.at, 1, 7), o.price, l.price_list_max, l.title, l.brand, l.url
                           FROM deal_obs o JOIN deal_log l ON l.deal_key = o.deal_key
                           WHERE lower(l.brand) = lower(?) AND o.price > 0""", (brand,)).fetchall()
+    rows = [r for r in rows if _in_segment(r[4], r[6], segment)]
     month_total = dict(con.execute("SELECT substr(at, 1, 7), COUNT(DISTINCT deal_key) FROM deal_obs GROUP BY 1"))
     best: dict[str, dict] = {}                     # 딜별 가장 큰 할인
     by_month: dict[str, dict[str, float]] = {}     # 달 → 딜 → 그달 가장 큰 할인
-    for key, m, price, lst, title, b in rows:
+    for key, m, price, lst, title, b, _url in rows:
         p = _pct(price, lst)
         if p is None:
             continue
@@ -73,20 +86,22 @@ def brand_stats(con, brand: str) -> dict:
         if len(top) == TOP_N:
             break
     name = rows[0][5] if rows else brand
-    return {"brand": name, "brand_kr": K.brand_kr(name) or name, "months": months, "n": len(best),
+    kr = K.brand_kr(name) or name
+    return {"brand": name, "segment": segment or "",
+            "brand_kr": f"{kr} {SEGMENTS[segment]}" if segment else kr, "months": months, "n": len(best),
             "med": round(statistics.median(allp)), "max": round(max(allp)),
             "top": [{"title": t["title"], "item": K.item_kr(t["title"]),
                      "pct": round(t["pct"]), "price": round(t["price"], 2), "m": t["m"]} for t in top]}
 
 
-def eligible_brands(con, limit: int = 20) -> list[tuple[str, int]]:
+def eligible_brands(con, limit: int = 20, segment: str | None = None) -> list[tuple[str, int]]:
     rows = con.execute("""SELECT l.brand, COUNT(DISTINCT o.deal_key) FROM deal_obs o JOIN deal_log l ON l.deal_key = o.deal_key
                           WHERE COALESCE(l.brand, '') != '' AND l.price_list_max > 0
                           GROUP BY lower(l.brand) ORDER BY 2 DESC LIMIT ?""", (limit * 3,)).fetchall()
     out = []
     for b, _ in rows:
         try:
-            out.append((b, brand_stats(con, b)["n"]))
+            out.append((b, brand_stats(con, b, segment)["n"]))
         except NotEnoughData:
             pass
     return out[:limit]
@@ -97,21 +112,29 @@ def _mon(m: str) -> str:
     return f"{int(m[5:])}월"
 
 
-def script(st: dict) -> list[tuple[str | None, str]]:
+def script(st: dict, now: dt.datetime | None = None) -> list[tuple[str | None, str]]:
     """[(강조할 달 또는 None, 문장)]"""
     sp = [x for x in st["months"] if x["n"] >= MIN_MONTH_N]
     b = st["brand_kr"]
+    this_m = f"{(now or dt.datetime.now(S.KST)):%Y-%m}"
     out: list[tuple[str | None, str]] = [
-        (None, f"{b} 직구, 언제 사야 쌀까요? 딜온도가 {_mon(sp[0]['m'])}부터 {_mon(sp[-1]['m'])}까지 본 딜 {st['n']}건으로 살펴볼게요."),
+        (None, f"{b} 직구, 언제 사야 쌀까요? 시장 전체 가격이 아니라, 딜온도가 {_mon(sp[0]['m'])}부터 {_mon(sp[-1]['m'])}까지 "
+               f"수집처에서 본 딜 {st['n']}건만 살펴볼게요."),
         (None, f"전체 할인율 중간값은 {st['med']}%, 가장 컸던 할인은 {st['max']}%였어요."),
     ]
     for x in sp:
-        out.append((x["m"], f"{_mon(x['m'])}에는 딜 {x['n']}건, 할인율 중간값은 {x['med']}%였어요."))
-    deep = max(sp, key=lambda x: (x["med"], x["n"]))
-    shallow = min(sp, key=lambda x: (x["med"], -x["n"]))
-    out.append((deep["m"], f"할인이 가장 깊었던 달은 {_mon(deep['m'])}, 중간값 {deep['med']}%예요."))
-    if deep["med"] - shallow["med"] >= 5:
-        out.append((shallow["m"], f"가장 얕았던 {_mon(shallow['m'])}보다 {deep['med'] - shallow['med']}%포인트 더 깊었어요."))
+        if x["m"] == this_m:
+            out.append((x["m"], f"{_mon(x['m'])}은 아직 한 달이 다 지나지 않았어요. 지금까지 본 딜 {x['n']}건, 할인율 중간값은 {x['med']}%예요."))
+        else:
+            out.append((x["m"], f"{_mon(x['m'])}에는 딜 {x['n']}건, 할인율 중간값은 {x['med']}%였어요."))
+    cmp_ = [x for x in sp if x["n"] >= MIN_COMPARE_N]          # 깊은 달·얕은 달은 딜이 충분한 달끼리만 겨룬다
+    if len(cmp_) >= 2:
+        deep = max(cmp_, key=lambda x: (x["med"], x["n"]))
+        shallow = min(cmp_, key=lambda x: (x["med"], -x["n"]))
+        early = " 다만 이 달은 수집을 막 시작한 때라 본 딜이 적었어요." if deep["m"] == sp[0]["m"] else ""
+        out.append((deep["m"], f"할인이 가장 깊었던 달은 {_mon(deep['m'])}, 중간값 {deep['med']}%예요.{early}"))
+        if deep["med"] - shallow["med"] >= 5:
+            out.append((shallow["m"], f"가장 얕았던 {_mon(shallow['m'])}보다 {deep['med'] - shallow['med']}%포인트 더 깊었어요."))
     for t in st["top"]:
         out.append((t["m"], f"{_mon(t['m'])}에 본 {S.W.josa(t['item'], '은/는')} {t['pct']}% 할인, {S.usd_spoken(t['price'])}였어요."))
     out.append((None, f"관측 기간이 {len(sp)}개월뿐이라 해마다 같다고 장담할 수는 없어요. 수집 범위가 달마다 달라서 딜 수보다 할인율을 봐 주세요."))
@@ -206,16 +229,17 @@ def render_slides(st: dict, lines: list[tuple[str | None, str]], outdir: Path) -
 
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────
-def build(con, brand: str, out_root: Path, script_path: str | None = None, now: dt.datetime | None = None) -> Path:
+def build(con, brand: str, out_root: Path, script_path: str | None = None, now: dt.datetime | None = None,
+          segment: str | None = None) -> Path:
     import os
     now = now or dt.datetime.now(S.KST)
-    st = brand_stats(con, brand)
-    lines = from_markdown(Path(script_path).read_text(encoding="utf-8")) if script_path else script(st)
+    st = brand_stats(con, brand, segment)
+    lines = from_markdown(Path(script_path).read_text(encoding="utf-8")) if script_path else script(st, now)
     bad = S.gate([s for _, s in lines], allowed_numbers(st))
     if bad:
         raise ValueError(f"숫자 게이트: 통계에 없는 숫자 {bad[:8]} — 대본을 고쳐 주세요")
     slug = re.sub(r"[^0-9A-Za-z]+", "-", st["brand"]).strip("-").lower() or "brand"
-    out = out_root / f"{slug}_{now:%Y%m%d}"
+    out = out_root / f"{slug}{'-' + segment if segment else ''}_{now:%Y%m%d}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "stats.json").write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
     if not script_path:
@@ -247,15 +271,16 @@ def main() -> int:
     ap.add_argument("--brand")
     ap.add_argument("--script")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--segment", choices=sorted(SEGMENTS), help="kids=아동용만, adult=아동용 제외")
     ap.add_argument("--out", default="../out/longform")
     a = ap.parse_args()
     con = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
     if a.list or not a.brand:
-        for b, n in eligible_brands(con):
+        for b, n in eligible_brands(con, segment=a.segment):
             print(f"{b}\t딜 {n}건")
         return 0
     try:
-        out = build(con, a.brand, Path(a.out), a.script)
+        out = build(con, a.brand, Path(a.out), a.script, segment=a.segment)
     except (NotEnoughData, ValueError) as e:
         print(f"만들지 않았어요 — {e}")
         return 1
