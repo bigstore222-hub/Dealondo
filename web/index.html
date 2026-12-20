@@ -103,7 +103,6 @@
 
   /* 가격 위계: ① 현지가(달러·엔) 28/800 + 정가 취소선 ② 국내최저 대비 할인율(채운 pill) ③ 원화 체감가 12px 보조 */
   .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
-  .spark{margin-left:auto;color:var(--sub);flex:none}
   .pmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
   .hero s{font-size:14px;color:var(--sub);font-weight:600;margin-left:-4px}
   .krwsub b{color:var(--text,inherit);font-weight:700}
@@ -457,18 +456,18 @@ function judgeLine(d,domPct){
     p.push(`예상 총액(배대지비 포함) <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
   if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
   else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
+  const hn=histNote(d); if(hn)p.push(esc(hn));
   if(d.badge)p.push(esc(d.badge));
   if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?(d.fx_date==='fallback'?' · 환율 조회 실패(기본값)':` · 환율 ${esc(d.fx_date)} 기준`):''}`);
   return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
 }
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
-// 최근 가격 기록(날짜별 최저가) 미니 그래프. 3점 미만이거나 값이 모두 같으면 그리지 않는다(평평한 선은 정보가 없다).
-function spark(h){
-  const v=(h||[]).map(x=>+x[1]).filter(x=>x>0); if(v.length<3)return '';
-  const lo=Math.min(...v),hi=Math.max(...v); if(hi<=lo)return '';
-  const W=64,H=22,pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(y-lo)/(hi-lo)*(H-4)).toFixed(1)}`).join(' ');
-  const last=pts.split(' ').pop().split(',');
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="최근 ${v.length}일 가격 추이"><title>최근 ${v.length}일 가격 추이</title><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2" fill="currentColor"/></svg>`;
+// 최근 가격 기록(날짜별 최저가)을 한 줄 문구로: 최저가면 "최저가", 평균보다 5%+ 싸면 "평균보다 N% 저렴". 3점 미만이면 비운다.
+function histNote(d){
+  const v=(d.history||[]).map(x=>+x[1]).filter(x=>x>0), cur=+d.price_current; if(v.length<3||!(cur>0))return '';
+  const n=v.length, lo=Math.min(...v), avg=v.reduce((a,b)=>a+b,0)/n;
+  if(cur<=lo&&!d.badge)return `최근 ${n}일 기록 중 최저가`;
+  const pct=Math.round((1-cur/avg)*100); return pct>=5?`최근 ${n}일 평균보다 ${pct}% 저렴`:'';
 }
 function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
 const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
@@ -549,7 +548,6 @@ function render(){
       </div>`:`<div class="hero">
         <span class="pmain">${fmtPrice(d.price_current,d)}</span>${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}
         ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
-        ${spark(d.history)}
       </div>
       ${d.krw_effective?`<div class="local"><span class="krwsub"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> 체감가</span><span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):(d.total_krw_min!=null?'총액은 아래 한 줄':'배대지비 별도')}</span></div>`:''}`}
       </div>
