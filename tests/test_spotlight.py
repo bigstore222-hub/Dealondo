@@ -10,7 +10,8 @@ TUE = dt.datetime(2026, 12, 22, 20, 30, tzinfo=KST)
 
 
 def _deal(brand, host, n, price=60.0, was=150.0):
-    return {"url": f"https://www.{host}/s/{brand}-{n}", "title": f"{brand} Item {n}", "brand": brand,
+    kinds = ["Fleece Hoodie", "Rain Jacket", "Cargo Pants", "Running Shorts"]
+    return {"url": f"https://www.{host}/s/{brand}-{n}", "title": f"{brand} {kinds[n % 4]}", "brand": brand,
             "brand_tier": "premium", "price_current": price, "price_list": was, "discount_pct": 60,
             "krw_effective": 90000, "score": 70, "category": "apparel", "currency": "USD",
             "last_seen": MON.isoformat(), "detected_at": MON.isoformat()}
@@ -58,3 +59,10 @@ def test_choose_uses_spotlight_only_on_mon_wed_fri(monkeypatch):
     assert IP.choose({}, "k", "evening", MON)["type"] == "spotlight"
     r = IP.choose({}, "k", "evening", TUE)
     assert not r or r["type"] != "spotlight"
+
+
+def test_deals_without_korean_item_name_excluded(monkeypatch):
+    ds = [_deal("Nike", "nordstromrack.com", i) for i in range(3)]
+    ds[0]["title"] = "Nike Findings Footbed"          # 한글 품목명을 모르는 상품
+    _setup(monkeypatch, ds)
+    assert IP.spotlight_post({}, MON) is None          # 3개 중 1개가 빠져 2개뿐

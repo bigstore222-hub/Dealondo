@@ -390,7 +390,8 @@ def spotlight_post(st: dict, now: dt.datetime | None = None) -> dict | None:
     import deal_writer as W
     now = now or now_kst()
     cands = [(d, f) for d, f in eligible_deals(now, min_pct=30, need_free=False)
-             if (f["krw_now"] if f["free"] else f["krw_eff"])]     # 원화가 없으면 글에 못 쓴다
+             if (f["krw_now"] if f["free"] else f["krw_eff"])       # 원화가 없으면 글에 못 쓴다
+             and f.get("item")]                                     # 한글 품목명을 모르면 영문 상품명이 그대로 나가니 뺀다(12/21)
     log = [x for x in info_state(st)["log"] if x.get("type") == "spotlight"]
     cut = now - dt.timedelta(days=SPOTLIGHT_GAP_DAYS)
     recent = set()
