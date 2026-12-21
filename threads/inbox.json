@@ -1879,11 +1879,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-19T11:43:42+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-19T12:01:50+09:00",
    "updates": 0,
    "errors": []
@@ -2075,6 +2070,11 @@
   },
   {
    "at": "2026-12-21T12:01:48+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-21T12:11:29+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2496,6 +2496,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhKyNt_Cdn7",
     "error": ""
+   },
+   "2026-12-21-lunch": {
+    "tries": 1,
+    "at": "2026-12-21T12:10:05+09:00",
+    "id": "D202612211210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhMevSsicKy",
+    "error": ""
    }
   },
   "log": [
@@ -2914,6 +2922,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhKyNt_Cdn7",
     "first_line": "연말 선물, 올해는 직구로 뭐 사셨어요?"
+   },
+   {
+    "at": "2026-12-21T12:10:05+09:00",
+    "id": "D202612211210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhMevSsicKy",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
