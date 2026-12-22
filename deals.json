@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T11:18:36.600116+00:00",
-  "count": 188,
+  "generated_at": "2026-12-22T11:22:17.888768+00:00",
+  "count": 189,
   "deals": [
     {
       "source": "nordstromrack.com",
@@ -48,7 +48,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-15T09:56:06.027553+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -151,7 +151,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-16T18:01:59.870505+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -934,7 +934,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-16T11:40:42.905077+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2072,10 +2072,198 @@
       ]
     },
     {
+      "source": "6pm.com",
+      "source_tier": "T3",
+      "url": "https://www.6pm.com/product/9573615",
+      "title": "Evelyn Bow Driver",
+      "brand": "Cole Haan",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/719XGnZXnyL._AC_SR255,340_.jpg",
+      "price_current": 27.96,
+      "price_list": 140.0,
+      "price_baseline": 140.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": 4.0,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 37546,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.6pm.com/product/9573615",
+      "discount_pct": 80.0,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-20T23:37:09.377010+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 56332.0,
+      "total_krw_max": 76408.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-20",
+      "checked_at": "2026-12-20T23:37:10+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "콜한 Evelyn Bow Driver",
+      "stock_signal": "",
+      "watch_price": 42.0,
+      "watch_at": "2026-12-22T11:14:17+00:00",
+      "id": "113f11805b",
+      "history": [
+        [
+          "2026-12-20",
+          27.96
+        ],
+        [
+          "2026-12-21",
+          27.96
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-cozette-genuine-shearling-slipper-women/5020345",
+      "title": "Cozette Genuine Shearling Slipper",
+      "brand": "Ugg",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/f771866a-d178-4017-8212-ac6fc5c0ce5c.jpeg?h=368&w=240&dpr=2",
+      "price_current": 47.97,
+      "price_list": 110.0,
+      "price_baseline": 110.0,
+      "price_alltime_low": 47.97,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 64387,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-cozette-genuine-shearling-slipper-women/5020345",
+      "discount_pct": 56.4,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 26,
+        "price_history": 25,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-15T09:56:06.027553+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 83165.0,
+      "total_krw_max": 103231.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-21",
+      "checked_at": "2026-12-21T02:38:01+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 105,
+      "title_kr": "어그 슬리퍼",
+      "stock_signal": "",
+      "watch_at": "2026-12-22T11:14:17+00:00",
+      "id": "515187c423",
+      "history": [
+        [
+          "2026-12-15",
+          63.96
+        ],
+        [
+          "2026-12-16",
+          63.96
+        ],
+        [
+          "2026-12-17",
+          63.96
+        ],
+        [
+          "2026-12-18",
+          63.96
+        ],
+        [
+          "2026-12-20",
+          47.97
+        ],
+        [
+          "2026-12-21",
+          47.97
+        ],
+        [
+          "2026-12-22",
+          47.97
+        ]
+      ]
+    },
+    {
       "source": "nordstromrack.com",
       "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/ugg-classic-ultra-mini-wild-leather-bootie/8742941",
-      "title": "Classic Ultra Mini Wild Suede & Genuine Calf Hair Bootie",
+      "title": "Mini Wild Suede & Genuine Calf Hair Bootie",
       "brand": "Ugg Classic Ultra",
       "category": "premium_fashion",
       "image": "https://n.nordstrommedia.com/it/75e3590f-b16e-41bd-ab64-e88f81249f7d.jpeg?h=368&w=240&dpr=2",
@@ -2117,7 +2305,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-18T05:13:22.548680+00:00",
-      "last_seen": "2026-12-22T11:18:35.898837+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2130,7 +2318,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2026-12-22",
-      "checked_at": "2026-12-22T11:18:31+00:00",
+      "checked_at": "2026-12-22T09:17:56+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2138,10 +2326,10 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 153,
+      "obs_n": 150,
+      "title_kr": "어그 앵클부츠",
       "stock_signal": "",
       "watch_at": "2026-12-22T11:14:17+00:00",
-      "title_kr": "어그 앵클부츠",
       "id": "424d733164",
       "history": [
         [
@@ -2163,109 +2351,6 @@
         [
           "2026-12-22",
           83.97
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-cozette-genuine-shearling-slipper-women/5020345",
-      "title": "Cozette Genuine Shearling Slipper",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/f771866a-d178-4017-8212-ac6fc5c0ce5c.jpeg?h=368&w=240&dpr=2",
-      "price_current": 47.97,
-      "price_list": 110.0,
-      "price_baseline": 110.0,
-      "price_alltime_low": 47.97,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 63948,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-cozette-genuine-shearling-slipper-women/5020345",
-      "discount_pct": 56.4,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": 25,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-15T09:56:06.027553+00:00",
-      "last_seen": "2026-12-22T11:18:35.898837+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 82598.0,
-      "total_krw_max": 102527.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-22",
-      "checked_at": "2026-12-22T11:18:31+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 154,
-      "stock_signal": "",
-      "watch_at": "2026-12-22T11:14:17+00:00",
-      "title_kr": "어그 슬리퍼",
-      "id": "515187c423",
-      "history": [
-        [
-          "2026-12-15",
-          63.96
-        ],
-        [
-          "2026-12-16",
-          63.96
-        ],
-        [
-          "2026-12-17",
-          63.96
-        ],
-        [
-          "2026-12-18",
-          63.96
-        ],
-        [
-          "2026-12-20",
-          47.97
-        ],
-        [
-          "2026-12-21",
-          47.97
-        ],
-        [
-          "2026-12-22",
-          47.97
         ]
       ]
     },
@@ -2355,91 +2440,6 @@
         [
           "2026-12-22",
           20.79
-        ]
-      ]
-    },
-    {
-      "source": "6pm.com",
-      "source_tier": "T3",
-      "url": "https://www.6pm.com/product/9573615",
-      "title": "Evelyn Bow Driver",
-      "brand": "Cole Haan",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/719XGnZXnyL._AC_SR255,340_.jpg",
-      "price_current": 27.96,
-      "price_list": 140.0,
-      "price_baseline": 140.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": 4.0,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 37546,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.6pm.com/product/9573615",
-      "discount_pct": 80.0,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-20T23:37:09.377010+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 56332.0,
-      "total_krw_max": 76408.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-20",
-      "checked_at": "2026-12-20T23:37:10+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "콜한 Evelyn Bow Driver",
-      "stock_signal": "",
-      "watch_price": 42.0,
-      "watch_at": "2026-12-22T11:14:17+00:00",
-      "id": "113f11805b",
-      "history": [
-        [
-          "2026-12-20",
-          27.96
-        ],
-        [
-          "2026-12-21",
-          27.96
         ]
       ]
     },
@@ -3614,7 +3614,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-21T01:41:01+09:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6815,7 +6815,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-18T18:35:35.442962+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6933,6 +6933,174 @@
     {
       "source": "nordstromrack.com",
       "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-elea-waterproof-suede-slipper-women/8152265",
+      "title": "Elea Waterproof Suede Slipper",
+      "brand": "Ugg",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/69cb7281-362f-452d-8bdf-7e24234ca4dc.jpeg?h=368&w=240&dpr=2",
+      "price_current": 47.97,
+      "price_list": 130.0,
+      "price_baseline": 130.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 64416,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-elea-waterproof-suede-slipper-women/8152265",
+      "discount_pct": 63.1,
+      "score": 76,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-20T23:57:47.963269+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 83202.0,
+      "total_krw_max": 103278.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-20",
+      "checked_at": "2026-12-20T23:57:48+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "어그 슬리퍼",
+      "stock_signal": "",
+      "watch_at": "2026-12-22T08:36:30+00:00",
+      "id": "663fd4d1b6",
+      "history": [
+        [
+          "2026-12-20",
+          47.97
+        ],
+        [
+          "2026-12-21",
+          47.97
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-tasman-crafted-regenerate-genuine-shearling-lined-slipper/7558001",
+      "title": "Gender Inclusive Tasman Crafted Regenerate Genuine Shearling Lined Slipper",
+      "brand": "Ugg",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/f5056d95-c104-48ec-8995-91e5a5424cea.jpeg?h=368&w=240&dpr=2",
+      "price_current": 60.28,
+      "price_list": 165.0,
+      "price_baseline": 165.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 80910,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-tasman-crafted-regenerate-genuine-shearling-lined-slipper/7558001",
+      "discount_pct": 63.5,
+      "score": 76,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-21T21:18:18.587932+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 99688.0,
+      "total_krw_max": 119754.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-21",
+      "checked_at": "2026-12-21T23:18:30+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 3,
+      "title_kr": "어그 슬리퍼",
+      "stock_signal": "",
+      "watch_at": "2026-12-22T10:03:49+00:00",
+      "id": "91d6724ded",
+      "history": [
+        [
+          "2026-12-21",
+          60.28
+        ],
+        [
+          "2026-12-22",
+          60.28
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/birkenstock-arizona-genuine-teddy-shearling-lined-slide-sandal-women/9285971",
       "title": "Arizona Genuine Teddy Shearling Lined Slide Sandal",
       "brand": "Birkenstock",
@@ -7009,90 +7177,6 @@
         [
           "2026-12-22",
           62.97
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-tasman-crafted-regenerate-genuine-shearling-lined-slipper/7558001",
-      "title": "Gender Inclusive Tasman Crafted Regenerate Genuine Shearling Lined Slipper",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/f5056d95-c104-48ec-8995-91e5a5424cea.jpeg?h=368&w=240&dpr=2",
-      "price_current": 60.28,
-      "price_list": 165.0,
-      "price_baseline": 165.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 80358,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-tasman-crafted-regenerate-genuine-shearling-lined-slipper/7558001",
-      "discount_pct": 63.5,
-      "score": 76,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-21T21:18:18.587932+00:00",
-      "last_seen": "2026-12-22T11:18:35.898837+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 99008.0,
-      "total_krw_max": 118937.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-22",
-      "checked_at": "2026-12-22T11:18:31+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 20,
-      "stock_signal": "",
-      "watch_at": "2026-12-22T10:03:49+00:00",
-      "title_kr": "어그 슬리퍼",
-      "id": "91d6724ded",
-      "history": [
-        [
-          "2026-12-21",
-          60.28
-        ],
-        [
-          "2026-12-22",
-          60.28
         ]
       ]
     },
@@ -7361,90 +7445,6 @@
         [
           "2026-12-22",
           10.19
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/ugg-elea-waterproof-suede-slipper-women/8152265",
-      "title": "Elea Waterproof Suede Slipper",
-      "brand": "Ugg",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/69cb7281-362f-452d-8bdf-7e24234ca4dc.jpeg?h=368&w=240&dpr=2",
-      "price_current": 47.97,
-      "price_list": 130.0,
-      "price_baseline": 130.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 64416,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/ugg-elea-waterproof-suede-slipper-women/8152265",
-      "discount_pct": 63.1,
-      "score": 76,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-20T23:57:47.963269+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 83202.0,
-      "total_krw_max": 103278.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-20",
-      "checked_at": "2026-12-20T23:57:48+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "어그 슬리퍼",
-      "stock_signal": "",
-      "watch_at": "2026-12-22T08:36:30+00:00",
-      "id": "663fd4d1b6",
-      "history": [
-        [
-          "2026-12-20",
-          47.97
-        ],
-        [
-          "2026-12-21",
-          47.97
         ]
       ]
     },
@@ -10552,6 +10552,98 @@
     {
       "source": "nordstromrack.com",
       "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
+      "title": "Gosford Quilted Jacket",
+      "brand": "Barbour",
+      "category": "premium_fashion",
+      "image": null,
+      "price_current": 101.22,
+      "price_list": 320.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 135861,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
+      "discount_pct": 68.4,
+      "score": 71,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 16,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-21T17:11:24+09:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "stock_signal": "",
+      "watch_at": "2026-12-22T11:18:36+00:00",
+      "title_kr": "바버 재킷",
+      "id": "09b27598ce",
+      "history": [
+        [
+          "2026-12-08",
+          134.96
+        ],
+        [
+          "2026-12-09",
+          134.96
+        ],
+        [
+          "2026-12-10",
+          134.96
+        ],
+        [
+          "2026-12-21",
+          101.22
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/nike-nkb-futura-essential-hvwt-puff/9200622",
       "title": "Futura Essential Puffer Jacket",
       "brand": "Nike Nkb Futura",
@@ -10624,98 +10716,6 @@
         [
           "2026-12-22",
           22.47
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
-      "title": "Gosford Quilted Jacket",
-      "brand": "Barbour",
-      "category": "premium_fashion",
-      "image": null,
-      "price_current": 101.22,
-      "price_list": 320.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 135861,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "telegram_pick",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.nordstromrack.com/s/barbour-gosford-quilted-jacket/7660138",
-      "discount_pct": 68.4,
-      "score": 71,
-      "score_breakdown": {
-        "discount_depth": 30,
-        "price_history": null,
-        "category": 16,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-21T17:11:24+09:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": null,
-      "total_krw_max": null,
-      "cost_basis": "",
-      "duty_free_status": "",
-      "rate_version": "",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "",
-      "checked_at": "",
-      "v2_publish": null,
-      "pass_reason": "",
-      "rules_version": "",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "",
-      "obs_n": 0,
-      "stock_signal": "",
-      "watch_at": "2026-12-22T11:18:36+00:00",
-      "title_kr": "바버 재킷",
-      "id": "09b27598ce",
-      "history": [
-        [
-          "2026-12-08",
-          134.96
-        ],
-        [
-          "2026-12-09",
-          134.96
-        ],
-        [
-          "2026-12-10",
-          134.96
-        ],
-        [
-          "2026-12-21",
-          101.22
         ]
       ]
     },
@@ -11064,12 +11064,12 @@
       "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/ugg-ansley-genuine-shearling-trim-suede-mule-women/8112673",
       "title": "Ansley Genuine Shearling Trim Suede Mule",
-      "brand": "Ugg",
+      "brand": "UGG",
       "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/53cacfd4-b881-4c95-b2ca-d5346c5c9b60.jpeg?h=368&w=240&dpr=2",
+      "image": null,
       "price_current": 53.97,
       "price_list": 129.95,
-      "price_baseline": 129.95,
+      "price_baseline": null,
       "price_alltime_low": null,
       "currency": "USD",
       "country": "US",
@@ -11082,12 +11082,12 @@
       "review_count": null,
       "ships_to_kr": true,
       "forwarding_ok": true,
-      "krw_effective": 71946,
+      "krw_effective": 72440,
       "kr_lowest_price": null,
       "stock_status": "in_stock",
       "is_refurbished": false,
       "expires_at": null,
-      "collection_method": "scrape",
+      "collection_method": "telegram_pick",
       "frontpage": false,
       "code_kind": "",
       "brand_tier": "premium",
@@ -11105,29 +11105,29 @@
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
-      "detected_at": "2026-12-21T11:16:25.270436+00:00",
-      "last_seen": "2026-12-22T11:18:35.898837+00:00",
+      "detected_at": "2026-12-22T08:47:08+09:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
       },
-      "total_krw_min": 90596.0,
-      "total_krw_max": 110525.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
       "fit_tags": [],
       "reject_code": "",
-      "fx_date": "2026-12-22",
-      "checked_at": "2026-12-22T11:18:31+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
       "model_code": "",
       "model_code_source": "",
       "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 21,
+      "badge": "",
+      "obs_n": 0,
       "stock_signal": "",
       "watch_at": "2026-12-22T10:38:30+00:00",
       "title_kr": "어그 뮬",
@@ -11140,6 +11140,86 @@
         [
           "2026-12-22",
           53.97
+        ]
+      ]
+    },
+    {
+      "source": "nordstromrack.com",
+      "source_tier": "T2",
+      "url": "https://www.nordstromrack.com/s/steve-madden-tglazed/9265707",
+      "title": "Kids' Glazed Slingback Slipper",
+      "brand": "Steve Madden Tglazed",
+      "category": "premium_fashion",
+      "image": "https://n.nordstrommedia.com/it/f4e41be0-35fc-4590-aaa2-4b12c9e19385.jpeg?h=368&w=240&dpr=2",
+      "price_current": 11.23,
+      "price_list": 50.0,
+      "price_baseline": 50.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 15080,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.nordstromrack.com/s/steve-madden-tglazed/9265707",
+      "discount_pct": 77.5,
+      "score": 70,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 20,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-20T03:16:23.450030+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 33866.0,
+      "total_krw_max": 53942.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-20",
+      "checked_at": "2026-12-20T03:16:25+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "스티브 매든 아동용 슬리퍼",
+      "stock_signal": "",
+      "watch_at": "2026-12-21T21:54:09+00:00",
+      "id": "8d79b11029",
+      "history": [
+        [
+          "2026-12-20",
+          11.23
         ]
       ]
     },
@@ -11239,86 +11319,6 @@
         [
           "2026-12-22",
           32140.0
-        ]
-      ]
-    },
-    {
-      "source": "nordstromrack.com",
-      "source_tier": "T2",
-      "url": "https://www.nordstromrack.com/s/steve-madden-tglazed/9265707",
-      "title": "Kids' Glazed Slingback Slipper",
-      "brand": "Steve Madden Tglazed",
-      "category": "premium_fashion",
-      "image": "https://n.nordstrommedia.com/it/f4e41be0-35fc-4590-aaa2-4b12c9e19385.jpeg?h=368&w=240&dpr=2",
-      "price_current": 11.23,
-      "price_list": 50.0,
-      "price_baseline": 50.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 15080,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.nordstromrack.com/s/steve-madden-tglazed/9265707",
-      "discount_pct": 77.5,
-      "score": 70,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 20,
-        "bonus": 0,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-20T03:16:23.450030+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 33866.0,
-      "total_krw_max": 53942.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-20",
-      "checked_at": "2026-12-20T03:16:25+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "스티브 매든 아동용 슬리퍼",
-      "stock_signal": "",
-      "watch_at": "2026-12-21T21:54:09+00:00",
-      "id": "8d79b11029",
-      "history": [
-        [
-          "2026-12-20",
-          11.23
         ]
       ]
     },
@@ -12511,7 +12511,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-21T09:58:06.339419+00:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14128,7 +14128,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-21T22:56:07+09:00",
-      "last_seen": "2026-12-22T11:18:36.600116+00:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15075,6 +15075,160 @@
         [
           "2026-12-20",
           2762.0
+        ]
+      ]
+    },
+    {
+      "source": "dealsofamerica.com",
+      "source_tier": "T2",
+      "url": "https://www.dealsofamerica.com/melissa-doug-deluxe-wooden-lacing-beads/840310.htm",
+      "title": "Deluxe Wooden Lacing Beads (27 Beads & 2 Laces)",
+      "brand": "Melissa & Doug",
+      "category": "kids",
+      "image": "https://m.media-amazon.com/images/I/81Apx-g1xoL._AC_AA200_.jpg",
+      "price_current": 9.5,
+      "price_list": 24.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 12757,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "telegram_pick",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://www.dealsofamerica.com/melissa-doug-deluxe-wooden-lacing-beads/840310.htm",
+      "discount_pct": 62.0,
+      "score": 59,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-20T17:36:07+09:00",
+      "last_seen": "2026-12-22T11:22:17.888768+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": null,
+      "total_krw_max": null,
+      "cost_basis": "",
+      "duty_free_status": "",
+      "rate_version": "",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "",
+      "checked_at": "",
+      "v2_publish": null,
+      "pass_reason": "",
+      "rules_version": "",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "",
+      "obs_n": 0,
+      "title_kr": "Melissa & Doug Deluxe Wooden Lacing Beads (27 Beads…",
+      "id": "e4bfc31771",
+      "history": [
+        [
+          "2026-12-03",
+          9.5
+        ],
+        [
+          "2026-12-04",
+          9.5
+        ],
+        [
+          "2026-12-05",
+          9.5
+        ],
+        [
+          "2026-12-06",
+          9.5
+        ],
+        [
+          "2026-12-07",
+          9.5
+        ],
+        [
+          "2026-12-08",
+          9.5
+        ],
+        [
+          "2026-12-09",
+          9.5
+        ],
+        [
+          "2026-12-10",
+          9.5
+        ],
+        [
+          "2026-12-11",
+          9.5
+        ],
+        [
+          "2026-12-12",
+          9.5
+        ],
+        [
+          "2026-12-13",
+          9.5
+        ],
+        [
+          "2026-12-14",
+          9.5
+        ],
+        [
+          "2026-12-15",
+          9.5
+        ],
+        [
+          "2026-12-16",
+          9.5
+        ],
+        [
+          "2026-12-17",
+          9.5
+        ],
+        [
+          "2026-12-18",
+          9.5
+        ],
+        [
+          "2026-12-19",
+          9.5
+        ],
+        [
+          "2026-12-20",
+          9.5
+        ],
+        [
+          "2026-12-21",
+          9.5
+        ],
+        [
+          "2026-12-22",
+          9.5
         ]
       ]
     },
@@ -17276,7 +17430,6 @@
       "T4": "2026-12-22T08:12:27+00:00"
     },
     "recent_gaps_min": [
-      8,
       4,
       7,
       3,
@@ -17305,6 +17458,7 @@
       11,
       10,
       10,
+      4,
       4
     ],
     "reddit": {
@@ -17316,12 +17470,6 @@
       "at": "2026-12-22T11:18:35+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2026-12-22T11:12:21+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "slickdeals_rss": {
         "at": "2026-12-22T11:12:32+00:00",
         "ok": true,
@@ -17344,6 +17492,12 @@
         "at": "2026-12-22T11:14:14+00:00",
         "ok": true,
         "n": 17,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-22T11:12:21+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T2": {
