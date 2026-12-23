@@ -153,9 +153,16 @@ def permalink(media_id: str, token: str) -> str:
 
 
 # ── 성과 ──────────────────────────────────────────────
+def recent_media(uid: str, token: str, limit: int = 50) -> list[dict]:
+    """계정의 최근 게시물(릴스·캐러셀 모두)."""
+    path = "me/media" if LOGIN == "instagram" else f"{uid}/media"
+    return _req("GET", path, {"fields": "id,timestamp,permalink,media_product_type", "limit": limit,
+                              "access_token": token}).get("data", [])
+
+
 def media_insights(media_id: str, token: str) -> dict:
-    """게시물 지표: reach, saved, shares, likes, comments, total_interactions (없는 항목은 빠짐)."""
-    metrics = "reach,saved,shares,likes,comments,total_interactions"
+    """게시물 지표: views, reach, saved, shares, likes, comments, total_interactions (없는 항목은 빠짐)."""
+    metrics = "views,reach,saved,shares,likes,comments,total_interactions"
     res = _req("GET", f"{media_id}/insights", {"metric": metrics, "access_token": token})
     out = {}
     for m in res.get("data", []):

@@ -390,8 +390,23 @@ def page(fields: dict, thumb: str, caption: str, step: int, total: int, who: str
     return out
 
 
+def hook_page(fields: dict, thumb: str) -> str:
+    """인스타 릴스 첫 장면: 상품 사진과 '정가 → 현재가'만. 숫자는 card_fields 값(게이트를 이미 통과)."""
+    e = lambda s: html.escape(str(s))
+    src = html.escape(quote(thumb, safe=":/?&=%#,+;@~"))
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1920px;background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center}}
+.img{{width:920px;height:920px;border-radius:40px;background:#fff center/contain no-repeat url('{src}')}}
+.b{{font-size:64px;font-weight:700}} .was{{font-size:110px;color:#8A8F9E;text-decoration:line-through}}
+.now{{font-size:220px;font-weight:900;color:#F5C542;line-height:1}}
+</style></head><body><div class="img"></div><div class="b">{e(fields["BRAND"])}</div>
+<div class="was">{e(fields["WAS"])}</div><div class="now">{e(fields["NOW"])}</div></body></html>"""
+
+
 def render(d: dict, f: dict, caps: list[str], whos: list[str], durs: list[float], wav: Path | None,
-           out: Path, now: dt.datetime) -> Path:
+           out: Path, now: dt.datetime, ig_out: Path | None = None) -> Path:
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="shorts_"))
     fields = card_fields(d, f, now)
@@ -403,8 +418,24 @@ def render(d: dict, f: dict, caps: list[str], whos: list[str], durs: list[float]
             src.write_text(page(fields, d["image"], s, i, len(caps), whos[i]), encoding="utf-8")
             pg.goto(src.as_uri(), wait_until="networkidle", timeout=30000)
             pg.screenshot(path=str(tmp / f"s{i}.png"))
+        hook = None
+        if ig_out and fields["WAS"]:            # 정가가 없으면 가격 반전이 없다 → 원래 영상
+            try:
+                (tmp / "hook.html").write_text(hook_page(fields, d["image"]), encoding="utf-8")
+                pg.goto((tmp / "hook.html").as_uri(), wait_until="networkidle", timeout=30000)
+                pg.screenshot(path=str(tmp / "hook.png"))
+                hook = tmp / "hook.png"
+            except Exception as e:
+                print("[릴스] 첫 장면 만들기 실패 — 원래 영상으로:", repr(e)[:200])
         b.close()
-    assemble([tmp / f"s{i}.png" for i in range(len(caps))], durs, wav, out, BGM if BGM.exists() else None)
+    pngs = [tmp / f"s{i}.png" for i in range(len(caps))]
+    bgm = BGM if BGM.exists() else None
+    assemble(pngs, durs, wav, out, bgm)
+    if hook:
+        try:
+            assemble([hook, *pngs[1:]], durs, wav, ig_out, bgm)
+        except Exception as e:
+            print("[릴스] 인스타용 영상 만들기 실패 — 원래 영상으로:", repr(e)[:200])
     shutil.rmtree(tmp, ignore_errors=True)
     return out
 
@@ -560,7 +591,8 @@ def main() -> int:
     else:
         wav, durs = None, [max(2.0, len(s) / 7) for s in says]      # 시험 실행: 무음, 글자 수로 길이 추정
         print("[쇼츠] GCP_TTS_KEY 없음 — 무음 미리보기만 만들어요.")
-    render(d, f, caps, whos, durs, wav, out, now)
+    ig_out = out.with_name("ig_" + out.name) if os.environ.get("IG_POSTS") == "1" and not preview else None
+    render(d, f, caps, whos, durs, wav, out, now, ig_out)
     print(f"[쇼츠] 영상 {out} ({sum(durs):.1f}초)\n제목: {title}\n" + "\n".join(says))
 
     if preview:
@@ -574,7 +606,7 @@ def main() -> int:
     save(d["id"], "uploaded", video=vid, **ident(d, f))
     _tg(f"🎬 [쇼츠] 공개로 올렸어요 — 확인해 주세요. 잘못됐으면 스튜디오에서 비공개로 바꾸면 돼요.\n{title}\n"
         f"https://youtube.com/shorts/{vid}")
-    post_reel(out, title, desc)
+    post_reel(ig_out if ig_out and ig_out.exists() else out, title, desc)
     return 0
 
 

@@ -25,7 +25,7 @@ FILE = ROOT / "threads" / "ig_metrics.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 EVERY_H = float(os.environ.get("IG_METRICS_EVERY_H", "3"))
 WARN_DAYS = (10, 3, 1)
-FIELDS = ("reach", "saved", "shares", "likes", "comments", "total_interactions")
+FIELDS = ("views", "reach", "saved", "shares", "likes", "comments", "total_interactions")
 FIX_HINT = "재발급: 인스타설정.md 2단계(앱 dealondo2 → API setup with Unified login → 토큰 생성) → GitHub Secrets 의 IG_ACCESS_TOKEN 교체"
 
 
@@ -75,19 +75,24 @@ def due(m: dict | None = None, now: dt.datetime | None = None) -> bool:
 
 # ── 성과 수집 ─────────────────────────────────────────────────────────────
 def collect(st: dict) -> str:
-    """st = 텔레그램 접수 상태(inbox.json). st['ig']['days'] 의 게시물만 잰다."""
+    """계정의 최근 게시물(릴스·캐러셀)을 잰다. 릴스는 shorts.py 가 올려 st 에 없으므로 계정에서 직접 읽는다."""
     import ig_api as IG
     token, uid = creds()
     m, now = load(), now_kst()
     m["at"] = now.isoformat(timespec="seconds")
     err, n = "", 0
-    for day, v in (st.get("ig", {}).get("days") or {}).items():
-        if v.get("result") != "게시" or not v.get("id"):
+    try:
+        media = IG.recent_media(uid, token)
+    except IG.IGError as e:
+        media, err = [], str(e)[:200]
+    for v in media:
+        at = _ts(v.get("timestamp", ""))
+        if not at:
             continue
-        at = _ts(v.get("at", "")) or _ts(day + "T21:00:00")
+        at = at.astimezone(KST)
         age = (now - at).total_seconds() / 3600
-        rec = m["posts"].setdefault(v["id"], {"at": at.isoformat(timespec="seconds"), "link": v.get("link", ""),
-                                             "deals": len(v.get("urls") or [])})
+        rec = m["posts"].setdefault(v["id"], {"at": at.isoformat(timespec="seconds"), "link": v.get("permalink", "")})
+        rec["kind"] = "릴스" if v.get("media_product_type") == "REELS" else "캐러셀"
         if age > 24 * 8 and rec.get("last"):
             continue                                  # 8일 넘은 게시물은 그만 잰다
         try:
@@ -212,11 +217,11 @@ def daily_lines(now: dt.datetime | None = None) -> list[str]:
     rows = _rows(m, today0 - dt.timedelta(days=2), today0)
     if not rows:
         L.append("최근 이틀 게시물 성과가 아직 없어요.")
-    for mid, r, at in rows[-2:]:
+    for mid, r, at in rows[-4:]:
         s = r.get("v24") or r["last"]
         reach = s.get("reach") or 0
         ss = (s.get("saved") or 0) + (s.get("shares") or 0)
-        L.append(f"{at:%m/%d} 캐러셀: 도달 {reach} · 저장 {s.get('saved', 0)} · 공유 {s.get('shares', 0)} · "
+        L.append(f"{at:%m/%d} {r.get('kind', '캐러셀')}: 조회 {s.get('views', 0)} · 도달 {reach} · 저장 {s.get('saved', 0)} · 공유 {s.get('shares', 0)} · "
                  f"좋아요 {s.get('likes', 0)}" + (f" · 저장+공유율 {ss / reach * 100:.1f}%" if reach else "")
                  + ("" if r.get("v24") else " (24시간 전)"))
     for x in (_fol_line(m), _status_line(m), f"⚠️ 마지막 측정 오류: {m['error'][:120]}" if m.get("error") else ""):
@@ -242,10 +247,14 @@ def weekly_lines(now: dt.datetime | None = None, days: int = 7) -> list[str]:
     rate = (tot["saved"] + tot["shares"]) / sum(reach) * 100 if sum(reach) else 0
     L.append(f"저장 {tot['saved']} · 공유 {tot['shares']} · 좋아요 {tot['likes']} · 댓글 {tot['comments']}"
              f" · 저장+공유율 {rate:.1f}%")
+    for kind in ("릴스", "캐러셀"):
+        xs = [_val(r, "reach") for _, r, _ in rows if r.get("kind", "캐러셀") == kind]
+        if xs:
+            L.append(f"{kind} {len(xs)}개 · 도달 중간값 {statistics.median(xs):g}")
     best = max(rows, key=lambda x: _val(x[1], "reach"))
     L.append(f"최고 도달 {best[2]:%m/%d} {_val(best[1], 'reach')} — {best[1].get('link', '')}")
     L.append(_fol_line(m, start.strftime("%Y-%m-%d")) or "")
-    L.append("4주 판단 기준: 게시물당 도달 200↑·저장+공유율 3%↑·팔로워 100↑ 이면 계속")
+    L.append("4주 판단 기준: 릴스 도달 중간값 100↑ 또는 팔로워 20↑ 이면 계속")
     st = _status_line(m)
     if st:
         L.append(st)

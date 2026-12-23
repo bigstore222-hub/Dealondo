@@ -32,7 +32,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
-      # 인스타 캐러셀(scraper/ig_post.py) — 저장소 Variables 에 IG_POSTS=1 을 넣어야 켜진다. peek 도 알아야 해서 job 단위
+      # 인스타 상식 캐러셀(scraper/ig_post.py, 월·수·금) — 저장소 Variables 에 IG_POSTS=1 을 넣어야 켜진다. peek 도 알아야 해서 job 단위
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_POSTS: ${{ vars.IG_POSTS }}

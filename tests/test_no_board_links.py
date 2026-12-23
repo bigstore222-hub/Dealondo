@@ -10,6 +10,7 @@ def test_board_link_is_never_published():
 def test_instagram_has_no_profile_or_board_guide():
     import datetime as dt
     import ig_post as P
-    pick = ({"brand": "Coach"}, {"brand": "코치", "now": 50.0, "pct": 60, "krw_now": 70000})
-    for text in (P.end_body(), P.caption([pick], dt.datetime(2026, 12, 15, 21))):
-        assert "프로필" not in text and "딜보드" not in text
+    now = dt.datetime(2026, 12, 28, 21, tzinfo=P.KST)
+    for it in P.items():
+        text = P.caption(it, now) + str(P.slides(it))
+        assert not any(w in text for w in P.BANNED), it["id"]

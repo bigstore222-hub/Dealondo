@@ -1029,7 +1029,7 @@ def run_scheduled(st: dict, dry: bool) -> None:
     save_state(st)
     try:
         import ig_post as IGP
-        r = IGP.run(st, send, dry)      # 인스타 '오늘의 직구 판정' 캐러셀 (21:00~22:30, IG_POSTS=1 일 때만)
+        r = IGP.run(st, send, dry)      # 인스타 직구 상식 캐러셀 (월·수·금 21:00~22:30, IG_POSTS=1 일 때만)
         if r:
             print("[인스타]", r)
     except Exception as e:

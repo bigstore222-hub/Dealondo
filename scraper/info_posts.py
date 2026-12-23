@@ -476,6 +476,8 @@ def render_card(card: dict, out: Path) -> None:
          .replace("{{KICKER}}", esc(card.get("kicker"))).replace("{{HEAD}}", safe_head)
          .replace("{{SUB}}", esc(card.get("sub"))).replace("{{ROWS}}", rows_html)
          .replace("{{NOTE}}", esc(card.get("note"))))
+    if card.get("big"):            # 설명 한 줄만 있는 장(인스타 캐러셀 속지)은 크게
+        h = h.replace("</head>", "<style>h1{margin-top:200px}.sub{font-size:60px;color:#F4F1EC;margin-top:64px}</style></head>")
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".html")
     tmp.write_text(h, encoding="utf-8")
