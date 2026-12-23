@@ -26,6 +26,7 @@ CACHE_DAYS = 7
 MIN_GAP_SEC = 60.0
 MAX_PER_RUN = int(os.environ.get("KR_PRICE_MAX_PER_RUN", "10"))
 BLOCK_STATUS = (403, 429, 503)
+NO_RESULT = "검색결과가 없습니다"          # 다나와·에누리의 빈 검색 결과 화면 문구
 GENERIC_CODE_CATEGORIES = ("electronics", "home")      # 일반 모델코드 추출을 허용하는 카테고리(국내가 비교가 의미 있는 곳)
 
 # 같은 모델 코드를 제목에 달고 나오는 액세서리(케이스·이어패드 등)는 본품 가격이 아니다
@@ -187,12 +188,15 @@ def lookup(con, model_code: str):
             if status in BLOCK_STATUS:
                 _log_run(con, src, False, 0, "blocked")
             continue                                     # robots 금지·쉬는 중·오류는 캐시하지 않는다
-        hit = pick(parse(body), code)
+        results = parse(body)
+        hit = pick(results, code)
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         con.execute("INSERT OR REPLACE INTO kr_price_cache(model_code, source, price_krw, title, fetched_at) "
                     "VALUES (?,?,?,?,?)", (code, src, hit[1] if hit else None, hit[0] if hit else None, now))
         con.commit()
-        _log_run(con, src, True, int(bool(hit)), "")
+        # 일치 상품이 없을 뿐이면 idle — '연속 0건'(파서 고장) 경보는 결과를 하나도 못 읽고 빈 결과 문구도 없을 때만
+        idle = not hit and (results or NO_RESULT in body)
+        _log_run(con, src, True, int(bool(hit)), f"idle: 파싱 {len(results)}건·일치 없음" if idle else "")
         if hit:
             return {"price_krw": hit[1], "source": src, "title": hit[0], "checked_at": now}
     return None

@@ -128,6 +128,18 @@ class KrPrice(unittest.TestCase):
         self.assertEqual(kr_price.pick(kr_price._parse_enuri(self.ENURI), "WH-1000XM5"), ("SONY WH-1000XM5", 378470))
         self.assertIsNone(kr_price.pick([("SONY WH-1000XM4", 300000)], "WH-1000XM5"))
 
+    def test_no_match_is_not_parser_breakage(self):
+        """일치 상품 없음·검색 결과 없음은 idle(연속 0건 경보 제외), 아무것도 못 읽은 페이지만 경보 대상."""
+        con = db()
+        for code, body, idle in (("SM-S928", self.ENURI, True),
+                                 ("SM-S929", "<div>검색결과가 없습니다.</div>", True),
+                                 ("SM-S930", "<html>바뀐 구조</html>", False)):
+            con.execute("DELETE FROM source_run")
+            with mock.patch("polite.get", return_value=(200, body, "")):
+                kr_price.lookup(con, code)
+            errs = [e for (e,) in con.execute("SELECT error FROM source_run WHERE source='kr_price:enuri'")]
+            self.assertEqual([e.startswith("idle") for e in errs], [idle], code)
+
     def test_parse_danawa_payload(self):
         body = r'[{\"productSeq\":\"1\",\"productName\":\"SONY <b>WH-1000XM5</b>\",\"minPrice\":392910}]'
         self.assertEqual(kr_price._parse_danawa(body), [("SONY WH-1000XM5", 392910)])
