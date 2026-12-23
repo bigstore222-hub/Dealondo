@@ -1295,11 +1295,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-20T21:02:26+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-20T21:27:51+09:00",
    "updates": 1,
    "errors": []
@@ -1491,6 +1486,11 @@
   },
   {
    "at": "2026-12-23T12:01:35+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-23T12:11:39+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1944,6 +1944,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhP7nyVCXdT",
     "error": ""
+   },
+   "2026-12-23-lunch": {
+    "tries": 1,
+    "at": "2026-12-23T12:10:14+09:00",
+    "id": "D202612231210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhRoWHDie8r",
+    "error": ""
    }
   },
   "log": [
@@ -2395,6 +2403,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhP7nyVCXdT",
     "first_line": "직구할 때 꼭 넣는 개인통관고유부호, 2026년부터 유효기간이 생겼어요."
+   },
+   {
+    "at": "2026-12-23T12:10:14+09:00",
+    "id": "D202612231210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhRoWHDie8r",
+    "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
    }
   ]
  },
