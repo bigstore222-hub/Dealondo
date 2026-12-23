@@ -1273,11 +1273,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-21T03:03:38+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-21T06:03:52+09:00",
    "updates": 0,
    "errors": []
@@ -1469,6 +1464,11 @@
   },
   {
    "at": "2026-12-23T18:39:15+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-23T20:21:40+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1930,6 +1930,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhRoWHDie8r",
     "error": ""
+   },
+   "2026-12-23-evening": {
+    "tries": 1,
+    "at": "2026-12-23T20:20:17+09:00",
+    "id": "P202612232020",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhSgbYbiV9u",
+    "error": ""
    }
   },
   "log": [
@@ -2389,6 +2397,15 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhRoWHDie8r",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-23T20:20:17+09:00",
+    "id": "P202612232020",
+    "type": "spotlight",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhSgbYbiV9u",
+    "first_line": "Nordstrom Rack에서 지금 할인 큰 딜 3개.",
+    "group": "store:nordstromrack.com"
    }
   ]
  },
@@ -2690,25 +2707,6 @@
   }
  },
  "board_picks": {
-  "macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo": {
-   "created": "2026-12-16T19:50:04+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247&upc_ID=54797285&Quantity=1&seqNo=6&EXTRA_PARAMETER=BAG&pickInStore=false&sameDay=false&swatchColor=Office+Blue+Heather",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247&upc_ID=54797285&Quantity=1&seqNo=6&EXTRA_PARAMETER=BAG&pickInStore=false&sameDay=false&swatchColor=Office+Blue+Heather",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Mens Classic Fit Soft Cotton Polo",
-    "brand": "Polo Ralph Lauren",
-    "category": "etc",
-    "price_current": 39.99,
-    "price_list": 118.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247&upc_ID=54797285&Quantity=1&seqNo=6&EXTRA_PARAMETER=BAG&pickInStore=false&sameDay=false&swatchColor=Office+Blue+Heather",
-    "discount_pct": 66,
-    "krw_effective": 53615
-   }
-  },
   "nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892": {
    "created": "2026-12-17T03:26:08+09:00",
    "url": "https://www.nordstrom.com/s/polo-ralph-lauren-matte-perpetual-wvn-puffer-jac/9196892?color=44444GZHAK&size=medium",
