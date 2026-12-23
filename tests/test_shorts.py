@@ -83,6 +83,11 @@ def test_gate_ignores_date_like_url_path():
     assert S.gate(["상품 링크: https://x.com/s/a-roon2/9297892"], set()) == []
 
 
+def test_heard_digit_word_after_man():
+    # 받아쓰기가 '10만 1천'을 '10만일 천원'으로 적는다(12/23 실측 → 멀쩡한 영상 폐기)
+    assert {101000, 121000} <= set(S.heard_numbers("약 10만일 천원에서 12만일 천원 사이"))
+
+
 def test_missing_in_transcript():
     sents = ["지금 84% 할인이에요.", "정가 498달러에서 79달러로 내려왔어요."]
     assert S.missing_in_transcript(sents, "지금 84% 할인이에요. 정가 498달러에서 79달러로 내려왔어요.") == []

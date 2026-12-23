@@ -14,6 +14,10 @@ on:
         description: '미리보기만(올리지 않고 텔레그램으로만). 끄면 바로 업로드'
         type: boolean
         default: false
+      deal:
+        description: '딜 번호를 넣으면 그 딜로만 만든다(폐기 기록 무시, 올린 딜은 제외)'
+        type: string
+        default: ''
 
 concurrency:
   group: dealondo-shorts
@@ -40,6 +44,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ !inputs.preview && secrets.YT_REFRESH_TOKEN || '' }}
       SHORTS_VOICE: ${{ vars.SHORTS_VOICE }}
       SHORTS_PREVIEW: ${{ inputs.preview && '1' || '' }}
+      SHORTS_DEAL: ${{ inputs.deal }}
       SHORTS_WHISPER_MODEL: ${{ vars.SHORTS_WHISPER_MODEL }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0

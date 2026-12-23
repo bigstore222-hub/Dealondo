@@ -265,8 +265,12 @@ def hangul_number(word: str) -> float | None:
 HEARD_CENT_RE = re.compile(r"(\d\s*달러\s*\d{1,2})\s*(?:cm|센치|센티|쎈트)", re.I)
 
 
+# '10만 1천'은 '10만일 천원'으로 적기도 한다(12/23 실측). 단위 사이의 한글 숫자를 아라비아 숫자로.
+HEARD_DIGIT_RE = re.compile(r"(?<=[억만천백])\s*([일이삼사오육칠팔구])\s*(?=[천백십])")
+
+
 def heard_numbers(transcript: str) -> list[float]:
-    got = numbers(HEARD_CENT_RE.sub(r"\1센트", transcript))
+    got = numbers(HEARD_DIGIT_RE.sub(lambda m: f" {_HDIGIT[m[1]]}", HEARD_CENT_RE.sub(r"\1센트", transcript)))
     for w in re.findall(r"[가-힣]+", transcript):
         prev = None
         while prev != w:                      # 조사·단위를 여러 겹 떼어 낸다
@@ -509,9 +513,13 @@ def main() -> int:
         with open(a.state, "w", encoding="utf-8") as fh:
             json.dump(state, fh, ensure_ascii=False)
 
-    cands = candidates(board, {} if preview else made, now)
+    pick = (os.environ.get("SHORTS_DEAL") or "").strip()    # 폐기된 딜을 골라 다시 만들기(이미 올린 것은 제외)
+    skip = {k: v for k, v in made.items() if v.get("status") == "uploaded"} if pick else made
+    cands = candidates(board, {} if preview else skip, now)
+    if pick:
+        cands = [c for c in cands if c[0]["id"] == pick]
     if not cands:
-        (_tg if preview else print)("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
+        (_tg if preview or pick else print)("[쇼츠] 조건 맞는 딜이 없어 오늘은 만들지 않아요.")
         return 0
     d, f = cands[0]
     caps, says, whos = map(list, zip(*script(d, f, now.toordinal())))
