@@ -1142,11 +1142,43 @@
    "already": false,
    "photo_msg": 7971,
    "msg": 7976,
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DhSnLnqCdTw"
+  },
+  "248c8ae8": {
+   "created": "2026-12-23T21:21:37+09:00",
+   "url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Regular-Fit Men‘s Flex Poplin Stripe Shirt",
+    "brand": "",
+    "category": "etc",
+    "price_current": 21.16,
+    "price_list": 89.5,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+    "discount_pct": 76,
+    "krw_effective": 28302
+   },
+   "seen": "2026-12-23T21:21:30+09:00",
+   "text": "🇺🇸 메모\n· 셔츠\n· $21.16 (원래 $89.50)\n· Macy's\n\n남성용이에요.",
+   "reply": "상품 링크: https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+   "notes": [
+    "알림 메시지에 적힌 가격으로 썼어요. 지금 가격인지 확인하세요.",
+    "[품질] 브랜드를 몰라요. 무슨 제품인지 첫 줄에서 안 보이는 글이 돼요."
+   ],
+   "angle": "메모",
+   "hook": "메모0",
+   "already": false,
+   "photo_msg": 7981,
+   "msg": 7984,
    "status": "capped"
   }
  },
  "done_updates": [
-  303763585,
   303763586,
   303763587,
   303763588,
@@ -1346,7 +1378,10 @@
   303763782,
   303763783,
   303763784,
-  303763785
+  303763785,
+  303763786,
+  303763787,
+  303763788
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1548,11 +1583,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-21T12:01:48+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-21T12:11:29+09:00",
    "updates": 0,
    "errors": []
@@ -1745,6 +1775,11 @@
   {
    "at": "2026-12-23T21:05:16+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-23T21:25:33+09:00",
+   "updates": 3,
    "errors": []
   }
  ],
@@ -6241,6 +6276,25 @@
     "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
     "discount_pct": 80,
     "krw_effective": 21213
+   }
+  },
+  "macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt": {
+   "created": "2026-12-23T21:21:37+09:00",
+   "url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Regular-Fit Men‘s Flex Poplin Stripe Shirt",
+    "brand": "",
+    "category": "etc",
+    "price_current": 21.16,
+    "price_list": 89.5,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-mens-flex-poplin-stripe-shirt?ID=26644785",
+    "discount_pct": 76,
+    "krw_effective": 28302
    }
   }
  }
