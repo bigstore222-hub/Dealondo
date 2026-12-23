@@ -1109,20 +1109,43 @@
    "already": false,
    "img_ok": false,
    "msg": 7968,
-   "status": "capped"
+   "status": "posted",
+   "link": "https://www.threads.com/@deal_ondo/post/DhSilgiiVOd"
+  },
+  "87687abe": {
+   "created": "2026-12-23T20:39:51+09:00",
+   "url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Women‘s Clip-Dot Tie Detail Top",
+    "brand": "",
+    "category": "etc",
+    "price_current": 15.86,
+    "price_list": 79.5,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+    "discount_pct": 80,
+    "krw_effective": 21213
+   },
+   "seen": "2026-12-23T20:39:20+09:00",
+   "text": "🇺🇸 79.50불 → 15.86불\n상의\n\n※ 여성용",
+   "reply": "상품 링크: https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749\n이런 거 매일 주워 옵니다.",
+   "notes": [
+    "알림 메시지에 적힌 가격으로 썼어요. 지금 가격인지 확인하세요.",
+    "[품질] 브랜드를 몰라요. 무슨 제품인지 첫 줄에서 안 보이는 글이 돼요."
+   ],
+   "angle": "한줄",
+   "hook": "한줄7",
+   "already": false,
+   "photo_msg": 7971,
+   "msg": 7972,
+   "status": "waiting"
   }
  },
  "done_updates": [
-  303763573,
-  303763574,
-  303763575,
-  303763576,
-  303763577,
-  303763578,
-  303763579,
-  303763580,
-  303763581,
-  303763582,
   303763583,
   303763584,
   303763585,
@@ -1322,7 +1345,9 @@
   303763779,
   303763780,
   303763781,
-  303763782
+  303763782,
+  303763783,
+  303763784
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -1524,11 +1549,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-21T09:01:36+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-21T09:06:40+09:00",
    "updates": 2,
    "errors": []
@@ -1721,6 +1741,11 @@
   {
    "at": "2026-12-23T20:34:47+09:00",
    "updates": 10,
+   "errors": []
+  },
+  {
+   "at": "2026-12-23T20:48:00+09:00",
+   "updates": 2,
    "errors": []
   }
  ],
@@ -6184,6 +6209,25 @@
     "buy_url": "https://ebay.io/m/xyYjJD",
     "discount_pct": 73,
     "krw_effective": 81590
+   }
+  },
+  "macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt": {
+   "created": "2026-12-23T20:39:51+09:00",
+   "url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+   "deal": {
+    "url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+    "source": "macys.com",
+    "store_name": "Macy's",
+    "title": "Women‘s Clip-Dot Tie Detail Top",
+    "brand": "",
+    "category": "etc",
+    "price_current": 15.86,
+    "price_list": 79.5,
+    "image": null,
+    "gender": null,
+    "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-womens-tie-detail-sleeveless-shirt?ID=26479749",
+    "discount_pct": 80,
+    "krw_effective": 21213
    }
   }
  }
