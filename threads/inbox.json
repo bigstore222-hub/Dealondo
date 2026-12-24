@@ -2800,11 +2800,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-22T18:38:57+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-22T20:22:12+09:00",
    "updates": 0,
    "errors": []
@@ -2996,6 +2991,11 @@
   },
   {
    "at": "2026-12-24T12:01:56+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-24T12:11:39+09:00",
    "updates": 0,
    "errors": []
   }
@@ -3465,6 +3465,14 @@
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhSgbYbiV9u",
     "error": ""
+   },
+   "2026-12-24-lunch": {
+    "tries": 1,
+    "at": "2026-12-24T12:10:13+09:00",
+    "id": "D202612241210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhUNI6hCWAH",
+    "error": ""
    }
   },
   "log": [
@@ -3933,6 +3941,14 @@
     "link": "https://www.threads.com/@deal_ondo/post/DhSgbYbiV9u",
     "first_line": "Nordstrom Rack에서 지금 할인 큰 딜 3개.",
     "group": "store:nordstromrack.com"
+   },
+   {
+    "at": "2026-12-24T12:10:13+09:00",
+    "id": "D202612241210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhUNI6hCWAH",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
