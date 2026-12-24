@@ -164,6 +164,7 @@ def test_topic_tax_and_shipping():
     assert t["rows"][0][1] == 0 and round(t["rows"][1][1]) == 51030      # 210 × (1.13 × 1.1 − 1) × 1000
     assert {11, 13, 10, 200, 51000, 50000} <= t["nums"]
     assert [r[1] for r in facts("ship", "1,5")["rows"]] == [13.99, 21.9]
+    assert 4.38 in facts("ship", "1,5")["nums"]                            # 1파운드당 단가
 
 
 def test_topic_page_hides_landed_until_product():

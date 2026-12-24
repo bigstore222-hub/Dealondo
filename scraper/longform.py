@@ -376,7 +376,7 @@ def scene_facts(kind: str, arg: str, deals: list[dict], months: list[str], board
     if kind == "ship":
         table = LC.load_rate_table(str(LC.RATE_TABLE_PATH))
         rows = [(float(x), round(LC.malltail_fee_usd(float(x), table), 2)) for x in arg.split(",")]
-        nums = {v for r in rows for v in r} | {pricing.DUTY_FREE_USD["US"]}
+        nums = {v for r in rows for v in r} | {round(fee / lb, 2) for lb, fee in rows} | {pricing.DUTY_FREE_USD["US"]}
         for a in rows:
             for b in rows:
                 if a[0] > b[0]:
