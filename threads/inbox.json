@@ -2704,8 +2704,6 @@
   }
  },
  "done_updates": [
-  303763682,
-  303763683,
   303763684,
   303763685,
   303763686,
@@ -3111,11 +3109,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-23T12:11:39+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-23T14:17:16+09:00",
    "updates": 2,
    "errors": []
@@ -3308,6 +3301,11 @@
   {
    "at": "2026-12-24T19:16:03+09:00",
    "updates": 2,
+   "errors": []
+  },
+  {
+   "at": "2026-12-24T20:21:28+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -3783,6 +3781,14 @@
     "id": "D202612241210",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhUNI6hCWAH",
+    "error": ""
+   },
+   "2026-12-24-evening": {
+    "tries": 1,
+    "at": "2026-12-24T20:20:04+09:00",
+    "id": "D202612242020",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhVFMnHidKD",
     "error": ""
    }
   },
@@ -4260,6 +4266,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhUNI6hCWAH",
     "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-24T20:20:04+09:00",
+    "id": "D202612242020",
+    "type": "data",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhVFMnHidKD",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
  },
@@ -4582,226 +4596,6 @@
   }
  },
  "board_picks": {
-  "dealsofamerica.com/under-armour-mens-tech-golf-polo/539499.htm": {
-   "created": "2026-12-17T19:49:10+09:00",
-   "url": "https://www.dealsofamerica.com/Under-Armour-Mens-Tech-Golf-Polo/539499.htm",
-   "deal": {
-    "source": "dealsofamerica",
-    "source_tier": "T2",
-    "url": "https://www.dealsofamerica.com/Under-Armour-Mens-Tech-Golf-Polo/539499.htm",
-    "title": "Under Armour Men's Classic Tech Golf Polo  (외 1종)",
-    "brand": "Under Armour",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/71QlF8i3+VL._AC_AA200_.jpg",
-    "price_current": 17.81,
-    "price_list": 45.0,
-    "price_baseline": null,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 24114,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "known",
-    "buy_url": "https://www.dealsofamerica.com/Under-Armour-Mens-Tech-Golf-Polo/539499.htm",
-    "discount_pct": 60.4,
-    "score": 69,
-    "score_breakdown": {
-     "discount_depth": 30,
-     "price_history": null,
-     "category": 20,
-     "bonus": 4,
-     "brand": 6,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "STEADY",
-    "detected_at": "2026-12-17T10:34:46.470392+00:00",
-    "last_seen": "2026-12-17T10:34:53.510305+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 43056.0,
-    "total_krw_max": 63297.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-17",
-    "checked_at": "2026-12-17T10:34:48+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 0,
-    "variant_count": 2,
-    "title_kr": "언더아머 남성용 폴로셔츠",
-    "id": "c0b9473210",
-    "history": [
-     [
-      "2026-12-17",
-      17.81
-     ]
-    ]
-   }
-  },
-  "macys.com/shop/product/tommy-hilfiger-baby-girls-hooded-fleece-lined-sleeve-logo-puffer-jacket": {
-   "created": "2026-12-17T20:03:21+09:00",
-   "url": "https://www.macys.com/shop/product/tommy-hilfiger-baby-girls-hooded-fleece-lined-sleeve-logo-puffer-jacket?ID=27483634",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/tommy-hilfiger-baby-girls-hooded-fleece-lined-sleeve-logo-puffer-jacket?ID=27483634",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Baby Boys‘ Hooded Fleece-Lined Sleeve Logo Puffer Jacket",
-    "brand": "",
-    "category": "etc",
-    "price_current": 30.0,
-    "price_list": 100.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/tommy-hilfiger-baby-girls-hooded-fleece-lined-sleeve-logo-puffer-jacket?ID=27483634",
-    "discount_pct": 70,
-    "krw_effective": 40618
-   }
-  },
-  "macys.com/shop/product/polo-ralph-lauren-mens-short-sleeve-pajama-t-shirt": {
-   "created": "2026-12-17T20:04:12+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-short-sleeve-pajama-t-shirt?ID=25141992",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-short-sleeve-pajama-t-shirt?ID=25141992",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Men‘s Short-Sleeve Pajama T-Shirt",
-    "brand": "",
-    "category": "etc",
-    "price_current": 16.5,
-    "price_list": 55.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-short-sleeve-pajama-t-shirt?ID=25141992",
-    "discount_pct": 70,
-    "krw_effective": 22340
-   }
-  },
-  "macys.com/shop/product/polo-ralph-lauren-girls-2-6x-windowpane-v-neck-cardigan": {
-   "created": "2026-12-17T20:05:27+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-girls-2-6x-windowpane-v-neck-cardigan?ID=25924860",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-girls-2-6x-windowpane-v-neck-cardigan?ID=25924860",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Girls‘ 2-6X Windowpane V-Neck Cardigan",
-    "brand": "",
-    "category": "etc",
-    "price_current": 23.83,
-    "price_list": 79.5,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-girls-2-6x-windowpane-v-neck-cardigan?ID=25924860",
-    "discount_pct": 70,
-    "krw_effective": 32265
-   }
-  },
-  "6pm.com/product/9577913": {
-   "created": "2026-12-17T20:20:05+09:00",
-   "url": "https://www.6pm.com/product/9577913",
-   "deal": {
-    "source": "6pm.com",
-    "source_tier": "T3",
-    "url": "https://www.6pm.com/product/9577913",
-    "title": "28\" Tonal Mix Media Diamond with Faux Sherpa Lining",
-    "brand": "Cole Haan",
-    "category": "premium_fashion",
-    "image": "https://m.media-amazon.com/images/I/715OGW5wtvL._AC_SR255,340_.jpg",
-    "price_current": 31.05,
-    "price_list": 225.0,
-    "price_baseline": 225.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 42040,
-    "kr_lowest_price": null,
-    "stock_status": "low",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://www.6pm.com/product/9577913",
-    "discount_pct": 86.2,
-    "score": 87,
-    "score_breakdown": {
-     "discount_depth": 40,
-     "price_history": null,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-17T11:17:48.266000+00:00",
-    "last_seen": "2026-12-17T11:17:49.041320+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 60982.0,
-    "total_krw_max": 81223.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-17",
-    "checked_at": "2026-12-17T11:17:48+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 0,
-    "stock_signal": "Only 1 left",
-    "watch_at": "2026-12-17T11:17:51+00:00",
-    "title_kr": "콜한 28\" Tonal Mix Media Diamond with…",
-    "id": "7dee523e01",
-    "history": [
-     [
-      "2026-12-17",
-      31.05
-     ]
-    ]
-   }
-  },
   "slickdeals.net/f/20529378": {
    "created": "2026-12-18T07:51:41+09:00",
    "url": "https://slickdeals.net/f/20529378",
