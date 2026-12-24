@@ -456,7 +456,6 @@ function judgeLine(d,domPct){
     p.push(`예상 총액(배대지비 포함) <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
   if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
   else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
-  if(d.badge)p.push(esc(d.badge));
   if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?(d.fx_date==='fallback'?' · 환율 조회 실패(기본값)':` · 환율 ${esc(d.fx_date)} 기준`):''}`);
   return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
 }
@@ -510,6 +509,8 @@ function render(){
     if(d.free_gift)tags.push('🎁 사은품');
     // 12/17: '역대가' 표현 폐기(관측 기간이 짧아 표시광고 위험). 서버(deal_log.badge_for, 설계 G4)가 판정한 '관측 최저 (날짜 이후, n회)'만 쓴다.
     const obsLow=(d.badge||'').startsWith('관측 최저');
+    // 칩에는 기간만, 시작일은 설명(title)으로
+    const [,obsFrom,obsDays]=/\((\S+) 이후 (\d+)일 중\)/.exec(d.badge||'')||[];
     // 할인율 기준: 국내최저가가 있고 체감가가 더 싸면 그 대비, 아니면 정가 대비
     const tk=totalKRW(d), domPct=tk&&d.kr_lowest_price>tk?Math.round((1-tk/d.kr_lowest_price)*100):0;
     const savePct=domPct||(d.discount_pct?Math.round(d.discount_pct):0), saveLbl=domPct?'국내최저 대비':'정가 대비';
@@ -533,7 +534,7 @@ function render(){
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
         ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
-        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${histChip(d)}${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.">📉 ${esc(d.badge)}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
+        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${histChip(d)}${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.${obsFrom?` (${esc(obsFrom)}부터 관측)`:''}">📉 관측 최저${obsDays?` · ${obsDays}일`:''}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
