@@ -2394,10 +2394,101 @@
    "photo_msg": 8162,
    "msg": 8163,
    "status": "duplicate"
+  },
+  "1ee8764d": {
+   "created": "2026-12-24T14:54:10+09:00",
+   "url": "https://www.6pm.com/product/10045495",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10045495",
+    "title": "Eddie Faux Teddy",
+    "brand": "AllSaints",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/81bcWtpA6KL._AC_SR255,340_.jpg",
+    "price_current": 77.8,
+    "price_list": 389.0,
+    "price_baseline": 389.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 104111,
+    "kr_lowest_price": null,
+    "stock_status": "low",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10045495",
+    "discount_pct": 80.0,
+    "score": 87,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-24T05:37:05.820788+00:00",
+    "last_seen": "2026-12-24T05:37:08.124952+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 122832.0,
+    "total_krw_max": 142838.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-24",
+    "checked_at": "2026-12-24T05:37:06+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 595,
+    "stock_signal": "Only 1 left",
+    "watch_at": "2026-12-24T05:37:09+00:00",
+    "title_kr": "올세인츠 Eddie Faux Teddy",
+    "id": "5a95b39b4d",
+    "history": [
+     [
+      "2026-12-24",
+      77.8
+     ]
+    ]
+   },
+   "seen": "2026-12-24T14:53:59.319676+09:00",
+   "text": "🇺🇸 결제 전에 구성·크기·전압을 상품 페이지에서 확인하세요.\n\n이거만 확인되면 올세인츠 Eddie Faux Teddy 약 10만 4천 원은 괜찮은 값이라고 봐요.\n\n살까 말까 할 때 기준 있으세요?",
+   "reply": "상품 링크: https://www.6pm.com/product/10045495",
+   "notes": [],
+   "angle": "팁",
+   "hook": "팁3",
+   "already": false,
+   "img_ok": false,
+   "msg": 8169,
+   "status": "capped"
   }
  },
  "done_updates": [
-  303763668,
   303763669,
   303763670,
   303763671,
@@ -2597,7 +2688,8 @@
   303763868,
   303763869,
   303763870,
-  303763871
+  303763871,
+  303763872
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -2801,11 +2893,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-22T21:02:45+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-23T00:03:49+09:00",
    "updates": 0,
    "errors": []
@@ -2997,6 +3084,11 @@
   },
   {
    "at": "2026-12-24T12:14:42+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-24T14:55:54+09:00",
    "updates": 1,
    "errors": []
   }
@@ -8283,6 +8375,88 @@
      [
       "2026-12-24",
       63.2
+     ]
+    ]
+   }
+  },
+  "6pm.com/product/10045495": {
+   "created": "2026-12-24T14:54:10+09:00",
+   "url": "https://www.6pm.com/product/10045495",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/10045495",
+    "title": "Eddie Faux Teddy",
+    "brand": "AllSaints",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/81bcWtpA6KL._AC_SR255,340_.jpg",
+    "price_current": 77.8,
+    "price_list": 389.0,
+    "price_baseline": 389.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": null,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 104111,
+    "kr_lowest_price": null,
+    "stock_status": "low",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "premium",
+    "buy_url": "https://www.6pm.com/product/10045495",
+    "discount_pct": 80.0,
+    "score": 87,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 12,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "FLASH",
+    "detected_at": "2026-12-24T05:37:05.820788+00:00",
+    "last_seen": "2026-12-24T05:37:08.124952+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 122832.0,
+    "total_krw_max": 142838.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-24",
+    "checked_at": "2026-12-24T05:37:06+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 595,
+    "stock_signal": "Only 1 left",
+    "watch_at": "2026-12-24T05:37:09+00:00",
+    "title_kr": "올세인츠 Eddie Faux Teddy",
+    "id": "5a95b39b4d",
+    "history": [
+     [
+      "2026-12-24",
+      77.8
      ]
     ]
    }
