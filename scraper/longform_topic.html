@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 주제 롱폼 장면 카드 (1920×1080) — longform.py 의 topic_page 가 {{…}} 를 채운다. 색은 longform_card.html 과 같다. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px}
+body{background:#1C1F2B;color:#F4F1EC;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;
+     padding:60px 96px 48px;display:flex;flex-direction:column;word-break:keep-all}
+.k{font-size:30px;font-weight:700;color:#F28C28}
+h1{font-size:56px;font-weight:900;letter-spacing:-.03em;margin-top:8px}
+.main{flex:1;min-height:0;margin-top:28px;display:flex;gap:32px}
+.box{flex:1;background:#262A38;border-radius:28px;padding:36px 44px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.box.hi{outline:6px solid #F28C28}
+.l{font-size:34px;color:#A7ABB8;font-weight:700}
+.v{font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:1.15}
+.hi .v,.o{color:#F28C28}
+.s{font-size:30px;color:#A7ABB8;margin-top:8px}
+.bar{height:36px;border-radius:12px;background:#333849;margin-top:22px;overflow:hidden}
+.bar i{display:block;height:100%;background:#4A5068}
+.hi .bar i{background:#F28C28}
+.img{width:600px;background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:contain}
+.name{font-size:50px;font-weight:900;letter-spacing:-.02em}
+.price{font-size:110px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.price s{font-size:52px;color:#80869A;font-weight:500;margin-left:20px}
+.land{font-size:58px;font-weight:900;color:#F28C28}
+.list div{font-size:54px;font-weight:900;padding:18px 0}
+.list b{color:#F28C28;margin-right:28px}
+.cap{margin-top:28px;font-size:42px;font-weight:700;line-height:1.35;letter-spacing:-.02em;
+     border-left:10px solid #F28C28;padding-left:30px;height:172px;display:flex;align-items:center}
+.prog{margin-top:20px;height:8px;border-radius:4px;background:#333849}
+.prog i{display:block;height:100%;border-radius:4px;background:#F28C28}
+.foot{display:flex;justify-content:space-between;margin-top:14px;font-size:26px;font-weight:900}
+.foot small{font-size:24px;font-weight:500;color:#8A8F9E}
+</style></head><body>
+<div class="k">딜온도 관측 데이터</div>
+<h1>{{CHAPTER}}</h1>
+<div class="main">{{BODY}}</div>
+<div class="cap"><span>{{CAPTION}}</span></div>
+<div class="prog"><i style="width:{{PROG}}%"></i></div>
+<div class="foot"><div>딜온도 D°</div><small>{{NOTE}}</small></div>
+</body></html>

@@ -102,3 +102,71 @@ def test_deep_month_needs_ten_deals():
     assert "가장 깊었던 달은 9월" not in text and "가장 깊었던 달은 8월" in text
     st["months"][1]["n"] = 6
     assert "가장 깊었던 달" not in "\n".join(s for _, s in L.script(st))
+
+
+# ── 주제 영상 ──
+BOARD = {"fx_usd_krw": 1000.0, "deals": [
+    {"id": "a1", "title": "650 Fill Puffer", "price_current": 52.47, "price_list": 185.0, "total_krw_min": 88936.0, "total_krw_max": 108942.0},
+    {"id": "b2", "title": "Boot", "price_current": 60.0, "price_list": 150.0, "total_krw_min": 99000.0, "total_krw_max": 119000.0}]}
+MONTHS = ["2026-11", "2026-12"]
+
+
+def db_winter(rack=12, other=12):
+    c = sqlite3.connect(":memory:")
+    deal_log.ensure(c)
+    rows = [(f"r{i}", f"Ankle Boot {i}", "nordstromrack.com", 25.0) for i in range(rack)]
+    rows += [(f"o{i}", f"Snow Boot {i}", "zappos.com", 45.0) for i in range(other)]
+    rows += [("dup", "Ankle Boot 0", "nordstromrack.com", 5.0), ("rain", "Rain Boot", "zappos.com", 1.0)]
+    for k, t, src, price in rows:
+        c.execute("INSERT INTO deal_log(deal_key, brand, title, source, price_list_max, hard_pass) VALUES (?,?,?,?,100,1)", (k, "X", t, src))
+        c.execute("INSERT INTO deal_obs(deal_key, at, price) VALUES (?, '2026-12-01T00:00:00+00:00', ?)", (k, price))
+    return c
+
+
+def facts(kind, arg, deals=()):
+    return L.scene_facts(kind, arg, list(deals), MONTHS, BOARD)
+
+
+def test_topic_compare_dedupes_and_skips():
+    f = facts("compare", "부츠", L.topic_deals(db_winter(), "winter"))
+    assert [(n, g["n"], g["med"]) for n, g in f["cells"]] == [("부츠", 24, 65), ("노드스트롬 랙", 12, 75), ("나머지 판매처", 12, 55)]
+    assert 20 in f["nums"]
+
+
+def test_topic_refuses_small_samples():
+    deals = L.topic_deals(db_winter(rack=9), "winter")
+    with pytest.raises(L.NotEnoughData):
+        facts("compare", "부츠", deals)
+    with pytest.raises(L.NotEnoughData):
+        facts("months", "부츠:2026-12", deals)
+    assert facts("stat", "부츠", deals)["cells"][0][1]["n"] == 21
+
+
+def test_topic_gate_is_per_scene():
+    _, lines = L.parse_topic("[period=2026-11..2026-12]\n# 1. 부츠\n[product=b2|부츠]\n60달러예요.\n52달러 47센트예요.\n[product=a1|650필 패딩]\n52달러 47센트, 8만 9천 원이에요.")
+    assert lines[0][0] == "부츠"
+    bad = L.topic_gate(lines, {sc: facts(*sc) for _, sc, _ in lines}, set())
+    assert len(bad) == 1 and "52.47" in bad[0]          # 다른 제품의 가격은 막는다
+
+
+def test_topic_parse_and_scene_errors():
+    assert L.parse_topic("[period=2026-11..2027-01]\n[list=가|나]\n말.")[0] == ["2026-11", "2026-12", "2027-01"]
+    for bad in ("[period=2026-11..2026-12]\n말.", "[list=가]\n말."):
+        with pytest.raises(ValueError):
+            L.parse_topic(bad)
+    for sc in (("product", "zz|끝난 딜"), ("stat", "수영복"), ("nope", "1")):
+        with pytest.raises(ValueError):
+            facts(*sc)
+
+
+def test_topic_tax_and_shipping():
+    t = facts("tax", "199,210")
+    assert t["rows"][0][1] == 0 and round(t["rows"][1][1]) == 51030      # 210 × (1.13 × 1.1 − 1) × 1000
+    assert {11, 13, 10, 200, 51000, 50000} <= t["nums"]
+    assert [r[1] for r in facts("ship", "1,5")["rows"]] == [13.99, 21.9]
+
+
+def test_topic_page_hides_landed_until_product():
+    a, b = (L.topic_page("제목", facts(k, "a1|패딩"), "{{BODY}} <b>", 0, 2) for k in ("price", "product"))
+    assert "8만 9천" not in a and "8만 9천 ~ 10만 9천 원" in b
+    assert "{{BODY}} &lt;b&gt;" in a                                      # 대본의 글자는 그대로 글자로
