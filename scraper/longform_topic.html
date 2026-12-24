@@ -24,6 +24,15 @@ h1{font-size:56px;font-weight:900;letter-spacing:-.03em;margin-top:8px}
 .land{font-size:58px;font-weight:900;color:#F28C28}
 .list div{font-size:54px;font-weight:900;padding:18px 0}
 .list b{color:#F28C28;margin-right:28px}
+.rows>div:not(.name){display:flex;align-items:center;gap:32px;font-size:46px;padding:14px 0}
+.rows b:first-child{width:260px}
+.rows .bar{flex:1;margin-top:0}
+.rows .bar i{background:#F28C28}
+.rows span{width:110px;font-size:32px;color:#A7ABB8;text-align:right}
+.off{visibility:hidden}
+.chips{position:absolute;top:92px;right:96px;display:flex;gap:16px}
+.chips span{font-size:36px;font-weight:900;padding:12px 28px;border-radius:40px;background:#333849}
+.chips span:last-child{background:#F28C28;color:#1C1F2B}
 .cap{margin-top:28px;font-size:42px;font-weight:700;line-height:1.35;letter-spacing:-.02em;
      border-left:10px solid #F28C28;padding-left:30px;height:172px;display:flex;align-items:center}
 .prog{margin-top:20px;height:8px;border-radius:4px;background:#333849}
@@ -33,6 +42,7 @@ h1{font-size:56px;font-weight:900;letter-spacing:-.03em;margin-top:8px}
 </style></head><body>
 <div class="k">딜온도 관측 데이터</div>
 <h1>{{CHAPTER}}</h1>
+<div class="chips">{{CHIPS}}</div>
 <div class="main">{{BODY}}</div>
 <div class="cap"><span>{{CAPTION}}</span></div>
 <div class="prog"><i style="width:{{PROG}}%"></i></div>

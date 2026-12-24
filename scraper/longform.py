@@ -250,7 +250,10 @@ SCENES = """
 [months=부츠:2026-11,2026-12]   기준 매장의 달별 비교(달마다 MIN_COMPARE_N 건 이상)
 [price=딜id|이름] [product=딜id|이름]   딜보드 제품. price 는 도착가를 가린다
 [tax=199,210] [ship=1,5]       의류 관부가세(달러) · 배대지 요금(파운드)
+[items=부츠,패딩]               품목끼리 중간값 비교(품목마다 MIN_COMPARE_N 건 이상)
+[sum=딜id|이름]                 상품값 + 배송비 + 세금 = 도착가. 문장마다 한 칸씩 열린다(면세 한도 이하 딜만)
 [list=첫째|둘째]                글 목록
+문장 끝의 ' ^부피 무게|반품 비용' 은 바로 앞 문장부터 화면 위에 띄울 강조어. 한 줄에 문장이 여럿이면 문장마다 장면을 나눈다.
 """
 STORE = ("nordstromrack", "노드스트롬 랙")
 TOPICS = {"winter": {
@@ -297,8 +300,8 @@ def _group(deals: list[dict], months: list[str], need: int, what: str) -> dict:
     return {"n": len(v), "med": round(statistics.median(v))}
 
 
-def parse_topic(text: str) -> tuple[list[str], list[tuple[str, tuple[str, str], str]]]:
-    """(통계 기간의 달들, [(소제목, (종류, 값), 문장)])"""
+def parse_topic(text: str) -> tuple[list[str], list[tuple[str, tuple[str, str], str, list[str]]]]:
+    """(통계 기간의 달들, [(소제목, (종류, 값), 문장, 강조어)])"""
     months, out, chapter, scene = [], [], "", None
     for ln in map(str.strip, text.splitlines()):
         if not ln or ln.startswith("<!--"):
@@ -314,7 +317,9 @@ def parse_topic(text: str) -> tuple[list[str], list[tuple[str, tuple[str, str], 
         elif scene is None:
             raise ValueError(f"장면 표시 없이 시작한 문장: {ln[:30]}")
         else:
-            out.append((chapter, scene, ln))
+            text_, _, chips = ln.partition(" ^")
+            *head, last = re.split(r"(?<=[.?!])\s+", text_.strip())
+            out += [(chapter, scene, x, []) for x in head] + [(chapter, scene, last, chips.split("|") if chips else [])]
     if not months or not out:
         raise ValueError("대본에 [period=…] 또는 문장이 없어요")
     return months, out
@@ -323,6 +328,9 @@ def parse_topic(text: str) -> tuple[list[str], list[tuple[str, tuple[str, str], 
 def scene_facts(kind: str, arg: str, deals: list[dict], months: list[str], board: dict) -> dict:
     """장면 하나의 화면 값과, 그 장면에서 말해도 되는 숫자(nums)."""
     fx = board["fx_usd_krw"]
+    if kind == "items":
+        cells = [(i, _group([d for d in deals if d["item"] == i], months, MIN_COMPARE_N, i)) for i in arg.split(",")]
+        return {"kind": kind, "cells": cells, "nums": {v for _, g in cells for v in g.values()}}
     if kind in ("compare", "stat", "months"):
         item, _, ms = arg.partition(":")
         if item != "전체" and item not in {i for t in TOPICS.values() for i in t["items"]}:
@@ -339,7 +347,7 @@ def scene_facts(kind: str, arg: str, deals: list[dict], months: list[str], board
         meds = [g["med"] for _, g in cells]
         nums |= {a - b for a in meds for b in meds if a > b} | {meds[0] // 10 * 10}
         return {"kind": kind, "item": item, "cells": cells, "nums": nums}
-    if kind in ("price", "product"):
+    if kind in ("price", "product", "sum"):
         did, _, name = arg.partition("|")
         d = next((x for x in board["deals"] if x.get("id") == did), None)
         if not d:
@@ -350,7 +358,12 @@ def scene_facts(kind: str, arg: str, deals: list[dict], months: list[str], board
         pct = round(_pct(d["price_current"], was))
         nums = {d["price_current"], was, pct, S.won_value(lo), S.won_value(hi)}
         nums.update(S.numbers(d.get("title") or "") + S.numbers(d.get("stock_signal") or ""))
-        return {"kind": kind, "name": name, "now": d["price_current"], "was": was, "pct": pct, "lo": lo, "hi": hi,
+        goods = d["price_current"] * fx
+        if kind == "sum":
+            if d.get("duty_free_status") != "under":
+                raise ValueError(f"sum 은 면세 한도 이하 딜만 돼요: {arg}")
+            nums |= {S.won_value(goods), S.won_value(lo - goods), 0}
+        return {"kind": kind, "name": name, "goods": goods, "ship": lo - goods, "now": d["price_current"], "was": was, "pct": pct, "lo": lo, "hi": hi,
                 "image": d.get("image") or "", "url": d.get("url"), "checked": (d.get("checked_at") or "")[:10], "nums": nums}
     if kind == "tax":
         limit, duty = pricing.DUTY_FREE_USD["US"], pricing.DUTY_RATES["premium_fashion"]
@@ -377,16 +390,16 @@ def scene_facts(kind: str, arg: str, deals: list[dict], months: list[str], board
 def topic_gate(lines: list, facts: dict, base: set) -> list[str]:
     """문장·소제목·화면 이름의 숫자를 그 장면의 값(+전체 통계)하고만 대조한다. 다른 제품의 가격이 섞이면 걸린다."""
     bad = []
-    for chapter, scene, s in lines:
+    for chapter, scene, s, chips in lines:
         f = facts[scene]
         ok = {round(float(v), 2) for v in f["nums"] | base}
-        if nums := S.gate([s, chapter, f.get("name", ""), *f.get("items", [])], ok):
+        if nums := S.gate([s, chapter, f.get("name", ""), *f.get("items", []), *chips], ok):
             bad.append(f"{nums} ← {s[:40]}")
     return bad
 
 
-def scene_body(f: dict) -> tuple[str, str]:
-    """(본문 HTML, 아래 출처 줄)"""
+def scene_body(f: dict, pos: int = 0) -> tuple[str, str]:
+    """(본문 HTML, 아래 출처 줄). pos 는 같은 장면 안에서 몇 번째 문장인지."""
     e = lambda x: html.escape(str(x))
     box = lambda l, v, s, w=None, hi=False: (f'<div class="box{" hi" if hi else ""}"><div class="l">{e(l)}</div><div class="v">{e(v)}</div>'
                                              + (f'<div class="bar"><i style="width:{w}%"></i></div>' if w is not None else "")
@@ -397,6 +410,17 @@ def scene_body(f: dict) -> tuple[str, str]:
         label = {"compare": "", "stat": " 할인율 중간값", "months": f" {STORE[1]} {f['item']}"}[k]
         return ("".join(box(n + label, f"{g['med']}%", f"딜 {g['n']}건의 할인율 중간값", g["med"], k == "compare" and i == 0)
                         for i, (n, g) in enumerate(cells)), "딜온도가 수집한 미국 쇼핑몰 딜 기준 · 판매처 표시 정가 대비")
+    if k == "items":
+        return ('<div class="box rows">' + "".join(
+            f'<div><b>{e(n)}</b><div class="bar"><i style="width:{g["med"]}%"></i></div><b class="o">{g["med"]}%</b><span>{g["n"]}건</span></div>'
+            for n, g in f["cells"]) + "</div>", "품목별 할인율 중간값 · 딜온도가 수집한 미국 쇼핑몰 딜 기준")
+    if k == "sum":
+        rows = [("상품값", f"${f['now']:,.2f} · {S.won_plain(f['goods'])}"), ("+ 배송비", S.won_plain(f["ship"])), ("+ 세금", "0원"),
+                ("= 도착가", f"약 {S.won_plain(f['lo'])}부터")]
+        return (f'<div class="img"><img src="{e(S.quote(f["image"], safe=":/?&=%#,+;@~"))}"></div><div class="box rows"><div class="name">{e(f["name"])}</div>'
+                + "".join(f'<div class="{"" if i <= pos else "off"}{" o" if i == 3 else ""}"><b>{e(a)}</b><b>{e(b)}</b></div>'
+                          for i, (a, b) in enumerate(rows)) + "</div>",
+                f"{f['checked']} 확인 · 가장 가벼운 무게로 본 추정치")
     if k in ("price", "product"):
         land = "한국 도착가는?" if k == "price" else f"도착가 약 {S.won_plain(f['lo']).removesuffix(' 원')} ~ {S.won_plain(f['hi'])}"
         return (f'<div class="img"><img src="{e(S.quote(f["image"], safe=":/?&=%#,+;@~"))}"></div><div class="box"><div class="name">{e(f["name"])}</div>'
@@ -412,9 +436,9 @@ def scene_body(f: dict) -> tuple[str, str]:
     return ('<div class="box list">' + "".join(f"<div><b>{i}</b>{e(x)}</div>" for i, x in enumerate(f["items"], 1)) + "</div>", "")
 
 
-def topic_page(chapter: str, f: dict, caption: str, step: int, total: int) -> str:
-    body, note = scene_body(f)
-    fields = {"CHAPTER": html.escape(chapter), "BODY": body, "NOTE": html.escape(note),
+def topic_page(chapter: str, f: dict, caption: str, step: int, total: int, pos: int = 0, chips: tuple | list = ()) -> str:
+    body, note = scene_body(f, pos)
+    fields = {"CHAPTER": html.escape(chapter), "BODY": body, "CHIPS": "".join(f"<span>{html.escape(c)}</span>" for c in chips[-3:]), "NOTE": html.escape(note),
               "PROG": f"{(step + 1) / total * 100:.1f}", "CAPTION": html.escape(caption)}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fields[m[1]], TOPIC_TEMPLATE.read_text(encoding="utf-8"))
 
@@ -422,7 +446,7 @@ def topic_page(chapter: str, f: dict, caption: str, step: int, total: int) -> st
 def build_topic(con, topic: str, script_path: Path, board: dict) -> Path:
     months, lines = parse_topic(script_path.read_text(encoding="utf-8"))
     deals = topic_deals(con, topic)
-    facts = {sc: scene_facts(*sc, deals, months, board) for _, sc, _ in lines}
+    facts = {sc: scene_facts(*sc, deals, months, board) for _, sc, *_ in lines}
     base = scene_facts("compare", "전체", deals, months, board)["nums"]
     if bad := topic_gate(lines, facts, base):
         raise ValueError("숫자 게이트: 장면의 값과 다른 숫자\n  " + "\n  ".join(bad))
@@ -432,8 +456,12 @@ def build_topic(con, topic: str, script_path: Path, board: dict) -> Path:
          "scenes": {f"{k}={v}": {**f, "nums": sorted(f["nums"])} for (k, v), f in facts.items()}},
         ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.rmtree(out / "slides", ignore_errors=True)          # 문장이 줄면 옛 장면이 남는다
-    pages = [topic_page(c, facts[sc], s, i, len(lines)) for i, (c, sc, s) in enumerate(lines)]
-    finish(out, [s for *_, s in lines], shoot(pages, out / "slides"))
+    pages, pos, shown = [], 0, []
+    for i, (c, sc, s, chips) in enumerate(lines):
+        same = i > 0 and lines[i - 1][1] == sc
+        pos, shown = (pos + 1, shown + chips) if same else (0, chips)      # 강조어는 화면이 바뀔 때까지 쌓인다
+        pages.append(topic_page(c, facts[sc], s, i, len(lines), pos, shown))
+    finish(out, [x[2] for x in lines], shoot(pages, out / "slides"))
     return out
 
 
@@ -504,7 +532,7 @@ def main() -> int:
     if a.voice:
         if not a.script:
             ap.error("--voice 에는 --script 가 필요해요")
-        v = voice([s for *_, s in parse_topic(Path(a.script).read_text(encoding="utf-8"))[1]], Path(a.out))
+        v = voice([x[2] for x in parse_topic(Path(a.script).read_text(encoding="utf-8"))[1]], Path(a.out))
         print(f"음성 {sum(v['durs']):.0f}초 · 안 들린 숫자 {v['missing']}")
         return 0
     if not a.db:

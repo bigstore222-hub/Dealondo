@@ -145,7 +145,7 @@ def test_topic_refuses_small_samples():
 def test_topic_gate_is_per_scene():
     _, lines = L.parse_topic("[period=2026-11..2026-12]\n# 1. 부츠\n[product=b2|부츠]\n60달러예요.\n52달러 47센트예요.\n[product=a1|650필 패딩]\n52달러 47센트, 8만 9천 원이에요.")
     assert lines[0][0] == "부츠"
-    bad = L.topic_gate(lines, {sc: facts(*sc) for _, sc, _ in lines}, set())
+    bad = L.topic_gate(lines, {sc: facts(*sc) for _, sc, *_ in lines}, set())
     assert len(bad) == 1 and "52.47" in bad[0]          # 다른 제품의 가격은 막는다
 
 
@@ -181,3 +181,23 @@ def test_finish_reuses_voice_only_for_same_script(tmp_path, monkeypatch):
     L.finish(tmp_path, ["가"], [])
     L.finish(tmp_path, ["나"], [])
     assert calls == [([1.5], tmp_path / "voice.wav"), ([3.0], None)]
+
+
+def test_topic_splits_sentences_and_keeps_chips():
+    _, lines = L.parse_topic("[period=2026-11..2026-12]\n[list=가]\n8.5달러예요. 비싸죠? ^부피 무게|반품")
+    assert [(x[2], x[3]) for x in lines] == [("8.5달러예요.", []), ("비싸죠?", ["부피 무게", "반품"])]
+    bad = L.topic_gate([("", ("list", "가"), "말.", ["77% 할인"])], {("list", "가"): facts("list", "가")}, set())
+    assert len(bad) == 1                                                  # 강조어의 숫자도 검사
+
+
+def test_topic_items_and_sum():
+    deals = L.topic_deals(db_winter(), "winter")
+    assert facts("items", "부츠", deals)["cells"] == [("부츠", {"n": 24, "med": 65})]
+    with pytest.raises(L.NotEnoughData):
+        facts("items", "부츠,패딩", deals)
+    with pytest.raises(ValueError):
+        facts("sum", "b2|부츠")                                           # 면세 한도 이하로 확인된 딜이 아니다
+    d = dict(BOARD["deals"][1], duty_free_status="under")
+    f = L.scene_facts("sum", "b2|부츠", [], MONTHS, {**BOARD, "deals": [d]})
+    assert (f["goods"], f["ship"]) == (60000, 39000)
+    assert L.scene_body(f, 0)[0].count('class="off') == 3 and L.scene_body(f, 3)[0].count('class="off') == 0
