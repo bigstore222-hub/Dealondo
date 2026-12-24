@@ -17,6 +17,7 @@ radar.db 의 deal_obs(언제 어떤 가격으로 보였나)와 deal_log(브랜�
   python longform.py --db 경로/radar.db --topic winter --script 대본.md --deals ../deals.json   # 품목·제품 장면이 섞인 주제 영상
 주제 영상은 사람이 쓴 대본이 먼저 있어야 하고, 결과는 대본이 있는 폴더에 쓴다. 장면 표시는 SCENES 설명을 본다.
 NAS 의 최신 DB 는 data/backup/weekly/ 의 주간 사본을 PC 로 복사해 쓴다. GCP_TTS_KEY 가 있으면 나레이션을 넣는다.
+열쇠가 GitHub 에만 있으면 longform_voice.yml 로 만든 voice.wav·voice.json 을 대본 폴더에 두고 다시 만든다(문장이 같을 때만 쓴다).
 """
 from __future__ import annotations
 import argparse, datetime as dt, html, json, math, os, re, shutil, sqlite3, statistics, tempfile
@@ -437,24 +438,34 @@ def build_topic(con, topic: str, script_path: Path, board: dict) -> Path:
 
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────
+def voice(sents: list[str], out: Path) -> dict:
+    """문장마다 음성을 만들어 voice.wav 로 잇고, 받아쓰기와 대조한다. voice.json 의 문장이 그대로면 finish 가 다시 쓴다."""
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="longform_tts_"))
+    parts = [tmp / f"t{i}.wav" for i in range(len(sents))]
+    for s, p in zip(sents, parts):
+        S.tts(s, p)
+    durs = S.join_wavs(parts, out / "voice.wav")
+    shutil.rmtree(tmp, ignore_errors=True)
+    heard = S.transcribe(out / "voice.wav")
+    v = {"sents": sents, "durs": durs, "missing": S.missing_in_transcript(sents, heard), "transcript": heard}
+    (out / "voice.json").write_text(json.dumps(v, ensure_ascii=False, indent=2), encoding="utf-8")
+    return v
+
+
 def finish(out: Path, sents: list[str], pngs: list[Path]) -> None:
-    """음성(열쇠가 있으면)·받아쓰기 대조·합성. 브랜드 영상과 주제 영상이 같이 쓴다."""
-    wav = None
-    if os.environ.get("GCP_TTS_KEY"):
-        tmp = Path(tempfile.mkdtemp(prefix="longform_tts_"))
-        parts = []
-        for i, s in enumerate(sents):
-            parts.append(tmp / f"t{i}.wav")
-            S.tts(s, parts[-1])
-        wav = out / "voice.wav"
-        durs = S.join_wavs(parts, wav)
-        miss = S.missing_in_transcript(sents, S.transcribe(wav))
-        if miss:
-            print(f"⚠ 받아쓰기 대조: 음성에서 안 들린 숫자 {miss[:8]} — 편집 때 그 장면을 확인하세요")
+    """음성(이미 만든 것 → 열쇠로 새로 → 없으면 무음)과 장면을 합친다. 브랜드 영상과 주제 영상이 같이 쓴다."""
+    made = out / "voice.json"
+    v = json.loads(made.read_text(encoding="utf-8")) if made.exists() and (out / "voice.wav").exists() else {}
+    if v.get("sents") != sents:                  # 대본을 고쳤으면 옛 음성을 붙이지 않는다
+        v = voice(sents, out) if os.environ.get("GCP_TTS_KEY") else {}
+    if v:
+        if v["missing"]:
+            print(f"⚠ 받아쓰기 대조: 음성에서 안 들린 숫자 {v['missing'][:8]} — 편집 때 그 장면을 확인하세요")
+        S.assemble(pngs, v["durs"], out / "voice.wav", out / "draft.mp4")
     else:
-        durs = [max(3.0, len(s) / 7) for s in sents]
-        print("GCP_TTS_KEY 없음 — 무음 초안(장면 길이는 글자 수로 추정)")
-    S.assemble(pngs, durs, wav, out / "draft.mp4")
+        print("GCP_TTS_KEY 도, 이 대본으로 만든 voice.wav 도 없음 — 무음 초안(장면 길이는 글자 수로 추정)")
+        S.assemble(pngs, [max(3.0, len(s) / 7) for s in sents], None, out / "draft.mp4")
 
 
 def build(con, brand: str, out_root: Path, script_path: str | None = None, now: dt.datetime | None = None,
@@ -478,17 +489,26 @@ def build(con, brand: str, out_root: Path, script_path: str | None = None, now: 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", required=True)
+    ap.add_argument("--db")
     ap.add_argument("--brand")
     ap.add_argument("--script")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--segment", choices=sorted(SEGMENTS), help="kids=아동용만, adult=아동용 제외")
     ap.add_argument("--topic", choices=sorted(TOPICS), help="주제 영상(--script 필수)")
     ap.add_argument("--deals", default=str(Path(__file__).parent.parent / "deals.json"), help="주제 영상의 제품 장면에 쓸 딜보드")
+    ap.add_argument("--voice", action="store_true", help="주제 대본의 음성만 만들어 --out 에 둔다(longform_voice.yml)")
     ap.add_argument("--out", default="../out/longform")
     a = ap.parse_args()
     if a.topic and not a.script:
         ap.error("--topic 에는 --script 가 필요해요")
+    if a.voice:
+        if not a.script:
+            ap.error("--voice 에는 --script 가 필요해요")
+        v = voice([s for *_, s in parse_topic(Path(a.script).read_text(encoding="utf-8"))[1]], Path(a.out))
+        print(f"음성 {sum(v['durs']):.0f}초 · 안 들린 숫자 {v['missing']}")
+        return 0
+    if not a.db:
+        ap.error("--db 가 필요해요")
     con = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
     if a.list or not (a.brand or a.topic):
         for b, n in eligible_brands(con, segment=a.segment):

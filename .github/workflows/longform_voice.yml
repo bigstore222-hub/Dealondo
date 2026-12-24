@@ -1,0 +1,51 @@
+name: Dealondo 롱폼 음성
+
+# 주제 롱폼 대본의 음성만 만든다(scraper/longform.py --voice). 수동 실행 전용이고, 업로드·알림은 없다.
+#  · 영상 합성은 PC 에서: 아티팩트의 voice.wav·voice.json 을 대본 폴더에 두고 longform.py 를 다시 실행
+#  · 공개 저장소라 대본(입력)과 음성(아티팩트)은 누구나 볼 수 있다
+# 실행: gh workflow run longform_voice.yml -F script=@script.md
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: '대본(script.md) 전체'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            scraper
+            data
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: 도구 설치(Whisper)
+        run: pip install -q faster-whisper "av<16" google-auth requests     # av<16: shorts.yml 참고
+      - name: 음성 만들기
+        working-directory: scraper
+        env:
+          PYTHONUTF8: '1'
+          GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+          SHORTS_VOICE: ${{ vars.SHORTS_VOICE }}
+          SHORTS_WHISPER_MODEL: ${{ vars.SHORTS_WHISPER_MODEL }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          printf '%s' "$SCRIPT" > script.md
+          python longform.py --voice --script script.md --out ../out/voice
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: longform-voice
+          path: out/voice
+          retention-days: 7

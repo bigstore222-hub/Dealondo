@@ -170,3 +170,14 @@ def test_topic_page_hides_landed_until_product():
     a, b = (L.topic_page("제목", facts(k, "a1|패딩"), "{{BODY}} <b>", 0, 2) for k in ("price", "product"))
     assert "8만 9천" not in a and "8만 9천 ~ 10만 9천 원" in b
     assert "{{BODY}} &lt;b&gt;" in a                                      # 대본의 글자는 그대로 글자로
+
+
+def test_finish_reuses_voice_only_for_same_script(tmp_path, monkeypatch):
+    monkeypatch.delenv("GCP_TTS_KEY", raising=False)
+    calls = []
+    monkeypatch.setattr(L.S, "assemble", lambda pngs, durs, wav, out, bgm=None: calls.append((durs, wav)))
+    (tmp_path / "voice.wav").write_bytes(b"x")
+    (tmp_path / "voice.json").write_text('{"sents": ["가"], "durs": [1.5], "missing": []}', encoding="utf-8")
+    L.finish(tmp_path, ["가"], [])
+    L.finish(tmp_path, ["나"], [])
+    assert calls == [([1.5], tmp_path / "voice.wav"), ([3.0], None)]
