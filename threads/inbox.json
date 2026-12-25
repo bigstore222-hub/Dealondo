@@ -2846,10 +2846,40 @@
    "msg": 8302,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/DhXxMG2iSac"
+  },
+  "b144a3e9": {
+   "created": "2026-12-25T22:33:07+09:00",
+   "url": "https://www.zappos.com/product/10052620",
+   "deal": {
+    "url": "https://www.zappos.com/product/10052620",
+    "source": "zappos.com",
+    "store_name": "Zappos",
+    "title": "Icon Utility Skirt",
+    "brand": "Levi's®",
+    "category": "etc",
+    "price_current": 14.0,
+    "price_list": 70.0,
+    "image": "https://m.media-amazon.com/images/I/71Yuj9gObjL._SX700_.jpg",
+    "gender": null,
+    "buy_url": "https://www.zappos.com/product/10052620",
+    "discount_pct": 80,
+    "krw_effective": 18686
+   },
+   "seen": "2026-12-25T22:18:27+09:00",
+   "text": "🇺🇸 와이드세요, 슬림이세요?\n\nLevi's® 스커트 $14에 나온 거 보다가 궁금해졌어요.",
+   "reply": "상품 링크: https://www.zappos.com/product/10052620\n가격 달라졌으면 말해주세요.",
+   "notes": [
+    "알림 메시지에 적힌 가격으로 썼어요. 지금 가격인지 확인하세요."
+   ],
+   "angle": "질문",
+   "hook": "질문0",
+   "already": false,
+   "img_ok": false,
+   "msg": 8309,
+   "status": "capped"
   }
  },
  "done_updates": [
-  303763722,
   303763723,
   303763724,
   303763725,
@@ -3049,7 +3079,8 @@
   303763922,
   303763923,
   303763924,
-  303763925
+  303763925,
+  303763926
  ],
  "picks": {
   "2026-10-30-점심": "3ffe07d9",
@@ -3259,11 +3290,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-24T18:02:20+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-24T18:33:33+09:00",
    "updates": 2,
    "errors": []
@@ -3455,6 +3481,11 @@
   },
   {
    "at": "2026-12-25T22:22:40+09:00",
+   "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-25T22:34:51+09:00",
    "updates": 1,
    "errors": []
   }
@@ -8973,6 +9004,25 @@
     "buy_url": "https://www.zappos.com/product/10031444",
     "discount_pct": 80,
     "krw_effective": 24024
+   }
+  },
+  "zappos.com/product/10052620": {
+   "created": "2026-12-25T22:33:07+09:00",
+   "url": "https://www.zappos.com/product/10052620",
+   "deal": {
+    "url": "https://www.zappos.com/product/10052620",
+    "source": "zappos.com",
+    "store_name": "Zappos",
+    "title": "Icon Utility Skirt",
+    "brand": "Levi's®",
+    "category": "etc",
+    "price_current": 14.0,
+    "price_list": 70.0,
+    "image": "https://m.media-amazon.com/images/I/71Yuj9gObjL._SX700_.jpg",
+    "gender": null,
+    "buy_url": "https://www.zappos.com/product/10052620",
+    "discount_pct": 80,
+    "krw_effective": 18686
    }
   }
  }
