@@ -3223,9 +3223,6 @@
   }
  },
  "done_updates": [
-  303763716,
-  303763717,
-  303763718,
   303763719,
   303763720,
   303763721,
@@ -3635,11 +3632,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-24T12:11:39+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-24T12:14:42+09:00",
    "updates": 1,
    "errors": []
@@ -3832,6 +3824,11 @@
   {
    "at": "2026-12-25T19:57:37+09:00",
    "updates": 3,
+   "errors": []
+  },
+  {
+   "at": "2026-12-25T20:21:40+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -4323,6 +4320,14 @@
     "id": "D202612251210",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhWx84aCda6",
+    "error": ""
+   },
+   "2026-12-25-evening": {
+    "tries": 1,
+    "at": "2026-12-25T20:20:20+09:00",
+    "id": "P202612252020",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhXqBZeCTMw",
     "error": ""
    }
   },
@@ -4816,6 +4821,15 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhWx84aCda6",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-25T20:20:20+09:00",
+    "id": "P202612252020",
+    "type": "spotlight",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhXqBZeCTMw",
+    "first_line": "지금 Ugg 직구 딜 3개, 관부가세까지 넣어 봤어요.",
+    "group": "brand:ugg"
    }
   ]
  },
