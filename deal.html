@@ -248,6 +248,8 @@ function arrCardJP(d){
     <div class="note" style="margin-top:10px">실제 관부가세는 관세청 과세환율로 계산돼요. 아마존 재팬 한국 무료배송은 9,000엔 이상·대상 상품에 한한 프로모션이에요. 그 밖에는 직배송비(약 700엔+1kg당 550엔)를 넣어 추정했어요.</div>`;
 }
 function judge(d,fx){
+  // 가격 없는 세일 이벤트: null<=200 이 참이라 면세·최저가 판정을 하면 거짓 안내가 된다
+  if(d.price_current==null)return {head:'여러 상품 세일이에요 — 상품별 가격은 판매처에서 확인하세요',cls:'mid',points:[],limit:200,dutyFree:false,save:null,histLow:null};
   if(isJP(d))return judgeJP(d);
   const p=d.price_current, pct=d.discount_pct||0, sig=d.signals||{};
   // 12/03: 면세 판정은 달러 기준. 원화 딜은 환율로 달러 환산(환율이 없으면 면세로 단정하지 않는다)
@@ -308,6 +310,7 @@ function fxWhen(d){const t=d.fx_date;
   if(t==='fallback')return '환율 조회 실패 · 기본값 사용(실제와 다를 수 있어요)';
   return t?`${esc(t)} 시장 환율`:'시장 환율 · 갱신 시점 기준';}
 function arrCard(d,fx,j,calc){
+  if(d.price_current==null)return `<h2>한국 도착가</h2><div class="note">상품마다 가격이 달라 도착가를 계산할 수 없어요. <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">직접 계산하기 →</a></div>`;
   if(isJP(d))return arrCardJP(d);
   const base=arrival(d,fx,j.limit);
   const isUsd=String(d.currency||'USD').toUpperCase()==='USD';
