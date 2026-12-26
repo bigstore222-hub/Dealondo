@@ -37,3 +37,8 @@ def test_backlog_expires_but_half_empty_board_does_not():
     rest = FakeRest(old)
     assert db_sync.sync(db_sync.plan([deal(i) for i in range(30)]), rest)["deals_expired"] == 0
     assert rest.patched == []
+
+
+def test_priceless_sale_event_is_synced_with_null_price():
+    row = db_sync.plan([{**deal(1), "price_current": None, "price_list": None}])["rows"][0]
+    assert row["price_usd"] is None and row["was_usd"] is None

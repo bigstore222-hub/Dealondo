@@ -145,9 +145,6 @@ def plan(deals: list[dict]) -> dict:
             stat["skip_unpublished"] += 1
             continue
         price, was, bad = sane_prices(d)
-        if price is None:
-            stat["skip_no_price"] += 1
-            continue
         if bad:
             stat["price_suspect"] += 1
         dom = resolve_store(d)
@@ -168,7 +165,8 @@ def plan(deals: list[dict]) -> dict:
         rows.append({
             "id": str(d["id"]), "_store": store, "_brand": slugify(canon) if canon else None,
             "title": (d.get("title") or "")[:500], "url": d.get("buy_url") or d.get("url") or "",
-            "price_usd": round(price, 2), "was_usd": round(was, 2) if was else None,
+            # 세일 이벤트 딜은 가격이 없다 → null (댓글을 달 수 있게 행은 만든다)
+            "price_usd": None if price is None else round(price, 2), "was_usd": round(was, 2) if was else None,
             "arrival_krw_est": int(d["krw_effective"]) if d.get("krw_effective") and not bad else None,
             "status": "live", "posted_at": d.get("detected_at") or datetime.now(timezone.utc).isoformat(),
         })

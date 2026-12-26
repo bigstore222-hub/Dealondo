@@ -68,7 +68,7 @@ create table deals (                       -- 딜: 엔진이 올린 글 (deals.j
   product_id      bigint references products(id),   -- 상품 식별 실패 시 null
   title           text not null,
   url             text not null,
-  price_usd       numeric(10,2) not null,
+  price_usd       numeric(10,2),           -- 세일 이벤트 딜은 null
   was_usd         numeric(10,2),
   arrival_krw_est integer,                 -- 한국 도착가(추정)
   duty_free       boolean,                 -- 면세 한도 안
