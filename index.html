@@ -392,6 +392,8 @@ function buyLabel(d,href){return '구매하기 →';}   // 판매처·출처와 
 // 리튬배터리·향수·스프레이 등은 배대지 항공 운송이 제한되는 경우가 많다(배대지마다 기준이 다름)
 const RESTRICT=/\b(power bank|portable charger|battery pack|jump starter|power station|lithium|mah\b|perfume|fragrance|cologne|eau de (?:parfum|toilette)|aerosol|spray paint|lighter)\b/i;
 const RESTRICT2=/\d{4,6}\s?mah/i;
+// 품절 딜은 수집 때 매긴 급처·핫딜 등급을 쓰지 않는다(재입고를 위해 데이터의 urgency 는 그대로 둔다)
+function gradeOf(d){return d.stock_status==='out_of_stock'?'':d.urgency;}
 function stale(d){if(d.stock_status==='out_of_stock')return true;const h=d.last_seen?(Date.now()-Date.parse(d.last_seen))/3600000:0;return h>STALE_HOURS;}
 
 // 스크랩한 제목·브랜드는 외부 텍스트다. innerHTML에 그대로 넣으면
@@ -482,7 +484,7 @@ function detailHref(d){return d.id?`deal.html?id=${encodeURIComponent(d.id)}`:`d
 
 function render(){
   const list=deals.filter(d=>
-    (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':d.urgency===filter))
+    (filter==='ALL'||(filter==='PREMIUM'?d.brand_tier==='premium':gradeOf(d)===filter))
     && (duty==='ALL'||(d.price_current!=null&&(duty==='FREE')===dutyFree(d)))
     && (cat==='ALL'||dispCat(d)===cat)
     && (ctry==='ALL'||(ctry==='JP')===isJP(d))
@@ -535,7 +537,7 @@ function render(){
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
         ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
-        <span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>${histChip(d)}${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.${obsFrom?` (${esc(obsFrom)}부터 관측)`:''}">📉 관측 최저${obsDays?` · ${obsDays}일`:''}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
+        ${soldOut?'':`<span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>`}${histChip(d)}${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.${obsFrom?` (${esc(obsFrom)}부터 관측)`:''}">📉 관측 최저${obsDays?` · ${obsDays}일`:''}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
       </div>
       ${d.brand?`<div class="brandrow">
         <span class="brand">${esc(d.brand)}</span>
