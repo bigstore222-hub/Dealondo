@@ -911,6 +911,24 @@ def pick_due(st: dict) -> str | None:
     return None
 
 
+# 2주 시험(2026-12-27 ~ 2027-01-09): 조회수가 높았던 브랜드와 겨울 상품을 추천에서 먼저 고른다.
+# 12/26 분석(딜 글 358개): 같은 주 중간값 대비 폴로 1.67 · 어그 1.65 · 겨울 상품 1.24 · 여름 상품 0.59.
+# 기간이 지나면 자동으로 예전 정렬로 돌아간다. 직접 보낸 링크에는 영향이 없다.
+TRIAL_UNTIL = dt.date(2027, 1, 9)
+TRIAL_BRAND = re.compile(r"ralph lauren|\bugg\b", re.I)
+TRIAL_WINTER = re.compile(r"\b(?:coats?|parkas?|puffer|down jacket|boots?|booties|fleece|sweaters?|hoodies?|"
+                          r"gloves?|beanie|scarf|slippers?|shearling)\b", re.I)
+TRIAL_SUMMER = re.compile(r"\b(?:sandals?|slides?|shorts|swim\w*|flip[- ]flops?|tank top|short[- ]sleeve)\b", re.I)
+
+
+def trial_rank(d: dict, today: dt.date) -> int:
+    if today > TRIAL_UNTIL:
+        return 0
+    text = f"{d.get('brand') or ''} {d.get('title') or ''}"
+    season = 1 if TRIAL_WINTER.search(text) else -1 if TRIAL_SUMMER.search(text) else 0
+    return (2 if TRIAL_BRAND.search(text) else 0) + season
+
+
 def choose_deal(st: dict) -> dict | None:
     import kr_names as K
     try:
@@ -944,6 +962,7 @@ def choose_deal(st: dict) -> dict | None:
         cands.append(d)
     # 첫 줄이 한국어로 또렷한 상품(품목을 아는 것) 우선, 그다음 딜보드 점수(프리미엄 브랜드 +10)·할인율
     cands.sort(key=lambda d: (bool(K.item_kr(d.get("title") or "")),
+                              trial_rank(d, now.date()),
                               (d.get("score") or 0) + (10 if d.get("brand_tier") == "premium" else 0),
                               d.get("discount_pct") or 0), reverse=True)
     return cands[0] if cands else None
