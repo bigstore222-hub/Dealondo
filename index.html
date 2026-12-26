@@ -563,6 +563,8 @@ function render(){
       </div>
     </div>`;
   }).join('')+(total>shown?`<button class="more" id="more">더 보기 (${total-shown}건 남음)</button>`:'');
+  // 설명이 있는 칩·태그는 키보드로도 열 수 있게
+  board.querySelectorAll('.chip[title],.tag[title]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');});
   const mb=document.getElementById('more'); if(mb)mb.onclick=()=>{shown+=PAGE;render();};
 }
 
@@ -580,6 +582,9 @@ board.addEventListener('click',e=>{
   if(sh){const url=new URL(sh.dataset.share,location.href).href;
     if(navigator.share){navigator.share({title:'딜온도 · '+sh.dataset.title,url}).catch(()=>{});}
     else copyText(url,'딜 링크 복사됨');}
+});
+board.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.chip[role=button],.tag[role=button]')){e.preventDefault();toast(e.target.title);}
 });
 // 모바일: 누른 칩을 가로 스크롤 한가운데로 — 옆 칩이 보여 계속 밀어 넘기기 쉽다
 document.querySelector('.rail').addEventListener('click',e=>{

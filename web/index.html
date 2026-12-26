@@ -455,10 +455,16 @@ function judgeLine(d,domPct){
   return p.length?`<div class="judge">${p.join(' · ')}</div>`:'';
 }
 // 세일 이벤트(가격 없는 'Up to 70% off' 류): 제목에서 최대 할인율을 읽는다
-// 최근 가격 기록(날짜별 최저가)을 칩 한 개로: 최저가면 초록 칩, 평균보다 5%+ 싸면 일반 칩. 3점 미만이면 비운다.
+// 최근 가격 기록(날짜별 최저가)을 칩 한 개로: 직전 가격보다 5%+ 내렸으면 '추가 하락', 아니면 최저가면 초록 칩, 평균보다 5%+ 싸면 일반 칩. 3점 미만이면 비운다.
 function histChip(d){
   const v=(d.history||[]).map(x=>+x[1]).filter(x=>x>0), cur=+d.price_current; if(v.length<3||!(cur>0))return '';
   const n=v.length, lo=Math.min(...v), avg=v.reduce((a,b)=>a+b,0)/n, tip=`최근 ${n}일 가격 기록 기준이에요.`;
+  // 추가 하락: 마지막 기록이 현재가와 같을 때만(불일치는 파싱 흔들림). 품절·가격 변동·세일 공지는 제외
+  if(v[n-1]===cur&&d.stock_status!=='out_of_stock'&&d.watch_price==null&&!/세일\s*공지/.test(d.title||'')){
+    let i=n-1; while(i>=0&&v[i]===cur)i--;
+    const drop=i<0?0:Math.round((1-cur/v[i])*100);
+    if(drop>=5)return `<span class="chip HOT" title="직전에 관측한 가격보다 내려간 상태예요. 날짜는 내려간 가격을 처음 확인한 날이에요.">▼ 추가 하락 -${drop}% (${esc(String(d.history[i+1][0]).slice(5))})</span>`;
+  }
   if(cur<=lo&&!d.badge)return `<span class="chip ok" title="${tip}">📉 ${n}일 최저가</span>`;
   const pct=Math.round((1-cur/avg)*100); return pct>=5?`<span class="chip" title="${tip}">📉 ${n}일 평균보다 ${pct}% ↓</span>`:'';
 }
@@ -563,6 +569,8 @@ function render(){
       </div>
     </div>`;
   }).join('')+(total>shown?`<button class="more" id="more">더 보기 (${total-shown}건 남음)</button>`:'');
+  // 설명이 있는 칩·태그는 키보드로도 열 수 있게
+  board.querySelectorAll('.chip[title],.tag[title]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');});
   const mb=document.getElementById('more'); if(mb)mb.onclick=()=>{shown+=PAGE;render();};
 }
 
@@ -580,6 +588,9 @@ board.addEventListener('click',e=>{
   if(sh){const url=new URL(sh.dataset.share,location.href).href;
     if(navigator.share){navigator.share({title:'딜온도 · '+sh.dataset.title,url}).catch(()=>{});}
     else copyText(url,'딜 링크 복사됨');}
+});
+board.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.chip[role=button],.tag[role=button]')){e.preventDefault();toast(e.target.title);}
 });
 // 모바일: 누른 칩을 가로 스크롤 한가운데로 — 옆 칩이 보여 계속 밀어 넘기기 쉽다
 document.querySelector('.rail').addEventListener('click',e=>{
