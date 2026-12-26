@@ -16,13 +16,13 @@
   /* 링크 */
   --accent:#2997ff; --accent-h:#0a84ff;
   /* 포인트: 온도(낮음→보통→높음) = heat-lo → heat → heat-hi */
-  --heat:#ff9f0a; --heat-soft:rgba(255,159,10,.16);
+  --heat:#ff9f0a; --heat-soft:rgba(255,159,10,.16); --heat-line:rgba(255,159,10,.5);
   --heat-hi:#ff6b4a; --heat-hi-soft:rgba(255,107,74,.18);
   --heat-lo:#ffcc4d; --heat-lo-soft:rgba(255,204,77,.16);
   --on-heat:#1a1000;
   /* 상태 */
   --good:#30d158; --good-soft:rgba(48,209,88,.14);
-  --bad:#ff453a; --bad-soft:rgba(255,69,58,.14);
+  --bad:#ff6961; --bad-soft:rgba(255,105,97,.14);
   --todo:#ffd60a;
   /* 예전 이름(deal.html·calc.html이 아직 씀) */
   --deal:var(--heat); --deal-soft:var(--heat-soft); --on-deal:var(--on-heat);
@@ -35,8 +35,10 @@
 
   /* 타이포 */
   --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
-  --fs-xs:11.5px; --fs-sm:13px; --fs-md:15px; --fs-lg:21px; --fs-price:28px; --fs-price-lg:32px;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:21px; --fs-price:28px; --fs-price-lg:32px;
   --num-track:-.03em;
+  --font-mono:"SF Mono",ui-monospace,Menlo,monospace;
+  --thumb-bg:#fff; --touch-min:44px; --focus-ring:2px solid var(--accent);
 }
 @media (prefers-color-scheme: light){
   :root{
@@ -46,11 +48,11 @@
     --track:rgba(0,0,0,.05); --track-h:rgba(0,0,0,.09); --glass:rgba(245,245,247,.72);
     --action:#1d1d1f; --action-h:#3a3a3c; --on-action:#fff;
     --accent:#0071e3; --accent-h:#0077ed;
-    --heat:#bf5a00; --heat-soft:rgba(191,90,0,.10);
+    --heat:#a64e00; --heat-soft:rgba(166,78,0,.10); --heat-line:rgba(166,78,0,.5);
     --heat-hi:#c2321a; --heat-hi-soft:rgba(194,50,26,.10);
-    --heat-lo:#946200; --heat-lo-soft:rgba(148,98,0,.10);
+    --heat-lo:#8a5c00; --heat-lo-soft:rgba(138,92,0,.10);
     --on-heat:#fff;
-    --good:#248a3d; --good-soft:rgba(36,138,61,.10);
+    --good:#1c7532; --good-soft:rgba(28,117,50,.10);
     --bad:#d70015; --bad-soft:rgba(215,0,21,.08);
     --todo:#b25000;
     --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);

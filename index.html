@@ -12,6 +12,9 @@
 <meta property="og:locale" content="ko_KR">
 <!-- 12/09 딜바고 참고: 검색창 사이트링크용. 주소의 ?q= 를 딜보드가 읽는다 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"딜온도","url":"https://bigstore222-hub.github.io/Dealondo/","potentialAction":{"@type":"SearchAction","target":"https://bigstore222-hub.github.io/Dealondo/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <link rel="stylesheet" href="tokens.css">
 <style>
   /* 색·모양·타이포 토큰은 tokens.css (모든 페이지 공유). 포인트색(--heat*)은 온도 게이지와 할인 정보에만 쓴다. */
@@ -37,8 +40,8 @@
   /* ── 애플식 필 컨트롤 ── */
   .toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .toolbar .lbl{font-size:12px;color:var(--sub);margin-right:2px;font-weight:500}
-  .toolbar button{background:var(--track);color:var(--sub2);border:none;
-    padding:8px 14px;border-radius:980px;cursor:pointer;font-size:13px;font-weight:500;
+  .toolbar button{min-height:var(--touch-min);background:var(--track);color:var(--sub2);border:none;
+    padding:8px 14px;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;
     letter-spacing:-.01em;transition:background .18s,color .18s,transform .12s;
     font-family:inherit;white-space:nowrap}
   .toolbar button:hover{background:var(--track-h);color:var(--txt)}
@@ -49,7 +52,7 @@
   .disclose summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:4px}
   .disclose summary::-webkit-details-marker{display:none}
   .disclose summary::after{content:"▾";margin-left:auto;font-size:11px}
-  .disclose[open] summary{display:none}
+  .disclose[open] summary::after{transform:rotate(180deg)}
   .disclose{padding:10px 28px 0;font-size:var(--fs-sm);color:var(--sub);
     max-width:1440px;margin:0 auto;line-height:1.5}
 
@@ -70,8 +73,8 @@
      색 역할: 출처=중립 회색 / 면세=초록 / 세금=외곽선 / 딜온도=따뜻한 틴트(FLASH·HOT·STEADY) / 픽=파랑.
      채운(solid) 색은 '국내최저 대비 할인율' 하나만 쓴다. */
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:var(--r-chip);
-    font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  .chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:var(--r-chip);
+    font-size:var(--fs-xs);font-weight:600;letter-spacing:-.01em;white-space:nowrap;
     background:var(--track);color:var(--sub2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .chip.ok{background:var(--track-h);color:var(--txt)}
   .chip.tax{background:none;box-shadow:inset 0 0 0 1px var(--line-s);color:var(--sub2)}
@@ -86,7 +89,7 @@
   .score{font-size:12px;color:var(--sub);flex:0 0 auto;white-space:nowrap;min-height:44px;
     background:none;border:none;padding:0 4px;cursor:help;font-family:inherit}
   .score .qm{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
-    margin-left:4px;border-radius:50%;background:var(--track-h);font-size:10px;font-style:normal;color:var(--sub2);vertical-align:1px}
+    margin-left:4px;border-radius:50%;background:var(--track-h);font-size:11px;font-style:normal;color:var(--sub2);vertical-align:1px}
   /* 12/04: 배지·판매처·점수가 한 줄에서 겹치지 않게 — 판매처만 줄어들고 말줄임 */
   .row{min-width:0}
   .row .src{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -94,21 +97,17 @@
 
   .brandrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:1px}
   .brand{font-size:15px;color:var(--txt);font-weight:700;letter-spacing:-.02em}
-  .btier{font-size:10px;font-weight:600;padding:2px 8px;border-radius:980px;letter-spacing:-.01em}
-  .btier.premium{background:linear-gradient(135deg,#caa24a,#ffe08a);color:#3a2a00}
-  .btier.known{background:rgba(41,151,255,.16);color:var(--accent)}
-  .btier.unknown{background:var(--track);color:var(--sub)}
 
-  .title{font-size:15px;font-weight:500;line-height:1.4;color:var(--txt);letter-spacing:-.01em}
+  .title{margin:0;font-size:15px;font-weight:500;line-height:1.4;color:var(--txt);letter-spacing:-.01em}
 
   /* 가격 위계: ① 현지가(달러·엔) 28/800 + 정가 취소선 ② 국내최저 대비 할인율(채운 pill) ③ 원화 체감가 12px 보조 */
   .hero{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
   .pmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
   .hero s{font-size:14px;color:var(--sub);font-weight:600;margin-left:-4px}
   .krwsub b{color:var(--text,inherit);font-weight:700}
-  .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--deal);color:var(--on-deal);
+  .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--heat);color:var(--on-heat);
     padding:4px 9px;border-radius:var(--r-chip);font-size:15px;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums;line-height:1.2}
-  .save small{font-size:11px;font-weight:600;opacity:.9}
+  .save small{font-size:12px;font-weight:600;opacity:.9}
   .local{font-size:12px;color:var(--sub);line-height:1.45}
   .local s{margin-left:4px}
   .price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:1px}
@@ -116,24 +115,20 @@
 
   /* 코드딜 강조: 절제된 오렌지 링 */
   .promo{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;
-    background:var(--deal-soft);color:var(--deal);border-radius:12px;padding:8px 12px;line-height:1.4}
-  .promo code{font-family:"SF Mono",ui-monospace,Menlo,monospace;
+    min-height:var(--touch-min);background:var(--heat-soft);color:var(--heat);border-radius:var(--r-btn);padding:8px 12px;line-height:1.4}
+  .promo code{font-family:var(--font-mono);
     background:var(--heat-soft);color:var(--heat);
     padding:2px 7px;border-radius:6px;letter-spacing:.3px;font-weight:600}
-  .card.codedeal{border-color:rgba(255,159,10,.5)}
-  .card.codedeal:hover{border-color:var(--deal)}
+  .card.codedeal{border-color:var(--heat-line)}
+  .card.codedeal:hover{border-color:var(--heat)}
 
   .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:11px;color:var(--sub);background:var(--track);
-    padding:3px 9px;border-radius:980px}
+  .tag{font-size:12px;color:var(--sub);background:var(--track);
+    padding:3px 9px;border-radius:var(--r-pill)}
 
   .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
   .foot .acts{margin-left:auto;display:flex;align-items:center;gap:4px}
-  .src{font-size:11px;color:var(--sub)}
-  a.go{margin-left:auto;background:var(--action);color:var(--on-action);text-decoration:none;
-    font-size:13px;font-weight:600;padding:8px 16px;border-radius:980px;
-    letter-spacing:-.01em;transition:background .18s,transform .12s}
-  a.go:hover{background:var(--action-h)}
+  .src{font-size:12px;color:var(--sub)}
   a.buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
     border-radius:var(--r-btn);background:var(--action);color:var(--on-action);font-size:14px;font-weight:600;
     text-decoration:none;white-space:nowrap;transition:background .18s,transform .12s}
@@ -142,16 +137,14 @@
   a.tlink{color:inherit;text-decoration:none}
   a.tlink:hover{text-decoration:underline}
   .card.read a.tlink{color:var(--sub2)}
+  .card.read a.tlink::before{content:"✓ 읽음 · "}
   .navlink{color:var(--txt);text-decoration:none;font-size:13px;font-weight:600;
-    background:var(--track);padding:8px 14px;border-radius:980px;white-space:nowrap}
-  a.go:active{transform:scale(.96)}
-
-  .bd{font-size:10.5px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;
-    border-top:.5px solid var(--line);padding-top:9px;margin-top:1px;opacity:.75}
+    background:var(--track);padding:0 14px;border-radius:var(--r-pill);white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:var(--touch-min)}
 
   /* 썸네일: 이미지가 깨지면 숨기고 카드 레이아웃은 유지 */
-  .thumb{width:100%;height:180px;object-fit:contain;border-radius:12px;
-    background:#fff;display:block}
+  .thumb{width:100%;height:180px;object-fit:contain;border-radius:var(--r-btn);
+    background:var(--thumb-bg);display:block}
   /* 12/04: 사진이 없는 딜도 같은 높이의 자리표시 — 카드 높이가 들쭉날쭉하지 않게 */
   .thumb.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
     background:var(--track);color:var(--sub2);text-align:center;padding:0 16px}
@@ -159,14 +152,14 @@
   .thumb.ph .nm{font-size:15px;font-weight:700;color:var(--txt);letter-spacing:-.02em;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
   /* 세일 이벤트 카드: 가격 대신 최대 할인율 */
-  .now.evt{color:var(--deal)}
+  .now.evt{color:var(--heat)}
   .evtsub{font-size:12px;color:var(--sub)}
   .promo{cursor:pointer;border:none;font-family:inherit;text-align:left}
   .promo{flex-wrap:wrap}
   .share{background:none;border:none;color:var(--sub);font-size:13px;cursor:pointer;padding:0 10px;min-height:44px;font-family:inherit}
   .share:hover{color:var(--txt)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:50;
-    background:var(--txt);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;
+    background:var(--txt);color:var(--bg);font-size:13px;font-weight:600;padding:10px 16px;border-radius:var(--r-btn);
     max-width:min(92vw,420px);line-height:1.45;transition:opacity .2s,transform .2s;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .brk{display:none}
@@ -190,15 +183,15 @@
   .tag.warn{background:var(--bad-soft);color:var(--bad)}
   .judge{font-size:12px;color:var(--sub);line-height:1.5;margin-top:4px}
   .judge b{color:var(--txt);font-weight:700}
-  .lagbanner{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px}
-  .search{background:var(--track);border:none;border-radius:980px;padding:8px 14px;color:var(--txt);
+  .lagbanner{margin:8px 12px 0;padding:8px 12px;border-radius:var(--r-btn);background:var(--bad-soft);color:var(--bad);font-size:13px}
+  .search{min-height:var(--touch-min);background:var(--track);border:none;border-radius:var(--r-pill);padding:8px 14px;color:var(--txt);
     font-size:13px;font-family:inherit;min-width:180px;outline:none}
   .search:focus{background:var(--track-h)}
-  .pricesel{background:var(--track);border:none;border-radius:980px;padding:8px 12px;color:var(--txt);
+  .pricesel{min-height:var(--touch-min);background:var(--track);border:none;border-radius:var(--r-pill);padding:8px 12px;color:var(--txt);
     font-size:13px;font-family:inherit;cursor:pointer}
   .pricesel option{color:#1d1d1f}
   .more{grid-column:1/-1;justify-self:center;background:var(--track);color:var(--txt);border:none;
-    padding:12px 28px;border-radius:980px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+    padding:12px 28px;border-radius:var(--r-pill);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
   .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:80px 20px;font-size:15px}
 
   @media (max-width:640px){
@@ -229,29 +222,30 @@
   @keyframes cntbump{0%{transform:scale(.88);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
   .rail{display:contents}
   .navlink .ic{font-size:14px}
-  .toolbar button:focus-visible,.search:focus-visible,.pricesel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){.cnt.bump{animation:none}.toolbar button,header{transition:none}}
+  :focus-visible,.search:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+  button,a,select,summary{touch-action:manipulation}
+  @media (prefers-reduced-motion:reduce){.cnt.bump{animation:none}.toolbar button,header,.toast,.card,a.buy{transition:none!important}.card:hover{transform:none}}
   @media (max-width:640px){
     header{padding:8px 12px;gap:6px 8px;transition:transform .25s ease;will-change:transform}
     header.hide{transform:translateY(-100%)}
     h1{font-size:18px}
     .brandmark{gap:7px}
     .meta,.navlink.th,.spacer,.brk,.navlink .tx{display:none}
-    .search{order:1;flex:1 1 0;min-width:0;width:auto;height:40px;font-size:14px;padding:0 14px}
+    .search{order:1;flex:1 1 0;min-width:0;width:auto;height:var(--touch-min);font-size:14px;padding:0 14px}
     .cnt{order:2;height:32px;display:inline-flex;align-items:center}
-    .navlink{order:3;flex:0 0 auto;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+    .navlink{order:3;flex:0 0 auto;width:var(--touch-min);height:var(--touch-min);padding:0;display:inline-flex;align-items:center;justify-content:center}
     .navlink .ic{font-size:18px}
     .rail{display:flex;order:5;flex:1 1 100%;min-width:0;align-items:center;gap:6px;overflow-x:auto;
       scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
-      margin:0 -12px;padding:0 12px;
+      margin:-4px -12px;padding:4px 12px;
       -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
     .rail::-webkit-scrollbar{display:none}
     .rail>.toolbar{flex:0 0 auto;flex-wrap:nowrap;gap:6px;order:0}
     .rail>.toolbar+.toolbar{margin-left:2px;padding-left:8px;border-left:1px solid var(--line-s)}
     .rail>#price{margin-left:8px}
-    .toolbar button{min-height:40px;padding:0 14px;font-size:13px;flex:0 0 auto;scroll-snap-align:center}
+    .toolbar button{padding:0 14px;font-size:13px;flex:0 0 auto;scroll-snap-align:center}
     .toolbar .lbl{display:none}
-    #price{order:0;flex:0 0 auto;min-height:40px;font-size:13px;padding:0 12px}
+    #price{order:0;flex:0 0 auto;font-size:13px;padding:0 12px}
     /* 첫 화면에 카드 2장이 들어오게: 보조 정보를 덜고 푸터를 한 줄로 */
     .disclose{padding:6px 14px 0}
     .card .orig,.card .score,.card .lx{display:none}
@@ -277,42 +271,42 @@
   <span class="spacer"></span>
   <a class="navlink th" href="https://www.threads.com/@deal_ondo" target="_blank" rel="noopener" title="딜온도 스레드">스레드 @deal_ondo</a>
   <span class="brk"></span>
-  <input class="search" id="q" type="search" placeholder="🔍 브랜드·상품 검색" aria-label="딜 검색">
+  <input class="search" id="q" type="search" placeholder="브랜드·상품 검색…" aria-label="딜 검색">
   <span class="cnt" id="cnt" role="status" aria-live="polite"></span>
   <div class="rail">
-  <div class="toolbar" id="ctry" title="나라별로 보기">
-    <button data-k="ALL" class="active">🌏 모든 나라</button>
-    <button data-k="US">🇺🇸 미국</button>
-    <button data-k="JP">🇯🇵 일본</button>
+  <div class="toolbar" role="group" aria-label="나라" id="ctry" title="나라별로 보기">
+    <button data-k="ALL" class="active" aria-pressed="true">🌏 모든 나라</button>
+    <button data-k="US" aria-pressed="false">🇺🇸 미국</button>
+    <button data-k="JP" aria-pressed="false">🇯🇵 일본</button>
   </div>
-  <div class="toolbar" id="duty" title="관세 여부로 보기">
-    <button data-d="ALL" class="active">관세 전체</button>
-    <button data-d="FREE" title="관부가세가 붙지 않는 가격대(미국 $200·무선기기 $150·일본 $150 이하)">무관세</button>
-    <button data-d="TAX" title="면세한도를 넘어 관부가세가 붙는 딜 — 고가 브랜드 포함">관부가세 포함</button>
+  <div class="toolbar" role="group" aria-label="관세" id="duty" title="관세 여부로 보기">
+    <button data-d="ALL" class="active" aria-pressed="true">관세 전체</button>
+    <button data-d="FREE" aria-pressed="false" title="관부가세가 붙지 않는 가격대(미국 $200·무선기기 $150·일본 $150 이하)">무관세</button>
+    <button data-d="TAX" aria-pressed="false" title="면세한도를 넘어 관부가세가 붙는 딜 — 고가 브랜드 포함">관부가세 포함</button>
   </div>
-  <div class="toolbar" id="cats">
-    <button data-c="ALL" class="active">전체</button>
-    <button data-c="kids">육아·키즈</button>
-    <button data-c="fashion">의류·잡화</button>
-    <button data-c="shoes">신발</button>
-    <button data-c="elec">전자·IT</button>
-    <button data-c="sports">스포츠·아웃도어</button>
-    <button data-c="home">홈·주방</button>
-    <button data-c="etc">기타</button>
+  <div class="toolbar" role="group" aria-label="분류" id="cats">
+    <button data-c="ALL" class="active" aria-pressed="true">전체</button>
+    <button data-c="kids" aria-pressed="false">육아·키즈</button>
+    <button data-c="fashion" aria-pressed="false">의류·잡화</button>
+    <button data-c="shoes" aria-pressed="false">신발</button>
+    <button data-c="elec" aria-pressed="false">전자·IT</button>
+    <button data-c="sports" aria-pressed="false">스포츠·아웃도어</button>
+    <button data-c="home" aria-pressed="false">홈·주방</button>
+    <button data-c="etc" aria-pressed="false">기타</button>
   </div>
-  <div class="toolbar" id="filters">
-    <button data-f="ALL" class="active">전체</button>
-    <button data-f="FLASH" title="할인 폭·브랜드·가격 이력이 모두 좋은 딜 — 빨리 끝날 수 있어요">⚡ 급처</button>
-    <button data-f="HOT" title="충분히 살 만한 할인">🔥 핫딜</button>
-    <button data-f="STEADY" title="괜찮은 가격 — 필요하면 사도 좋은 딜">👍 괜찮은 딜</button>
-    <button data-f="PREMIUM">프리미엄</button>
+  <div class="toolbar" role="group" aria-label="등급" id="filters">
+    <button data-f="ALL" class="active" aria-pressed="true">전체</button>
+    <button data-f="FLASH" aria-pressed="false" title="할인 폭·브랜드·가격 이력이 모두 좋은 딜 — 빨리 끝날 수 있어요">⚡ 급처</button>
+    <button data-f="HOT" aria-pressed="false" title="충분히 살 만한 할인">🔥 핫딜</button>
+    <button data-f="STEADY" aria-pressed="false" title="괜찮은 가격 — 필요하면 사도 좋은 딜">👍 괜찮은 딜</button>
+    <button data-f="PREMIUM" aria-pressed="false">프리미엄</button>
   </div>
-  <div class="toolbar" id="sorts">
+  <div class="toolbar" role="group" aria-label="정렬" id="sorts">
     <span class="lbl">정렬</span>
-    <button data-s="score" class="active">점수순</button>
-    <button data-s="recent">최신순</button>
-    <button data-s="price" title="관부가세 포함 원화가가 낮은 순">낮은가격순</button>
-    <button data-s="off" title="할인율이 큰 순">할인순</button>
+    <button data-s="score" class="active" aria-pressed="true">점수순</button>
+    <button data-s="recent" aria-pressed="false">최신순</button>
+    <button data-s="price" aria-pressed="false" title="관부가세 포함 원화가가 낮은 순">낮은가격순</button>
+    <button data-s="off" aria-pressed="false" title="할인율이 큰 순">할인순</button>
   </div>
   <select class="pricesel" id="price" aria-label="원화 가격대">
     <option value="ALL">💰 모든 가격</option>
@@ -329,6 +323,7 @@
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
   표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세를 포함한 추정치(미국: 배대지 배송비 별도 · 일본: 아마존 재팬 직배송비 포함)이니 결제 전 판매처에서 최종 가격을 확인하세요.
 </details>
+<div class="toast" role="status" aria-live="polite"></div>
 <main id="board"><div class="empty">딜을 불러오는 중이에요…</div></main>
 <footer style="text-align:center;padding:28px 16px 40px;font-size:12px;color:var(--sub,#86868b)"><a href="privacy.html" style="color:inherit">개인정보처리방침</a></footer>
 
@@ -349,7 +344,7 @@ function inPrice(d){if(price==='ALL')return true;const v=d.krw_effective,r=PRICE
 const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:'',p:'ALL',duty:'ALL'};
 function setActive(id,attr,v,def){const bs=[...document.querySelectorAll(`#${id} button`)];
   const hit=bs.find(b=>b.dataset[attr]===v)||bs.find(b=>b.dataset[attr]===def);
-  bs.forEach(b=>b.classList.toggle('active',b===hit));return hit?hit.dataset[attr]:def;}
+  bs.forEach(b=>{b.classList.toggle('active',b===hit);b.setAttribute('aria-pressed',b===hit);});return hit?hit.dataset[attr]:def;}
 function readUrl(){const p=new URLSearchParams(location.search);
   // 예전 링크(?f=FREE)는 관세 칩의 '무관세'로 옮긴다
   const f0=p.get('f'), d0=f0==='FREE'?'FREE':p.get('duty');
@@ -469,7 +464,7 @@ function histChip(d){
 }
 function eventPct(d){const m=/up to\s*(\d{2})\s*%/i.exec(d.title||'')||/(\d{2})\s*%\s*off/i.exec(d.title||'');return m?+m[1]:null;}
 const CAT_ICON={kids:'🧸',fashion:'👕',shoes:'👟',elec:'🎧',sports:'🏃',home:'🏠',etc:'🛍️'};
-function placeholder(d){return `<div class="thumb ph"><span class="ic">${CAT_ICON[dispCat(d)]||'🛍️'}</span>${d.brand?`<span class="nm">${esc(d.brand)}</span>`:''}</div>`;}
+function placeholder(d){return `<div class="thumb ph"><span class="ic" aria-hidden="true">${CAT_ICON[dispCat(d)]||'🛍️'}</span>${d.brand?`<span class="nm">${esc(d.brand)}</span>`:''}</div>`;}
 const SCORE_HELP='딜온도 점수 = 할인 깊이 + 브랜드 + 직구 적합도(면세 가격대 등). 70점↑ 핫딜, 85점↑ 급처.';
 let toastT;function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t);}
   t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.max(2200,msg.length*70));}
@@ -540,7 +535,7 @@ function render(){
         <span class="brand">${esc(d.brand)}</span>
         ${d.brand_tier?`<span class="chip">${({premium:'⭐ 프리미엄',known:'✓ 유명',unknown:'· 무명'})[d.brand_tier]||''}</span>`:''}
       </div>`:''}
-      <div class="title"${d.brand?'':' style="font-size:16px;font-weight:700"'}><a class="tlink" href="${detailHref(d)}">${esc(d.title_kr||d.title)}</a></div>
+      <h2 class="title"${d.brand?'':' style="font-size:16px;font-weight:700"'}><a class="tlink" href="${detailHref(d)}">${esc(d.title_kr||d.title)}</a></h2>
       ${d.title_kr&&d.title_kr!==d.title?`<div class="orig" title="${esc(d.title)}">${esc(d.title)}</div>`:''}
       ${d.price_current==null?`<div class="price">
         <span class="now evt">${eventPct(d)?`최대 ${eventPct(d)}% 할인`:'세일 이벤트'}</span>
@@ -560,7 +555,7 @@ function render(){
       <div class="foot">
         ${d.detected_at?`<span class="src" title="${esc(d.last_seen?'마지막 확인 '+timeAgo(d.last_seen):'')}">${timeAgo(d.detected_at)}</span>`:''}
         ${stale?`<span class="src fresh stale">⚠️ 가격 변동 가능</span>`:''}
-        <button class="score" data-help="1" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
+        <button class="score" data-help="1" aria-label="딜온도 점수 ${Math.round(+d.score||0)}점, 설명 보기" title="${esc(SCORE_HELP)}">점수 <b>${esc(d.score)}</b>/100<i class="qm">?</i></button>
         <span class="acts">
           <button class="share" data-share="${esc(detailHref(d))}" data-title="${esc(d.title_kr||d.title)}">↗ 공유</button>
           ${href?`<a class="buy" href="${esc(href)}" target="_blank" rel="noopener noreferrer sponsored">${esc(buyLabel(d,href))}</a>`:''}
@@ -586,37 +581,18 @@ board.addEventListener('click',e=>{
     if(navigator.share){navigator.share({title:'딜온도 · '+sh.dataset.title,url}).catch(()=>{});}
     else copyText(url,'딜 링크 복사됨');}
 });
-document.getElementById('filters').addEventListener('click',e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');filter=e.target.dataset.f;shown=PAGE;writeUrl();render();
-});
-document.getElementById('duty').addEventListener('click',e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#duty button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');duty=e.target.dataset.d;shown=PAGE;writeUrl();render();
-});
 // 모바일: 누른 칩을 가로 스크롤 한가운데로 — 옆 칩이 보여 계속 밀어 넘기기 쉽다
 document.querySelector('.rail').addEventListener('click',e=>{
   const b=e.target.closest('.toolbar button');
   if(b&&matchMedia('(max-width:640px)').matches)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 });
 {const dc=document.getElementById('disclose');if(dc&&matchMedia('(min-width:641px)').matches)dc.open=true;}
-document.getElementById('ctry').addEventListener('click',e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#ctry button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');ctry=e.target.dataset.k;shown=PAGE;writeUrl();render();
-});
-document.getElementById('cats').addEventListener('click',e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');cat=e.target.dataset.c;shown=PAGE;writeUrl();render();
-});
-document.getElementById('sorts').addEventListener('click',e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  document.querySelectorAll('#sorts button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');sort=e.target.dataset.s;shown=PAGE;writeUrl();render();
-});
+// 필터·정렬 버튼 묶음: 선택 표시(active·aria-pressed)는 setActive 한 곳에서
+[['ctry','k',v=>ctry=v],['duty','d',v=>duty=v],['cats','c',v=>cat=v],['filters','f',v=>filter=v],['sorts','s',v=>sort=v]]
+  .forEach(([id,attr,apply])=>document.getElementById(id).addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    apply(setActive(id,attr,e.target.dataset[attr],''));shown=PAGE;writeUrl();render();
+  }));
 
 document.getElementById('price').addEventListener('change',e=>{price=e.target.value;shown=PAGE;writeUrl();render();});
 let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);
