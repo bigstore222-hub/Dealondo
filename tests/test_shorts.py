@@ -105,6 +105,18 @@ def test_candidates_filter_and_order():
     assert got == ["b", "a"]
 
 
+def test_candidates_price_drop_first():
+    h = lambda *p: [["2026-12-0%d" % (i + 1), x] for i, x in enumerate(p)]
+    drop = dict(price_current=75.0, history=h(100.0, 100.0, 75.0))
+    board = {"fx_usd_krw": 1319.3, "deals": [
+        deal(id="top", score=95), deal(id="drop", score=50, **drop),
+        deal(id="small", score=60, price_current=85.0, history=h(100.0, 100.0, 85.0))]}
+    assert [d["id"] for d, _ in S.candidates(board, {}, NOW)] == ["drop", "top", "small"]
+    for bad in ({"stock_status": "out_of_stock"}, {"watch_price": 80.0}, {"title": "[세일공지] Sale"},
+                {"history": h(100.0, 75.0)}, {"last_seen": "2020-01-01T00:00:00+00:00"}):
+        assert not S.fresh_drop(deal(**{**drop, **bad}), NOW), bad
+
+
 def test_join_wavs_durations():
     tmp = Path(tempfile.mkdtemp())
     parts = []
