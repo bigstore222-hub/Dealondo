@@ -1,0 +1,58 @@
+name: 인스타 수동 게시
+run-name: ig ${{ inputs.day }} dry=${{ inputs.dry }}
+
+# threads/ig_manual/<day>/ 의 1.jpg… 와 caption.txt 를 캐러셀로 한 번 올린다. 사람이 시켜야만 돈다.
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 폴더 이름 (예: 1228)
+        required: true
+      dry:
+        description: 게시하지 않고 토큰·파일만 확인
+        type: boolean
+        default: false
+
+concurrency:
+  group: ig-manual
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      DAY: ${{ inputs.day }}
+      DRY: ${{ inputs.dry }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: 게시
+        run: |
+          cd scraper && python - <<'EOF'
+          import os, re
+          from pathlib import Path
+          import ig_api as IG
+          day = os.environ["DAY"]
+          assert re.fullmatch(r"\d{4}", day), "day 는 MMDD"
+          folder = Path("../threads/ig_manual") / day
+          n = len(list(folder.glob("*.jpg")))
+          assert 2 <= n <= 10, f"이미지 {n}장"
+          caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
+          assert caption and "http" not in caption, "캡션이 비었거나 링크가 있어요"
+          raw = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/threads/ig_manual/{day}"
+          urls = [f"{raw}/{i}.jpg" for i in range(1, n + 1)]
+          uid, tok = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+          if os.environ["DRY"] == "true":
+              print("시험:", n, "장 · 한도", IG.publishing_limit(uid, tok))
+          else:
+              print("게시 완료:", IG.permalink(IG.post_carousel(uid, tok, urls, caption), tok))
+          EOF
