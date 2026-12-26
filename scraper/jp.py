@@ -611,7 +611,12 @@ def fetch_hotdealzip(cache: dict, deadline: float, budget: list) -> list:
 # 窓の杜 ─────────────────────────────────────────────────────────────────────
 MADO_RSS = "https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf"
 _PCT = re.compile(r"(\d{1,2})\s*[%％]\s*OFF", re.I)
-_YEN_JP = re.compile(r"(\d[\d,]*)\s*円")
+
+
+def mado_price(head: str) -> float | None:
+    """제목의 판매가(엔). '6,400円OFF'·'1万円引き' 같은 할인액은 가격이 아니다."""
+    m = re.search(rf"({_NUM_JP})円(?!\s*(?:引|値下|オフ|(?i:off)))", head)
+    return jp_amount(m.group(1)) if m else None
 
 
 def fetch_mado(cache: dict, deadline: float, budget: list) -> list:
@@ -632,10 +637,9 @@ def fetch_mado(cache: dict, deadline: float, budget: list) -> list:
             continue
         desc = _txt((re.search(r"<description>(.*?)</description>", blk, re.S) or [None, ""])[1])
         head = re.sub(r"【[^】]*】", "", title).strip()
-        m = _YEN_JP.search(head)
-        if not m:
+        yen = mado_price(head)
+        if not yen:
             continue
-        yen = float(m.group(1).replace(",", ""))
         pm = _PCT.search(head) or _PCT.search(desc)
         pct = int(pm.group(1)) if pm else None
         key = "mado:" + about.split("?")[0]
@@ -678,11 +682,18 @@ def jp_amount(s: str) -> float | None:
     return float(v) if 50 <= v <= 5_000_000 else None
 
 
+_IMPRESS_BODY = re.compile(r'<div class="main-contents[^"]*">(.*?)<!-- google_ad_section_end -->', re.S)
+
+
 def _impress_info(art: str, title: str) -> dict:
+    # 본문만 본다 — 옆 순위·최신 목록의 다른 기사 제목('…が5,689円で販売中')과 상품 링크가 섞인다(12/26).
+    # 본문 표시가 없으면(페이지 구조 변경) 가격을 비워 게시하지 않는다.
+    body = _IMPRESS_BODY.search(art)
+    art = body.group(1) if body else ""
     text = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", art)))
-    m = re.search(rf"({_NUM_JP})円\s*で(?:販売|買え|入手|購入|発売)", text) or \
+    m = re.search(rf"({_NUM_JP})円\s*(?:で|にて)(?:販売|買え|入手|購入|発売)", text) or \
         re.search(rf"({_NUM_JP})円(?!\s*(?:引|値下|オフ|OFF))", title)
-    off = re.search(rf"(?:直近価格|通常価格|従来価格)から({_NUM_JP})円(?:引き|値下)", text)
+    off = re.search(rf"(?:直近価格|通常価格|従来価格|日の価格)から({_NUM_JP})円(?:引き|値下)", text)
     price = jp_amount(m.group(1)) if m else None
     off_v = jp_amount(off.group(1)) if off else None
     return {"price": price, "list": price + off_v if price and off_v else None,
@@ -705,7 +716,7 @@ def fetch_impress(cache: dict, deadline: float, budget: list) -> list:
             when = (re.search(r"<dc:date>(.*?)</dc:date>", blk) or [None, ""])[1]
             if when and not _fresh(when):
                 continue
-            key = "impress:" + about.split("?")[0]
+            key = "impress2:" + about.split("?")[0]
             info = cache.get(key)
             if not info:
                 if budget[0] <= 0 or time.time() > deadline:
