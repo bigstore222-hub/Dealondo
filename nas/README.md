@@ -2,6 +2,8 @@
 
 GitHub Actions 가 하던 두 가지 일을 NAS 도커로 옮긴다.
 
+**멈췄거나 되돌려야 하면 [RUNBOOK.md](RUNBOOK.md).**
+
 | 컨테이너 | 하는 일 | GitHub 에서 끌 워크플로 |
 |---|---|---|
 | `dealondo-radar` | 10분마다 수집처 감시 → 딜 수집 → 한국 도착 총액 판정 → 점수 → 텔레그램 알림 → `deals.json` 푸시 | `radar.yml` (Dealondo Radar, 이제 수동 실행만) |
