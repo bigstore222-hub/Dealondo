@@ -1,0 +1,47 @@
+name: 유튜브 수동 업로드
+run-name: yt ${{ inputs.name }}
+
+# threads/yt_manual/<name>.mp4 를 <name>.txt(첫 줄 제목, 나머지 설명)로 한 번 '공개' 업로드한다. 사람이 시켜야만 돈다.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "파일 이름(확장자 제외)"
+        required: true
+
+concurrency:
+  group: yt-manual
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: 업로드
+        run: |
+          pip install -q google-auth google-api-python-client
+          cd scraper && python - <<'EOF'
+          import os, re
+          from pathlib import Path
+          import shorts
+          name = os.environ["NAME"]
+          assert re.fullmatch(r"[\w-]+", name), "파일 이름이 이상해요"
+          base = Path("../threads/yt_manual") / name
+          title, _, desc = base.with_suffix(".txt").read_text(encoding="utf-8").strip().partition("\n")
+          assert title and "http" not in title + desc, "제목이 비었거나 링크가 있어요"
+          print("업로드 완료: https://youtube.com/shorts/" + shorts.upload(base.with_suffix(".mp4"), title, desc.strip()))
+          EOF
