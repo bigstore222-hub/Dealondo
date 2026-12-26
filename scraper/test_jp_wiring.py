@@ -50,8 +50,10 @@ def test_impress_amounts_and_info():
     import jp
     assert jp.jp_amount("1万3,500") == 13500 and jp.jp_amount("10万4,800") == 104800 and jp.jp_amount("5千") == 5000
     assert jp.jp_amount("約") is None
-    art = ('<a href="https://www.amazon.co.jp/dp/B0H2XY5WTN?tag=x&amp;ref=nosim">a</a>'
-           "<p>直近価格から5万5,000円引きの10万4,800円 で販売されている。</p>")
+    art = ('<!-- google_ad_section_start --><div class="main-contents mainContents">'
+           '<a href="https://www.amazon.co.jp/dp/B0H2XY5WTN?tag=x&amp;ref=nosim">a</a>'
+           "<p>直近価格から5万5,000円引きの10万4,800円 で販売されている。</p>"
+           '</div><!-- google_ad_section_end -->')
     i = jp._impress_info(art, "5万5千円値下がり。ノートが10万4,800円")
     assert i["price"] == 104800 and i["list"] == 159800 and i["shops"] == ["https://www.amazon.co.jp/dp/B0H2XY5WTN"]
     # 본문에 가격이 없으면 제목에서 — '○○円引き' 은 가격이 아니다

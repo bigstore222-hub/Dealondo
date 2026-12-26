@@ -30,6 +30,10 @@ def button(chat, sender, data="post:deadbeef"):
 
 class AuthorizedChatTest(unittest.TestCase):
     def setUp(self):
+        # 다른 테스트가 tg_inbox 를 먼저 import 하면 ALLOWED 가 비어 있다 — 여기서 고정한다
+        p = mock.patch.object(TI, "ALLOWED", {"111", "222"})
+        p.start()
+        self.addCleanup(p.stop)
         self.allowed_before = set(TI.ALLOWED)
 
     def tearDown(self):
