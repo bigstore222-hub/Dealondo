@@ -112,9 +112,10 @@ def test_candidates_price_drop_first():
         deal(id="top", score=95), deal(id="drop", score=50, **drop),
         deal(id="small", score=60, price_current=85.0, history=h(100.0, 100.0, 85.0))]}
     assert [d["id"] for d, _ in S.candidates(board, {}, NOW)] == ["drop", "top", "small"]
+    assert S.store.drop_pct(deal(**drop), NOW) == 25
     for bad in ({"stock_status": "out_of_stock"}, {"watch_price": 80.0}, {"title": "[세일공지] Sale"},
                 {"history": h(100.0, 75.0)}, {"last_seen": "2020-01-01T00:00:00+00:00"}):
-        assert not S.fresh_drop(deal(**{**drop, **bad}), NOW), bad
+        assert S.store.drop_pct(deal(**{**drop, **bad}), NOW) == 0, bad
 
 
 def test_join_wavs_durations():

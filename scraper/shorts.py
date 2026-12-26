@@ -24,6 +24,7 @@ from urllib.parse import quote
 import urllib.request
 
 import deal_writer as W
+import store
 
 KST = W.KST
 TEMPLATE = Path(__file__).with_name("shorts_card.html")
@@ -65,19 +66,6 @@ def ident(d: dict, f: dict) -> dict:
     return {"brand": f["brand"], "group": W.group(f), "key": product_key(d)}
 
 
-def fresh_drop(d: dict, now: dt.datetime) -> bool:
-    """추가 하락 DROP_PCT% 이상인가. 조건은 보드 histChip 과 같고, 24시간 넘게 못 본 딜은 뺀다."""
-    h = [x for x in d.get("history") or [] if x[1] and x[1] > 0]
-    cur = d.get("price_current")
-    if (len(h) < 3 or not cur or h[-1][1] != cur or d.get("stock_status") == "out_of_stock"
-            or d.get("watch_price") is not None or re.search(r"세일\s*공지", d.get("title") or "")):
-        return False
-    if d.get("last_seen") and now - dt.datetime.fromisoformat(d["last_seen"].replace("Z", "+00:00")) > dt.timedelta(hours=24):
-        return False
-    prev = next((p for _, p in reversed(h) if p != cur), None)
-    return bool(prev) and round((1 - cur / prev) * 100) >= DROP_PCT
-
-
 def candidates(board: dict, made: dict, now: dt.datetime) -> list[tuple[dict, dict]]:
     fx = board.get("fx_usd_krw")
     prefer, avoid = season_groups(now)
@@ -96,7 +84,7 @@ def candidates(board: dict, made: dict, now: dt.datetime) -> list[tuple[dict, di
         if not (d.get("total_krw_min") or f["krw_eff"]):
             continue
         similar = f["brand"] in brands or g in groups
-        out.append(((similar, not fresh_drop(d, now), g not in prefer, -(d.get("score") or 0), -(f["pct"] or 0)), d, f))
+        out.append(((similar, store.drop_pct(d, now) < DROP_PCT, g not in prefer, -(d.get("score") or 0), -(f["pct"] or 0)), d, f))
     out.sort(key=lambda x: x[0])
     return [(d, f) for _, d, f in out]
 

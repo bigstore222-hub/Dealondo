@@ -482,6 +482,20 @@ def history_series(con: sqlite3.Connection, row: dict, days: int = 30) -> list:
     return [[r[0], round(r[1], 2)] for r in rows if r[1]]
 
 
+def drop_pct(row: dict, now: datetime) -> int:
+    """추가 하락 %(직전 관측 가격 대비). 0 = 해당 없음. 조건은 보드 histChip 과 같고, 24시간 넘게 못 본 딜은 뺀다."""
+    h = [x for x in row.get("history") or [] if x[1] and x[1] > 0]
+    cur = row.get("price_current")
+    if (len(h) < 3 or not cur or h[-1][1] != cur or row.get("stock_status") == "out_of_stock"
+            or row.get("watch_price") is not None or re.search(r"세일\s*공지", row.get("title") or "")):
+        return 0
+    seen = row.get("last_seen")
+    if seen and now - datetime.fromisoformat(seen.replace("Z", "+00:00")) > timedelta(hours=24):
+        return 0
+    prev = next((p for _, p in reversed(h) if p != cur), None)
+    return max(0, round((1 - cur / prev) * 100)) if prev else 0
+
+
 def history_depth(con: sqlite3.Connection) -> tuple[int, int]:
     """(관측 건수, 축적 일수) — 콜드스타트 탈출 진행도 확인용."""
     n = con.execute("SELECT COUNT(*) FROM price_history").fetchone()[0]

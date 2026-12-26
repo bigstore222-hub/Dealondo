@@ -783,6 +783,12 @@ def write_board(all_deals: list) -> None:
         for r in deals:
             r["id"] = hashlib.sha1(_deal_id(r).encode("utf-8")).hexdigest()[:10]
             r["history"] = store.history_series(con_h, r)
+            # 그림자 운영(12/26~): 추가 하락 가산점은 기록만 하고 점수·등급에는 반영하지 않는다. 분석은 deals.json 깃 이력으로.
+            pct = store.drop_pct(r, now)
+            if pct >= 5:
+                r["shadow_drop"] = {"pct": pct, "bonus": 8 if pct >= 20 else 0}
+            else:
+                r.pop("shadow_drop", None)
         con_h.close()
     except Exception as e:
         print(f"[딜보드] 가격 기록 첨부 오류: {type(e).__name__}: {e}")
