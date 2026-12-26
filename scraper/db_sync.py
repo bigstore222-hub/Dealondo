@@ -1,6 +1,6 @@
 """db_sync.py — 딜보드(deals.json)를 Supabase 로 옮기면서 브랜드·판매처를 자동 연결한다.
 
-radar.yml 의 "딜보드 반영 (전체)" 다음에 돈다. 시크릿이 없으면 조용히 건너뛴다.
+.github/workflows/db_sync.yml 이 deals.json 푸시(NAS)마다 돌린다. 시크릿이 없으면 조용히 건너뛴다.
 
 하는 일
   1) 판매처 판정  source / buy_url / 슬릭딜 sd_store 에서 쇼핑몰 도메인을 찾는다
@@ -60,6 +60,10 @@ OFFICIAL_STORES = {
     "samsung": "samsung.com",
 }
 PRICE_SANITY_RATIO = 0.05
+# 보드는 보통 170~290건. 이보다 훨씬 적으면 수집 실패로 보고 종료 처리를 하지 않는다
+MIN_ROWS_TO_EXPIRE = 100
+# 단축·변형 주소 → 대표 도메인
+DOMAIN_ALIAS = {"a.co": "amazon.com", "woot!.com": "woot.com", "ebay.io": "ebay.com"}
 
 
 def slugify(s: str) -> str:
@@ -75,7 +79,7 @@ def norm_domain(s: str) -> str:
         s = s[4:]
     if s and "." not in s:          # 'slickdeals:amazon', 'techbargains:amazon' 같은 축약
         s += ".com"
-    return s
+    return DOMAIN_ALIAS.get(s, s)
 
 
 def resolve_store(d: dict) -> str | None:
@@ -148,9 +152,11 @@ def plan(deals: list[dict]) -> dict:
             stat["price_suspect"] += 1
         dom = resolve_store(d)
         canon = resolve_brand(d)
+        store = slugify(dom.rsplit(".", 1)[0]) if dom else None
         if dom:
-            stores[dom] = {"slug": slugify(dom.rsplit(".", 1)[0]), "domain": dom,
-                           "name": STORE_NAMES.get(dom, dom.rsplit(".", 1)[0].title())}
+            # slug 가 겹치면 한 번의 upsert 가 통째로 거부되므로 판매처는 slug 로 묶는다
+            stores.setdefault(store, {"slug": store, "domain": dom,
+                                      "name": STORE_NAMES.get(dom, dom.rsplit(".", 1)[0].title())})
             stat["store_ok"] += 1
         else:
             stat["store_unknown"] += 1
@@ -160,7 +166,7 @@ def plan(deals: list[dict]) -> dict:
         else:
             stat["brand_unknown"] += 1
         rows.append({
-            "id": str(d["id"]), "_store": dom, "_brand": slugify(canon) if canon else None,
+            "id": str(d["id"]), "_store": store, "_brand": slugify(canon) if canon else None,
             "title": (d.get("title") or "")[:500], "url": d.get("buy_url") or d.get("url") or "",
             "price_usd": round(price, 2), "was_usd": round(was, 2) if was else None,
             "arrival_krw_est": int(d["krw_effective"]) if d.get("krw_effective") and not bad else None,
@@ -206,7 +212,7 @@ def in_list(values) -> str:
 
 def sync(p: dict, rest: Rest) -> Counter:
     stat = Counter()
-    store_id = {r["domain"]: r["id"] for r in rest.upsert("stores", list(p["stores"].values()), "slug", True)}
+    store_id = {r["slug"]: r["id"] for r in rest.upsert("stores", list(p["stores"].values()), "slug", True)}
     brand_id = {r["slug"]: r["id"] for r in rest.upsert("brands", list(p["brands"].values()), "slug", True)}
 
     # 공식몰: 이번에 처음 생긴 도메인뿐 아니라 이미 DB 에 있는 몰도 확인
@@ -234,8 +240,8 @@ def sync(p: dict, rest: Rest) -> Counter:
     live = rest.call("GET", "deals?select=id&status=eq.live&limit=10000") or []
     gone = [r["id"] for r in live if r["id"] not in current]
     # 안전장치: deals.json 이 비었거나 반쪽이면(수집 실패) 멀쩡한 딜을 한꺼번에 종료시키지 않는다
-    if live and len(gone) > len(live) * 0.5:
-        print("::warning::사라진 딜이 %d/%d건으로 너무 많아 종료 처리를 건너뜀" % (len(gone), len(live)))
+    if len(rows) < MIN_ROWS_TO_EXPIRE:
+        print("::warning::보드가 %d건뿐이라 종료 처리를 건너뜀" % len(rows))
         stat["deals_expired"] = 0
         return stat
     now = datetime.now(timezone.utc).isoformat()
