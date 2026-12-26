@@ -1712,7 +1712,6 @@
   }
  },
  "done_updates": [
-  303763752,
   303763753,
   303763754,
   303763755,
@@ -2126,11 +2125,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-25T17:40:03+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-25T17:44:44+09:00",
    "updates": 1,
    "errors": []
@@ -2323,6 +2317,11 @@
   {
    "at": "2026-12-26T19:42:03+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-26T20:21:36+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -2830,6 +2829,14 @@
     "id": "D202612261210",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhZWtZ_iVif",
+    "error": ""
+   },
+   "2026-12-26-evening": {
+    "tries": 1,
+    "at": "2026-12-26T20:20:13+09:00",
+    "id": "D202612262020",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhaOzhYiSWS",
     "error": ""
    }
   },
@@ -3340,6 +3347,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhZWtZ_iVif",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-26T20:20:13+09:00",
+    "id": "D202612262020",
+    "type": "data",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhaOzhYiSWS",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
@@ -3669,115 +3684,6 @@
   }
  },
  "board_picks": {
-  "slickdeals.net/f/20559231": {
-   "created": "2026-12-19T19:55:20+09:00",
-   "url": "https://slickdeals.net/f/20559231",
-   "deal": {
-    "source": "slickdeals:slickdeals.net",
-    "source_tier": "T1",
-    "url": "https://slickdeals.net/f/20559231",
-    "title": "$99.99: Denon PerL Pro True Wireless Earbuds, White",
-    "brand": "",
-    "category": "electronics",
-    "image": "",
-    "price_current": 99.99,
-    "price_list": 303.0,
-    "price_baseline": null,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": 0,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 134382,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "rss",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "known",
-    "buy_url": "https://slickdeals.net/f/20559231",
-    "discount_pct": 67.0,
-    "score": 81,
-    "score_breakdown": {
-     "discount_depth": 36,
-     "price_history": null,
-     "category": 15,
-     "bonus": 4,
-     "brand": 6,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-19T09:52:52.893839+00:00",
-    "last_seen": "2026-12-19T10:32:59.424092+00:00",
-    "posted_at": "2026-12-19T09:27:19+00:00",
-    "signals": {
-     "sd_feeds": [
-      "hotdeals"
-     ],
-     "sd_hot_origin": true,
-     "sd_age_min": 66,
-     "sd_votes": 0,
-     "sd_velocity": 0.0
-    },
-    "total_krw_min": 153184.0,
-    "total_krw_max": 184041.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [
-     "kc_required"
-    ],
-    "reject_code": "",
-    "fx_date": "2026-12-19",
-    "checked_at": "2026-12-19T10:32:54+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 2,
-    "title_kr": "무선 이어폰",
-    "id": "7c346d48c2",
-    "history": [
-     [
-      "2026-12-19",
-      99.99
-     ]
-    ]
-   }
-  },
-  "macys.com/shop/product/polo-ralph-lauren-baby-girls-plaid-cotton-jersey-round-neck-dress-bloomer": {
-   "created": "2026-12-19T19:57:03+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-baby-girls-plaid-cotton-jersey-round-neck-dress-bloomer?ID=23542956",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-baby-girls-plaid-cotton-jersey-round-neck-dress-bloomer?ID=23542956",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Baby Girls‘ Plaid Cotton Jersey Dress and Bloomer",
-    "brand": "",
-    "category": "etc",
-    "price_current": 20.76,
-    "price_list": 69.5,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-baby-girls-plaid-cotton-jersey-round-neck-dress-bloomer?ID=23542956",
-    "discount_pct": 70,
-    "krw_effective": 27901
-   }
-  },
   "shop.simon.com/products/jet-set-travel-medium-logo-crossbody-bag": {
    "created": "2026-12-20T11:40:21+09:00",
    "url": "https://shop.simon.com/products/jet-set-travel-medium-logo-crossbody-bag",
