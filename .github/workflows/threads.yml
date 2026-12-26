@@ -12,6 +12,7 @@ permissions:
 jobs:
   archived:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: 보관 안내
         run: echo "archived — 이 워크플로는 보관됐습니다. 원본은 archive/workflows/threads.yml"

@@ -12,6 +12,10 @@ on:
         type: string
         required: true
 
+concurrency:
+  group: dealondo-longform-voice
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

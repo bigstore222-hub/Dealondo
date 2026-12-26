@@ -14,6 +14,12 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# 로컬 비밀값 파일
+.env
+.dev.vars
+credentials.json
+token.json
+
 # NAS 운영 — 비밀값·데이터는 NAS 에만 둔다
 nas/.env
 nas/data/
