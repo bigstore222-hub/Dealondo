@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       day:
-        description: 폴더 이름 (예: 1228)
+        description: "폴더 이름 (예: 1228)"
         required: true
       dry:
         description: 게시하지 않고 토큰·파일만 확인
