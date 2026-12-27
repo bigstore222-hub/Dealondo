@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T16:44:28.947776+00:00",
+  "generated_at": "2026-12-27T16:52:23.728644+00:00",
   "count": 218,
   "deals": [
     {
@@ -250,7 +250,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-18T17:21:30.172098+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -563,7 +563,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-19T09:16:54.824938+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -666,7 +666,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-21T21:18:18.587932+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1301,6 +1301,91 @@
       ]
     },
     {
+      "source": "6pm.com",
+      "source_tier": "T3",
+      "url": "https://www.6pm.com/product/10009751",
+      "title": "TNF&#8482; Performance Fleece Full Zip Hoodie",
+      "brand": "The North Face",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/71WcqKinwzL._AC_SR255,340_.jpg",
+      "price_current": 20.0,
+      "price_list": 100.0,
+      "price_baseline": 100.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": 5.0,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 26694,
+      "kr_lowest_price": null,
+      "stock_status": "low",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.6pm.com/product/10009751",
+      "discount_pct": 80.0,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-25T18:27:18.519906+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 45366.0,
+      "total_krw_max": 65320.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2026-12-25",
+      "checked_at": "2026-12-25T18:27:19+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "노스페이스 후드티",
+      "stock_signal": "Only 1 left",
+      "watch_price": 30.0,
+      "watch_at": "2026-12-27T16:36:40+00:00",
+      "id": "2f8b0c86a5",
+      "history": [
+        [
+          "2026-12-25",
+          20.0
+        ],
+        [
+          "2026-12-26",
+          20.0
+        ]
+      ]
+    },
+    {
       "source": "jomashop.com",
       "source_tier": "T2",
       "url": "https://www.jomashop.com/burberry-shield-buckle-leather-belt-8092081.html",
@@ -1374,91 +1459,6 @@
       "title_kr": "버버리 벨트",
       "id": "06e5ab21fc",
       "history": []
-    },
-    {
-      "source": "6pm.com",
-      "source_tier": "T3",
-      "url": "https://www.6pm.com/product/10009751",
-      "title": "TNF&#8482; Performance Fleece Full Zip Hoodie",
-      "brand": "The North Face",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/71WcqKinwzL._AC_SR255,340_.jpg",
-      "price_current": 20.0,
-      "price_list": 100.0,
-      "price_baseline": 100.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": 5.0,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 26694,
-      "kr_lowest_price": null,
-      "stock_status": "low",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.6pm.com/product/10009751",
-      "discount_pct": 80.0,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-25T18:27:18.519906+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
-      "posted_at": "",
-      "signals": {
-        "editor_pick": true
-      },
-      "total_krw_min": 45366.0,
-      "total_krw_max": 65320.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2026-12-25",
-      "checked_at": "2026-12-25T18:27:19+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 0,
-      "title_kr": "노스페이스 후드티",
-      "stock_signal": "Only 1 left",
-      "watch_price": 30.0,
-      "watch_at": "2026-12-27T16:36:40+00:00",
-      "id": "2f8b0c86a5",
-      "history": [
-        [
-          "2026-12-25",
-          20.0
-        ],
-        [
-          "2026-12-26",
-          20.0
-        ]
-      ]
     },
     {
       "source": "slickdeals:woot",
@@ -2812,7 +2812,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T08:59:26+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -2896,7 +2896,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T08:37:37.122998+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4061,7 +4061,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T15:28:48+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5220,7 +5220,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T21:20:14+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5364,7 +5364,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T09:39:01+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5703,7 +5703,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T22:33:07+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5847,7 +5847,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T03:03:21+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7176,7 +7176,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T10:21:28+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9868,7 +9868,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T19:18:21+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10012,7 +10012,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T01:19:54+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10156,7 +10156,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-27T00:30:37+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10876,7 +10876,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T13:59:18+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13053,7 +13053,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-26T09:04:51+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13143,7 +13143,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-25T16:52:58+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13218,7 +13218,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-25T19:54:39+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -13726,7 +13726,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-25T23:18:52+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19297,7 +19297,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-26T01:44:26+09:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19606,7 +19606,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T18:27:18.519906+00:00",
-      "last_seen": "2026-12-27T16:44:28.947776+00:00",
+      "last_seen": "2026-12-27T16:52:23.728644+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19830,7 +19830,8 @@
       1,
       8,
       4,
-      7
+      7,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -19841,12 +19842,6 @@
       "at": "2026-12-27T16:44:03+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2026-12-27T16:42:29+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "slickdeals_rss": {
         "at": "2026-12-27T16:42:39+00:00",
         "ok": true,
@@ -19869,6 +19864,12 @@
         "at": "2026-12-27T16:44:00+00:00",
         "ok": true,
         "n": 23,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-27T16:42:29+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T4": {
