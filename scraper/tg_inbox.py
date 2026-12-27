@@ -322,6 +322,9 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
     if not (hint.get("price_list") or page.get("price_list")):
         notes.append("정가를 찾지 못해 할인율이 빠졌어요. 답장으로 \"판매가 정가\"를 보내면 넣어드려요.")
     dom = PP.domain(url)
+    import affiliate
+    if affiliate.is_short(url):
+        notes.append("짧은 링크를 풀지 못했어요. 남의 수익링크일 수 있으니 상품 페이지 주소를 다시 보내주세요.")
     key = re.sub(r"[^a-z0-9]", "", (brand or "").lower())
     store = TD.STORES.get(dom) or (brand if key and key in dom.replace(".", "") else dom.split(".")[0].capitalize())
     import jp
@@ -894,9 +897,13 @@ def handle(st: dict, u: dict, dry: bool) -> None:
             a, b = PP._num(m.group(1)), PP._num(m.group(2)) if m.group(2) else None
             hint.update({"price_current": min(a, b) if b else a, "price_list": max(a, b) if b else None,
                          "typed": True})
+    import affiliate
     for url in links[:3]:
         try:
-            new_draft(st, chat, url, hint if len(links) == 1 else {}, msg["message_id"])
+            url = affiliate.expand(url)
+            # 못 푼 짧은 링크는 남의 수익링크일 수 있어 자동 게시하지 않고 미리보기로 묻는다
+            new_draft(st, chat, url, hint if len(links) == 1 else {}, msg["message_id"],
+                      auto=False if affiliate.is_short(url) else None)
         except Exception as e:
             print("  초안 실패:", repr(e))
             tg_safe("sendMessage", chat_id=chat, reply_to_message_id=msg["message_id"],
