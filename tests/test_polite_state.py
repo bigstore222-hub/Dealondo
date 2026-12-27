@@ -59,7 +59,7 @@ def _robots_response(monkeypatch, outcome):
             def __enter__(s): return s
             def __exit__(s, *a): return False
         return R(outcome.encode())
-    monkeypatch.setattr(polite.urllib.request, "urlopen", fake)
+    monkeypatch.setattr(polite.netguard, "urlopen", fake)
 
 
 def test_robots_missing_file_allows(monkeypatch):

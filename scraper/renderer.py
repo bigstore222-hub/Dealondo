@@ -14,6 +14,8 @@ Playwright가 없거나 실행 불가한 환경에서는 조용히 비활성화�
     playwright install-deps chromium      # 리눅스에서 시스템 라이브러리 필요
 """
 from __future__ import annotations
+import safebrowser
+import netguard
 import os
 
 # 렌더링 임시파일 위치 재지정.
@@ -29,7 +31,7 @@ if _radar_tmp:
     except Exception:
         pass
 
-LAUNCH_ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+LAUNCH_ARGS = ["--disable-dev-shm-usage", "--disable-gpu"]
 
 # 지연 로딩 상품을 끌어내리기 위한 스크롤 설정.
 # 늘리면 수집량이 늘지만 사이트당 소요 시간도 비례해 늘어난다.
@@ -111,7 +113,7 @@ def available() -> bool:
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b = p.chromium.launch(args=LAUNCH_ARGS)
+            b = safebrowser.launch(p, LAUNCH_ARGS)
             b.close()
         _available = True
     except Exception as e:
@@ -140,10 +142,10 @@ def render(url: str, wait_selector: str | None = None,
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(args=LAUNCH_ARGS)
-            ctx = browser.new_context(user_agent=UA,
-                                      viewport={"width": 1440, "height": 900})
-            page = ctx.new_page()
+            netguard.check_url(url)
+            browser = safebrowser.launch(p, LAUNCH_ARGS)
+            page = safebrowser.new_page(browser, user_agent=UA,
+                                        viewport={"width": 1440, "height": 900})
             # 이미지·폰트는 차단해 속도를 크게 올린다 (상품 데이터엔 불필요)
             page.route("**/*.{png,jpg,jpeg,gif,webp,svg,woff,woff2,ttf}",
                        lambda r: r.abort())

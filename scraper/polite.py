@@ -14,6 +14,7 @@ polite.py — 남의 사이트를 읽을 때 지키는 규칙 (12/04, 법적 분
 """
 from __future__ import annotations
 
+import netguard
 import json
 import os
 import random
@@ -156,8 +157,8 @@ def allowed(url: str) -> bool:
         rp = urllib.robotparser.RobotFileParser()
         try:
             req = urllib.request.Request(f"{p.scheme}://{h}/robots.txt", headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=8) as r:
-                rp.parse(r.read().decode("utf-8", "replace").splitlines())
+            with netguard.urlopen(req, timeout=8) as r:
+                rp.parse(netguard.read_limited(r).decode("utf-8", "replace").splitlines())
         except urllib.error.HTTPError as e:
             rp = e.code not in (401, 403, 429) and e.code < 500      # 429 = 우리가 제한당하는 중 → 금지로 보고 잠시 뒤 재시도
             if e.code >= 500 or e.code == 429:
@@ -202,8 +203,8 @@ def get(url: str, timeout: int = 15, conditional: bool = False, accept: str = "t
             h["If-Modified-Since"] = c["lm"]
     try:
         req = urllib.request.Request(url, headers=h)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read().decode("utf-8", "replace")
+        with netguard.urlopen(req, timeout=timeout) as r:
+            body = netguard.read_limited(r).decode("utf-8", "replace")
             final = r.geturl()
             if final != url and opted_out(final):
                 return -2, "", final

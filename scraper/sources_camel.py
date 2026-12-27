@@ -17,6 +17,7 @@ CamelCamelCamel 은 가격 추적 사이트이고, 급락 상위 목록을 로�
 sources.py 의 슬릭딜 경로와 같은 URL 이라 deal_key 가 일치해 중복 게시가 막힌다.
 """
 from __future__ import annotations
+import netguard
 import os
 import re
 import urllib.request
@@ -41,8 +42,8 @@ _ASIN = re.compile(r"/product/([A-Z0-9]{10})(?:[/?#]|$)")
 
 def _fetch_xml() -> str:
     req = urllib.request.Request(FEED_URL, headers={"User-Agent": UA, "Accept": "application/rss+xml, */*"})
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as r:
-        return r.read().decode("utf-8", "replace")
+    with netguard.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as r:
+        return netguard.read_limited(r).decode("utf-8", "replace")
 
 
 def parse_feed(xml_text: str, now: datetime | None = None) -> list:

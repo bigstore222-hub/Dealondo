@@ -11,6 +11,8 @@ product_page.py — 상품 페이지 주소 하나로 가격·정가·브랜드�
 그 경우 가격을 못 읽었다고 돌려주고, 텔레그램에서 가격만 답장으로 받는다.
 """
 from __future__ import annotations
+import safebrowser
+import netguard
 import html as htmlmod, json, re, urllib.parse, urllib.request
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -23,8 +25,8 @@ WIRELESS = re.compile(r"\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart
 def _get(url: str, timeout: int = 15) -> tuple[int, str]:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
                                                "Accept": "text/html,application/json;q=0.9,*/*;q=0.8"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, r.read().decode("utf-8", "replace")
+    with netguard.urlopen(req, timeout=timeout) as r:
+        return r.status, netguard.read_limited(r).decode("utf-8", "replace")
 
 
 def _num(v) -> float | None:
@@ -249,8 +251,9 @@ def render(url: str, wait_ms: int = 3500) -> dict:
         return {"error": "브라우저(Playwright)가 설치돼 있지 않아요"}
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch()
-            pg = b.new_page(locale="en-US")
+            b = safebrowser.launch(p)
+            pg = safebrowser.new_page(b, locale="en-US")
+            netguard.check_url(url)
             r = pg.goto(url, wait_until="domcontentloaded", timeout=35000)
             pg.wait_for_timeout(wait_ms)
             status = r.status if r else 0

@@ -12,6 +12,7 @@ threads_deal.py — 타임딜 즉시 게시 (스레드 @deal_ondo)
 로컬: python threads_deal.py --url <상품링크> [--dry-run] [--force]
 """
 from __future__ import annotations
+import netguard
 import argparse, datetime as dt, hashlib, html, json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 
@@ -245,7 +246,7 @@ def product_image(d: dict) -> str | None:
 def image_ok(url: str) -> bool:
     try:
         req = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-1023"})
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with netguard.urlopen(req, timeout=10) as r:
             return r.status in (200, 206) and (r.headers.get("Content-Type") or "").startswith("image/")
     except Exception:
         return False
