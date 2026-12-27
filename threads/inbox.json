@@ -1666,11 +1666,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-25T21:21:58+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-25T21:25:16+09:00",
    "updates": 2,
    "errors": []
@@ -1862,6 +1857,11 @@
   },
   {
    "at": "2026-12-27T12:01:35+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-27T12:11:36+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2378,6 +2378,14 @@
     "id": "D202612262020",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhaOzhYiSWS",
+    "error": ""
+   },
+   "2026-12-27-lunch": {
+    "tries": 1,
+    "at": "2026-12-27T12:10:14+09:00",
+    "id": "D202612271210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dhb7hnBCdKS",
     "error": ""
    }
   },
@@ -2896,6 +2904,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhaOzhYiSWS",
     "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-27T12:10:14+09:00",
+    "id": "D202612271210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/Dhb7hnBCdKS",
+    "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
    }
   ]
  },
