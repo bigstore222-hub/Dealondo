@@ -350,7 +350,7 @@ def already_posted(url: str) -> bool:
 
 
 def record(url: str, result: str, detail: str, link: str = "", angle: str = "", opener: str = "",
-           hook: str = "", country_: str = "") -> None:
+           hook: str = "", country_: str = "", media_id: str = "") -> None:
     try:
         st = json.loads(TP.STATUS_JSON.read_text(encoding="utf-8"))
     except Exception:
@@ -358,7 +358,8 @@ def record(url: str, result: str, detail: str, link: str = "", angle: str = "", 
     st.setdefault("deals", []).insert(0, {"at": dt.datetime.now(KST).isoformat(timespec="seconds"),
                                           "url": url, "result": result, "detail": detail, "link": link,
                                           "angle": angle, "opener": opener, "hook": hook,
-                                          "country": country_ or country(url=url)})
+                                          "country": country_ or country(url=url),
+                                          **({"media_id": media_id} if media_id else {})})
     st["deals"] = st["deals"][:50]
     TP.STATUS_JSON.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -421,7 +422,7 @@ def main() -> int:
         msg = f"{type(e).__name__}: {str(e)[:250]}"
         print("[타임딜] 실패:", msg); TP.tg(f"❌ 타임딜 게시 실패: {d.get('title')}\n{msg}"); record(url, "실패", msg)
         return 1
-    record(url, "게시 완료", note, link, angle=comp.get("angle", ""), opener=opener(text),
+    record(url, "게시 완료", note, link, media_id=pid, angle=comp.get("angle", ""), opener=opener(text),
            hook=comp.get("hook", ""), country_=c)
     TP.tg(f"✅ 타임딜 게시 완료: {d.get('brand','')} {d.get('title','')}\n{link}\n{note}")
     return 0

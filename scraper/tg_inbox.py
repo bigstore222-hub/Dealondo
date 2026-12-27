@@ -30,6 +30,7 @@ from pathlib import Path
 
 import threads_api as T
 import threads_post as TP
+import soldout as SO
 import threads_deal as TD
 import product_page as PP
 
@@ -129,6 +130,7 @@ def load_state() -> dict:
     cut = dt.datetime.now(KST) - dt.timedelta(hours=DRAFT_TTL_H)
     st["drafts"] = {k: v for k, v in st["drafts"].items() if dt.datetime.fromisoformat(v["created"]) > cut}
     st["done_updates"] = st["done_updates"][-200:]
+    SO.prune(st)
     return st
 
 
@@ -548,9 +550,10 @@ def publish_roundup(st: dict, ids: list[str], chat: str, dry: bool) -> None:
     for i, dr in enumerate(drs):
         dr["status"] = "posted"
         dr["link"] = link
-        TD.record(dr["url"], "게시 완료", note, link, angle="roundup", opener=comp["text"].split("\n")[0])
+        TD.record(dr["url"], "게시 완료", note, link, media_id=pid, angle="roundup", opener=comp["text"].split("\n")[0])
         tg_safe("editMessageReplyMarkup", chat_id=chat, message_id=dr["msg"], reply_markup={"inline_keyboard": []})
-    tg_safe("sendMessage", chat_id=chat, text=f"✅ 대기 중이던 딜 {len(ids)}개를 모아보기 글로 올렸어요\n{link}\n{note}")
+    tg_safe("sendMessage", chat_id=chat, text=f"✅ 대기 중이던 딜 {len(ids)}개를 모아보기 글로 올렸어요\n{link}\n{note}",
+            reply_markup=SO.buttons(st, pid, [dr["url"] for dr in drs]))
 
 
 def keyboard(did: str):
@@ -691,12 +694,12 @@ def publish(st: dict, did: str, chat: str, dry: bool, force: bool = False) -> No
     save_state(st)
     tg_safe("editMessageReplyMarkup", chat_id=chat, message_id=dr["msg"], reply_markup={"inline_keyboard": []})
     prog = tg_safe("sendMessage", chat_id=chat, reply_to_message_id=dr["msg"], text="⏳ 스레드에 올리는 중… (30초~1분)")
-    def say(t):
+    def say(t, kb=None):
         if prog:
             tg_safe("editMessageText", chat_id=chat, message_id=prog["message_id"], text=t,
-                    disable_web_page_preview=False)
+                    disable_web_page_preview=False, reply_markup=kb)
         else:
-            tg_safe("sendMessage", chat_id=chat, text=t)
+            tg_safe("sendMessage", chat_id=chat, text=t, reply_markup=kb)
     if dry:
         dr["status"] = "dry"
         say("🧪 테스트 실행이라 올리지 않았어요(dry-run).")
@@ -729,10 +732,11 @@ def publish(st: dict, did: str, chat: str, dry: bool, force: bool = False) -> No
         return
     dr["status"] = "posted"
     dr["link"] = link
-    TD.record(dr["url"], "게시 완료", note, link, angle=dr.get("angle", ""), opener=TD.opener(dr["text"]),
+    TD.record(dr["url"], "게시 완료", note, link, media_id=pid, angle=dr.get("angle", ""), opener=TD.opener(dr["text"]),
               country_=TD.country(d),
               hook=dr.get("hook", ""))
-    say(f"✅ 스레드에 올렸어요\n{link}\n{note}\n\n— 올린 글 ({ANGLE_KR.get(dr.get('angle', ''), '기본')}) —\n{dr['text']}")
+    say(f"✅ 스레드에 올렸어요\n{link}\n{note}\n\n— 올린 글 ({ANGLE_KR.get(dr.get('angle', ''), '기본')}) —\n{dr['text']}",
+        SO.buttons(st, pid, [dr["url"]]))
 
 
 # ── 업데이트 처리 ────────────────────────────────────────────────────────────
@@ -740,13 +744,13 @@ def _own_button(u: dict, st: dict | None = None) -> bool:
     """우리 봇이 보낸 미리보기의 버튼인가 — 버튼 데이터가 'post:초안id' 형식이고 그 초안이 상태 파일에 있으면."""
     cq = u.get("callback_query") or {}
     act, _, did = (cq.get("data") or "").partition(":")
-    if act not in ("post", "cancel", "now") or not re.fullmatch(r"[0-9a-f]{8}", did or ""):
+    if act not in ("post", "cancel", "now", "so", "sox") or not re.fullmatch(r"[0-9a-f]{8}", did or ""):
         return False
     try:
         st = st or load_state()
     except Exception:
         return False
-    return did in st.get("drafts", {})
+    return did in st.get("soldout" if act in ("so", "sox") else "drafts", {})
 
 
 def authorized_chat(u: dict) -> str:
@@ -776,6 +780,10 @@ def handle(st: dict, u: dict, dry: bool) -> None:
     if "callback_query" in u:
         cq = u["callback_query"]
         act, _, did = (cq.get("data") or "").partition(":")
+        if act in ("so", "sox"):
+            tg_safe("answerCallbackQuery", callback_query_id=cq["id"], text="넘겼어요" if act == "sox" else "확인 중…")
+            SO.press(st, act, did, chat, tg_safe, save_state, dry)
+            return
         dr = st["drafts"].get(did)
         if not dr or dr.get("msg") != (cq.get("message") or {}).get("message_id"):
             body = (cq.get("message") or {}).get("text") or ""
@@ -1004,6 +1012,11 @@ def scheduled_work(st: dict) -> list[str]:
     """지금 할 예정 작업 이름들 — peek 에서 has_work 를 켜는 데 쓴다(가벼운 확인만)."""
     out = []
     try:
+        if SO.due(st):
+            out.append("품절 확인")
+    except Exception as e:
+        print("::warning::품절 확인 실패:", e)
+    try:
         import info_posts as IP
         d = IP.due(st)
         if d:
@@ -1038,6 +1051,11 @@ def scheduled_work(st: dict) -> list[str]:
 def run_scheduled(st: dict, dry: bool) -> None:
     chat = re.sub(r"\s", "", os.environ.get("TELEGRAM_CHAT_ID") or "") or next(iter(ALLOWED))
     send = lambda t: tg_safe("sendMessage", chat_id=chat, text=t[:4000], disable_web_page_preview=True)
+    try:
+        SO.ask(st, chat, tg_safe)
+    except Exception as e:
+        print("[품절 확인] 오류:", repr(e))
+    save_state(st)
     try:
         import info_posts as IP
         r = IP.run(st, chat, send, dry)

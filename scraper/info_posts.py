@@ -585,7 +585,7 @@ def run(st: dict, chat: str, tg_send, dry: bool = False, now: dt.datetime | None
         import threads_deal as TD
         for u in item.get("deals", []):        # 같은 상품을 24시간 안에 딜 글로 또 올리지 않게
             TD.record(u, "게시 완료", "정보 글(면세 딜 3)에 포함" if item["type"] == "data" else "스포트라이트 글에 포함",
-                      link, angle="data3" if item["type"] == "data" else "spot3",
+                      link, media_id=pid, angle="data3" if item["type"] == "data" else "spot3",
                       opener=first_line(item["text"])[:80])
     tg_send(f"📰 정보 글 올렸어요 ({item['label']})\n{link}\n{note}\n\n{item['text']}")
     print(f"[정보 글] {key} 게시 완료 — {item['label']} {link}")
