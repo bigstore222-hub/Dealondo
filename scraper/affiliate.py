@@ -28,7 +28,11 @@ from __future__ import annotations
 import csv
 import os
 import re
+import urllib.error
 import urllib.parse
+import urllib.request
+
+import netguard
 
 _CFG = os.path.join(os.path.dirname(__file__), "..", "data", "affiliate.csv")
 
@@ -67,8 +71,32 @@ def _enc(url: str) -> str:
 _WRAPPER_HOSTS = {
     "anrdoezrs.net": "url", "dpbolvw.net": "url", "jdoqocy.com": "url", "tkqlhce.com": "url", "kqzyfj.com": "url",
     "go.skimresources.com": "url", "redirect.viglink.com": "u", "click.linksynergy.com": "murl",
+    "awin1.com": "ued",
 }
-_FOREIGN_PARAMS = re.compile(r"^(cjevent|cjdata|irclickid|ranmid|raneaid|ransiteid|awc|utm_[a-z]+)$", re.I)
+_FOREIGN_PARAMS = re.compile(r"^(cjevent|cjdata|irclickid|ranmid|raneaid|ransiteid|awc|irgwc|clickid|affid|gclid|fbclid|utm_[a-z]+)$", re.I)
+# 아마존에서만 지우는 것: 다른 쇼핑몰에선 'tag' 가 상품 구분에 쓰일 수 있다
+_AMAZON_PARAMS = {"tag", "linkcode", "ascsubtag"}
+_AMAZON_HOST = re.compile(r"(^|\.)amazon\.[a-z.]+$")
+# 주소만 봐서는 도착지를 알 수 없는 짧은 링크
+_SHORT_HOSTS = {"bit.ly", "tinyurl.com", "amzn.to", "a.co", "rstyle.me", "shopstyle.it", "howl.me"}
+
+
+def is_short(url: str) -> bool:
+    return (urllib.parse.urlsplit(url).hostname or "").lower() in _SHORT_HOSTS
+
+
+def expand(url: str, timeout: float = 10) -> str:
+    """짧은 링크를 따라가 도착 주소를 돌려준다. 짧은 링크가 아니거나 못 따라가면 원래 주소 그대로."""
+    if not is_short(url):
+        return url
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with netguard.urlopen(req, timeout=timeout) as r:
+            return r.geturl()
+    except urllib.error.HTTPError as e:     # 도착한 쇼핑몰이 접속을 막아도 주소는 알 수 있다
+        return e.geturl() or url
+    except (OSError, ValueError):
+        return url
 
 
 def strip_foreign(url: str) -> str:
@@ -83,6 +111,8 @@ def strip_foreign(url: str) -> str:
         url = inner
     u = urllib.parse.urlsplit(url)
     q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True) if not _FOREIGN_PARAMS.match(k)]
+    if _AMAZON_HOST.search((u.hostname or "").lower()):
+        q = [(k, v) for k, v in q if k.lower() not in _AMAZON_PARAMS]
     return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
 
 
