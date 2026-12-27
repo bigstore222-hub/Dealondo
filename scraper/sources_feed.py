@@ -18,6 +18,7 @@ sources_feed.py — 제휴 상품피드 수집 (봇차단 사이트 합법 우�
   승인 전에는 파일이 비어 있어도 되고, 이 소스는 조용히 0건을 반환한다.
 """
 from __future__ import annotations
+import netguard
 import csv
 import io
 import os
@@ -141,8 +142,8 @@ def _load_config() -> list[dict]:
 
 def _fetch(url: str, timeout: int = 30) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
+    with netguard.urlopen(req, timeout=timeout) as r:
+        raw = netguard.read_limited(r, 50_000_000)   # 제휴 피드는 상품 목록이라 크다
     # 피드는 UTF-8이 대부분이나, 간혹 latin-1. 관대하게 디코드.
     for enc in ("utf-8", "latin-1"):
         try:

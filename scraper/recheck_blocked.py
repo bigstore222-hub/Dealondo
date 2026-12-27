@@ -20,6 +20,7 @@ robots.txt 를 읽는 것 자체는 '규칙을 확인하는' 정상적인 행위
 실행: 8_차단사이트재점검.bat
 """
 from __future__ import annotations
+import netguard
 import csv, os, sys, urllib.request, urllib.robotparser
 from concurrent.futures import ThreadPoolExecutor
 
@@ -40,8 +41,8 @@ def fetch_robots_http(domain: str, timeout: int = 12) -> str | None:
         req = urllib.request.Request(base_url(domain) + "/robots.txt",
                                      headers={"User-Agent": BROWSER_UA,
                                               "Accept": "text/plain,*/*"})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read().decode("utf-8", "replace")
+        with netguard.urlopen(req, timeout=timeout) as r:
+            return netguard.read_limited(r).decode("utf-8", "replace")
     except Exception:
         return None
 

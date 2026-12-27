@@ -22,6 +22,7 @@ info_posts.py — 정보 글 자동 게시 (스레드 @deal_ondo)
 환경변수: INFO_POSTS=0 이면 전부 끔. INFO_REPOST_MIN(기본 50), INFO_REPOST_DAYS(기본 21).
 """
 from __future__ import annotations
+import netguard
 import datetime as dt, hashlib, html, json, os, re, urllib.request
 from pathlib import Path
 import polite
@@ -495,7 +496,7 @@ def render_card(card: dict, out: Path) -> None:
 def _url_ok(u: str) -> bool:
     try:
         req = urllib.request.Request(u, method="GET", headers={"Range": "bytes=0-512", "User-Agent": polite.UA})
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with netguard.urlopen(req, timeout=10) as r:
             return r.status in (200, 206) and (r.headers.get("Content-Type") or "").startswith("image/")
     except Exception:
         return False
