@@ -57,11 +57,26 @@ class Used(unittest.TestCase):
         self.assertTrue(d.reject_reason.startswith("H5"), d.reject_reason)
 
     def test_penalty_and_idempotent(self):
-        new = fe.score_deal(deal("Bose TV Speaker $150 + Free Shipping"))
-        used = fe.score_deal(deal("Cert Refurb: Bose TV Speaker $150 + Free Shipping"))
+        new = fe.score_deal(deal("Bose TV Speaker $250 + Free Shipping", price_current=250.0, price_list=500.0))
+        used = fe.score_deal(deal("Cert Refurb: Bose TV Speaker $250 + Free Shipping", price_current=250.0,
+                                  price_list=500.0))
         self.assertEqual(new.score - used.score, fe.USED_PENALTY)
         first = used.score
         self.assertEqual(fe.score_deal(used).score, first)
+
+    def test_duty_free_refurb_like_new(self):
+        new = fe.score_deal(deal("Bose TV Speaker $150 + Free Shipping"))
+        used = fe.score_deal(deal("Cert Refurb: Bose TV Speaker $150 + Free Shipping"))
+        self.assertEqual(new.score, used.score)
+        # 면세 가격대는 30% 할인도 통과, 면세 초과는 40% 미만이면 탈락
+        ok = fe.score_deal(deal("Cert Refurb: Bose TV Speaker $140", price_current=140.0, price_list=200.0))
+        self.assertTrue(ok.passed_hard_filter, ok.reject_reason)
+        # 무선기기는 $150 이 한도
+        self.assertFalse(fe.duty_free_used(deal("Refurb: Bose Bluetooth Speaker", price_current=180.0)))
+        row = {"title": "Cert Refurb: Bose TV Speaker", "brand": "Bose", "price_current": 140.0,
+               "discount_pct": 30.0, "score": 80, "urgency": "HOT"}
+        self.assertTrue(fe.penalize_used_row(row))
+        self.assertEqual(row["score"], 80)
 
     def test_old_board_row(self):
         row = {"source": "slickdeals:ebay.com", "title": "Cert Refurb: Bose TV Speaker $149.99", "brand": "Bose",

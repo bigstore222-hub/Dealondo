@@ -119,7 +119,7 @@ def unbuyable_reason(title: str) -> str:
 
 # 리퍼·중고. 제목의 'Refurb'(줄임말)·'Restored'(월마트 리퍼 표기)도 잡는다(12/28: "Cert Refurb: Bose …" 가 신품 취급)
 _USED_TITLE = re.compile(r"\brefurb(?:ished)?\b|\brestored\b|\brenewed\b|\bopen[- ]?box\b|\bpre-?owned\b|\(used\b", re.I)
-# H5 를 통과한 리퍼·중고의 감점 — 같은 조건이면 새 상품이 위에 오게 한다(반품·보증 질문이 잦다)
+# 면세 한도를 넘는 리퍼·중고의 감점. 면세 가격대 리퍼는 새 상품처럼 본다(12/28 운영자: 직구에서 많이 사는 좋은 딜)
 USED_PENALTY = int(os.environ.get("RADAR_USED_PENALTY", "8"))
 
 
@@ -297,13 +297,24 @@ def compute_discount_pct(deal: Deal) -> Optional[float]:
 # ---------------------------------------------------------------------------
 # 2단계. 하드필터 — 하나라도 걸리면 탈락 (H1~H5)
 # ---------------------------------------------------------------------------
+def duty_free_used(deal: Deal) -> bool:
+    """면세 한도 안의 리퍼·중고인가(미국발 $200, 무선기기 $150)."""
+    p = deal.price_current
+    if not p or p <= 0 or (deal.currency or "USD") != "USD":
+        return False
+    limit = T["dutyfree_limit_wireless_usd"] if _WIRELESS_FE.search(f"{deal.brand} {deal.title}") else T["dutyfree_limit_usd"]
+    return p <= limit
+
+
 def used_reject(deal: Deal) -> str:
     """H5: 리퍼·중고의 할인 문턱. 못 넘으면 사유, 넘으면 ''."""
     pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
     # 2026-11-20: 알려진 브랜드의 공식 리퍼(시티즌·보스·소니·에이서 등)는 40%부터 — 운영자가 자주 고른 유형
     known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
     floor_ = 40 if known else 60
-    return "" if pct and pct >= floor_ else f"H5: 리퍼/중고 ({floor_}% 미만 할인)"
+    if duty_free_used(deal):
+        floor_ = MIN_PUBLISH_DISCOUNT      # 면세 가격대는 일반 딜과 같은 문턱(H8)
+    return "" if pct and pct >= floor_ else f"H5: 리퍼/중고 ({floor_:.0f}% 미만 할인)"
 
 
 def penalize_used_row(row: dict) -> bool:
@@ -313,12 +324,14 @@ def penalize_used_row(row: dict) -> bool:
              title=row.get("title") or "", brand=row.get("brand") or "",
              price_current=row.get("price_current"), price_list=row.get("price_list"),
              price_baseline=row.get("price_baseline"), discount_pct=row.get("discount_pct"),
-             is_refurbished=bool(row.get("is_refurbished")))
+             is_refurbished=bool(row.get("is_refurbished")), currency=row.get("currency") or "USD")
     breakdown = dict(row.get("score_breakdown") or {})
     if not is_used(d) or "used" in breakdown:
         return True
     if used_reject(d):
         return False
+    if duty_free_used(d):
+        return True
     d.score = max(0, (row.get("score") or 0) - USED_PENALTY)
     breakdown["used"] = f"리퍼·중고 −{USED_PENALTY}"
     row.update(score=d.score, urgency=classify_urgency(d), score_breakdown=breakdown)
@@ -861,7 +874,7 @@ def score_deal(deal: Deal) -> Deal:
             deal.score = max(0, deal.score - 10)
             deal.score_breakdown["reddit"] = f"레딧 과거 ${rl} 보다 비쌈 −10"
 
-    if is_used(deal):
+    if is_used(deal) and not duty_free_used(deal):
         deal.score = max(0, deal.score - USED_PENALTY)
         deal.score_breakdown["used"] = f"리퍼·중고 −{USED_PENALTY}"
 
