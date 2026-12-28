@@ -947,11 +947,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-26T09:01:37+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-26T09:06:35+09:00",
    "updates": 4,
    "errors": []
@@ -1143,6 +1138,11 @@
   },
   {
    "at": "2026-12-28T12:01:40+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-28T12:11:45+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1675,6 +1675,14 @@
     "id": "Q04",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhcznUECcvn",
+    "error": ""
+   },
+   "2026-12-28-lunch": {
+    "tries": 1,
+    "at": "2026-12-28T12:10:22+09:00",
+    "id": "D202612281210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhegVZ8iYy6",
     "error": ""
    }
   },
@@ -2209,6 +2217,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhcznUECcvn",
     "first_line": "직구 고수들이 처음엔 안 알려주는 것, 딱 하나만 적어주세요."
+   },
+   {
+    "at": "2026-12-28T12:10:22+09:00",
+    "id": "D202612281210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhegVZ8iYy6",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
  },
