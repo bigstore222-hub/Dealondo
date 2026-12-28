@@ -540,6 +540,7 @@
   "pickup_hard": "\\bin[- ]?store only\\b|\\bpick[- ]?up only\\b|\\bb&m\\b",
   "pickup_soft": "\\bfree (?:in[- ]?)?(?:store |curbside )?pick[- ]?up\\b|\\bselect [\\w' ]{0,30}?stores?\\b",
   "ships": "\\bfree (?:\\w+ )?ship|\\bship(?:ping|ped)\\b|\\bs ?[&/] ?h\\b|\\bfs\\b|\\bdelivery\\b|\\bor (?:free )?on \\$",
+  "eligibility": "\\bepp\\b|\\bedu (?:discount|pricing|store|offer)\\b",
   "paid_member": "\\b(?:costco|sam'?s club|bj'?s(?: wholesale)?|walmart\\+|walmart plus)(?: plus)? members?\\b|\\bmy best buy (?:plus|total)\\b",
   "member_ship_perk": "(?:ship\\w*|s ?[&/] ?h) (?:for|w/|with) [\\w+'’ ]{0,20}?members?\\b",
   "sd_category": "(?<!kitchen )\\btools?\\b|automotive|car care|\\btires\\b|motor oil|home improvement|plumbing|lawn|\\bgarden|grocer|\\bfood\\b(?! processor)|snacks?\\b|beverages?|candy|soups|sauces|pantry|household|cleaning|laundry|paper (products|towels)|toilet paper|health care|vitamins?|supplements?|personal care|beauty|skin ?care|makeup|cosmetic|hair care|oral care|pharmacy|medicine|\\bpets?\\b|\\bdogs?\\b|\\bcats?\\b|\\bbooks?\\b|\\bebooks?|magazines?|movies|\\bmusic\\b|software|gift cards?|digital (games?|downloads?|content)|\\bapps?\\b|office supplies|shooting|hunting|ammunition|firearm|security camera|home security|^video games$|^ps5$|^ps4$|nintendo switch$|^xbox|video game consoles|blu-?ray|\\bdvd\\b|laptops?|desktop computers?|smartphones?|\\btvs?\\b|television|portable power station|3d printer|flashlight",
