@@ -11,6 +11,7 @@ BLOCK = [
     "PETLIBRO Scout 1080p Pan-Tilt Smart AI Pet Security Camera (Coffee) $24 + Free Store Pickup at Best Buy",
     "Select Micro Center Stores: Apple Mac Studio Desktop $2800 + Free Pickup",
     "Select Costco Stores: COSCO 5-in-1 Convertible Hand Truck $120 (In-Store Only)",
+    "Samsung EDU/EPP Galaxy buds 4 and a free case $78.66",
     "Costco Members: TOTO Washlet KC2 Electronic Bidet Seat $270 + Free S&H",
     "BJ's Wholesale Members: Select Ice Cream Products From $8 + Free Pickup on Orders $50+",
 ]

@@ -105,6 +105,7 @@ _PICKUP_SOFT = rules.rx(R["excluded"]["pickup_soft"])
 _SHIPS = rules.rx(R["excluded"]["ships"])
 _PAID_MEMBER = rules.rx(R["excluded"]["paid_member"])
 _MEMBER_SHIP_PERK = rules.rx(R["excluded"]["member_ship_perk"])
+_ELIGIBILITY = rules.rx(R["excluded"]["eligibility"])   # 학생·임직원 전용가(삼성 EDU/EPP 등)
 
 
 def unbuyable_reason(title: str) -> str:
@@ -114,6 +115,8 @@ def unbuyable_reason(title: str) -> str:
         return "매장 픽업 전용"
     if _PAID_MEMBER.search(_MEMBER_SHIP_PERK.sub(" ", t)):
         return "유료 회원 전용"
+    if _ELIGIBILITY.search(t):
+        return "학생·임직원 자격 전용"
     return ""
 
 
