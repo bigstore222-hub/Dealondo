@@ -662,6 +662,10 @@ def write_board(all_deals: list) -> None:
             key = _deal_id(row)
             if key in merged:
                 continue                      # 이번 수집분이 최신이므로 우선
+            sig = row.get("signals") or {}
+            if row.get("country", "US") != "JP" and not sig.get("editor_pick") \
+                    and fe.unbuyable_reason(row.get("title") or ""):
+                continue                      # 필터 도입 전에 올라간 픽업·회원 전용 딜을 내린다
             seen = row.get("last_seen") or row.get("detected_at", "")
             if _age_hours(now, seen) <= BOARD_TTL_HOURS:
                 merged[key] = row

@@ -97,6 +97,35 @@ TRAVEL_TITLE = re.compile(
     r"\bvacation packages?\b|\bresort stays?\b", re.I)
 AGGREGATOR_SOURCES = tuple(R["aggregator_sources"])
 
+# 직구가 안 되는 딜 (2026-12-28): 매장 픽업 전용 · 유료 회원 전용.
+#   실측: "… $13.46 + Free Pickup @ Macy's" 가 83점으로 딜보드 1위, Costco 회원 전용 딜이 82점.
+#   제목에 배송 표현(Free Shipping, S&H, or on $X …)이 같이 있으면 남긴다. Prime·무료 회원은 대상이 아니다.
+_PICKUP_HARD = rules.rx(R["excluded"]["pickup_hard"])
+_PICKUP_SOFT = rules.rx(R["excluded"]["pickup_soft"])
+_SHIPS = rules.rx(R["excluded"]["ships"])
+_PAID_MEMBER = rules.rx(R["excluded"]["paid_member"])
+_MEMBER_SHIP_PERK = rules.rx(R["excluded"]["member_ship_perk"])
+
+
+def unbuyable_reason(title: str) -> str:
+    """제목만으로 직구가 안 된다고 판단되면 사유, 아니면 ''."""
+    t = title or ""
+    if _PICKUP_HARD.search(t) or (_PICKUP_SOFT.search(t) and not _SHIPS.search(t)):
+        return "매장 픽업 전용"
+    if _PAID_MEMBER.search(_MEMBER_SHIP_PERK.sub(" ", t)):
+        return "유료 회원 전용"
+    return ""
+
+
+# 리퍼·중고. 제목의 'Refurb'(줄임말)·'Restored'(월마트 리퍼 표기)도 잡는다(12/28: "Cert Refurb: Bose …" 가 신품 취급)
+_USED_TITLE = re.compile(r"\brefurb(?:ished)?\b|\brestored\b|\brenewed\b|\bopen[- ]?box\b|\bpre-?owned\b|\(used\b", re.I)
+# H5 를 통과한 리퍼·중고의 감점 — 같은 조건이면 새 상품이 위에 오게 한다(반품·보증 질문이 잦다)
+USED_PENALTY = int(os.environ.get("RADAR_USED_PENALTY", "8"))
+
+
+def is_used(deal) -> bool:
+    return deal.is_refurbished or bool(_USED_TITLE.search(deal.title or ""))
+
 # 발행 최소 실질 할인(H8). 이 미만은 카테고리 불문 '핫딜'이 아니다.
 # 예외: 강한 코드딜(50%+)·큐레이션 유명브랜드·역대최저가.
 # 사용자 방침: 5~20%대 저할인 잡음을 근본 차단.
@@ -273,6 +302,11 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
     if TRAVEL_TITLE.search(deal.title or ""):
         return False, "H0: 항공권·숙박 등 여행 상품(직구 대상 아님)"
 
+    # H13: 매장 픽업·유료 회원 전용 — 직구로 살 수 없다
+    why = unbuyable_reason(deal.title)
+    if why:
+        return False, f"H13: {why}"
+
     # H1: 한국 직배송 불가 + 배대지 불가
     if not deal.ships_to_kr and not deal.forwarding_ok:
         return False, "H1: 한국 직배송/배대지 모두 불가"
@@ -306,10 +340,7 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
     # 파서가 is_refurbished를 못 채운 경우가 많다(슬릭딜 RSS 등). 제목에서도 감지한다.
     #   예) "(Used) Backbone Mobile Gaming Controller" → 중고. 8% 할인이면 배제.
     #   'used'는 "(used" 형태로만 잡아 'widely used' 같은 오탐을 피한다.
-    _t = (deal.title or "").lower()
-    _is_used = deal.is_refurbished or bool(re.search(
-        r"\brefurbished\b|\brenewed\b|\bopen[- ]?box\b|\bpre-?owned\b|\(used\b", _t))
-    if _is_used:
+    if is_used(deal):
         pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
         # 2026-11-20: 알려진 브랜드의 공식 리퍼(시티즌·보스·소니·에이서 등)는 40%부터 — 운영자가 자주 고른 유형
         known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
@@ -804,6 +835,10 @@ def score_deal(deal: Deal) -> Deal:
         elif deal.price_current > rl * 1.25:
             deal.score = max(0, deal.score - 10)
             deal.score_breakdown["reddit"] = f"레딧 과거 ${rl} 보다 비쌈 −10"
+
+    if is_used(deal):
+        deal.score = max(0, deal.score - USED_PENALTY)
+        deal.score_breakdown["used"] = f"리퍼·중고 −{USED_PENALTY}"
 
     if code_cap and deal.score > CODE_CAP_UNVERIFIED:
         deal.score = CODE_CAP_UNVERIFIED
