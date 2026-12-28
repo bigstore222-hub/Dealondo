@@ -666,6 +666,9 @@ def write_board(all_deals: list) -> None:
             if row.get("country", "US") != "JP" and not sig.get("editor_pick") \
                     and fe.unbuyable_reason(row.get("title") or ""):
                 continue                      # 필터 도입 전에 올라간 픽업·회원 전용 딜을 내린다
+            if row.get("country", "US") != "JP" and not sig.get("editor_pick") \
+                    and not fe.penalize_used_row(row):
+                continue                      # 감점 도입 전 리퍼: 감점하고, 기준 미달이면 내린다
             seen = row.get("last_seen") or row.get("detected_at", "")
             if _age_hours(now, seen) <= BOARD_TTL_HOURS:
                 merged[key] = row

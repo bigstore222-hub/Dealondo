@@ -297,6 +297,34 @@ def compute_discount_pct(deal: Deal) -> Optional[float]:
 # ---------------------------------------------------------------------------
 # 2단계. 하드필터 — 하나라도 걸리면 탈락 (H1~H5)
 # ---------------------------------------------------------------------------
+def used_reject(deal: Deal) -> str:
+    """H5: 리퍼·중고의 할인 문턱. 못 넘으면 사유, 넘으면 ''."""
+    pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
+    # 2026-11-20: 알려진 브랜드의 공식 리퍼(시티즌·보스·소니·에이서 등)는 40%부터 — 운영자가 자주 고른 유형
+    known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
+    floor_ = 40 if known else 60
+    return "" if pct and pct >= floor_ else f"H5: 리퍼/중고 ({floor_}% 미만 할인)"
+
+
+def penalize_used_row(row: dict) -> bool:
+    """감점 도입 전에 딜보드에 올라간 리퍼·중고 행을 다시 채점한다. False 면 내려야 하는 행.
+    다른 점수 항목은 그대로 두고 H5 문턱과 감점만 적용한다. 이미 감점한 행은 건드리지 않는다."""
+    d = Deal(source=row.get("source") or "", source_tier=row.get("source_tier") or "T2", url=row.get("url") or "",
+             title=row.get("title") or "", brand=row.get("brand") or "",
+             price_current=row.get("price_current"), price_list=row.get("price_list"),
+             price_baseline=row.get("price_baseline"), discount_pct=row.get("discount_pct"),
+             is_refurbished=bool(row.get("is_refurbished")))
+    breakdown = dict(row.get("score_breakdown") or {})
+    if not is_used(d) or "used" in breakdown:
+        return True
+    if used_reject(d):
+        return False
+    d.score = max(0, (row.get("score") or 0) - USED_PENALTY)
+    breakdown["used"] = f"리퍼·중고 −{USED_PENALTY}"
+    row.update(score=d.score, urgency=classify_urgency(d), score_breakdown=breakdown)
+    return bool(row["urgency"])
+
+
 def hard_filter(deal: Deal) -> tuple[bool, str]:
     # H0: 항공권·숙박 등 배송되는 물건이 아닌 딜
     if TRAVEL_TITLE.search(deal.title or ""):
@@ -341,12 +369,9 @@ def hard_filter(deal: Deal) -> tuple[bool, str]:
     #   예) "(Used) Backbone Mobile Gaming Controller" → 중고. 8% 할인이면 배제.
     #   'used'는 "(used" 형태로만 잡아 'widely used' 같은 오탐을 피한다.
     if is_used(deal):
-        pct = deal.discount_pct if deal.discount_pct is not None else compute_discount_pct(deal)
-        # 2026-11-20: 알려진 브랜드의 공식 리퍼(시티즌·보스·소니·에이서 등)는 40%부터 — 운영자가 자주 고른 유형
-        known = brands.tier(deal.brand) != "unknown" or bool(brands.tech_brand(f"{deal.brand} {deal.title}"))
-        floor_ = 40 if known else 60
-        if not (pct and pct >= floor_):
-            return False, f"H5: 리퍼/중고 ({floor_}% 미만 할인)"
+        why = used_reject(deal)
+        if why:
+            return False, why
 
     # H6: 신규가입·개인 전용 코드에 기반한 딜은 발행하지 않는다.
     #

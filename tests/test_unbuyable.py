@@ -63,6 +63,18 @@ class Used(unittest.TestCase):
         first = used.score
         self.assertEqual(fe.score_deal(used).score, first)
 
+    def test_old_board_row(self):
+        row = {"source": "slickdeals:ebay.com", "title": "Cert Refurb: Bose TV Speaker $149.99", "brand": "Bose",
+               "discount_pct": 46.0, "score": 80, "urgency": "HOT", "score_breakdown": {"category": 10}}
+        self.assertTrue(fe.penalize_used_row(row))
+        self.assertEqual((row["score"], row["urgency"]), (72, "HOT"))
+        self.assertTrue(fe.penalize_used_row(row))          # 두 번 깎지 않는다
+        self.assertEqual(row["score"], 72)
+        self.assertFalse(fe.penalize_used_row(dict(row, score_breakdown={}, discount_pct=None)))
+        new = {"title": "Bose TV Speaker", "score": 80, "urgency": "HOT"}
+        self.assertTrue(fe.penalize_used_row(new))
+        self.assertEqual(new["score"], 80)
+
 
 if __name__ == "__main__":
     unittest.main()
