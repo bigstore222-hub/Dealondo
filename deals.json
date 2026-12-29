@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:57:07.317784+00:00",
+  "generated_at": "2026-12-29T13:02:30.191297+00:00",
   "count": 172,
   "deals": [
     {
@@ -1440,7 +1440,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-29T12:57:07.317784+00:00",
+      "last_seen": "2026-12-29T13:02:30.191297+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1528,7 +1528,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-29T12:57:07.317784+00:00",
+      "last_seen": "2026-12-29T13:02:30.191297+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1612,7 +1612,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-29T12:57:07.317784+00:00",
+      "last_seen": "2026-12-29T13:02:30.191297+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6452,7 +6452,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T17:17:55.000117+00:00",
-      "last_seen": "2026-12-29T12:57:07.317784+00:00",
+      "last_seen": "2026-12-29T13:02:30.191297+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8689,7 +8689,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-27T00:30:37+09:00",
-      "last_seen": "2026-12-29T12:57:07.317784+00:00",
+      "last_seen": "2026-12-29T13:02:30.191297+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15680,7 +15680,6 @@
     },
     "recent_gaps_min": [
       10,
-      10,
       8,
       4,
       7,
@@ -15708,7 +15707,8 @@
       4,
       3,
       11,
-      3
+      3,
+      5
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15719,12 +15719,6 @@
       "at": "2026-12-29T12:57:06+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2026-12-29T12:52:34+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "slickdeals_rss": {
         "at": "2026-12-29T12:52:45+00:00",
         "ok": true,
@@ -15747,6 +15741,12 @@
         "at": "2026-12-29T12:54:07+00:00",
         "ok": true,
         "n": 21,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-29T12:52:34+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T2": {
