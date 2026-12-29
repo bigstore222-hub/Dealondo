@@ -827,11 +827,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-26T18:39:05+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-26T18:48:04+09:00",
    "updates": 2,
    "errors": []
@@ -1023,6 +1018,11 @@
   },
   {
    "at": "2026-12-29T12:01:52+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-29T12:11:34+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1571,6 +1571,14 @@
     "id": "L18",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhfYZ1HCTvk",
+    "error": ""
+   },
+   "2026-12-29-lunch": {
+    "tries": 1,
+    "at": "2026-12-29T12:10:13+09:00",
+    "id": "D202612291210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhhFHMfCTF9",
     "error": ""
    }
   },
@@ -2121,6 +2129,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/DhfYZ1HCTvk",
     "first_line": "1월에 생일이 있다면, 직구 전에 통관부호부터 확인하세요."
+   },
+   {
+    "at": "2026-12-29T12:10:13+09:00",
+    "id": "D202612291210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhhFHMfCTF9",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
