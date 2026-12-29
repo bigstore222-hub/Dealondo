@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:54:47.011530+00:00",
+  "generated_at": "2026-12-29T09:02:30.820244+00:00",
   "count": 178,
   "deals": [
     {
@@ -1629,7 +1629,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-29T08:54:47.011530+00:00",
+      "last_seen": "2026-12-29T09:02:30.820244+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1717,7 +1717,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-29T08:54:47.011530+00:00",
+      "last_seen": "2026-12-29T09:02:30.820244+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6448,7 +6448,7 @@
       "forwarding_ok": true,
       "krw_effective": 19260,
       "kr_lowest_price": null,
-      "stock_status": "in_stock",
+      "stock_status": "low",
       "is_refurbished": false,
       "expires_at": null,
       "collection_method": "scrape",
@@ -6490,8 +6490,8 @@
       "kr_price_source": "",
       "badge": "",
       "obs_n": 1069,
-      "stock_signal": "",
-      "watch_at": "2026-12-29T06:54:04+00:00",
+      "stock_signal": "Only 5 left",
+      "watch_at": "2026-12-29T09:02:31+00:00",
       "title_kr": "샘 에델만 Olana Flower",
       "id": "878f8c427f",
       "history": [
@@ -6648,7 +6648,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T17:17:55.000117+00:00",
-      "last_seen": "2026-12-29T08:54:47.011530+00:00",
+      "last_seen": "2026-12-29T09:02:30.820244+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9057,7 +9057,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-27T00:30:37+09:00",
-      "last_seen": "2026-12-29T08:54:47.011530+00:00",
+      "last_seen": "2026-12-29T09:02:30.820244+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16213,7 +16213,8 @@
       10,
       4,
       6,
-      10
+      10,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -16224,12 +16225,6 @@
       "at": "2026-12-29T08:54:23+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2026-12-29T08:52:34+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "slickdeals_rss": {
         "at": "2026-12-29T08:52:41+00:00",
         "ok": true,
@@ -16252,6 +16247,12 @@
         "at": "2026-12-29T08:54:20+00:00",
         "ok": true,
         "n": 21,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-29T08:52:34+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T2": {
