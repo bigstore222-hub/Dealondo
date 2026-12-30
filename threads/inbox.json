@@ -405,7 +405,6 @@
   }
  },
  "done_updates": [
-  303763761,
   303763762,
   303763763,
   303763764,
@@ -833,11 +832,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-27T15:01:50+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-27T18:02:10+09:00",
    "updates": 0,
    "errors": []
@@ -1030,6 +1024,11 @@
   {
    "at": "2026-12-30T12:03:04+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2026-12-30T12:11:27+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -1593,6 +1592,14 @@
     "id": "D202612292020",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dhh9LhIiarV",
+    "error": ""
+   },
+   "2026-12-30-lunch": {
+    "tries": 1,
+    "at": "2026-12-30T12:10:04+09:00",
+    "id": "D202612301210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/Dhjp47UCd5p",
     "error": ""
    }
   },
@@ -2158,6 +2165,14 @@
     "type": "data",
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dhh9LhIiarV",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
+   },
+   {
+    "at": "2026-12-30T12:10:04+09:00",
+    "id": "D202612301210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/Dhjp47UCd5p",
     "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
