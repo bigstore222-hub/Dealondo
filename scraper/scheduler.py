@@ -509,6 +509,11 @@ EMAIL_MONITOR_HOURS = 72      # 메일 수집 기록을 이 시간만큼 남긴�
 EMAIL_MONITOR_MAX = 80
 
 
+def _made_up_price(source: str, list_price) -> bool:
+    """예전 뉴스레터 파서가 가격 없는 세일 공지에 붙인 가상 정가($100). 남아 있는 기록을 내린다(2026-12-31)."""
+    return list_price == 100.0 and not (source or "").startswith("slickdeals")
+
+
 def _email_monitor(all_deals: list, old: dict, now) -> dict:
     """
     메일(슬릭딜 알림·뉴스레터)로 들어온 딜을 '발행 여부와 탈락 사유'까지 남긴다.
@@ -549,7 +554,8 @@ def _email_monitor(all_deals: list, old: dict, now) -> dict:
             "last_seen": now.isoformat(timespec="seconds"),
         }
     recent = [r for r in rows.values()
-              if _age_hours(now, r.get("first_seen", "")) <= EMAIL_MONITOR_HOURS]
+              if _age_hours(now, r.get("first_seen", "")) <= EMAIL_MONITOR_HOURS
+              and not _made_up_price(r.get("source"), r.get("list_price"))]
     recent.sort(key=lambda r: r.get("first_seen", ""), reverse=True)
     recent = recent[:EMAIL_MONITOR_MAX]
     return {
@@ -669,6 +675,8 @@ def write_board(all_deals: list) -> None:
             if row.get("country", "US") != "JP" and not sig.get("editor_pick") \
                     and not fe.penalize_used_row(row):
                 continue                      # 감점 도입 전 리퍼: 감점하고, 기준 미달이면 내린다
+            if row.get("collection_method") == "email" and _made_up_price(row.get("source"), row.get("price_list")):
+                continue
             seen = row.get("last_seen") or row.get("detected_at", "")
             if _age_hours(now, seen) <= BOARD_TTL_HOURS:
                 merged[key] = row

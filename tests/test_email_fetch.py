@@ -140,3 +140,23 @@ def test_sd_alert_prefers_dedicated_account(monkeypatch):
     monkeypatch.delenv("RADAR_IMAP_SD_USER")
     SE.fetch_slickdeals_alert_deals()
     assert made == ["me@x", "nas@x"]
+
+
+def test_sale_notice_without_price_is_not_a_deal(monkeypatch):
+    # 2026-12-31: "get 50% off" 메일이 $100 -> $50 상품으로 딜보드에 올라갔다
+    msg = _mail("Amazon <x@amazon.com>", "limited time offer - get 50% off on your business purchases")
+    d = SE.parse_message(msg)
+    assert d.price_current is None and d.price_list is None
+    priced = email.message_from_string("From: x@macys.com\nSubject: 50% off\n\n$80 -> $40\n")
+    assert SE.parse_message(priced).price_current == 40
+
+    saved = []
+    monkeypatch.setattr(SE, "_save_codes", lambda d, m: saved.append(d.source))
+
+    class M(FakeIMAP):
+        def fetch(self, ids, what):
+            return "OK", [(b"1 (x", msg.as_bytes())]
+
+    monkeypatch.setattr(SE.imaplib, "IMAP4_SSL", lambda h, timeout=None: M(h))
+    assert SE._fetch_account("gmail", "h", "u", "p", 2, 10)[0] == []
+    assert saved == ["amazon.com"]          # 코드 저장은 그대로

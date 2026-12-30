@@ -301,12 +301,10 @@ def parse_message(msg) -> Deal | None:
     if pm:
         a, b = float(pm.group(1).replace(",", "")), float(pm.group(2).replace(",", ""))
         lst, cur = max(a, b), min(a, b)
-    else:
-        # 세일 공지형: 가상 가격으로 할인율만 표현 (점수 계산용)
-        lst, cur = 100.0, round(100 * (1 - pct / 100), 2)
+    # 가격 쌍이 없으면(세일 공지) 가격을 지어내지 않는다. 가격 없는 딜은 코드 저장에만 쓴다.
 
     # 정액 할인 코드($25 off 등)는 위 퍼센트 합성에 안 잡히므로 여기서 반영
-    if pc and pc.shareable and not pc.percent and pc.amount:
+    if cur and pc and pc.shareable and not pc.percent and pc.amount:
         cur = promocode.apply_to_price(cur, pc)
 
     date_hdr = msg.get("Date", "")
@@ -436,7 +434,8 @@ def _fetch_account(name: str, host: str, user: str, pw: str, days: int, limit: i
                 msg = email.message_from_bytes(part[1])
                 d = parse_message(msg)
                 if d:
-                    deals.append(d)
+                    if d.price_current:
+                        deals.append(d)
                     # 확보한 코드를 저장해 둔다.
                     # 이 코드는 나중에 같은 리테일러의 '크롤링 상품'에 적용되어
                     # 사이트 단위 공지가 상품 단위 실구매가로 바뀐다.
