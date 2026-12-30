@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T09:04:19.489164+00:00",
+  "generated_at": "2026-12-30T09:13:59.326771+00:00",
   "count": 186,
   "deals": [
     {
@@ -1289,7 +1289,7 @@
       "badge": "이력 부족",
       "obs_n": 137,
       "stock_signal": "",
-      "watch_at": "2026-12-30T08:37:49+00:00",
+      "watch_at": "2026-12-30T09:13:59+00:00",
       "title_kr": "어그 부츠",
       "id": "2f4cd581f5",
       "history": [
@@ -1768,7 +1768,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-30T09:04:19.489164+00:00",
+      "last_seen": "2026-12-30T09:13:59.326771+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1856,7 +1856,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-30T09:04:19.489164+00:00",
+      "last_seen": "2026-12-30T09:13:59.326771+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1940,7 +1940,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-30T09:04:19.489164+00:00",
+      "last_seen": "2026-12-30T09:13:59.326771+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7102,7 +7102,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T17:17:55.000117+00:00",
-      "last_seen": "2026-12-30T09:04:19.489164+00:00",
+      "last_seen": "2026-12-30T09:13:59.326771+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -9520,7 +9520,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-29T02:13:58.714980+00:00",
-      "last_seen": "2026-12-30T09:03:58.909984+00:00",
+      "last_seen": "2026-12-30T09:13:59.249586+00:00",
       "posted_at": "",
       "signals": {},
       "total_krw_min": 71879.0,
@@ -9533,7 +9533,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-30",
-      "checked_at": "2026-12-30T09:03:57+00:00",
+      "checked_at": "2026-12-30T09:13:57+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -9541,7 +9541,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 5009,
+      "obs_n": 5012,
       "stock_signal": "",
       "watch_at": "2026-12-30T07:04:29+00:00",
       "title_kr": "The Year-End Heat Sale Is HERE…",
@@ -12924,7 +12924,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-29T00:13:56.813260+00:00",
-      "last_seen": "2026-12-30T09:03:58.909984+00:00",
+      "last_seen": "2026-12-30T09:13:59.249586+00:00",
       "posted_at": "",
       "signals": {},
       "total_krw_min": 71879.0,
@@ -12937,7 +12937,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-30",
-      "checked_at": "2026-12-30T09:03:57+00:00",
+      "checked_at": "2026-12-30T09:13:57+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -12945,7 +12945,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 153,
+      "obs_n": 154,
       "stock_signal": "",
       "watch_at": "2026-12-30T07:14:07+00:00",
       "title_kr": "Have you shopped up to 60%…",
@@ -16954,7 +16954,7 @@
   "fx_jpy_krw": 8.184,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-30T09:02:34+00:00",
+      "T1": "2026-12-30T09:12:33+00:00",
       "T2": "2026-12-30T08:34:10+00:00",
       "T3": "2026-12-30T08:54:21+00:00",
       "T4": "2026-12-30T07:24:13+00:00"
@@ -16988,7 +16988,8 @@
       6,
       10,
       3,
-      7
+      7,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -16996,57 +16997,9 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-30T09:03:58+00:00"
+      "at": "2026-12-30T09:13:58+00:00"
     },
     "sources": {
-      "watchlist:T3": {
-        "at": "2026-12-30T08:57:01+00:00",
-        "ok": true,
-        "n": 104,
-        "err": ""
-      },
-      "shopify": {
-        "at": "2026-12-30T08:57:02+00:00",
-        "ok": true,
-        "n": 20,
-        "err": ""
-      },
-      "camelcamelcamel": {
-        "at": "2026-12-30T08:57:02+00:00",
-        "ok": true,
-        "n": 8,
-        "err": ""
-      },
-      "watchlist:T1": {
-        "at": "2026-12-30T09:02:38+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "slickdeals_rss": {
-        "at": "2026-12-30T09:02:45+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2026-12-30T09:02:46+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:gmail": {
-        "at": "2026-12-30T09:03:52+00:00",
-        "ok": true,
-        "n": 22,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2026-12-30T09:03:56+00:00",
-        "ok": true,
-        "n": 17,
-        "err": ""
-      },
       "watchlist:T2": {
         "at": "2026-12-30T08:34:25+00:00",
         "ok": true,
@@ -17075,6 +17028,54 @@
         "at": "2026-12-30T08:37:43+00:00",
         "ok": true,
         "n": 3,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-30T09:12:37+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2026-12-30T09:12:47+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2026-12-30T09:12:47+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2026-12-30T09:13:52+00:00",
+        "ok": true,
+        "n": 22,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2026-12-30T09:13:56+00:00",
+        "ok": true,
+        "n": 17,
+        "err": ""
+      },
+      "watchlist:T3": {
+        "at": "2026-12-30T08:57:01+00:00",
+        "ok": true,
+        "n": 104,
+        "err": ""
+      },
+      "shopify": {
+        "at": "2026-12-30T08:57:02+00:00",
+        "ok": true,
+        "n": 20,
+        "err": ""
+      },
+      "camelcamelcamel": {
+        "at": "2026-12-30T08:57:02+00:00",
+        "ok": true,
+        "n": 8,
         "err": ""
       },
       "watchlist:T4": {
@@ -17115,15 +17116,15 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-30T09:02:46+00:00",
+        "at": "2026-12-30T09:12:47+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-30T09:03:56+00:00",
+        "at": "2026-12-30T09:13:56+00:00",
         "state": "정상",
-        "mails": 187,
+        "mails": 188,
         "deals": 39
       },
       "imap_env_names": [
@@ -17151,7 +17152,7 @@
         "published": false,
         "reject_reason": "H8: 할인 15% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-30T08:14:02+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/08xArzXzVB7WMhYBCdX9SA~~/AAAHahA~/Gkb4zf4WILGbm3KYgY4ybYOcwW8kupoGkaqkuUJNEJW6pl7K59jN82HQZiu5fPYjg-qKF9pZ2R03-3Ntl8k4_ZJwoj-Eo26WHZk3V5kfvrYA8z9VNr9ksvKLHbMPpG12mm39DTZz3T6dxuDYwqg0G6wCCHrswER1RHjVY_NuI0Y~",
@@ -17166,7 +17167,7 @@
         "published": false,
         "reject_reason": "H8: 할인 15% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-30T08:14:02+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://click.email.bloomingdales.com/",
@@ -17181,7 +17182,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://click.emails.underarmour.com/",
@@ -17196,7 +17197,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.rei.com",
@@ -17211,7 +17212,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.saksfifthavenue.com",
@@ -17226,7 +17227,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://clicks.net-a-porter.com/f/a/SWVJ8XNqMOw-SIEgdqSYLA~~/AAAHahA~/Mjkge9T0-ZmqEBStVKt63M-DhuDpsD6Tl69FwPCBgKbKdDOvEm0DOWUVpZAmxarNE2XdSPag1HJE8ZcmQJQEzQuEaRHRp7m1zfbXkLi3u02vV1fvXjbUK02lDafw1L362_O-V1W_-5qSR_jKZqjJIqFbli85MY2U4F_A4A152WM~",
@@ -17241,7 +17242,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://clicks.mrporter.com/f/a/l-nHWFuw0q8qmOBmnzgDdA~~/AAAHahA~/Pf8_O_qR803W40v5o3Dr6vxqWM2alVsC2ulqE6sJQyBea_3RcFKelR_eGI7W9cwR2eVRa6YtO5fbx6KN1eqQYJGEve8BH3sYpRYcyhjyZ5o72BYf3M9ZNfZrlt0JFMNRWcEijRO-Nw2POxHcZHSBwA~~",
@@ -17256,7 +17257,7 @@
         "published": false,
         "reject_reason": "H8: 할인 15% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://click.email.bestsecret.com/",
@@ -17271,7 +17272,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://click.woot.com/f/a/7sqzC_mmpy4tSRxrU2PI9w~~/AAQRxRA~/-szkx0Fmkbtp0SORTZgo8wNV6wdLUFlfVmdrZGBbRIFGe4RqUZJG4cbJF84gspeOKmXADvrvZckUUQE4OBaWfF2VxX8zRpHoWKv1iJpjmHExvLYeX15Wzw5-NYYxciBNVNt6QBuMa_EYzbGDeXmSu2CGKcxEMBVL0-ULhYerRk4LTceuQ2LK2I3IBZRuTKAa3WDbDD66pSEl27A8yZUn9NDKUgrPgdiuUKOeyL5nwCTM4mk",
@@ -17286,7 +17287,7 @@
         "published": false,
         "reject_reason": "H8: 할인 20% < 25% (허접 할인 제외)",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.bloomingdales.com",
@@ -17301,7 +17302,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.eddiebauer.com/collections/clearance)",
@@ -17316,7 +17317,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.jomashop.com/)",
@@ -17331,7 +17332,7 @@
         "published": false,
         "reject_reason": "H7: Burberry 할인 15% < 40% (유명 브랜드 최소 할인)",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.nordstrom.com",
@@ -17346,7 +17347,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.shoepalace.com",
@@ -17361,7 +17362,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://www.eddiebauer.com/collections/sale)",
@@ -17376,7 +17377,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2026-12-30T07:14:07+00:00",
-        "last_seen": "2026-12-30T09:03:58+00:00"
+        "last_seen": "2026-12-30T09:13:59+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20597067",
