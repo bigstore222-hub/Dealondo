@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T01:22:34.463514+00:00",
+  "generated_at": "2026-12-30T01:22:51.512131+00:00",
   "count": 185,
   "deals": [
     {
@@ -1693,7 +1693,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-30T01:22:34.463514+00:00",
+      "last_seen": "2026-12-30T01:22:51.512131+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1781,7 +1781,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-30T01:22:34.463514+00:00",
+      "last_seen": "2026-12-30T01:22:51.512131+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1865,7 +1865,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-30T01:22:34.463514+00:00",
+      "last_seen": "2026-12-30T01:22:51.512131+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7502,7 +7502,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T17:17:55.000117+00:00",
-      "last_seen": "2026-12-30T01:22:34.463514+00:00",
+      "last_seen": "2026-12-30T01:22:51.512131+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16956,7 +16956,6 @@
       "T4": "2026-12-30T01:19:18+00:00"
     },
     "recent_gaps_min": [
-      4,
       8,
       3,
       7,
@@ -16996,12 +16995,6 @@
       "at": "2026-12-30T01:19:00+00:00"
     },
     "sources": {
-      "email:sd_alert": {
-        "at": "2026-12-30T01:12:48+00:00",
-        "ok": true,
-        "n": 128,
-        "err": ""
-      },
       "email:gmail": {
         "at": "2026-12-30T01:14:40+00:00",
         "ok": true,
@@ -17024,6 +17017,12 @@
         "at": "2026-12-30T01:12:44+00:00",
         "ok": true,
         "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2026-12-30T01:12:48+00:00",
+        "ok": true,
+        "n": 128,
         "err": ""
       },
       "watchlist:T2": {
