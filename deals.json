@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:24:10.865522+00:00",
+  "generated_at": "2026-12-31T21:34:02.422276+00:00",
   "count": 184,
   "deals": [
     {
@@ -1276,7 +1276,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2026-12-31T21:24:10.865522+00:00",
+      "last_seen": "2026-12-31T21:34:02.422276+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1367,7 +1367,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-31T21:24:10.865522+00:00",
+      "last_seen": "2026-12-31T21:34:02.422276+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1876,7 +1876,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-31T21:24:10.865522+00:00",
+      "last_seen": "2026-12-31T21:34:02.422276+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1964,7 +1964,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-31T21:24:10.865522+00:00",
+      "last_seen": "2026-12-31T21:34:02.422276+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3232,16 +3232,16 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-31T21:14:01.275942+00:00",
-      "last_seen": "2026-12-31T21:24:02.382907+00:00",
+      "last_seen": "2026-12-31T21:34:02.358759+00:00",
       "posted_at": "2026-12-31T20:41:08+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": false,
-        "sd_age_min": 43,
+        "sd_age_min": 53,
         "sd_votes": 22,
-        "sd_velocity": 30.8,
+        "sd_velocity": 25.0,
         "sd_fp_min": 33,
         "code_grade": "A",
         "code_why": "코드 적용 후 60% · 알려진 브랜드 · 미국 커뮤니티 추천 22"
@@ -3256,7 +3256,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-31",
-      "checked_at": "2026-12-31T21:24:01+00:00",
+      "checked_at": "2026-12-31T21:34:01+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -3264,7 +3264,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 1,
+      "obs_n": 2,
       "title_kr": "여성용 재킷",
       "id": "144ed8f56c",
       "history": [
@@ -16373,7 +16373,7 @@
   "fx_jpy_krw": 8.207,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-31T21:22:34+00:00",
+      "T1": "2026-12-31T21:32:34+00:00",
       "T2": "2026-12-31T21:14:18+00:00",
       "T3": "2026-12-31T19:34:27+00:00",
       "T4": "2026-12-31T20:24:12+00:00"
@@ -16407,7 +16407,8 @@
       10,
       10,
       4,
-      6
+      6,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -16415,35 +16416,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-31T21:24:01+00:00"
+      "at": "2026-12-31T21:34:01+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-31T21:22:39+00:00",
+        "at": "2026-12-31T21:32:38+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-31T21:22:47+00:00",
+        "at": "2026-12-31T21:32:46+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-31T21:22:48+00:00",
+        "at": "2026-12-31T21:32:47+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-31T21:23:55+00:00",
+        "at": "2026-12-31T21:33:54+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2026-12-31T21:23:59+00:00",
+        "at": "2026-12-31T21:33:59+00:00",
         "ok": true,
         "n": 0,
         "err": ""
@@ -16534,13 +16535,13 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-31T21:22:48+00:00",
+        "at": "2026-12-31T21:32:47+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-31T21:23:59+00:00",
+        "at": "2026-12-31T21:33:59+00:00",
         "state": "정상",
         "mails": 214,
         "deals": 0
