@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:34:18.752312+00:00",
+  "generated_at": "2026-12-31T23:44:04.510383+00:00",
   "count": 184,
   "deals": [
     {
@@ -1275,7 +1275,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2026-12-31T23:34:18.752312+00:00",
+      "last_seen": "2026-12-31T23:44:04.510383+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1366,7 +1366,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-31T23:34:18.752312+00:00",
+      "last_seen": "2026-12-31T23:44:04.510383+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1875,7 +1875,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-31T23:34:18.752312+00:00",
+      "last_seen": "2026-12-31T23:44:04.510383+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1963,7 +1963,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-31T23:34:18.752312+00:00",
+      "last_seen": "2026-12-31T23:44:04.510383+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4967,7 +4967,7 @@
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 27,
+      "community_votes": 28,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
@@ -4992,23 +4992,23 @@
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화",
         "code_deal": "코드 있음 · 가산 없음(코드 적용 후 40%)",
-        "slickdeals": "Hot Deals 급상승 27표/70분 → 하한 74",
+        "slickdeals": "Hot Deals 급상승 28표/80분 → 하한 74",
         "frontpage": "+6"
       },
       "passed_hard_filter": true,
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-31T17:33:56.923825+00:00",
-      "last_seen": "2026-12-31T23:34:06.423273+00:00",
+      "last_seen": "2026-12-31T23:44:04.478099+00:00",
       "posted_at": "2026-12-31T22:23:58+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 70,
-        "sd_votes": 27,
-        "sd_velocity": 23.1,
+        "sd_age_min": 80,
+        "sd_votes": 28,
+        "sd_velocity": 21.0,
         "sd_fp_min": 40,
         "code_grade": "",
         "code_why": "코드 적용 후 40%"
@@ -5021,7 +5021,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-31",
-      "checked_at": "2026-12-31T23:34:05+00:00",
+      "checked_at": "2026-12-31T23:44:04+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -5029,7 +5029,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 7,
+      "obs_n": 8,
       "title_kr": "머렐 남성용 운동화",
       "id": "97cdce7a22",
       "history": [
@@ -5488,7 +5488,7 @@
       "badge": "이력 부족",
       "obs_n": 2,
       "stock_signal": "",
-      "watch_at": "2026-12-31T21:34:11+00:00",
+      "watch_at": "2026-12-31T23:44:04+00:00",
       "title_kr": "로렌 랄프로렌 셔츠",
       "id": "52a17a0c71",
       "history": [
@@ -16367,7 +16367,7 @@
       "obs_n": 0,
       "watch_status": "sold_out",
       "stock_signal": "",
-      "watch_at": "2026-12-31T23:04:28+00:00",
+      "watch_at": "2026-12-31T23:44:04+00:00",
       "title_kr": "어그 코트",
       "id": "d7dc42e941",
       "history": [
@@ -16383,7 +16383,7 @@
   "fx_jpy_krw": 8.207,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-31T23:32:34+00:00",
+      "T1": "2026-12-31T23:42:35+00:00",
       "T2": "2026-12-31T23:14:29+00:00",
       "T3": "2026-12-31T21:44:24+00:00",
       "T4": "2026-12-31T20:24:12+00:00"
@@ -16417,6 +16417,7 @@
       10,
       4,
       6,
+      10,
       10
     ],
     "reddit": {
@@ -16429,31 +16430,31 @@
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2026-12-31T23:32:38+00:00",
+        "at": "2026-12-31T23:42:38+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2026-12-31T23:32:46+00:00",
+        "at": "2026-12-31T23:42:47+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2026-12-31T23:32:47+00:00",
+        "at": "2026-12-31T23:42:48+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2026-12-31T23:33:58+00:00",
+        "at": "2026-12-31T23:43:57+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2026-12-31T23:34:03+00:00",
+        "at": "2026-12-31T23:44:02+00:00",
         "ok": true,
         "n": 0,
         "err": ""
@@ -16544,15 +16545,15 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-31T23:32:47+00:00",
+        "at": "2026-12-31T23:42:48+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-31T23:34:03+00:00",
+        "at": "2026-12-31T23:44:02+00:00",
         "state": "정상",
-        "mails": 216,
+        "mails": 217,
         "deals": 0
       },
       "imap_env_names": [
