@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:22:34.989663+00:00",
+  "generated_at": "2026-12-31T14:22:46.823194+00:00",
   "count": 176,
   "deals": [
     {
@@ -974,7 +974,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2026-12-31T14:22:34.989663+00:00",
+      "last_seen": "2026-12-31T14:22:46.823194+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1299,7 +1299,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-31T14:22:34.989663+00:00",
+      "last_seen": "2026-12-31T14:22:46.823194+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1690,7 +1690,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-31T14:22:34.989663+00:00",
+      "last_seen": "2026-12-31T14:22:46.823194+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1778,7 +1778,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-31T14:22:34.989663+00:00",
+      "last_seen": "2026-12-31T14:22:46.823194+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15838,7 +15838,6 @@
       "T4": "2026-12-31T14:16:28+00:00"
     },
     "recent_gaps_min": [
-      10,
       3,
       7,
       10,
@@ -15878,18 +15877,6 @@
       "at": "2026-12-31T14:19:02+00:00"
     },
     "sources": {
-      "slickdeals_rss": {
-        "at": "2026-12-31T14:12:54+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2026-12-31T14:12:55+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "email:gmail": {
         "at": "2026-12-31T14:16:02+00:00",
         "ok": true,
@@ -15904,6 +15891,18 @@
       },
       "watchlist:T1": {
         "at": "2026-12-31T14:12:41+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2026-12-31T14:12:54+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2026-12-31T14:12:55+00:00",
         "ok": true,
         "n": 0,
         "err": ""
