@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:16:51.137394+00:00",
+  "generated_at": "2026-12-31T02:23:55.854247+00:00",
   "count": 184,
   "deals": [
     {
@@ -962,7 +962,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-21T11:16:25.270436+00:00",
-      "last_seen": "2026-12-31T02:16:51.137394+00:00",
+      "last_seen": "2026-12-31T02:23:55.854247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1591,7 +1591,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-31T02:16:51.137394+00:00",
+      "last_seen": "2026-12-31T02:23:55.854247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1679,7 +1679,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-31T02:16:51.137394+00:00",
+      "last_seen": "2026-12-31T02:23:55.854247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1767,7 +1767,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-31T02:16:51.137394+00:00",
+      "last_seen": "2026-12-31T02:23:55.854247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7451,7 +7451,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T17:17:55.000117+00:00",
-      "last_seen": "2026-12-31T02:16:51.137394+00:00",
+      "last_seen": "2026-12-31T02:23:55.854247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10839,16 +10839,16 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-29T22:04:02.329733+00:00",
-      "last_seen": "2026-12-31T02:13:56.227940+00:00",
+      "last_seen": "2026-12-31T02:23:55.794136+00:00",
       "posted_at": "2026-12-30T23:01:36+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 192,
+        "sd_age_min": 202,
         "sd_votes": 81,
-        "sd_velocity": 25.3,
+        "sd_velocity": 24.0,
         "sd_fp_min": 42,
         "code_grade": "",
         "code_why": "코드 적용 후 40%"
@@ -10861,7 +10861,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2026-12-31",
-      "checked_at": "2026-12-31T02:13:55+00:00",
+      "checked_at": "2026-12-31T02:23:54+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -10869,7 +10869,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 20,
+      "obs_n": 21,
       "title_kr": "머렐 남성용 운동화",
       "id": "d5182a1de7",
       "history": [
@@ -11283,7 +11283,7 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-30T15:34:19.458272+00:00",
-      "last_seen": "2026-12-31T02:13:56.227940+00:00",
+      "last_seen": "2026-12-31T02:23:55.794136+00:00",
       "posted_at": "2026-12-30T22:46:11+00:00",
       "signals": {
         "direct_url": "https://www.amazon.com/dp/B0H1W8Z6CY",
@@ -11293,9 +11293,9 @@
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 208,
+        "sd_age_min": 218,
         "sd_votes": 33,
-        "sd_velocity": 9.5,
+        "sd_velocity": 9.1,
         "sd_fp_min": 58,
         "code_grade": "B",
         "code_why": "코드 적용 후 50% · 무명 브랜드 · 미국 커뮤니티 추천 33"
@@ -11310,7 +11310,7 @@
       ],
       "reject_code": "",
       "fx_date": "2026-12-31",
-      "checked_at": "2026-12-31T02:13:55+00:00",
+      "checked_at": "2026-12-31T02:23:54+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -11318,7 +11318,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 20,
+      "obs_n": 21,
       "title_kr": "12L HINTON Stainless Steel Dog Water…",
       "id": "f67e504238",
       "history": [
@@ -16674,13 +16674,12 @@
   "fx_jpy_krw": 8.207,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2026-12-31T02:12:34+00:00",
+      "T1": "2026-12-31T02:22:34+00:00",
       "T2": "2026-12-31T01:54:15+00:00",
       "T3": "2026-12-31T02:14:12+00:00",
       "T4": "2026-12-31T01:58:11+00:00"
     },
     "recent_gaps_min": [
-      6,
       10,
       10,
       10,
@@ -16709,7 +16708,8 @@
       3,
       3,
       10,
-      3
+      3,
+      7
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -16717,39 +16717,9 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2026-12-31T02:16:50+00:00"
+      "at": "2026-12-31T02:23:55+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2026-12-31T02:12:37+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "slickdeals_rss": {
-        "at": "2026-12-31T02:12:44+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2026-12-31T02:12:45+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:gmail": {
-        "at": "2026-12-31T02:13:49+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2026-12-31T02:13:53+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T3": {
         "at": "2026-12-31T02:16:47+00:00",
         "ok": true,
@@ -16766,6 +16736,36 @@
         "at": "2026-12-31T02:16:48+00:00",
         "ok": true,
         "n": 14,
+        "err": ""
+      },
+      "watchlist:T1": {
+        "at": "2026-12-31T02:22:38+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2026-12-31T02:22:48+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2026-12-31T02:22:49+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2026-12-31T02:23:49+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2026-12-31T02:23:53+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T2": {
@@ -16836,13 +16836,13 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2026-12-31T02:12:45+00:00",
+        "at": "2026-12-31T02:22:49+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2026-12-31T02:13:53+00:00",
+        "at": "2026-12-31T02:23:53+00:00",
         "state": "정상",
         "mails": 165,
         "deals": 0
