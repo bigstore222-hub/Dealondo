@@ -854,11 +854,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-28T12:19:19+09:00",
-   "updates": 1,
-   "errors": []
-  },
-  {
    "at": "2026-12-28T15:01:55+09:00",
    "updates": 0,
    "errors": []
@@ -1050,6 +1045,11 @@
   },
   {
    "at": "2026-12-31T12:03:42+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-31T12:11:36+09:00",
    "updates": 0,
    "errors": []
   }
@@ -1630,6 +1630,14 @@
     "id": "R07",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dhkh-56Cd5U",
+    "error": ""
+   },
+   "2026-12-31-lunch": {
+    "tries": 1,
+    "at": "2026-12-31T12:10:12+09:00",
+    "id": "D202612311210",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhmOs32CYI0",
     "error": ""
    }
   },
@@ -2212,6 +2220,14 @@
     "slot": "evening",
     "link": "https://www.threads.com/@deal_ondo/post/Dhkh-56Cd5U",
     "first_line": "해외 사이트에서 '원화로 결제할까요?'가 뜨면 거절하세요."
+   },
+   {
+    "at": "2026-12-31T12:10:12+09:00",
+    "id": "D202612311210",
+    "type": "data",
+    "slot": "lunch",
+    "link": "https://www.threads.com/@deal_ondo/post/DhmOs32CYI0",
+    "first_line": "지금 미국에서 관부가세 없이 받는 브랜드 딜 3개."
    }
   ]
  },
