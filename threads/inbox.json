@@ -854,11 +854,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-28T18:02:09+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-28T18:32:59+09:00",
    "updates": 1,
    "errors": []
@@ -1050,6 +1045,11 @@
   },
   {
    "at": "2026-12-31T15:03:52+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2026-12-31T18:04:09+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2571,107 +2571,6 @@
   }
  },
  "board_picks": {
-  "nordstromrack.com/s/cotopaxi-repleto-down-jacket/9279463": {
-   "created": "2026-12-24T17:46:33+09:00",
-   "url": "https://www.nordstromrack.com/s/cotopaxi-repleto-down-jacket/9279463",
-   "deal": {
-    "source": "nordstromrack.com",
-    "source_tier": "T2",
-    "url": "https://www.nordstromrack.com/s/cotopaxi-repleto-down-jacket/9279463",
-    "title": "Repleto 650 Fill Power Down Puffer Jacket",
-    "brand": "Cotopaxi Repleto Down",
-    "category": "premium_fashion",
-    "image": "https://n.nordstrommedia.com/it/b8d50b2b-e578-4e19-90f8-87d88f359366.jpeg?h=368&w=240&dpr=2",
-    "price_current": 52.47,
-    "price_list": 185.0,
-    "price_baseline": 185.0,
-    "price_alltime_low": null,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 70215,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "scrape",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "known",
-    "buy_url": "https://www.nordstromrack.com/s/cotopaxi-repleto-down-jacket/9279463",
-    "discount_pct": 71.6,
-    "score": 70,
-    "score_breakdown": {
-     "discount_depth": 35,
-     "price_history": null,
-     "category": 16,
-     "bonus": 4,
-     "brand": 6,
-     "note": "가격이력 미축적 → 87점 척도 정규화"
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "HOT",
-    "detected_at": "2026-12-24T08:36:16.001216+00:00",
-    "last_seen": "2026-12-24T08:36:21.412625+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 88936.0,
-    "total_krw_max": 108942.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-24",
-    "checked_at": "2026-12-24T08:36:16+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 0,
-    "stock_signal": "",
-    "watch_at": "2026-12-24T08:36:23+00:00",
-    "title_kr": "Cotopaxi Repleto Down 패딩",
-    "id": "76d5143c39",
-    "history": [
-     [
-      "2026-12-24",
-      52.47
-     ]
-    ]
-   }
-  },
-  "bloomingdales.com/shop/product/polo-ralph-lauren-slim-fit-long-sleeve-poplin-button-down-shirt": {
-   "created": "2026-12-24T17:47:58+09:00",
-   "url": "https://www.bloomingdales.com/shop/product/polo-ralph-lauren-slim-fit-long-sleeve-poplin-button-down-shirt?ID=3962261&cm_mmc=SMS-_-MAPP_pdpshare-_-n-_-n",
-   "deal": {
-    "url": "https://www.bloomingdales.com/shop/product/polo-ralph-lauren-slim-fit-long-sleeve-poplin-button-down-shirt?ID=3962261&cm_mmc=SMS-_-MAPP_pdpshare-_-n-_-n",
-    "source": "bloomingdales.com",
-    "store_name": "Bloomingdale's",
-    "title": "Slim Fit Long Sleeve Poplin Button Down Shirt",
-    "brand": "Polo Ralph Lauren",
-    "category": "etc",
-    "price_current": 45.5,
-    "price_list": 130.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.bloomingdales.com/shop/product/polo-ralph-lauren-slim-fit-long-sleeve-poplin-button-down-shirt?ID=3962261&cm_mmc=SMS-_-MAPP_pdpshare-_-n-_-n",
-    "discount_pct": 65,
-    "krw_effective": 60888
-   }
-  },
   "macys.com/shop/product/polo-ralph-lauren-girls-7-16-down-hooded-jacket": {
    "created": "2026-12-24T18:42:33+09:00",
    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-girls-7-16-down-hooded-jacket?ID=27888986&swatchColor=Camel#BRAND/Polo%20Ralph%20Lauren",
