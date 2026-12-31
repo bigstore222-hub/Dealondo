@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:52:35.213209+00:00",
+  "generated_at": "2026-12-31T08:52:44.684965+00:00",
   "count": 177,
   "deals": [
     {
@@ -881,7 +881,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-21T11:16:25.270436+00:00",
-      "last_seen": "2026-12-31T08:52:35.213209+00:00",
+      "last_seen": "2026-12-31T08:52:44.684965+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -980,7 +980,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2026-12-31T08:52:35.213209+00:00",
+      "last_seen": "2026-12-31T08:52:44.684965+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1601,7 +1601,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2026-12-31T08:52:35.213209+00:00",
+      "last_seen": "2026-12-31T08:52:44.684965+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1689,7 +1689,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2026-12-31T08:52:35.213209+00:00",
+      "last_seen": "2026-12-31T08:52:44.684965+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1777,7 +1777,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2026-12-31T08:52:35.213209+00:00",
+      "last_seen": "2026-12-31T08:52:44.684965+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16005,7 +16005,6 @@
       "T4": "2026-12-31T08:04:19+00:00"
     },
     "recent_gaps_min": [
-      6,
       10,
       10,
       10,
@@ -16045,18 +16044,6 @@
       "at": "2026-12-31T08:47:28+00:00"
     },
     "sources": {
-      "slickdeals_rss": {
-        "at": "2026-12-31T08:42:48+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2026-12-31T08:42:49+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "email:gmail": {
         "at": "2026-12-31T08:44:30+00:00",
         "ok": true,
@@ -16089,6 +16076,18 @@
       },
       "watchlist:T1": {
         "at": "2026-12-31T08:42:38+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2026-12-31T08:42:48+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2026-12-31T08:42:49+00:00",
         "ok": true,
         "n": 0,
         "err": ""
