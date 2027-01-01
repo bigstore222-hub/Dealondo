@@ -20,7 +20,7 @@ FLASH 딜이 나오면 정기 슬롯을 기다리지 않고 즉시 알린다.
     python scheduler.py --once --tier T1
 """
 from __future__ import annotations
-import sys, time, json, os
+import sys, time, json, os, re
 from dataclasses import asdict
 from datetime import datetime, timezone, timedelta
 
@@ -218,7 +218,7 @@ def in_publish_slot(now: datetime | None = None) -> bool:
     return any(a <= h < b for a, b in PUBLISH_SLOTS)
 
 
-def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
+def _drop_rss_duplicates(con, raw: list, inbox: list, report: list | None = None) -> list:
     """노트북 결과 중 같은 deal_key 가 이번 회차나 deal_log 에 슬릭딜 RSS 출처로 이미 있으면 버린다.
 
     단, RSS 에는 정가가 거의 없어 그냥 버리면 할인율을 못 구한다. 노트북이 읽은 정가는 살린다:
@@ -226,12 +226,19 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
     (= 게시된 적 없음) 노트북 딜을 남겨 채점한다. 규칙으로 제외된 글은 계속 버린다."""
     rss = {store.deal_key(d): d for d in raw if (d.source or "").startswith("slickdeals")}
     out = []
+
+    def note(d, k, result="", detail=""):
+        if report is not None:
+            report.append({"key": k, "source": d.source, "title": (d.title or "")[:80], "url": d.url,
+                           "result": result, "detail": detail})
+
     for d in inbox:
         k = store.deal_key(d)
         if k in rss:
             r = rss[k]
             if not r.price_list and d.price_list and r.price_current and d.price_list > r.price_current:
                 r.price_list = d.price_list
+            note(d, k, "중복", "이번 회차 RSS·알림 메일에 있음")
             continue
         try:
             row = con.execute("SELECT hard_pass, score_max FROM deal_log WHERE deal_key=? AND source LIKE 'slickdeals%'",
@@ -240,7 +247,44 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
             row = None
         if not row or (row[0] and (row[1] or 0) < 50):
             out.append(d)
+            note(d, k)                       # 결과는 채점 뒤에 채운다
+        else:
+            note(d, k, "중복", f"과거 기록: 규칙통과={row[0]} 최고점={row[1]}")
     return out
+
+
+def _write_inbox_report(report: list, scored: list, folder: str | None = None) -> None:
+    """노트북이 보낸 글마다 어떻게 됐는지 공유 폴더 _report/ 에 남긴다(NAS 에 접속하지 않고 확인하는 용도).
+    수집처별 최신 1개만 둔다. 게시 판단에는 쓰지 않으며, 실패해도 수집을 멈추지 않는다."""
+    folder = folder or sources.SD_IMPORT_DIR
+    if not report or not os.path.isdir(folder):
+        return
+    try:
+        by_key = {(store.deal_key(d), d.source): d for d in scored}
+        by_source: dict = {}
+        for e in report:
+            d = by_key.get((e["key"], e["source"]))
+            if not e["result"]:
+                if d is None:
+                    e["result"] = "처리에서 빠짐"
+                elif fe.should_publish(d):
+                    e["result"], e["detail"] = "게시", f"{d.score}점"
+                elif not d.passed_hard_filter:
+                    e["result"], e["detail"] = "규칙 제외", d.reject_reason or ""
+                else:
+                    e["result"], e["detail"] = "점수 미달", f"{d.score}점"
+            name = re.sub(r"[^a-z0-9_-]", "-", e["source"].split(":")[-1].lower())
+            by_source.setdefault(name, []).append({k: v for k, v in e.items() if k != "key"})
+        out = os.path.join(folder, "_report")
+        os.makedirs(out, exist_ok=True)
+        for name, items in by_source.items():
+            tmp = os.path.join(out, name + ".tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": items},
+                          f, ensure_ascii=False, indent=1)
+            os.replace(tmp, os.path.join(out, name + ".json"))
+    except Exception as ex:
+        print(f"[inbox] 처리 결과 기록 실패: {type(ex).__name__}")
 
 
 def _collect(con, tier: str, source: str, label: str, fn, log: bool = True, idle=None) -> list:
@@ -279,6 +323,7 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     """한 티어를 수집→스코어링→중복제거. (발행대상, 전체) 반환."""
     print(f"\n{'='*54}\n[{tier}] 수집 시작  {datetime.now():%Y-%m-%d %H:%M:%S}\n{'='*54}")
     raw = _collect(con, tier, f"watchlist:{tier}", "관심 사이트", lambda: sources.fetch_watchlist(tiers=(tier,)))
+    inbox_report: list = []
 
     if tier == "T1":
         # 슬릭딜 공개 RSS(frontpage/popular) — 커뮤니티가 검증한 가장 뜨거운 딜. 아마존 코드딜의 원천.
@@ -294,7 +339,7 @@ def run_tier(tier: str, con) -> tuple[list, list]:
         raw += _collect(con, tier, "email", "이메일 뉴스레터", lambda: sources.fetch_email(con), log=False)
         # 노트북 수집 결과(sd-inbox/*.json). 같은 딜이 슬릭딜 RSS 에 있으면 RSS 쪽을 쓴다(작성자 결정).
         raw += _collect(con, tier, "laptop", "노트북 수집",
-                        lambda: _drop_rss_duplicates(con, raw, sources.fetch_inbox_deals(con)), log=False)
+                        lambda: _drop_rss_duplicates(con, raw, sources.fetch_inbox_deals(con), inbox_report), log=False)
 
     if tier == "T2":
         # DealsOfAmerica·DealNews·TechBargains(애그리게이터)와 제휴 상품피드. 모두 정적 다운로드라 빠르다.
@@ -416,6 +461,8 @@ def run_tier(tier: str, con) -> tuple[list, list]:
     # 딜 로그: 발행 여부와 무관하게 점수 매긴 모든 딜을 deal_log 에 쌓는다(판정 통계·낙타류 서비스용 자산)
     import deal_log
     deal_log.log_deals(con, scored)
+
+    _write_inbox_report(inbox_report, scored)
 
     publishable = [d for d in scored if fe.should_publish(d)]
     fresh = store.filter_new(con, publishable)

@@ -157,3 +157,24 @@ def test_rss_duplicate_fills_price_and_revives_low_score():
     kept = scheduler._drop_rss_duplicates(c, rss, inbox)
     assert [d.price_list for d in rss] == [20.0, 30.0, None]      # 비어 있을 때만, 판매가보다 높은 정가만
     assert [d.url[-1] for d in kept] == ["4"]                     # 게시된 적 없고 규칙에도 안 걸린 글만 다시 채점
+
+
+def test_inbox_report_says_what_happened_to_each_item(tmp_path):
+    import json, scheduler, deal_log
+    from filter_engine import Deal
+    c = sqlite3.connect(":memory:"); c.executescript(store.SCHEMA); deal_log.ensure(c)
+    mk = lambda src, n: Deal(source=src, source_tier="T1", url=f"https://slickdeals.net/f/{n}", title=f"t{n}",
+                             price_current=10.0)
+    c.execute("INSERT INTO deal_log(deal_key, source, hard_pass, score_max) VALUES (?, 'slickdeals:x', 1, 60)",
+              (store.deal_key(mk("x", 2)),))
+    report = []
+    kept = scheduler._drop_rss_duplicates(c, [mk("slickdeals:a", 1)],
+                                          [mk("laptop:slickdeals_hot", n) for n in range(1, 7)], report)
+    assert [d.url[-1] for d in kept] == ["3", "4", "5", "6"]
+    for d, (score, hard, why) in zip(kept, [(70, True, ""), (40, True, ""), (0, False, "H13: 회원 전용")]):
+        d.score, d.passed_hard_filter, d.reject_reason = score, hard, why
+    scheduler._write_inbox_report(report, kept[:3], str(tmp_path))
+    items = json.loads((tmp_path / "_report" / "slickdeals_hot.json").read_text(encoding="utf-8"))["items"]
+    assert [i["result"] for i in items] == ["중복", "중복", "게시", "점수 미달", "규칙 제외", "처리에서 빠짐"]
+    scheduler._write_inbox_report([], kept, str(tmp_path / "none"))          # 기록할 것이 없으면 아무것도 안 만든다
+    assert not (tmp_path / "none").exists()
