@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T05:24:20.271276+00:00",
+  "generated_at": "2027-01-01T05:33:58.419624+00:00",
   "count": 172,
   "deals": [
     {
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T05:24:20.271276+00:00",
+      "last_seen": "2027-01-01T05:33:58.419624+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -806,7 +806,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T05:24:20.271276+00:00",
+      "last_seen": "2027-01-01T05:33:58.419624+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -897,7 +897,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T05:24:20.271276+00:00",
+      "last_seen": "2027-01-01T05:33:58.419624+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1209,7 +1209,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2027-01-01T05:24:20.271276+00:00",
+      "last_seen": "2027-01-01T05:33:58.419624+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10862,7 +10862,7 @@
       "coupon_stackable": false,
       "off_season": false,
       "free_gift": false,
-      "community_votes": 111,
+      "community_votes": 110,
       "rating": null,
       "review_count": null,
       "ships_to_kr": true,
@@ -10892,16 +10892,16 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-28T14:04:12.419543+00:00",
-      "last_seen": "2027-01-01T05:24:01.301741+00:00",
+      "last_seen": "2027-01-01T05:33:58.386079+00:00",
       "posted_at": "2027-01-01T03:53:29+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 91,
-        "sd_votes": 111,
-        "sd_velocity": 73.6,
+        "sd_age_min": 100,
+        "sd_votes": 110,
+        "sd_velocity": 65.7,
         "sd_fp_min": 10
       },
       "total_krw_min": 43866.0,
@@ -10912,7 +10912,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T05:24:00+00:00",
+      "checked_at": "2027-01-01T05:33:58+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -10920,7 +10920,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 16,
+      "obs_n": 17,
       "title_kr": "룰루레몬 벨트백",
       "id": "49cc5d2ef7",
       "history": [
@@ -15155,7 +15155,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T05:24:20.271276+00:00",
+      "last_seen": "2027-01-01T05:33:58.419624+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15199,7 +15199,7 @@
   "fx_jpy_krw": 8.173,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2027-01-01T05:22:34+00:00",
+      "T1": "2027-01-01T05:32:35+00:00",
       "T2": "2027-01-01T05:14:18+00:00",
       "T3": "2027-01-01T04:14:11+00:00",
       "T4": "2027-01-01T02:38:33+00:00"
@@ -15233,7 +15233,8 @@
       10,
       10,
       5,
-      5
+      5,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15245,31 +15246,31 @@
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2027-01-01T05:22:38+00:00",
+        "at": "2027-01-01T05:32:39+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2027-01-01T05:22:47+00:00",
+        "at": "2027-01-01T05:32:46+00:00",
         "ok": true,
-        "n": 50,
+        "n": 49,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2027-01-01T05:22:48+00:00",
+        "at": "2027-01-01T05:32:47+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2027-01-01T05:23:54+00:00",
+        "at": "2027-01-01T05:33:52+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2027-01-01T05:23:59+00:00",
+        "at": "2027-01-01T05:33:56+00:00",
         "ok": true,
         "n": 0,
         "err": ""
@@ -15372,15 +15373,15 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2027-01-01T05:22:48+00:00",
+        "at": "2027-01-01T05:32:47+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2027-01-01T05:23:59+00:00",
+        "at": "2027-01-01T05:33:56+00:00",
         "state": "정상",
-        "mails": 166,
+        "mails": 167,
         "deals": 0
       },
       "imap_env_names": [
