@@ -15,6 +15,7 @@ curate.py — 딜목록 큐레이션 (중복·도배 정리)
 """
 from __future__ import annotations
 import os
+import brands
 import re
 
 # 제목에서 걷어낼 노이즈 — 색상·사이즈·수량·성별 등 '같은 상품의 변형' 표지
@@ -146,6 +147,8 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
         if brand == "?" and d.get("country") == "JP":
             brand = "jp:" + (d.get("title") or "")[:40].lower()     # 일본 딜은 대개 브랜드 칸이 비어 있다 → 상품별로 센다
         tier = d.get("brand_tier", "")
+        if tier in ("", "unknown") and brands.recognized(brand):
+            tier = "known"          # 사전에 이름만 있는 브랜드(공구·생활용품 등)는 무명 취급(1건)하지 않는다
         cap = UNBRANDED_CAP if brand == "?" else caps.get(tier, caps.get("", 6))
         n = seen.get(brand, 0)
         if n >= cap:

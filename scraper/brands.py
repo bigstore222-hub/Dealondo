@@ -135,6 +135,46 @@ _NOT_LEAD = {"energy", "energy speaker", "nothing", "polar", "ring", "echo", "fr
              "brother", "rode", "ember", "lodge", "sigma", "pixel", "galaxy"}
 
 
+# 딜 제목 앞의 판매처 머리말("Select Stores:")과 수량·규격("6-Pack 28-Oz", '50"')
+_PREFIX = re.compile(r"^(?:\[[^\]]*\]\s*|\([^)]*refurb[^)]*\)\s*|\d{1,2}% off\s+|ymmv:?\s+|(?:open box|geek squad refurb)[^:]{0,20}:\s*|(?:micro ?center|harbor freight stores|walmart)\s*:\s*|walmart\s+(?=ozark)|(?:select [^:]{0,40}|prime(?: members)?|(?:[\w'’]+ ){0,3}members|costco|walgreens pickup|"
+                     r"best buy open box|scratch (?:&|and) dent|(?:cert\.? )?refurb(?:ished)?|renewed|in-store offer)\s*:\s*|(?:refurb(?:ished)?/[a-z]+|open box)\s+)", re.I)
+_QTY = re.compile(r"^(?:\d[\d.,]*\s*(?:[\"”'′]\s*)?(?:x\s*\d[\d.,]*\s*)?(?:[\"”'′]|x\b|-?\s*(?:pk|packs?|ct|count|pcs?|pieces?|pairs?|fl\.? ?oz|oz|lbs?|kg|g|ml|l|gal(?:lon)?|qt|"
+                  r"inch|in|ft|cm|mm|gb|tb|w|v|mah|ah|cup|port|tool|outlet)\b\.?)\s*(?:spools?\s+)?[,\s]*|(?:men|women|boy|girl|kid)['’]?s\s+)", re.I)
+_LEAD: list[tuple[str, str]] = []
+
+
+def _lead_terms() -> list[tuple[str, str]]:
+    """(소문자 별칭, 대표 이름) — 패션 사전 + 테크 사전 + lead_brands. 긴 것 우선."""
+    if not _LEAD:
+        _load()
+        terms = {b.lower(): "" for b in list(_TECH) + rules.R.get("lead_brands", []) if b.lower() not in _NOT_LEAD}
+        terms.update({term: canon for term, _tier, canon in _TERMS})
+        _LEAD.extend(sorted(terms.items(), key=lambda x: len(x[0]), reverse=True))
+    return _LEAD
+
+
+def title_brand(title: str) -> str:
+    """머리말·수량을 걷어낸 제목 첫머리의 브랜드. 없으면 빈 문자열(중간 이름은 호환 대상일 수 있어 보지 않는다)."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    while True:
+        cut = _QTY.sub("", _PREFIX.sub("", t, count=1), count=1)
+        if cut == t:
+            break
+        t = cut
+    low = t.lower().replace("’", "'")
+    for term, canon in _lead_terms():
+        if re.match(rf"(?:the )?{re.escape(term)}(?![a-z])", low):
+            m = re.match(rf"(?:the )?{re.escape(term)}", low)
+            return canon or t[:m.end()]
+    return ""
+
+
+def recognized(name: str) -> bool:
+    """사전(패션·테크·lead_brands) 어딘가에 있는 브랜드인가. 딜보드 상한에서 '무명 브랜드'와 구분한다."""
+    n = _norm(name).replace("’", "'")
+    return bool(n) and (tier(n) != "unknown" or any(n in (term, f"the {term}") for term, _ in _lead_terms()))
+
+
 def lead_brand(title: str) -> tuple[str, str]:
     """제목 첫머리의 브랜드 → (브랜드, 남은 제목). 없으면 ("", 제목). 중간에 나오는 이름은 호환 대상일 수 있어 보지 않는다."""
     _load()

@@ -133,7 +133,7 @@ def _brand_from_title(title: str) -> str:
     """
     try:
         import brands as _b
-        b = _b.lookup(title or "")[1]
+        b = _b.lookup(title or "")[1] or _b.title_brand(title or "")
     except Exception:
         return ""
     # 'Diesel' 은 패션 브랜드지만 차량용품 제목의 '가솔린·디젤 겸용'에도 나온다
@@ -993,7 +993,7 @@ def fetch_inbox_deals(con, inbox: str | None = None, sites_path: str = LAPTOP_SI
         if doc["status"] == "blocked":
             _inbox_run(con, src, False, 0, "blocked")
         else:
-            got = [Deal(source=f"laptop:{src}", source_tier="T1", url=it["url"], title=it["title"].strip(),
+            got = [Deal(source=f"laptop:{src}", source_tier="T1", url=it["url"], title=it["title"].strip(), brand=_brand_from_title(it["title"]),
                         price_current=float(it["price_usd"]),
                         price_list=float(it["list_price_usd"]) if it.get("list_price_usd") else None,
                         collection_method="laptop", model_code=(it.get("model_code") or "").strip(),
