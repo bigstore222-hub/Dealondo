@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:23:15.095394+00:00",
+  "generated_at": "2027-01-01T15:30:53.895952+00:00",
   "count": 220,
   "deals": [
     {
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T15:23:15.095394+00:00",
+      "last_seen": "2027-01-01T15:30:53.895952+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -351,7 +351,7 @@
       "obs_n": 29,
       "title_kr": "어그 장갑",
       "stock_signal": "",
-      "watch_at": "2027-01-01T14:55:35+00:00",
+      "watch_at": "2027-01-01T15:30:54+00:00",
       "id": "413751784f",
       "history": [
         [
@@ -807,7 +807,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T15:23:15.095394+00:00",
+      "last_seen": "2027-01-01T15:30:53.895952+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -898,7 +898,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T15:23:15.095394+00:00",
+      "last_seen": "2027-01-01T15:30:53.895952+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1109,7 +1109,7 @@
       "badge": "이력 부족",
       "obs_n": 224,
       "stock_signal": "",
-      "watch_at": "2027-01-01T14:55:35+00:00",
+      "watch_at": "2027-01-01T15:30:54+00:00",
       "title_kr": "빈스 카무토 롱부츠",
       "id": "e99b5413e9",
       "history": [
@@ -1194,7 +1194,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T15:23:15.095394+00:00",
+      "last_seen": "2027-01-01T15:30:53.895952+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4166,7 +4166,7 @@
       "badge": "이력 부족",
       "obs_n": 3,
       "stock_signal": "Only 2 left",
-      "watch_at": "2027-01-01T13:24:37+00:00",
+      "watch_at": "2027-01-01T15:30:54+00:00",
       "title_kr": "빈스 카무토 나시",
       "id": "ce8668fa20",
       "history": [
@@ -15121,7 +15121,9 @@
           "2027-01-01",
           36.95
         ]
-      ]
+      ],
+      "stock_signal": "",
+      "watch_at": "2027-01-01T15:30:54+00:00"
     },
     {
       "source": "techbargains:woot!",
@@ -19095,7 +19097,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T15:23:15.095394+00:00",
+      "last_seen": "2027-01-01T15:30:53.895952+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19173,7 +19175,8 @@
       3,
       5,
       6,
-      6
+      6,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -19184,18 +19187,6 @@
       "at": "2027-01-01T15:22:56+00:00"
     },
     "sources": {
-      "email:gmail": {
-        "at": "2027-01-01T15:22:49+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2027-01-01T15:22:54+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T1": {
         "at": "2027-01-01T15:20:59+00:00",
         "ok": true,
@@ -19212,6 +19203,18 @@
         "at": "2027-01-01T15:21:25+00:00",
         "ok": true,
         "n": 131,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2027-01-01T15:22:49+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-01T15:22:54+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "watchlist:T2": {
