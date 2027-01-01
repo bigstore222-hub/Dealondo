@@ -31,7 +31,16 @@ STORES = {"nordstromrack.com": "Nordstrom Rack", "nordstrom.com": "Nordstrom", "
           "walmart.com": "Walmart", "target.com": "Target", "saksoff5th.com": "Saks OFF 5TH", "ashford.com": "Ashford",
           "bloomingdales.com": "Bloomingdale's", "carhartt.com": "Carhartt", "adidas.com": "adidas", "nike.com": "Nike",
           "a.co": "Amazon", "amzn.to": "Amazon", "amzn.com": "Amazon", "ebay.io": "eBay", "mcys.co": "Macy's",
-          "shop.simon.com": "Simon", "dkny.com": "DKNY"}
+          "shop.simon.com": "Simon", "dkny.com": "DKNY",
+          # 수집기 내부 이름(slickdeals:xxx, laptop:xxx)
+          "macys_sale": "Macy's", "woot": "Woot", "merrell": "Merrell", "greatclips": "Great Clips",
+          "shopsimon": "Simon", "dickssportinggoods": "Dick's", "puma": "PUMA", "googlestore": "Google Store",
+          "als.com": "Al's"}
+
+
+def internal_name(src: str) -> bool:
+    """판매처를 알 수 없는 내부 분류 이름."""
+    return src in ("deals", "camelcamelcamel") or ("_" in src and src not in STORES)
 
 
 # ── 숫자·한국어 도우미 ──────────────────────────────────────────────────────
@@ -96,7 +105,7 @@ def facts(d: dict, fx: float | None = None, now: dt.datetime | None = None) -> d
         "brand": bkr, "item": item, "name": K.headline_name(brand, title), "title": title,
         "kind": K.kind(title), "gender": K.gender(title, d.get("url") or "", d.get("gender") or ""),
         "store": (d.get("store_name") if len(str(d.get("store_name") or "")) > 1 else "")
-                 or STORES.get(src, src.split(".")[0].capitalize() if src else "미국 쇼핑몰"),
+                 or STORES.get(src, src.split(".")[0].capitalize() if src and not internal_name(src) else "미국 쇼핑몰"),
         "now": p, "was": was if was and p and was > p else None, "pct": round(pct) if pct else None,
         "save_usd": (was - p) if was and p and was > p else None,
         "krw_now": p * fx if p else None, "krw_was": was * fx if was else None,

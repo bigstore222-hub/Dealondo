@@ -172,9 +172,11 @@ function ago(iso){const t=Date.parse(iso||0);if(!t)return '';const m=Math.max(0,
 const WIRELESS=/\b(bluetooth|wireless|earbuds?|airpods|headphones?|smart ?watch|apple watch|galaxy watch|pixel watch|fitbit|garmin|tws|earphones?|wi-?fi|ipads?|tablets?|kindle|macbooks?|laptops?|speakers?|echo dot|echo show|homepod)\b/i;   // 12/03: 복수형(Speakers 등)도 잡도록
 const STORES={'nordstromrack.com':'Nordstrom Rack','nordstrom.com':'Nordstrom','zappos.com':'Zappos','6pm.com':'6pm','amazon.com':'Amazon',
   'woot.com':'Woot','bestbuy.com':'Best Buy','macys.com':"Macy's",'ebay.com':'eBay','walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford',
-  'amazon.co.jp':'아마존 재팬','amzn.asia':'아마존 재팬','rakuten.co.jp':'라쿠텐','yodobashi.com':'요도바시','biccamera.com':'빅카메라','zozo.jp':'조조타운','jp-shop':'일본 쇼핑몰'};
+  'amazon.co.jp':'아마존 재팬','amzn.asia':'아마존 재팬','rakuten.co.jp':'라쿠텐','yodobashi.com':'요도바시','biccamera.com':'빅카메라','zozo.jp':'조조타운','jp-shop':'일본 쇼핑몰',
+  'macys_sale':"Macy's",'woot':'Woot','merrell':'Merrell','greatclips':'Great Clips','shopsimon':'Simon','shop.simon.com':'Simon',
+  'puma':'PUMA','googlestore':'Google Store','als.com':"Al's",'dickssportinggoods':"Dick's"};
 function store(d){const s=String(d.source||'');const k=s.split(':').pop();
-  const n=STORES[k]||k||'';return /(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i.test(n)?'':n;}   // 출처(딜 커뮤니티)는 표시하지 않는다(11/25)
+  const n=STORES[k]||(k==='deals'||k==='camelcamelcamel'||k.includes('_')?'':k);return /(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i.test(n)?'':n;}   // 출처(딜 커뮤니티)는 표시하지 않는다(11/25)
 const CATS={premium_fashion:'clothes',sports_outdoor:'clothes',kids:'clothes',watch_misc:'bags',electronics:'elec'};
 
 function chart(h,fmt){fmt=fmt||usd;
