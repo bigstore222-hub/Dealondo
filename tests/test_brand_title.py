@@ -8,6 +8,8 @@ import brands, curate, sources  # noqa: E402
 @pytest.mark.parametrize("title,brand", [
     ("6-Pack 28-Oz Cento Organic Certified San Marzano Tomatoes", "Cento"),
     ("Lugz Men's Palmer Lace-Up Boots", "Lugz"),
+    ("CXK 23g Bluetooth Open Ear Air Conduction Headphones", "CXK"),
+    ("KINGROON 10kg Mixed-Color HS-PETG 3D Printer Filament", "KINGROON"),
     ("Select Stores: 2-Pk 4Ah DEWALT 20V MAX XR Batteries", "DEWALT"),
     ("Costco Members: 10-Pc Pyrex Glass Food Storage Set", "Pyrex"),
     ('50" Vizio Quantum 4K QLED HDR Smart TV', "Vizio"),
