@@ -36,6 +36,7 @@ MARK = "@@DEALONDO@@"
 BLOCK_RE = re.compile(r"captcha|access denied|just a moment|verify you are (a )?human|are you a (human|robot)|"
                       r"unusual activity|pardon our interruption|request unsuccessful", re.I)
 MAX_ITEMS, MAX_TITLE, MAX_URL = 500, 300, 500
+SHOPIFY_PAGES = 4
 PRICE_RE = re.compile(r"(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)")
 
 
@@ -59,6 +60,15 @@ try {
   out.data = await page.evaluate((args) => {
     const text = (document.body?.innerText || "").slice(0, 20000);
     if (args.mode === "text") return { text };
+    // Shopify 공개 목록(products.json): NAS 가 쓰는 칸만 남긴다(sources_shopify._to_deal)
+    if (args.mode === "shopify") {
+      let data = null;
+      try { data = JSON.parse((document.querySelector("pre") || document.body).innerText); } catch (e) {}
+      const products = data?.products?.map((p) => ({
+        title: p.title, handle: p.handle, tags: p.tags, vendor: p.vendor, images: (p.images || []).slice(0, 1).map((i) => ({ src: i.src })),
+        variants: (p.variants || []).map((v) => ({ price: v.price, compare_at_price: v.compare_at_price, available: v.available })) }));
+      return { text: data ? "" : text, products };
+    }
     const products = [];
     const walk = (x) => {
       if (Array.isArray(x)) return x.forEach(walk);
@@ -88,6 +98,21 @@ try {
         items.push({ title: pick(n, f.title)?.textContent?.trim(), url: a?.href,
                      price: pick(n, f.price)?.textContent, list_price: pick(n, f.list_price)?.textContent,
                      model_code: "" });
+      }
+    }
+    // 메이시스는 JSON-LD 목록이 없다 → 상품 카드의 글자에서 읽는다(할인 표시 없는 카드는 가격이 비어 clean_items 가 버린다)
+    if (args.extract === "macys") {
+      for (const b of document.querySelectorAll('[class*="product-brand"]')) {
+        const li = b.closest("li"); if (!li) continue;
+        const t = (li.textContent || "").replace(/\s+/g, " ");
+        const cur = t.match(/\$([\d.,]+)(?:\s*-\s*\$[\d.,]+)?\s*\((\d+)(\s*-\s*\d+)?% off\)/);
+        const prev = t.match(/Previous price (?:range from )?\$([\d.,]+)/);
+        const name = li.querySelector('.brand-and-name')?.getAttribute("title") || "";
+        // 정가가 화면에 없으면 판매가÷(1−할인율)로 역산한다(몇 달러 오차 가능). 범위 표시는 짝이 안 맞아 역산하지 않는다.
+        const pct = Number(cur?.[2]);
+        const calc = cur && !cur[3] && pct > 0 && pct < 100 ? (Number(cur[1].replace(/,/g, "")) / (1 - pct / 100)).toFixed(2) : undefined;
+        items.push({ title: `${b.textContent.trim()} ${name}`, url: li.querySelector('a[href*="/shop/product"]')?.href,
+                     price: cur?.[1], list_price: prev?.[1] ?? calc, model_code: "" });
       }
     }
     return { text, items, jsonld: document.querySelectorAll('script[type="application/ld+json"]').length };
@@ -139,6 +164,8 @@ def looks_blocked(title: str, text: str) -> bool:
 def _price(v):
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v) if v > 0 else None
+    if "%" in str(v) and "$" not in str(v):   # "Up to 50% Off" 의 50 은 가격이 아니다
+        return None
     m = PRICE_RE.search(str(v or "").replace("\u00a0", " "))
     return float(m.group(1).replace(",", "")) if m and float(m.group(1).replace(",", "")) > 0 else None
 
@@ -148,7 +175,9 @@ def clean_items(raw: list, domain: str) -> list:
     out, seen = [], set()
     for it in raw or []:
         title = re.sub(r"\s+", " ", str(it.get("title") or "")).strip()[:MAX_TITLE]
-        url = str(it.get("url") or "").strip()
+        # 추적용 쿼리(cm_sp, attrsrc 등)를 떼야 같은 상품이 한 번만 남는다. 메이시스 상품 번호 ID 만 남긴다.
+        u = urlparse(str(it.get("url") or "").strip())
+        url = u._replace(query="&".join(q for q in u.query.split("&") if q.startswith("ID=")), fragment="").geturl()
         host = (urlparse(url).hostname or "").lower()
         price = _price(it.get("price"))
         if not title or price is None or len(url) > MAX_URL or urlparse(url).scheme != "https":
@@ -203,6 +232,31 @@ def collect_site(site: dict, profile: str, opener=ego_open) -> dict:
     return doc
 
 
+def collect_shopify(site: dict, profile: str, opener=ego_open, pause=time.sleep) -> dict:
+    """Shopify 상품 목록 → {status, products, note}. 확인 화면이 남아 있으면 그 회차는 건너뛴다(풀지 않는다)."""
+    doc = {"status": "ok", "products": []}
+    p = urlparse(site["url"])
+    rb = opener(f"{p.scheme}://{p.netloc}/robots.txt", profile, mode="text", settle_ms=500)
+    rtext = ((rb.get("data") or {}).get("text") or "") if rb.get("ok") else ""
+    if not rb.get("ok") or looks_blocked(rb.get("title", ""), rtext) or not robots_allows(rtext, site["url"]):
+        doc.update(status="blocked", note="robots.txt 확인 불가 또는 금지")
+        return doc
+    for page in range(1, SHOPIFY_PAGES + 1):
+        if page > 1:
+            pause(5)
+        pg = opener(f"{site['url']}&page={page}", profile, mode="shopify", settle_ms=8000)
+        got = (pg.get("data") or {}).get("products")
+        if got is None:                                   # JSON 이 아니다 = 확인 화면·오류
+            if page == 1:
+                doc.update(status="blocked", note=f"목록 대신 다른 화면: {pg.get('error') or pg.get('title')}")
+            break
+        doc["products"] += got
+        if len(got) < 250:
+            break
+    doc["note"] = doc.get("note") or f"상품 {len(doc['products'])}개"
+    return doc
+
+
 def heartbeat(drop: str) -> None:
     host = re.sub(r"[^A-Za-z0-9_-]", "_", socket.gethostname()) or "laptop"
     write_atomic(os.path.join(drop, "_heartbeat"), f"{host}.json", {"host": host, "laptop_time": now_iso()})
@@ -237,14 +291,21 @@ def main(argv=None) -> int:
         if not first and not a.no_wait:
             time.sleep(random.uniform(60, 180))
         first = False
-        doc = collect_site(site, a.profile)
-        print(f"[{site['name']}] {doc['status']} · {doc.get('note', '')} · 항목 {len(doc['items'])}")
+        shop = site.get("extract") == "shopify"
+        doc = collect_shopify(site, a.profile) if shop else collect_site(site, a.profile)
+        rows = doc["products" if shop else "items"]
+        print(f"[{site['name']}] {doc['status']} · {doc.get('note', '')} · 항목 {len(rows)}")
         if a.probe:
-            print(json.dumps(doc["items"][:5], ensure_ascii=False, indent=1))
+            print(json.dumps(rows[:3], ensure_ascii=False, indent=1)[:2000])
             continue
         doc.pop("note", None)
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        write_atomic(a.drop, f"{site['name']}-{stamp}.json", doc)
+        if shop:                                          # NAS sources_shopify 가 읽는 자리
+            if rows:
+                write_atomic(os.path.join(a.drop, "shopify"), f"{site['domain']}.json",
+                             {"at": now_iso(), "domain": site["domain"], "products": rows})
+        else:
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            write_atomic(a.drop, f"{site['name']}-{stamp}.json", doc)
         state[site["name"]] = time.time()
         with open(STATE_PATH, "w", encoding="utf-8") as f:
             json.dump(state, f)

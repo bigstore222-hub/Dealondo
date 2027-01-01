@@ -110,14 +110,18 @@ INBOX_MAX_AGE_H = 3
 def _from_inbox(domain: str) -> list | None:
     """노트북 ego lite(사람이 쓰는 브라우저)가 읽어 넘긴 상품 목록. 3시간 안의 것만 쓴다.
     2026-12-04: 서버에서 바로 읽으면 "Verifying your connection" 으로 막혀서 이 경로를 기본으로 한다."""
-    p = os.path.join(INBOX_DIR, f"{domain}.json")
-    try:
-        if time.time() - os.path.getmtime(p) > INBOX_MAX_AGE_H * 3600:
-            return None
-        with open(p, encoding="utf-8") as fh:
-            return (json.load(fh) or {}).get("products") or None
-    except (OSError, ValueError):
-        return None
+    import sources
+    # 2026-12: 맥미니 수집기는 NAS 계정 권한 때문에 laptop-drop(=SD_IMPORT_DIR) 아래 shopify/ 에 쓴다. 새 파일을 우선한다.
+    paths = [os.path.join(d, f"{domain}.json") for d in (INBOX_DIR, os.path.join(sources.SD_IMPORT_DIR, "shopify"))]
+    for p in sorted((p for p in paths if os.path.isfile(p)), key=os.path.getmtime, reverse=True):
+        try:
+            if time.time() - os.path.getmtime(p) > INBOX_MAX_AGE_H * 3600:
+                return None
+            with open(p, encoding="utf-8") as fh:
+                return (json.load(fh) or {}).get("products") or None
+        except (OSError, ValueError):
+            continue
+    return None
 
 
 def fetch_shopify_deals() -> list[Deal]:

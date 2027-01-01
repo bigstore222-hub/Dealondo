@@ -59,3 +59,30 @@ def test_due_and_atomic_write(tmp_path):
     assert C.due(SITE, {}, 10**9) and not C.due(SITE, {"macys_sale": 10**9}, 10**9 + 59 * 60)
     p = C.write_atomic(str(tmp_path), "a.json", {"x": 1})
     assert os.path.basename(p) == "a.json" and os.listdir(tmp_path) == ["a.json"]
+
+
+def test_clean_items_strips_tracking_query():
+    import collect_blocked as cb
+    raw = [{"title": "a", "price": "1", "url": "https://www.macys.com/shop/product/x?ID=7&cm_sp=q"},
+           {"title": "a", "price": "1", "url": "https://www.macys.com/shop/product/x?ID=7&cm_sp=r"}]
+    assert [i["url"] for i in cb.clean_items(raw, "macys.com")] == ["https://www.macys.com/shop/product/x?ID=7"]
+
+
+def test_percent_only_text_is_not_a_price():
+    import collect_blocked as cb
+    assert cb._price("Up to 50% Off + 40% Off") is None
+    assert cb._price("$27 or less") == 27.0
+
+
+def test_shopify_collects_and_nas_reads_it_from_laptop_drop(tmp_path, monkeypatch):
+    import sources_shopify
+    site = {"name": "shopsimon", "url": "https://shop.simon.com/collections/x/products.json?limit=250",
+            "domain": "shop.simon.com", "extract": "shopify"}
+    prod = {"title": "Bag", "handle": "bag", "variants": [{"price": "10", "compare_at_price": "50", "available": True}]}
+    doc = C.collect_shopify(site, "", opener(page={"ok": True, "title": "", "data": {"products": [prod]}}))
+    assert doc["status"] == "ok" and doc["products"] == [prod]
+    assert C.collect_shopify(site, "", opener(page={"ok": True, "title": "Verifying your connection", "data": {}}))["status"] == "blocked"
+    C.write_atomic(str(tmp_path / "shopify"), "shop.simon.com.json", {"products": doc["products"]})
+    monkeypatch.setattr(sources_shopify, "INBOX_DIR", str(tmp_path / "none"))
+    monkeypatch.setattr(sources, "SD_IMPORT_DIR", str(tmp_path))
+    assert sources_shopify._from_inbox("shop.simon.com") == [prod]
