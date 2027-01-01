@@ -105,6 +105,7 @@
   .pmain{font-size:var(--fs-price);line-height:1.1;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums}
   .hero s{font-size:14px;color:var(--sub);font-weight:600;margin-left:-4px}
   .krwsub b{color:var(--text,inherit);font-weight:700}
+  .krwsub.arrive b{color:var(--txt);font-size:15px}
   .save{display:inline-flex;align-items:baseline;gap:5px;background:var(--heat);color:var(--on-heat);
     padding:4px 9px;border-radius:var(--r-chip);font-size:15px;font-weight:800;letter-spacing:var(--num-track);font-variant-numeric:tabular-nums;line-height:1.2}
   .save small{font-size:12px;font-weight:600;opacity:.9}
@@ -286,7 +287,7 @@
     <span class="lbl">정렬</span>
     <button data-s="score" class="active" aria-pressed="true">점수순</button>
     <button data-s="recent" aria-pressed="false">최신순</button>
-    <button data-s="price" aria-pressed="false" title="관부가세 포함 원화가가 낮은 순">낮은가격순</button>
+    <button data-s="price" aria-pressed="false" title="한국 도착 총액(상한)이 낮은 순">낮은가격순</button>
     <button data-s="off" aria-pressed="false" title="할인율이 큰 순">할인순</button>
   </div>
   <select class="pricesel" id="price" aria-label="원화 가격대">
@@ -330,7 +331,7 @@
 <details class="disclose" id="disclose">
   <summary>제휴 링크 포함(구매 시 수수료를 받을 수 있어요) · 가격은 추정치예요</summary>
   일부 링크는 제휴 링크로, 회원님의 구매 시 딜온도가 소정의 수수료를 받을 수 있습니다(구매가는 동일).
-  표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세를 포함한 추정치(미국: 배대지 배송비 별도 · 일본: 아마존 재팬 직배송비 포함)이니 결제 전 판매처에서 최종 가격을 확인하세요.
+  표시 가격은 마지막 확인 시점 기준이며 실시간으로 바뀔 수 있습니다. 원화 금액은 관부가세와 배송비(미국: 배대지비 · 일본: 아마존 재팬 직배송비)를 포함한 추정치이며, '체감가'로 표시된 미국 딜은 배대지비 별도예요. 결제 전 판매처에서 최종 가격을 확인하세요.
 </details>
 <div class="toast" role="status" aria-live="polite"></div>
 <main id="board"><div class="empty">딜을 불러오는 중이에요…</div></main>
@@ -346,9 +347,9 @@ function setCount(n){const c=document.getElementById('cnt');if(!c)return;
   c.textContent=n.toLocaleString('ko-KR')+'건';
   if(lastCnt!==null&&lastCnt!==n){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
   lastCnt=n;}
-// 원화 실질가(krw_effective) 가격대 — 딜바고 min·max 필터를 버튼 하나로 줄인 것
+// 도착 총액 상한(없으면 체감가) 가격대 — 딜바고 min·max 필터를 버튼 하나로 줄인 것
 const PRICE={u5:[0,5e4],'5-10':[5e4,1e5],'10-30':[1e5,3e5],'30p':[3e5,Infinity]};
-function inPrice(d){if(price==='ALL')return true;const v=d.krw_effective,r=PRICE[price];return v!=null&&v>=r[0]&&v<r[1];}
+function inPrice(d){if(price==='ALL')return true;const v=totalKRW(d),r=PRICE[price];return v!=null&&v>=r[0]&&v<r[1];}
 // 필터·정렬·검색을 주소창(?f=&cat=&ctry=&sort=&q=)에 담아 새로고침·뒤로가기·링크 공유 때 유지한다(12/09 알구몬 방식)
 const URL_DEF={f:'ALL',cat:'ALL',ctry:'ALL',sort:'score',q:'',p:'ALL',duty:'ALL'};
 function setActive(id,attr,v,def){const bs=[...document.querySelectorAll(`#${id} button`)];
@@ -455,11 +456,18 @@ function totalKRW(d){return d.total_krw_max??d.krw_effective;}
 const FIT_TAG={duty_free_near:'면세 기준 근접',category_unknown:'분류 미상',bulky_warn:'부피무게 주의',kc_required:'KC 인증 확인',list_clearance_excluded:'목록통관 제외 품목'};
 const BASIS={listing_weight:'상품 무게 기준',category_default:'분류 평균 무게 기준',platform:'판매처 배송비 기준'};
 function hhmm(iso){const t=new Date(iso);return isNaN(t)?'':t.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
-// 판정 근거 한 줄: 총액 범위·통과 이유·배지·확인 시각
+// 원화 금액 한 곳: 총액이 있으면 도착 총액만, 없으면 예전 체감가
+function krwLine(d){
+  const lo=d.total_krw_min, hi=d.total_krw_max, note=fxNote(d), tip=note?` title="${esc(note)}"`:'';
+  const ship=isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'';
+  if(lo!=null&&hi!=null)
+    return `<div class="local"><span class="krwsub arrive"${tip}>한국 도착 약 <b>${esc(fmtKRW(lo))}${hi>lo?'~'+esc(fmtKRW(hi)):''}</b></span><br>${ship||'배대지비 포함'}${BASIS[d.cost_basis]?` · ${esc(BASIS[d.cost_basis])}`:''}</div>`;
+  if(!d.krw_effective)return '';
+  return `<div class="local"><span class="krwsub"${tip}>≈ <b>${fmtKRW(d.krw_effective)}</b> 체감가</span><span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${ship||'배대지비 별도'}</span></div>`;
+}
+// 판정 근거 한 줄: 통과 이유·확인 시각
 function judgeLine(d,domPct){
   const p=[];
-  if(d.total_krw_min!=null&&d.total_krw_max!=null)
-    p.push(`예상 총액(배대지비 포함) <b>${esc(fmtKRW(d.total_krw_min))}${d.total_krw_max>d.total_krw_min?'~'+esc(fmtKRW(d.total_krw_max)):''}</b>${BASIS[d.cost_basis]?` (${esc(BASIS[d.cost_basis])}, 몰테일 항공)`:''}`);
   if(d.pass_reason==='A'&&domPct)p.push(`국내 최저가 대비 ${domPct}% 저렴${d.kr_price_source?` (${esc({danawa:'다나와',enuri:'에누리'}[d.kr_price_source]||d.kr_price_source)})`:''}`);
   else if(d.pass_reason==='B'&&d.discount_pct)p.push(`면세·정가 대비 ${Math.round(d.discount_pct)}% 할인`);
   if(d.checked_at)p.push(`확인 ${esc(hhmm(d.checked_at))}${d.fx_date?(d.fx_date==='fallback'?' · 환율 조회 실패(기본값)':` · 환율 ${esc(d.fx_date)} 기준`):''}`);
@@ -499,12 +507,12 @@ function render(){
     && (ctry==='ALL'||(ctry==='JP')===isJP(d))
     && inPrice(d)
     && (!q||`${d.title_kr||''} ${d.title||''} ${d.brand||''} ${storeName(d)}`.toLowerCase().includes(q)));
-  // 정렬: 점수순(기본)·최신순(detected_at 내림차순)·낮은가격순(krw_effective)·할인순(discount_pct)
+  // 정렬: 점수순(기본)·최신순(detected_at 내림차순)·낮은가격순(도착 총액 상한)·할인순(discount_pct)
   if(sort==='recent'){
     list.sort((a,b)=>(Date.parse(b.detected_at||0)||0)-(Date.parse(a.detected_at||0)||0));
   }else if(sort==='price'){
     // 12/09 DealNews sort=price 참고. 원화가 없는 딜·오래 확인 못 한 딜은 뒤로
-    list.sort((a,b)=>(stale(a)-stale(b))||((a.krw_effective??Infinity)-(b.krw_effective??Infinity)));
+    list.sort((a,b)=>(stale(a)-stale(b))||((totalKRW(a)??Infinity)-(totalKRW(b)??Infinity)));
   }else if(sort==='off'){
     list.sort((a,b)=>(stale(a)-stale(b))||((b.discount_pct||0)-(a.discount_pct||0)));
   }else{
@@ -545,7 +553,7 @@ function render(){
       <div class="body">
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
-        ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 체감가에 반영했어요.">관부가세 포함</span>')}
+        ${d.price_current==null?'':(dutyFree(d)?`<span class="chip ok" title="${esc(DUTY_HELP)}">✓ 무관세 예상</span>`:'<span class="chip tax" title="관부가세가 붙는 가격대예요(미국 $200·무선기기 $150 초과, 일본 면세 기준 초과 등). 원화 금액에 반영했어요.">관부가세 포함</span>')}
         ${soldOut?'':`<span class="chip temp ${esc(d.urgency)}" style="--p:${Math.max(0,Math.min(100,Math.round(+d.score||0)))}%"${cg&&d.signals.code_why?` title="${esc(d.signals.code_why)}"`:` title="${esc(SCORE_HELP)}"`}>${cg?`🎟️ 코드딜 ${esc(cg)}`:(d.coupon_code&&!d.signals?'🎟️ 코드딜':esc(URG_KR[d.urgency]||d.urgency))}<b class="deg">${Math.round(+d.score||0)}°</b></span>`}${histChip(d)}${obsLow?`<span class="chip HOT" title="딜온도가 관측한 기간 안에서 가장 낮은 가격이에요. 관측 이전 가격은 알 수 없어요.${obsFrom?` (${esc(obsFrom)}부터 관측)`:''}">📉 관측 최저${obsDays?` · ${obsDays}일`:''}</span>`:''}${(d.signals&&d.signals.editor_pick)?'<span class="chip pick" title="운영자가 직접 고른 딜">✓ 딜온도 픽</span>':''}${watchChips}
       </div>
       ${d.brand?`<div class="brandrow">
@@ -561,7 +569,7 @@ function render(){
         <span class="pmain">${fmtPrice(d.price_current,d)}</span>${d.price_list?`<s>${fmtPrice(d.price_list,d)}</s>`:''}
         ${savePct?`<span class="save"><small>${saveLbl}</small>−${savePct}%</span>`:''}
       </div>
-      ${d.krw_effective?`<div class="local"><span class="krwsub"${fxNote(d)?` title="${esc(fxNote(d))}"`:''}>≈ <b>${fmtKRW(d.krw_effective)}</b> 체감가</span><span class="lx"> · ${dutyFree(d)?'관부가세 없음(예상)':'관부가세 포함'} · ${isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):(d.total_krw_min!=null?'총액은 아래 한 줄':'배대지비 별도')}</span></div>`:''}`}
+      ${krwLine(d)}`}
       </div>
       ${d.price_current==null?'':judgeLine(d,domPct)}
       <div class="extra">
