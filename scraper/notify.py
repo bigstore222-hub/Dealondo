@@ -114,6 +114,9 @@ def format_deal(d) -> str:
             price += f"  <s>{was}</s>"
         if d.discount_pct:
             price += f"  <b>{d.discount_pct:.0f}% OFF</b>"
+        lo, hi = getattr(d, "total_krw_min", None), getattr(d, "total_krw_max", None)
+        if lo and hi:
+            price += f"  → 한국 도착 약 {lo:,.0f}" + (f"~{hi:,.0f}" if hi > lo else "") + "원"
         lines.append(price)
 
     tags = []
