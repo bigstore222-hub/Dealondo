@@ -427,6 +427,103 @@
    "msg": 8656,
    "status": "posted",
    "link": "https://www.threads.com/@deal_ondo/post/Dhm6QdCCSUb"
+  },
+  "23030f73": {
+   "created": "2027-01-01T11:40:39+09:00",
+   "url": "https://www.6pm.com/product/9577086",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/9577086",
+    "title": "Linen Shirt",
+    "brand": "Lauren Ralph Lauren",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/71nMROh3xVL._AC_SR255,340_.jpg",
+    "price_current": 23.0,
+    "price_list": 115.0,
+    "price_baseline": 115.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": 4.0,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 30679,
+    "kr_lowest_price": null,
+    "stock_status": "out_of_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "known",
+    "buy_url": "https://www.6pm.com/product/9577086",
+    "discount_pct": 80.0,
+    "score": 80,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 6,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "HOT",
+    "detected_at": "2026-12-31T17:26:48.681534+00:00",
+    "last_seen": "2027-01-01T00:00:12.366809+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 49340.0,
+    "total_krw_max": 69282.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-31",
+    "checked_at": "2027-01-01T00:00:11+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 3,
+    "stock_signal": "",
+    "watch_at": "2027-01-01T01:44:15+00:00",
+    "title_kr": "로렌 랄프로렌 셔츠",
+    "id": "52a17a0c71",
+    "history": [
+     [
+      "2026-12-31",
+      23.0
+     ],
+     [
+      "2027-01-01",
+      23.0
+     ]
+    ],
+    "watch_status": "sold_out"
+   },
+   "seen": "2027-01-01T09:00:12.366809+09:00",
+   "text": "🇺🇸 세금 안 붙는 금액이고\n원화로 약 3만 1천 원\n로렌 랄프로렌 린넨 셔츠\n이 정도면 괜찮은데?\n\n흰색이랑 검정 중에 뭐 먼저 사세요?",
+   "reply": "상품 링크: https://www.6pm.com/product/9577086\n품절이면 댓글로 알려주세요.",
+   "notes": [],
+   "angle": "혼잣말",
+   "hook": "혼잣말4",
+   "already": false,
+   "photo_msg": 8691,
+   "msg": 8692,
+   "status": "waiting"
   }
  },
  "done_updates": [
@@ -744,7 +841,8 @@
   "2026-12-30-점심": "b117c7d0",
   "2026-12-30-저녁": "f6cf5bb7",
   "2026-12-31-점심": "adabb078",
-  "2026-12-31-저녁": "26639dc3"
+  "2026-12-31-저녁": "26639dc3",
+  "2027-01-01-점심": "23030f73"
  },
  "picked_urls": [
   "6pm.com/product/9961271",
@@ -859,14 +957,10 @@
   "nordstromrack.com/s/ugg-classic-genuine-shearling-suede-gloves/6877997",
   "nordstromrack.com/s/ugg-kids-classic-ultra-mini-sun-stitch-boot-little-kid-big-kid/8749611",
   "nordstromrack.com/s/ugg-kids-classic-stretch-ii-cuff-boot-little-kid-big-kid/8550581",
-  "nordstromrack.com/s/vionic-unwind-leather-bootie/8837496"
+  "nordstromrack.com/s/vionic-unwind-leather-bootie/8837496",
+  "6pm.com/product/9577086"
  ],
  "runs": [
-  {
-   "at": "2026-12-29T09:01:37+09:00",
-   "updates": 0,
-   "errors": []
-  },
   {
    "at": "2026-12-29T11:49:05+09:00",
    "updates": 0,
@@ -1059,6 +1153,11 @@
   },
   {
    "at": "2027-01-01T09:01:41+09:00",
+   "updates": 0,
+   "errors": []
+  },
+  {
+   "at": "2027-01-01T11:49:01+09:00",
    "updates": 0,
    "errors": []
   }
@@ -2596,134 +2695,6 @@
   }
  },
  "board_picks": {
-  "nordstromrack.com/s/ugg-gender-inclusive-ultra-mini-crafted-regenerate-genuine-shearling-lined-bootie/7558002": {
-   "created": "2026-12-25T10:21:28+09:00",
-   "url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-ultra-mini-crafted-regenerate-genuine-shearling-lined-bootie/7558002",
-   "deal": {
-    "url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-ultra-mini-crafted-regenerate-genuine-shearling-lined-bootie/7558002",
-    "source": "nordstromrack.com",
-    "store_name": "Nordstrom Rack",
-    "title": "Gender Inclusive Ultra Mini Crafted Regenerate Genuine Shearling Lined Bootie",
-    "brand": "Ugg",
-    "category": "etc",
-    "price_current": 70.33,
-    "price_list": 200.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-ultra-mini-crafted-regenerate-genuine-shearling-lined-bootie/7558002",
-    "discount_pct": 65,
-    "krw_effective": 93869
-   }
-  },
-  "shop.simon.com/products/mercer-extra-small-pebbled-leather-crossbody-bag": {
-   "created": "2026-12-25T11:40:25+09:00",
-   "url": "https://shop.simon.com/products/mercer-extra-small-pebbled-leather-crossbody-bag",
-   "deal": {
-    "source": "shop.simon.com",
-    "source_tier": "T3",
-    "url": "https://shop.simon.com/products/mercer-extra-small-pebbled-leather-crossbody-bag",
-    "title": "Mercer Extra-Small Pebbled Leather Crossbody Bag",
-    "brand": "Michael Kors",
-    "category": "premium_fashion",
-    "image": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/304344d8e8394310b11584aecbddd163.jpg?v=1780913737",
-    "price_current": 55.2,
-    "price_list": 228.0,
-    "price_baseline": null,
-    "price_alltime_low": 55.2,
-    "currency": "USD",
-    "country": "US",
-    "coupon_code": "",
-    "coupon_stackable": false,
-    "off_season": false,
-    "free_gift": false,
-    "community_votes": null,
-    "rating": null,
-    "review_count": null,
-    "ships_to_kr": true,
-    "forwarding_ok": true,
-    "krw_effective": 73675,
-    "kr_lowest_price": null,
-    "stock_status": "in_stock",
-    "is_refurbished": false,
-    "expires_at": null,
-    "collection_method": "api",
-    "frontpage": false,
-    "code_kind": "",
-    "brand_tier": "premium",
-    "buy_url": "https://shop.simon.com/products/mercer-extra-small-pebbled-leather-crossbody-bag",
-    "discount_pct": 75.8,
-    "score": 96,
-    "score_breakdown": {
-     "discount_depth": 35,
-     "price_history": 25,
-     "category": 20,
-     "bonus": 4,
-     "brand": 12
-    },
-    "passed_hard_filter": true,
-    "reject_reason": "",
-    "urgency": "FLASH",
-    "detected_at": "2026-12-18T17:21:30.172098+00:00",
-    "last_seen": "2026-12-25T01:07:02.144181+00:00",
-    "posted_at": "",
-    "signals": {},
-    "total_krw_min": 92347.0,
-    "total_krw_max": 112301.0,
-    "cost_basis": "category_default",
-    "duty_free_status": "under",
-    "rate_version": "malltail_us_air@2026-12-10",
-    "fit_tags": [],
-    "reject_code": "",
-    "fx_date": "2026-12-25",
-    "checked_at": "2026-12-25T01:07:00+00:00",
-    "v2_publish": true,
-    "pass_reason": "B",
-    "rules_version": "judge@2026-12-10",
-    "model_code": "",
-    "model_code_source": "",
-    "kr_price_source": "",
-    "badge": "이력 부족",
-    "obs_n": 69,
-    "stock_signal": "",
-    "watch_at": "2026-12-25T02:13:50+00:00",
-    "title_kr": "마이클 코어스 크로스백",
-    "id": "7ff5150d12",
-    "history": [
-     [
-      "2026-12-18",
-      55.2
-     ],
-     [
-      "2026-12-19",
-      55.2
-     ],
-     [
-      "2026-12-20",
-      55.2
-     ],
-     [
-      "2026-12-21",
-      55.2
-     ],
-     [
-      "2026-12-22",
-      55.2
-     ],
-     [
-      "2026-12-23",
-      55.2
-     ],
-     [
-      "2026-12-24",
-      55.2
-     ],
-     [
-      "2026-12-25",
-      55.2
-     ]
-    ]
-   }
-  },
   "gilt.com/boutique/product/282940/352642292": {
    "created": "2026-12-25T16:52:58+09:00",
    "url": "https://www.gilt.com/boutique/product/282940/352642292/?dsi=DIR--1445632d-734e-481e-81b6-54d33a99254c&lsi=116204d8-ab80-42d0-8992-057b9d9f9b1f",
@@ -4184,6 +4155,93 @@
      "pct": 13,
      "bonus": 0
     }
+   }
+  },
+  "6pm.com/product/9577086": {
+   "created": "2027-01-01T11:40:39+09:00",
+   "url": "https://www.6pm.com/product/9577086",
+   "deal": {
+    "source": "6pm.com",
+    "source_tier": "T3",
+    "url": "https://www.6pm.com/product/9577086",
+    "title": "Linen Shirt",
+    "brand": "Lauren Ralph Lauren",
+    "category": "premium_fashion",
+    "image": "https://m.media-amazon.com/images/I/71nMROh3xVL._AC_SR255,340_.jpg",
+    "price_current": 23.0,
+    "price_list": 115.0,
+    "price_baseline": 115.0,
+    "price_alltime_low": null,
+    "currency": "USD",
+    "country": "US",
+    "coupon_code": "",
+    "coupon_stackable": false,
+    "off_season": false,
+    "free_gift": false,
+    "community_votes": null,
+    "rating": 4.0,
+    "review_count": null,
+    "ships_to_kr": true,
+    "forwarding_ok": true,
+    "krw_effective": 30679,
+    "kr_lowest_price": null,
+    "stock_status": "out_of_stock",
+    "is_refurbished": false,
+    "expires_at": null,
+    "collection_method": "scrape",
+    "frontpage": false,
+    "code_kind": "",
+    "brand_tier": "known",
+    "buy_url": "https://www.6pm.com/product/9577086",
+    "discount_pct": 80.0,
+    "score": 80,
+    "score_breakdown": {
+     "discount_depth": 40,
+     "price_history": null,
+     "category": 20,
+     "bonus": 4,
+     "brand": 6,
+     "note": "가격이력 미축적 → 87점 척도 정규화"
+    },
+    "passed_hard_filter": true,
+    "reject_reason": "",
+    "urgency": "HOT",
+    "detected_at": "2026-12-31T17:26:48.681534+00:00",
+    "last_seen": "2027-01-01T00:00:12.366809+00:00",
+    "posted_at": "",
+    "signals": {},
+    "total_krw_min": 49340.0,
+    "total_krw_max": 69282.0,
+    "cost_basis": "category_default",
+    "duty_free_status": "under",
+    "rate_version": "malltail_us_air@2026-12-10",
+    "fit_tags": [],
+    "reject_code": "",
+    "fx_date": "2026-12-31",
+    "checked_at": "2027-01-01T00:00:11+00:00",
+    "v2_publish": true,
+    "pass_reason": "B",
+    "rules_version": "judge@2026-12-10",
+    "model_code": "",
+    "model_code_source": "",
+    "kr_price_source": "",
+    "badge": "이력 부족",
+    "obs_n": 3,
+    "stock_signal": "",
+    "watch_at": "2027-01-01T01:44:15+00:00",
+    "title_kr": "로렌 랄프로렌 셔츠",
+    "id": "52a17a0c71",
+    "history": [
+     [
+      "2026-12-31",
+      23.0
+     ],
+     [
+      "2027-01-01",
+      23.0
+     ]
+    ],
+    "watch_status": "sold_out"
    }
   }
  },
