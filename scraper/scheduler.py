@@ -425,6 +425,12 @@ def dispatch(fresh: list, con, pending: list, force: bool = False) -> list:
     mail_keys = {store.deal_key(d) for d in fresh
                  if getattr(d, "collection_method", "") == "email" and (d.source or "").startswith("slickdeals:")}
 
+    # 첫 화면에는 며칠 된 글이 남아 있다 → 24시간 지난 것은 알림에서만 뺀다(딜보드는 그대로).
+    n_before = len(fresh)
+    fresh = [d for d in fresh if not store.stale_sd_front(con, d)]
+    if n_before > len(fresh):
+        print(f"[알림] 24시간 지난 슬릭딜 첫 화면 딜 {n_before - len(fresh)}건 제외")
+
     # 알림도 변형·도배를 정리해서 보낸다(한 번에 Adornia 10건 쏟지 않도록).
     try:
         import curate

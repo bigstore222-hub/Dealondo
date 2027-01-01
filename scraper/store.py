@@ -395,6 +395,20 @@ def track_slickdeals(con: sqlite3.Connection, deals: list) -> int:
     return n
 
 
+def stale_sd_front(con: sqlite3.Connection, deal, max_age_h: float = 24) -> bool:
+    """노트북이 읽은 슬릭딜 첫 화면 딜이 게시 max_age_h 를 넘겼는가(첫 화면 카드엔 게시 시각이 없다).
+
+    글 번호는 올라온 순서대로 커진다. 번호가 같거나 더 큰 글이 max_age_h 전에 이미 올라와 있었다면 이 글은 더 오래됐다.
+    기록으로 증명할 수 없으면 False(알림을 보낸다).
+    """
+    m = re.search(r"slickdeals\.net/f/(\d+)", deal.url or "")
+    if deal.source != "laptop:slickdeals_front" or not m:
+        return False
+    cut = (datetime.now(timezone.utc) - timedelta(hours=max_age_h)).isoformat()
+    return con.execute("SELECT 1 FROM sd_votes WHERE CAST(thread AS INTEGER) >= ? AND posted_at != '' "
+                       "AND posted_at < ? LIMIT 1", (int(m.group(1)), cut)).fetchone() is not None
+
+
 def apply_first_seen(con: sqlite3.Connection, deals: list) -> None:
     """
     각 딜의 detected_at 을 '우리가 처음 관측한 시각'으로, last_seen 을 '지금'으로 설정한다.
