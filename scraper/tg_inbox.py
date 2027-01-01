@@ -349,6 +349,8 @@ def build_deal(url: str, hint: dict) -> tuple[dict | None, list[str], dt.datetim
 def _recalc(d: dict) -> None:
     import pricing
     p, w = d.get("price_current"), d.get("price_list")
+    for k in ("total_krw_min", "total_krw_max", "cost_basis"):   # 가격이 바뀌면 예전 도착 총액은 틀린 값
+        d.pop(k, None)
     d["discount_pct"] = round((1 - p / w) * 100) if p and w and w > p else None
     if TD.country(d) == "JP":
         # 일본 딜(12/04): 엔 가격 → 한국 도착가(소비세 제외·직배송비·$150 면세). 
@@ -372,7 +374,7 @@ def preview_text(dr: dict) -> str:
     d = dr["deal"]
     parts = ["📝 스레드 미리보기", "", dr["text"], "", "── 첫 답글 ──", dr["reply"]]
     warn = list(dr.get("notes") or [])
-    kr, krw = d.get("kr_lowest_price"), d.get("krw_effective")
+    kr, krw = d.get("kr_lowest_price"), d.get("total_krw_max") or d.get("krw_effective")
     if kr and krw and kr <= krw:
         warn.append(f"국내 최저가(₩{int(kr):,})가 직구 예상가(₩{int(krw):,})보다 싸요. 올릴지 다시 생각해보세요.")
     if warn:
