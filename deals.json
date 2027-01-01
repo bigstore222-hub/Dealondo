@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:03:48.412872+00:00",
+  "generated_at": "2027-01-01T18:10:54.302494+00:00",
   "count": 254,
   "deals": [
     {
@@ -328,7 +328,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T18:03:48.412872+00:00",
+      "last_seen": "2027-01-01T18:10:54.302494+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -808,7 +808,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T18:03:48.412872+00:00",
+      "last_seen": "2027-01-01T18:10:54.302494+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -899,7 +899,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T18:03:48.412872+00:00",
+      "last_seen": "2027-01-01T18:10:54.302494+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1100,7 +1100,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T18:03:48.412872+00:00",
+      "last_seen": "2027-01-01T18:10:54.302494+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -21509,7 +21509,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T18:03:48.412872+00:00",
+      "last_seen": "2027-01-01T18:10:54.302494+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -21587,6 +21587,7 @@
       12,
       8,
       6,
+      7,
       7
     ],
     "reddit": {
@@ -21598,12 +21599,6 @@
       "at": "2027-01-01T18:03:27+00:00"
     },
     "sources": {
-      "email:naver": {
-        "at": "2027-01-01T18:02:41+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T1": {
         "at": "2027-01-01T18:00:58+00:00",
         "ok": true,
@@ -21624,6 +21619,12 @@
       },
       "email:gmail": {
         "at": "2027-01-01T18:02:35+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-01T18:02:41+00:00",
         "ok": true,
         "n": 0,
         "err": ""
