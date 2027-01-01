@@ -48,10 +48,15 @@ def _kr(d: dict):
     return d.get("kr_lowest_price") or ((d.get("signals") or {}).get("kr_price") or {}).get("krw")
 
 
+def _eff(d: dict):
+    """도착 총액(상한). 없으면 체감가."""
+    return d.get("total_krw_max") or d.get("krw_effective")
+
+
 def _gap(d: dict):
     """국내가 - 체감가(원). 둘 다 있을 때만."""
     kr = _kr(d)
-    eff = d.get("total_krw_max") or d.get("krw_effective")
+    eff = _eff(d)
     return (kr - eff) if kr and eff and kr > eff else None
 
 
@@ -66,20 +71,20 @@ def briefing_text(doc: dict, now: datetime) -> str:
         fx.append(f"JPY 100엔 {doc['fx_jpy_krw'] * 100:,.0f}원")
     L.append("💱 환율 " + (" · ".join(fx) if fx else "확인 불가"))
 
-    low = sorted((d for d in deals if (d.get("badge") or "").startswith("관측 최저") and d.get("krw_effective")),
+    low = sorted((d for d in deals if (d.get("badge") or "").startswith("관측 최저") and _eff(d)),
                  key=lambda d: -(d.get("score") or 0))[:TOP_N]
     L += ["", "📉 관측 최저 딜 (딜온도가 관측한 기간 안의 최저가)"]
     if not low:
         L.append("오늘은 해당 딜이 없어요.")
     for i, d in enumerate(low, 1):
-        L.append(f"{i}. {_name(d)} — 체감가 {_won(d['krw_effective'])}")
+        L.append(f"{i}. {_name(d)} — 체감가 {_won(_eff(d))}")
         L.append(f"   {d['badge']} {_link(d)}")
 
     gap = sorted(((g, d) for d in deals if (g := _gap(d)) and g >= MIN_GAP_KRW), key=lambda x: -x[0])[:TOP_N]
     if gap:
         L += ["", "🇰🇷 국내가 대비 차익 TOP"]
         for i, (g, d) in enumerate(gap, 1):
-            L.append(f"{i}. {_name(d)} — 국내 {_won(_kr(d))} → 체감가 {_won(d.get('total_krw_max') or d['krw_effective'])} "
+            L.append(f"{i}. {_name(d)} — 국내 {_won(_kr(d))} → 체감가 {_won(_eff(d))} "
                      f"(−{_won(g)}) {_link(d)}")
     L += ["", f"보드 {len(deals)}건 기준 · 체감가는 관부가세·배대지비 예상 포함"]
     return "\n".join(L)

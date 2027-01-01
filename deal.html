@@ -223,6 +223,13 @@ const KR_SRC={danawa:'다나와',enuri:'에누리'};
 function krSrc(d){return d.kr_price_source?` <small>(${esc(KR_SRC[d.kr_price_source]||d.kr_price_source)}${d.model_code?' · '+esc(d.model_code):''})</small>`:'';}
 function krSearch(d){const q=encodeURIComponent(d.model_code||`${d.brand||''} ${d.title||''}`.trim().split(/\s+/).slice(0,6).join(' '));
   return `https://search.danawa.com/dsearch.php?query=${q}`;}
+// 딜보드 카드와 같은 도착 총액 범위. 총액이 없는 딜은 ''
+const BASIS={listing_weight:'상품 무게 기준',category_default:'분류 평균 무게 기준',platform:'판매처 배송비 기준'};
+function totalRow(d){
+  const lo=d.total_krw_min, hi=d.total_krw_max; if(lo==null||hi==null)return '';
+  const ship=isJP(d)?esc((d.signals||{}).jp_ship_note||'배송비 결제 화면 확인'):'배대지비 포함';
+  return `<div class="rows"><div class="r"><span>한국 도착 약<br><small>${ship}${BASIS[d.cost_basis]?' · '+BASIS[d.cost_basis]:''}</small></span><b>${krw(lo)}${hi>lo?'~'+krw(hi):''}</b></div></div>`;
+}
 // 국내 최저가 vs 체감가 비교 바. 국내가가 없으면 다나와 검색 링크
 function vsBar(d,total){
   const kr=d.kr_lowest_price;
@@ -231,18 +238,19 @@ function vsBar(d,total){
   return `<div class="vs" role="group" aria-label="국내 최저가와 체감가 비교">
     <div class="vsh">국내 최저가 vs 딜온도 체감가</div>
     <div class="vsl"><span>국내 최저가${krSrc(d)}</span><b>${krw(kr)}</b></div><div class="bar"><i class="k"></i></div>
-    <div class="vsl"><span>딜온도 체감가<small>배송비·관부가세 포함</small></span><b>${krw(total)}</b></div><div class="bar"><i class="d${cheap?'':' ng'}" style="width:${w}%"></i></div>
+    <div class="vsl"><span>${d.total_krw_max!=null?'딜온도 도착 총액<small>상한 · 배송비·관부가세 포함</small>':'딜온도 체감가<small>배송비·관부가세 포함</small>'}</span><b>${krw(total)}</b></div><div class="bar"><i class="d${cheap?'':' ng'}" style="width:${w}%"></i></div>
     <div class="vsave ${cheap?(pct>=15?'ok':'warn'):'ng'}">${cheap?`${krw(diff)} 아껴요 · ${pct}% 저렴`:`국내가 ${krw(-diff)} 더 싸요`}</div></div>`;
 }
 function arrCardJP(d){
   const sig=d.signals||{};
-  const g=FXJ&&d.price_current?d.price_current*FXJ:null, eff=d.krw_effective, rest=g!=null&&eff!=null?Math.max(0,eff-g):null;
+  const g=FXJ&&d.price_current?d.price_current*FXJ:null, eff=d.total_krw_max??d.krw_effective, rest=g!=null&&eff!=null?Math.max(0,eff-g):null;
   const rows=[rl('일본 판매가',sig.jp_tax_included&&sig.jp_net?`직배송 시 일본 소비세 제외 ${yen(sig.jp_net)}`:'',`${yen(d.price_current)}${g!=null?` <small style="color:var(--sub)">≈ ${krw(g)}</small>`:''}`)];
   if(rest!=null)rows.push(rl('직배송비·관부가세(추정)',`${esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인')} · ${sig.jp_duty_free?'일본발 $150 이하 면세':'일본발 $150 초과 과세'}`,rest>0?'+'+krw(rest):`<span class="ok">₩0</span>`));
   else rows.push(rl('관부가세',esc(sig.jp_ship_note||'배송비는 결제 화면에서 확인'),`<span class="${sig.jp_duty_free?'ok':'warn'}">${sig.jp_duty_free?'면세':'과세'}</span>`));
   if(FXJ)rows.push(rl('적용 환율',fxWhen(d),`100엔 = ${krw(FXJ*100)}`,'ref'));
   rows.push(rl('최종 체감가',`${sig.jp_duty_free?'관부가세 없음':'관부가세 포함'} · 배송비 포함`,krw(eff),'tot'));
   return `<h2 style="margin-bottom:0">한국 도착가 (추정)</h2>
+    ${totalRow(d)}
     <div class="rcpt">${rows.join('')}</div>
     ${eff?vsBar(d,eff):''}
     <div class="note" style="margin-top:10px">실제 관부가세는 관세청 과세환율로 계산돼요. 아마존 재팬 한국 무료배송은 9,000엔 이상·대상 상품에 한한 프로모션이에요. 그 밖에는 직배송비(약 700엔+1kg당 550엔)를 넣어 추정했어요.</div>`;
@@ -321,9 +329,9 @@ function arrCard(d,fx,j,calc){
   const dutyRow=`<div class="r"><span>면세 여부 (미국발 $${j.limit} 기준)</span><b class="${j.dutyFree?'ok':'warn'}">${j.dutyFree?'면세 · 관부가세 없음':'과세 · 관부가세 붙음'}</b></div>`;
   // 환율·가격이 없거나 원화 가격 딜이면 예전 카드 그대로
   if(!fx||!base||!isUsd){
-    return `<h2>한국 도착가</h2><div class="rows">${usRow}${dutyRow}
+    return `<h2>한국 도착가</h2>${totalRow(d)}<div class="rows">${usRow}${dutyRow}
       ${taxRow}
-      <div class="r"><span>배대지 배송비</span><b>별도 <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">계산하기 →</a></b></div>${krRow}</div>`;
+      ${d.total_krw_max!=null?'':`<div class="r"><span>배대지 배송비</span><b>별도 <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">계산하기 →</a></b></div>`}${krRow}</div>`;
   }
   const lb=ARR.lb??(DEF_LB[d.category]??2), solo=ARR.mode==='solo';
   const su=shipUsd(ARR.mode,lb), ship=su*fx, total=base+ship, share=Math.round(ship/total*100);
@@ -331,6 +339,7 @@ function arrCard(d,fx,j,calc){
   const heavy=solo&&ship>=base*.5;
   const g=d.price_current*fx, tax=Math.max(0,base-g);
   return `<h2 style="margin-bottom:4px">한국 도착가 (추정)</h2>
+    ${totalRow(d)}
     <div class="arr-sub">${solo?`${FWD.name}로 이 상품만 받을 때 · 상자 ${lb}lb 기준`:'여러 물건을 한 상자로 받을 때 1개당 몫 기준'}</div>
     <div class="pills">
       <button type="button" class="pill${solo?' on':''}" data-mode="solo" aria-pressed="${solo}">이 상품만 받을 때</button>
@@ -342,9 +351,9 @@ function arrCard(d,fx,j,calc){
       ${rl('배대지 배송비',`${solo?`${FWD.name} 단독 · ${lb}lb 추정`:'합배송 1개 몫'} · ${usd(Math.round(su*100)/100)}`,'+'+krw(ship))}
       ${rl('예상 관부가세',`미국발 면세한도 $${j.limit} ${j.dutyFree?'이하':'초과'}`,tax>0?'+'+krw(tax):'<span class="ok">₩0 · 면세</span>')}
       ${rl('적용 환율',fxWhen(d),`$1 = ${krw(fx)}`,'ref')}
-      ${rl('최종 체감가',heavy?`배송비 비중 높음 · 합배송하면 약 ${krw(comboSave)} 절약`:`배송비가 도착가의 ${share}%`,krw(total),'tot')}
+      ${rl(d.total_krw_max!=null?'이 조건의 합계':'최종 체감가',heavy?`배송비 비중 높음 · 합배송하면 약 ${krw(comboSave)} 절약`:`배송비가 도착가의 ${share}%`,krw(total),'tot')}
     </div>
-    ${vsBar(d,total)}
+    ${vsBar(d,d.total_krw_max??total)}
     <div class="note" style="margin-top:10px">실제 관부가세는 관세청 과세환율로 계산돼요. 배송비는 딜온도 운영자의 ${FWD.name} 실제 배송 기록으로 만든 추정치예요. 실제 요금은 배대지·회원 등급·부피무게에 따라 달라요. <a href="${esc(calc)}" style="color:var(--accent);text-decoration:none">직접 계산하기 →</a></div>`;
 }
 function bindArr(d,fx,j,calc){

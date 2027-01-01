@@ -101,8 +101,9 @@ def format_deal(d) -> str:
             price += f"  <s>¥{d.price_list:,.0f}</s>"
         if d.discount_pct:
             price += f"  <b>{d.discount_pct:.0f}% OFF</b>"
-        if d.krw_effective:
-            price += f"  → 한국 도착 약 {d.krw_effective:,.0f}원"
+        land = getattr(d, "total_krw_max", None) or d.krw_effective
+        if land:
+            price += f"  → 한국 도착 약 {land:,.0f}원"
         lines[0] = "🇯🇵 " + lines[0]
         lines.append(price)
     elif d.price_current is not None:
