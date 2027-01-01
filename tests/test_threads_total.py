@@ -64,3 +64,9 @@ def test_preview_warning_and_price_change():
     d = _d()
     tg_inbox._recalc(d)                                     # 가격이 바뀌면 예전 총액은 버린다
     assert d.get("total_krw_max") is None and d.get("total_krw_min") is None
+
+
+def test_card_hides_deal_site_name():
+    for d in ({"source": "dealsofamerica"}, {"source": "rss:slickdeals"}, {"store_name": "DealNews"}):
+        assert TD.store_name(d) == "미국 쇼핑몰"
+    assert TD.store_name({"store_name": "6pm"}) == "6pm"

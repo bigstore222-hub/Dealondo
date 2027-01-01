@@ -96,10 +96,10 @@ def find_deal(url: str) -> dict | None:
 
 
 def store_name(d: dict) -> str:
-    if d.get("store_name"):
-        return d["store_name"]
     src = (d.get("source") or "").split(":")[-1]
-    return STORES.get(src, src or "미국 쇼핑몰")
+    name = d.get("store_name") or STORES.get(src, src or "미국 쇼핑몰")
+    import deal_writer as W                       # 딜을 모아 온 사이트 이름은 글·카드에 내지 않는다
+    return "미국 쇼핑몰" if W.SOURCE_NAMES.search(name) else name
 
 
 def money(v: float, cur: str = "USD") -> str:
