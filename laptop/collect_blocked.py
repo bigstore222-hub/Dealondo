@@ -25,7 +25,7 @@ import sys
 import tempfile
 import time
 import urllib.robotparser
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,6 +122,16 @@ try {
                      price: cur?.[1], list_price: prev?.[1] ?? calc, model_code: "" });
       }
     }
+    // 슬릭딜 핫딜 게시판(허용 경로): 제목 링크의 data-* 에 판매가·정가, 행 안에 추천 점수·등록일이 있다
+    if (args.extract === "sdforum") {
+      for (const a of document.querySelectorAll('a[id^="thread_title_"]')) {
+        const row = a.closest("tr"); if (!row) continue;
+        const vote = row.querySelector('img[alt*="Score:"]')?.getAttribute("alt") || "";
+        items.push({ title: a.textContent.trim(), url: a.href, price: a.dataset.finalPrice, list_price: a.dataset.listPrice,
+                     model_code: "", expired: a.dataset.isExpired === "1", score: Number(vote.match(/Score:\s*(-?\d+)/)?.[1] ?? NaN),
+                     posted: row.querySelector('[id^="td_postdate_"]')?.textContent.trim() });
+      }
+    }
     return { text, items, jsonld: document.querySelectorAll('script[type="application/ld+json"]').length };
   }, { mode: cfg.mode, extract: cfg.extract });
 } catch (e) {
@@ -201,6 +211,23 @@ def clean_items(raw: list, domain: str) -> list:
     return out
 
 
+def hot_only(raw: list, min_score: int, today=None) -> list:
+    """게시판 글 중 추천 점수 min_score 이상, 만료 아님, 등록이 오늘·어제(미국 태평양)인 것만.
+    목록이 '마지막 댓글' 순이라 며칠 지난 글이 섞인다 → 점수·날짜를 못 읽은 글도 버린다."""
+    today = today or (datetime.now(timezone.utc) - timedelta(hours=8)).date()
+    out = []
+    for it in raw or []:
+        score, posted = it.get("score"), str(it.get("posted") or "")
+        if it.get("expired") or not isinstance(score, (int, float)) or not score >= min_score:
+            continue
+        m = re.match(r"(\d{2}-\d{2}-\d{4})", posted)
+        if not posted.startswith(("Today", "Yesterday")):
+            if not m or datetime.strptime(m.group(1), "%m-%d-%Y").date() < today - timedelta(days=1):
+                continue
+        out.append(it)
+    return out
+
+
 def due(site: dict, state: dict, now: float) -> bool:
     last = state.get(site["name"], 0)
     return now - last >= float(site.get("min_interval_min", 30)) * 60
@@ -234,7 +261,10 @@ def collect_site(site: dict, profile: str, opener=ego_open) -> dict:
     if not pg.get("ok") or looks_blocked(pg.get("title", ""), data.get("text", "")):
         doc.update(status="blocked", note=f"차단·챌린지 화면 또는 오류: {pg.get('error') or pg.get('title')}")
         return doc
-    doc["items"] = clean_items(data.get("items"), site["domain"])
+    raw = data.get("items")
+    if site.get("extract") == "sdforum":
+        raw = hot_only(raw, int(site.get("min_score", 8)))
+    doc["items"] = clean_items(raw, site["domain"])
     doc["note"] = f"JSON-LD {data.get('jsonld', 0)}개, 항목 {len(data.get('items') or [])}→{len(doc['items'])}"
     if not doc["items"]:                                  # 다음에 원인을 볼 수 있게 화면 제목·앞부분을 로그에 남긴다
         head = re.sub(r"\s+", " ", data.get("text") or "")[:200]

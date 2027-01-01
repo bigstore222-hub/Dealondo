@@ -101,3 +101,12 @@ def test_every_other_run_is_not_skipped_by_start_jitter():
     front = next(s for s in json.load(open(C.SITES_PATH, encoding="utf-8"))["sites"] if s["name"] == "slickdeals_front")
     worst_gap = 30 * 60 - C.START_JITTER_SEC - (180 + 60)      # 직전 회차만 늦게 시작하고 메이시스까지 읽은 경우
     assert C.due(front, {front["name"]: 10**9}, 10**9 + worst_gap)
+
+
+def test_forum_keeps_only_recent_unexpired_high_score():
+    from datetime import date
+    base = {"score": 8, "expired": False, "posted": "Today 01:00 AM"}
+    rows = [dict(base, id=1), dict(base, id=2, score=7), dict(base, id=3, expired=True),
+            dict(base, id=4, posted="12-29-2026 01:09 PM"), dict(base, id=5, posted="12-31-2026 11:00 PM"),
+            dict(base, id=6, score=float("nan")), dict(base, id=7, posted=None)]
+    assert [r["id"] for r in C.hot_only(rows, 8, today=date(2027, 1, 1))] == [1, 5]
