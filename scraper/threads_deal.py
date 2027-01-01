@@ -97,8 +97,9 @@ def find_deal(url: str) -> dict | None:
 
 def store_name(d: dict) -> str:
     src = (d.get("source") or "").split(":")[-1]
-    name = d.get("store_name") or STORES.get(src, src or "미국 쇼핑몰")
     import deal_writer as W                       # 딜을 모아 온 사이트 이름은 글·카드에 내지 않는다
+    known = STORES.get(src) or W.STORES.get(src)
+    name = d.get("store_name") or known or ("" if W.internal_name(src) else src) or "미국 쇼핑몰"
     return "미국 쇼핑몰" if W.SOURCE_NAMES.search(name) else name
 
 

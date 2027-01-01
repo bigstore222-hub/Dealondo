@@ -389,11 +389,13 @@ const STORES={'nordstromrack.com':'Nordstrom Rack','nordstrom.com':'Nordstrom','
   'walmart.com':'Walmart','target.com':'Target','ashford.com':'Ashford','als.com':'Al\'s','sneakersnstuff.com':'Sneakersnstuff',
   'samsung.com':'Samsung','costco.com':'Costco','homedepot.com':'Home Depot','dickssportinggoods':"Dick's",'dickssportinggoods.com':"Dick's",
   'techbargains:amazon':'Amazon',
+  'macys_sale':"Macy's",'woot':'Woot','merrell':'Merrell','greatclips':'Great Clips','shopsimon':'Simon','shop.simon.com':'Simon',
+  'puma':'PUMA','googlestore':'Google Store',
   'amazon.co.jp':'아마존 재팬','amzn.asia':'아마존 재팬','rakuten.co.jp':'라쿠텐','yodobashi.com':'요도바시',
   'biccamera.com':'빅카메라','zozo.jp':'조조타운','jp-shop':'일본 쇼핑몰'};
 const SOURCE_HOSTS=/(slickdeals|dealnews|dealsofamerica|techbargains|reddit)/i;
 function storeName(d){const s=String(d.source||'');const k=s.split(':').pop();
-  const n=STORES[k]||STORES[s]||k;
+  const n=STORES[k]||STORES[s]||(k==='deals'||k==='camelcamelcamel'||k.includes('_')?'':k);   // 내부 분류 이름은 숨김
   return SOURCE_HOSTS.test(n)||SOURCE_HOSTS.test(k)&&!STORES[k]?'':n;}
 // 같은 상품을 다른 판매처에서도 판다면(curate.merge_same_product) 몇 곳인지. 대표 판매처와 같은 이름·커뮤니티 출처는 세지 않는다.
 function alsoN(d){const me=storeName(d);return new Set((d.also_sources||[]).map(s=>storeName({source:s})).filter(n=>n&&n!==me)).size;}
