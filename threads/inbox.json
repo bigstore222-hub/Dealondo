@@ -409,7 +409,6 @@
   }
  },
  "done_updates": [
-  303763768,
   303763769,
   303763770,
   303763771,
@@ -847,11 +846,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-29T20:21:30+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-29T21:02:38+09:00",
    "updates": 0,
    "errors": []
@@ -1044,6 +1038,11 @@
   {
    "at": "2027-01-01T18:42:23+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2027-01-01T20:21:42+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -1647,6 +1646,14 @@
     "id": "D202701011210",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/Dhozf9siRHH",
+    "error": ""
+   },
+   "2027-01-01-evening": {
+    "tries": 1,
+    "at": "2027-01-01T20:20:20+09:00",
+    "id": "D202701012020",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhprlnNibNv",
     "error": ""
    }
   },
@@ -2253,6 +2260,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/Dhozf9siRHH",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2027-01-01T20:20:20+09:00",
+    "id": "D202701012020",
+    "type": "data",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhprlnNibNv",
+    "first_line": "면세한도 안에서 고른 오늘의 브랜드 딜 3개."
    }
   ]
  },
@@ -2596,44 +2611,6 @@
   }
  },
  "board_picks": {
-  "zappos.com/product/10040109": {
-   "created": "2026-12-25T19:18:21+09:00",
-   "url": "https://www.zappos.com/product/10040109",
-   "deal": {
-    "url": "https://www.zappos.com/product/10040109",
-    "source": "zappos.com",
-    "store_name": "Zappos",
-    "title": "French Terry Shorts (Little Kid)",
-    "brand": "Nike",
-    "category": "etc",
-    "price_current": 6.0,
-    "price_list": 30.0,
-    "image": "https://m.media-amazon.com/images/I/71hfZR1ZKWL._SX700_.jpg",
-    "gender": null,
-    "buy_url": "https://www.zappos.com/product/10040109",
-    "discount_pct": 80,
-    "krw_effective": 8008
-   }
-  },
-  "macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo": {
-   "created": "2026-12-25T19:54:39+09:00",
-   "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247",
-   "deal": {
-    "url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247",
-    "source": "macys.com",
-    "store_name": "Macy's",
-    "title": "Men‘s Classic Fit Soft Cotton Polo",
-    "brand": "",
-    "category": "etc",
-    "price_current": 29.99,
-    "price_list": 118.0,
-    "image": null,
-    "gender": null,
-    "buy_url": "https://www.macys.com/shop/product/polo-ralph-lauren-mens-classic-fit-soft-cotton-polo?ID=11467247",
-    "discount_pct": 75,
-    "krw_effective": 40027
-   }
-  },
   "zappos.com/product/10031444": {
    "created": "2026-12-25T21:20:14+09:00",
    "url": "https://www.zappos.com/product/10031444",
