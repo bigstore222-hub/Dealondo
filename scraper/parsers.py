@@ -109,6 +109,46 @@ def nordstrom(html: str, site) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# Carhartt — 서버에서 그려 주는 상품 격자(car-product-grid-item). /c/sale
+#   <a … href="/product/100617/…"><h2 class="product-name-label">이름</h2>
+#   <div class="strike-through …"> $69.99 — $74.99 </div>          정가(옵션별 범위)
+#   <div class="product-price …"> $52.49 — $74.99 </div>           판매가
+# ---------------------------------------------------------------------------
+_CH_NAME = re.compile(r'<h2[^>]*class="[^"]*product-name-label[^"]*"[^>]*>(?P<t>[^<]{3,140})</h2>')
+_CH_LINK = re.compile(r'href="(?P<href>/product/[^"?#]+)')
+_CH_WAS = re.compile(r'<div[^>]*class="strike-through[^"]*"[^>]*>(?P<v>.{0,600}?)</div>', re.S)
+_CH_CUR = re.compile(r'<div[^>]*class="product-price[^"]*"[^>]*>(?P<v>.{0,600}?)</div>', re.S)
+_CH_IMG = re.compile(r'<img[^>]+src="(?P<img>https://imgcdn\.carhartt\.com/is/image/[^"]+pdp-primary[^"]*)"')
+
+
+def carhartt(html: str, site) -> list[dict]:
+    rows, seen = [], set()
+    for card in html.split("<car-product-grid-item ")[1:]:
+        card = card.split("</car-product-grid-item>")[0]
+        lm, tm, wm, cm = (p.search(card) for p in (_CH_LINK, _CH_NAME, _CH_WAS, _CH_CUR))
+        if not (lm and tm and wm and cm):      # 취소선 정가가 없으면 할인 상품이 아니다
+            continue
+        # 가격이 범위면 양쪽 모두 가장 싼 값끼리 비교한다(가장 싼 옵션의 정가 → 판매가)
+        was = [float(x.replace(",", "")) for x in re.findall(r"\$([\d,]+(?:\.\d+)?)", wm.group("v"))]
+        cur = [float(x.replace(",", "")) for x in re.findall(r"\$([\d,]+(?:\.\d+)?)", cm.group("v"))]
+        href = htmlmod.unescape(lm.group("href"))
+        if not was or not cur or min(cur) >= min(was) or href in seen:
+            continue
+        seen.add(href)
+        im = _CH_IMG.search(card)
+        rows.append({
+            "url": site.base_url + href,
+            "title": htmlmod.unescape(tm.group("t")).strip()[:120],
+            "brand": site.name,
+            "image": htmlmod.unescape(im.group("img")) if im else "",
+            "price_current": min(cur),
+            "price_list": min(was),
+            "price_baseline": min(was),
+        })
+    return rows
+
+
+# ---------------------------------------------------------------------------
 # Zappos — 페이지에 상품 JSON이 통째로 들어있다
 #   brandName / productName / price / originalPrice / percentOff
 #   productRating / reviewCount  → H3 하드필터(평점·리뷰수)까지 채울 수 있다
@@ -530,4 +570,5 @@ REGISTRY = {
     "ebay.com": ebay,
     "amazon.com": amazon,
     "woot.com": woot,
+    "carhartt.com": carhartt,
 }
