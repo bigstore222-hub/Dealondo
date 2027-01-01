@@ -139,6 +139,9 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
     seen: dict[str, int] = {}
     out = []
     for d in ranked:
+        if (d.get("signals") or {}).get("sd_hot"):      # 슬릭딜 핫딜 게시판 글은 상한에서 빼고, 남의 몫도 쓰지 않는다
+            out.append(d)
+            continue
         brand = (d.get("brand") or "").strip().lower() or "?"
         if brand == "?" and d.get("country") == "JP":
             brand = "jp:" + (d.get("title") or "")[:40].lower()     # 일본 딜은 대개 브랜드 칸이 비어 있다 → 상품별로 센다

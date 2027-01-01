@@ -178,3 +178,30 @@ def test_inbox_report_says_what_happened_to_each_item(tmp_path):
     assert [i["result"] for i in items] == ["중복", "중복", "게시", "점수 미달", "규칙 제외", "처리에서 빠짐"]
     scheduler._write_inbox_report([], kept, str(tmp_path / "none"))          # 기록할 것이 없으면 아무것도 안 만든다
     assert not (tmp_path / "none").exists()
+
+
+def test_hot_forum_deals_skip_brand_cap_and_keep_flag():
+    import scheduler, curate, deal_log
+    from filter_engine import Deal
+    c = sqlite3.connect(":memory:"); c.executescript(store.SCHEMA); deal_log.ensure(c)
+    mk = lambda src, n: Deal(source=src, source_tier="T1", url=f"https://slickdeals.net/f/{n}", title=f"t{n}",
+                             price_current=10.0)
+    rss = mk("slickdeals:a", 2)
+    inbox = [mk("laptop:slickdeals_front", 1), mk("laptop:slickdeals_hot", 1), mk("laptop:slickdeals_hot", 2),
+             mk("laptop:slickdeals_front", 3)]
+    kept = scheduler._drop_rss_duplicates(c, [rss], inbox)
+    assert [bool((d.signals or {}).get("sd_hot")) for d in kept] == [True, True, False]
+    assert rss.signals["sd_hot"]
+
+    rows = [{"score": 90 - i, "brand": ""} for i in range(3)] + [{"score": 52, "brand": "", "signals": {"sd_hot": True}}]
+    assert [r["score"] for r in curate.cap_per_brand(rows, caps={"": 6})] == [90, 89, 88, 52]
+    old_cap, curate.UNBRANDED_CAP = curate.UNBRANDED_CAP, 2
+    try:
+        assert [r["score"] for r in curate.cap_per_brand(rows)] == [90, 89, 52]
+    finally:
+        curate.UNBRANDED_CAP = old_cap
+
+    row = {"url": "https://slickdeals.net/f/9", "title": "x", "source": "laptop:slickdeals_front", "signals": {}}
+    fresh = {scheduler._deal_id(row): dict(row)}
+    scheduler._carry_hot_flag(fresh, [dict(row, signals={"sd_hot": True})])
+    assert fresh[scheduler._deal_id(row)]["signals"] == {"sd_hot": True}

@@ -250,7 +250,20 @@ def _drop_rss_duplicates(con, raw: list, inbox: list, report: list | None = None
             note(d, k)                       # 결과는 채점 뒤에 채운다
         else:
             note(d, k, "중복", f"과거 기록: 규칙통과={row[0]} 최고점={row[1]}")
+    # 핫딜 게시판(추천 점수 8 이상)에서도 본 글은 표시한다 → 딜보드 브랜드 상한에서 뺀다. 어느 쪽 딜이 남아도 유지.
+    hot = {store.deal_key(d) for d in inbox if d.source == "laptop:slickdeals_hot"}
+    for d in inbox + list(rss.values()):
+        if store.deal_key(d) in hot:
+            d.signals = {**(d.signals or {}), "sd_hot": True}
     return out
+
+
+def _carry_hot_flag(fresh: dict, old_rows: list) -> None:
+    """첫 화면만 다시 읽은 회차가 딜보드 행을 덮어써도 게시판 표시는 남긴다."""
+    for row in old_rows:
+        key = _deal_id(row)
+        if key in fresh and (row.get("signals") or {}).get("sd_hot"):
+            fresh[key]["signals"] = {**(fresh[key].get("signals") or {}), "sd_hot": True}
 
 
 def _write_inbox_report(report: list, scored: list, folder: str | None = None) -> None:
@@ -725,6 +738,7 @@ def write_board(all_deals: list) -> None:
     try:
         with open(WEB_JSON, encoding="utf-8") as f:
             old = json.load(f)
+        _carry_hot_flag(merged, old.get("deals", []))
         for row in old.get("deals", []):
             key = _deal_id(row)
             if key in merged:
