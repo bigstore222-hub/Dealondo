@@ -124,6 +124,18 @@ def duty_line(d: dict) -> str:
     return f"관부가세 포함 예상 약 ₩{krw:,}" if krw else "면세한도 초과 — 관부가세 확인 필요"
 
 
+def card_money_rows(d: dict) -> list[tuple[str, str]]:
+    """미국 딜 카드의 세금·배송 줄. 총액이 있으면 한국 도착 총액을 보여준다."""
+    duty = duty_line(d).split(" (")[0].replace("이하라 관부가세 없음", "이하 · 없음")
+    lo, hi = d.get("total_krw_min"), d.get("total_krw_max")
+    if not (lo and hi):
+        return [("관부가세", duty), ("배대지 배송비", "별도")]
+    if "없음" not in duty:
+        duty = "면세한도 초과 · 총액에 포함"
+    rng = f"₩{lo:,.0f}" + (f"~{hi:,.0f}" if hi > lo else "")
+    return [("관부가세", duty), ("한국 도착(배대지 포함)", rng)]
+
+
 def topic_tag(now: dt.datetime | None = None) -> str | None:
     """
     주제 태그. 10/22 기본 태그를 켠 뒤 조회수가 떨어져 기본은 '태그 없음'.
@@ -276,8 +288,7 @@ def render_card(d: dict, seen_kst: dt.datetime, out: Path) -> None:
         rows = jp.card_rows(d, seen_kst)
         kicker = f"🇯🇵 일본직구 · {store_name(d)}"
     else:
-        rows = [("관부가세", duty_line(d).split(" (")[0].replace("이하라 관부가세 없음", "이하 · 없음")),
-                ("배대지 배송비", "별도"), ("확인 시각", f"{seen_kst:%m/%d %H:%M}")]
+        rows = card_money_rows(d) + [("확인 시각", f"{seen_kst:%m/%d %H:%M}")]
         kicker = f"오늘의 딜 · {store_name(d).upper()}"
     if d.get("kr_lowest_price"):
         rows.insert(1, ("국내 최저가", f"₩{int(d['kr_lowest_price']):,}"))

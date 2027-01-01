@@ -114,9 +114,12 @@ def facts(d: dict, fx: float | None = None, now: dt.datetime | None = None) -> d
     # 11/25: 딜을 모아 온 출처(딜 커뮤니티) 이름은 공개하지 않는다 → 판매처를 모르면 '미국 쇼핑몰'
     if SOURCE_NAMES.search(f["store"] or ""):
         f["store"] = "미국 쇼핑몰"
-    f["kr_save"] = round((1 - f["krw_eff"] / f["kr"]) * 100) if f["kr"] and f["krw_eff"] else None
-    f["kr_diff"] = (f["kr"] - f["krw_eff"]) if f["kr"] and f["krw_eff"] else None          # 원, 관부가세 포함·배대지비 제외
-    f["kr_ratio"] = round(f["krw_eff"] / f["kr"] * 100) if f["kr"] and f["krw_eff"] else None
+    # 국내가 비교는 도착 총액 상한(배대지비 포함). 총액이 없으면 관부가세 포함·배대지비 제외 금액
+    cmp = f["total"] = d.get("total_krw_max")
+    cmp = cmp or f["krw_eff"]
+    f["kr_save"] = round((1 - cmp / f["kr"]) * 100) if f["kr"] and cmp else None
+    f["kr_diff"] = (f["kr"] - cmp) if f["kr"] and cmp else None
+    f["kr_ratio"] = round(cmp / f["kr"] * 100) if f["kr"] and cmp else None
     # '기록 최저'는 실제로 더 비쌌던 기록이 있을 때만 의미가 있다(가격이 그대로였던 상품 제외)
     f["record_low"] = bool(p and f["hist_max"] and f["hist_max"] >= p * 1.05 and min(hist) >= p - 0.01)
     f["reddit_beat"] = bool(p and f["reddit_low"] and p <= f["reddit_low"] * 1.02)
@@ -386,7 +389,7 @@ VOICES: dict[str, list[tuple[str, str]]] = {
         ("krw", "이거 그냥 지나치기 아까워서 올려요.\n{name}, 원화로 {won} 정도예요."),
         ("was p50", "저만 이 가격 놀라운가요\n{name}이 {was}에서 {now}까지 내려왔어요"),
         ("", "{brand} 좋아하는 분만 보세요.\n{name} {now}에 나왔어요."),
-        ("krw free", "{name} {wonr}에 가져올 수 있어요.\n$200 안 넘어서 세금 걱정도 없고요.\n배대지비는 따로!"),
+        ("krw free", "{name} {wonr}에 가져올 수 있어요.\n$200 안 넘어서 세금 걱정도 없고요.\n{shipline}"),
         ("was", "{name} 찾던 분 계시면 지금 한번 보세요.\n{off} 빠져서 {now}예요."),
         ("was p70", "이건 좀 말해줘야 할 것 같아서요.\n{name}, {pct}% 할인 중이에요."),
         ("", "방금 가격 확인한 건데요, {name} {now}예요.\n\n{q}"),
@@ -430,7 +433,7 @@ VOICES: dict[str, list[tuple[str, str]]] = {
     ],
     "계산": [
         ("was krw", "계산기 두드려 봤어요.\n{was} → {now}\n원화 {won}\n아낀 돈 {save}\n\n{name예}."),
-        ("krw free", "{name} {now} = {won}\n세금 0원, 배대지비만 더하기.\n끝!"),
+        ("krw free", "{name} {now} → {won}\n세금 0원, {shiptail}\n끝!"),
         ("was krw", "정가로 샀으면 {save} 더 나갔을 {name}.\n그 돈이면 배대지비 내고도 남죠?"),
         ("was", "{was}의 {pct}%가 빠지면 {now}.\n산수는 제가 했고 고르는 건 여러분 몫.\n({name})"),
         ("was p70", "비율로 치면 10만 원짜리를 {tenth}만 원에 사는 셈.\n{name}, {was} → {now}."),
@@ -474,6 +477,7 @@ FORCED = ("코드", "솔직")            # 코드는 모르면 그 가격이 안
 PRIORITY = ("속보", "최저가")        # 드문 근거는 있으면 먼저
 KR_NEEDS = {"kr_cheap", "kr_ratio", "ship", "dutymyth", "trap"}
 KR_NOTE = "(국내가는 조회 시점 네이버 최저가, 배대지비는 별도)"
+KR_NOTE_TOTAL = "(국내가는 조회 시점 네이버 최저가, 직구가는 배대지비 포함 예상)"
 
 
 def flags(f: dict) -> set[str]:
@@ -483,7 +487,7 @@ def flags(f: dict) -> set[str]:
     if f["was"] and pct:
         out.add("was")
         out |= {k for k, v in (("p50", 50), ("p70", 70)) if pct >= v}
-    if f["krw_now"] if f["free"] else f["krw_eff"]:
+    if f["total"] or (f["krw_now"] if f["free"] else f["krw_eff"]):
         out.add("krw")
     if f["free"]:
         out.add("free")
@@ -499,11 +503,11 @@ def flags(f: dict) -> set[str]:
         out.add("kr_cheap")
     if f.get("kr_ratio") and f["kr_ratio"] <= 70:
         out.add("kr_ratio")
-    if d and d >= SHIP_MYTH_MIN and f["kind"] in ("clothes", "shoes", "bags"):
+    if f["total"] and d and d >= SHIP_MYTH_MIN and f["kind"] in ("clothes", "shoes", "bags"):
         out.add("ship")
     if not f["free"] and d and s is not None and s >= 10:
         out.add("dutymyth")
-    if f.get("kr") and f.get("krw_eff") and pct >= 40 and s is not None and s < 5:
+    if f.get("kr") and (f["total"] or f.get("krw_eff")) and pct >= 40 and s is not None and s < 5:
         out.add("trap")
     return out
 
@@ -534,7 +538,8 @@ def write(post_id: str, f: dict, seed: str) -> str:
     need, tpl = VOICES[voice][int(post_id[len(voice):])]
     scenes, tips, questions = group_text(f)
     name = f["name"].rstrip("…")                 # 영어 상품명을 줄인 말줄임표는 기계 티가 난다
-    krw = (f["krw_now"] if f["free"] else f["krw_eff"]) or 0
+    total = f["total"]
+    krw = total or (f["krw_now"] if f["free"] else f["krw_eff"]) or 0
     money = lambda v: usd(v) if v else ""
     bul = lambda v: f"{v:,.2f}".replace(".00", "") + "불" if v else ""
     vals = {"name": name, "name은": josa(name, "은/는"), "name이": josa(name, "이/가"), "name을": josa(name, "을/를"),
@@ -545,15 +550,20 @@ def write(post_id: str, f: dict, seed: str) -> str:
             "save": won(f["krw_was"] - f["krw_now"]) if f["was"] else "", "store": f["store"],
             "scene": pick(scenes, seed + "sc").format(name=name), "tip": pick(tips, seed + "tip"),
             "q": pick(questions, seed + "q"), "gap": won(f.get("kr_diff")), "kr_ratio": f.get("kr_ratio"),
-            "code": f["code"], "age": f.get("age_min"), "votes": f.get("votes")}
+            "code": f["code"], "age": f.get("age_min"), "votes": f.get("votes"),
+            "shipline": "배대지비까지 넣은 금액이에요!" if total else "배대지비는 따로!",
+            "shiptail": "배대지비까지 포함." if total else "배대지비만 더하기."}
     parts = tpl.format(**vals).split("\n\n")
     extra = []
     if not f["free"] and "관부가세" not in tpl:       # 세금 붙는 딜은 글에서 반드시 말한다
         extra.append(_tax_line(f, seed))
     if f["gender"] and f["gender"] not in name:
         extra.append(pick(["{g}이에요.", "참고로 {g}.", "※ {g}"], seed + "g").format(g=f["gender"]))
+    said = "{shipline}" in tpl or "{shiptail}" in tpl or any("배대지비까지" in x for x in extra)
+    if total and ("{won}" in tpl or "{wonr}" in tpl) and not said:
+        extra.append("(원화는 배대지비까지 넣은 도착 예상이에요)")
     if set(need.split()) & KR_NEEDS:
-        extra.append(KR_NOTE)
+        extra.append(KR_NOTE_TOTAL if total else KR_NOTE)
     elif voice not in ("한줄", "질문", "메모") and "{q}" not in tpl and int(hashlib.md5((seed + post_id).encode()).hexdigest(), 16) % 2:
         extra.append(vals["q"])                     # 질문은 글 두 개에 하나꼴로만 — 매번 붙으면 자동 글 티가 난다
     text = "\n\n".join(parts + extra)
@@ -561,7 +571,10 @@ def write(post_id: str, f: dict, seed: str) -> str:
 
 
 def _tax_line(f: dict, seed: str) -> str:
-    eff = f" 다 합쳐 {won(f['krw_eff'])}쯤." if f["krw_eff"] else ""
+    if f["total"]:
+        eff = f" 배대지비까지 {won(f['total'])}쯤."
+    else:
+        eff = f" 다 합쳐 {won(f['krw_eff'])}쯤." if f["krw_eff"] else ""
     return pick([f"${f['limit']} 넘어서 관부가세 붙어요.{eff}",
                  f"이건 면세(${f['limit']}) 초과라 관부가세 있어요.{eff}",
                  f"주의: 관부가세 내는 금액대예요.{eff}"], seed + "tax")
