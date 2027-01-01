@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:03:04.086492+00:00",
+  "generated_at": "2027-01-01T20:10:54.473623+00:00",
   "count": 269,
   "deals": [
     {
@@ -328,7 +328,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T20:03:04.086492+00:00",
+      "last_seen": "2027-01-01T20:10:54.473623+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -808,7 +808,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T20:03:04.086492+00:00",
+      "last_seen": "2027-01-01T20:10:54.473623+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1211,7 +1211,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T20:03:04.086492+00:00",
+      "last_seen": "2027-01-01T20:10:54.473623+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -22940,7 +22940,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T20:03:04.086492+00:00",
+      "last_seen": "2027-01-01T20:10:54.473623+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -23018,7 +23018,8 @@
       12,
       7,
       6,
-      6
+      6,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -23029,18 +23030,6 @@
       "at": "2027-01-01T20:02:48+00:00"
     },
     "sources": {
-      "email:gmail": {
-        "at": "2027-01-01T20:02:39+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2027-01-01T20:02:45+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T1": {
         "at": "2027-01-01T20:00:59+00:00",
         "ok": true,
@@ -23057,6 +23046,18 @@
         "at": "2027-01-01T20:01:33+00:00",
         "ok": true,
         "n": 168,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2027-01-01T20:02:39+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-01T20:02:45+00:00",
+        "ok": true,
+        "n": 0,
         "err": ""
       },
       "kr_price:danawa": {
