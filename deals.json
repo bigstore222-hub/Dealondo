@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:44:04.924764+00:00",
+  "generated_at": "2027-01-01T02:53:59.800299+00:00",
   "count": 167,
   "deals": [
     {
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T02:44:04.924764+00:00",
+      "last_seen": "2027-01-01T02:53:59.800299+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1205,7 +1205,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T02:44:04.924764+00:00",
+      "last_seen": "2027-01-01T02:53:59.800299+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1296,7 +1296,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T02:44:04.924764+00:00",
+      "last_seen": "2027-01-01T02:53:59.800299+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1718,7 +1718,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2027-01-01T02:44:04.924764+00:00",
+      "last_seen": "2027-01-01T02:53:59.800299+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -5287,7 +5287,7 @@
       "badge": "이력 부족",
       "obs_n": 149,
       "stock_signal": "",
-      "watch_at": "2027-01-01T00:44:18+00:00",
+      "watch_at": "2027-01-01T02:53:59+00:00",
       "title_kr": "Vera Wang 침대 시트",
       "id": "67b04f53d4",
       "history": [
@@ -14965,7 +14965,7 @@
       "brand_tier": "known",
       "buy_url": "https://www.6pm.com/product/9577086",
       "discount_pct": 80.0,
-      "score": 80,
+      "score": 0,
       "score_breakdown": {
         "discount_depth": 40,
         "price_history": null,
@@ -14974,13 +14974,15 @@
         "brand": 6,
         "note": "가격이력 미축적 → 87점 척도 정규화"
       },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
+      "passed_hard_filter": false,
+      "reject_reason": "H4: 품절",
+      "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T00:00:12.366809+00:00",
+      "last_seen": "2027-01-01T02:53:59.800299+00:00",
       "posted_at": "",
-      "signals": {},
+      "signals": {
+        "editor_pick": true
+      },
       "total_krw_min": 49340.0,
       "total_krw_max": 69282.0,
       "cost_basis": "category_default",
@@ -14998,9 +15000,10 @@
       "kr_price_source": "",
       "badge": "이력 부족",
       "obs_n": 3,
+      "title_kr": "로렌 랄프로렌 셔츠",
+      "watch_status": "sold_out",
       "stock_signal": "",
       "watch_at": "2027-01-01T01:44:15+00:00",
-      "title_kr": "로렌 랄프로렌 셔츠",
       "id": "52a17a0c71",
       "history": [
         [
@@ -15011,8 +15014,7 @@
           "2027-01-01",
           23.0
         ]
-      ],
-      "watch_status": "sold_out"
+      ]
     }
   ],
   "fx_usd_krw": 1329.7,
@@ -15020,7 +15022,7 @@
   "fx_jpy_krw": 8.173,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2027-01-01T02:42:35+00:00",
+      "T1": "2027-01-01T02:52:36+00:00",
       "T2": "2027-01-01T02:34:15+00:00",
       "T3": "2027-01-01T02:04:10+00:00",
       "T4": "2027-01-01T02:38:33+00:00"
@@ -15054,7 +15056,8 @@
       10,
       4,
       3,
-      3
+      3,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15066,31 +15069,31 @@
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2027-01-01T02:42:39+00:00",
+        "at": "2027-01-01T02:52:41+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2027-01-01T02:42:46+00:00",
+        "at": "2027-01-01T02:52:49+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2027-01-01T02:42:47+00:00",
+        "at": "2027-01-01T02:52:50+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2027-01-01T02:43:51+00:00",
+        "at": "2027-01-01T02:53:54+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2027-01-01T02:43:54+00:00",
+        "at": "2027-01-01T02:53:57+00:00",
         "ok": true,
         "n": 0,
         "err": ""
@@ -15181,13 +15184,13 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2027-01-01T02:42:47+00:00",
+        "at": "2027-01-01T02:52:50+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2027-01-01T02:43:54+00:00",
+        "at": "2027-01-01T02:53:57+00:00",
         "state": "정상",
         "mails": 157,
         "deals": 0
