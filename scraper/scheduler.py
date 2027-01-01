@@ -222,7 +222,8 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
     """노트북 결과 중 같은 deal_key 가 이번 회차나 deal_log 에 슬릭딜 RSS 출처로 이미 있으면 버린다.
 
     단, RSS 에는 정가가 거의 없어 그냥 버리면 할인율을 못 구한다. 노트북이 읽은 정가는 살린다:
-    이번 회차의 RSS 딜에는 채워 넣고, 과거 기록에 정가가 한 번도 없었으면 노트북 딜을 남겨 채점한다."""
+    이번 회차의 RSS 딜에는 채워 넣는다. 과거 기록이 제외 규칙에는 안 걸렸는데 한 번도 50점에 못 미쳤으면
+    (= 게시된 적 없음) 노트북 딜을 남겨 채점한다. 규칙으로 제외된 글은 계속 버린다."""
     rss = {store.deal_key(d): d for d in raw if (d.source or "").startswith("slickdeals")}
     out = []
     for d in inbox:
@@ -233,11 +234,11 @@ def _drop_rss_duplicates(con, raw: list, inbox: list) -> list:
                 r.price_list = d.price_list
             continue
         try:
-            row = con.execute("SELECT price_list_max FROM deal_log WHERE deal_key=? AND source LIKE 'slickdeals%'",
+            row = con.execute("SELECT hard_pass, score_max FROM deal_log WHERE deal_key=? AND source LIKE 'slickdeals%'",
                               (k,)).fetchone()
         except Exception:
             row = None
-        if not row or (row[0] is None and d.price_list):
+        if not row or (row[0] and (row[1] or 0) < 50):
             out.append(d)
     return out
 

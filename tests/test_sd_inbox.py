@@ -142,17 +142,18 @@ if __name__ == "__main__":
             f(); print("ok", k)
 
 
-def test_rss_duplicate_keeps_laptop_list_price():
+def test_rss_duplicate_fills_price_and_revives_low_score():
     import scheduler, deal_log
     from filter_engine import Deal
     c = sqlite3.connect(":memory:"); c.executescript(store.SCHEMA); deal_log.ensure(c)
     mk = lambda src, n, price=10.0, lp=None: Deal(source=src, source_tier="T1", url=f"https://slickdeals.net/f/{n}",
                                                   title="t", price_current=price, price_list=lp)
     rss = [mk("slickdeals:a", 1), mk("slickdeals:a", 2, lp=30.0), mk("slickdeals:a", 3, price=50.0)]
-    for n, lp in ((4, None), (5, 25.0)):
-        c.execute("INSERT INTO deal_log(deal_key, source, price_list_max) VALUES (?, 'slickdeals:x', ?)",
-                  (store.deal_key(mk("x", n)), lp))
-    inbox = [mk("laptop:sd", n, lp=20.0) for n in (1, 2, 3, 4, 5)]
+    # 4=50점 미만, 5=이미 50점 이상, 6=규칙으로 제외, 7=판정 기록 없음
+    for n, hard, score in ((4, 1, 47), (5, 1, 50), (6, 0, 0), (7, None, None)):
+        c.execute("INSERT INTO deal_log(deal_key, source, hard_pass, score_max) VALUES (?, 'slickdeals:x', ?, ?)",
+                  (store.deal_key(mk("x", n)), hard, score))
+    inbox = [mk("laptop:sd", n, lp=20.0) for n in (1, 2, 3, 4, 5, 6, 7)]
     kept = scheduler._drop_rss_duplicates(c, rss, inbox)
     assert [d.price_list for d in rss] == [20.0, 30.0, None]      # 비어 있을 때만, 판매가보다 높은 정가만
-    assert [d.url[-1] for d in kept] == ["4"]                     # 정가 기록이 없던 글만 다시 채점
+    assert [d.url[-1] for d in kept] == ["4"]                     # 게시된 적 없고 규칙에도 안 걸린 글만 다시 채점
