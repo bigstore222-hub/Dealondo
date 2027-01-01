@@ -777,6 +777,13 @@ def write_board(all_deals: list) -> None:
     have = {_deal_id(r) for r in curated}
     curated += [r for r in kept if (r.get("signals") or {}).get("editor_pick") and _deal_id(r) not in have]
 
+    # STEADY 60점 컷. V2 판정은 점수로 발행을 정하지 않으므로 그때는 적용하지 않는다.
+    import curate, landed_cost
+    if not landed_cost.judge_v2_on():
+        n_before = len(curated)
+        curated = curate.drop_low_steady(curated)
+        print(f"[딜보드] 기준 점수 미만 STEADY {n_before - len(curated)}건 제외")
+
     # 슬릭딜 딜 종료 재확인 — 종료된 딜은 내리고, 판매처·직접 링크를 갱신한다 (2026-11-25)
     try:
         con_r = store.connect()

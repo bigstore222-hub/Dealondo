@@ -16,6 +16,7 @@ curate.py — 딜목록 큐레이션 (중복·도배 정리)
 from __future__ import annotations
 import os
 import brands
+import rules
 import re
 
 # 제목에서 걷어낼 노이즈 — 색상·사이즈·수량·성별 등 '같은 상품의 변형' 표지
@@ -156,6 +157,17 @@ def cap_per_brand(deals: list[dict], caps: dict | None = None) -> list[dict]:
         seen[brand] = n + 1
         out.append(d)
     return out
+
+
+def drop_low_steady(deals: list[dict]) -> list[dict]:
+    """딜보드의 STEADY(괜찮은 딜)는 기준 점수 이상만 남긴다. 운영자 픽과 슬릭딜 핫딜 게시판 글은 남긴다."""
+    floor = rules.T["board_steady_min_score"]
+
+    def keep(d: dict) -> bool:
+        sig = d.get("signals") or {}
+        return (d.get("urgency") != "STEADY" or (d.get("score") or 0) >= floor
+                or bool(sig.get("editor_pick") or sig.get("sd_hot")))
+    return [d for d in deals if keep(d)]
 
 
 def curate(deals: list[dict]) -> list[dict]:
