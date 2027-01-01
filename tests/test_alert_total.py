@@ -54,3 +54,21 @@ for(const fx of [1329.7,null]){
 """
     r = subprocess.run(["node", "-e", js, os.path.join(ROOT, "deal.html")], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
+
+
+def _us(**kw):
+    base = dict(urgency="HOT", score=80, source="6pm", brand="", title="Sweater", brand_tier="", currency="USD",
+                price_current=65.6, price_list=328, discount_pct=80, krw_effective=87226,
+                total_krw_min=105828.0, total_krw_max=125707.0, coupon_stackable=False, coupon_code="",
+                off_season=False, free_gift=False, price_alltime_low=None, expires_at=None,
+                signals={}, frontpage=False, url="https://example.com/x", buy_url="", title_kr="")
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+def test_us_alert_shows_arrival_total():
+    text = notify.format_deal(_us())
+    assert "$65.60" in text and "한국 도착 약 105,828~125,707원" in text and "87,226" not in text
+    assert "한국 도착 약 125,707원" in notify.format_deal(_us(total_krw_min=125707.0))
+    # 총액이 없으면 배대지비를 뺀 금액을 도착가처럼 보여 주지 않는다
+    assert "한국 도착" not in notify.format_deal(_us(total_krw_min=None, total_krw_max=None))
