@@ -402,8 +402,15 @@ def from_card_blocks(html: str, base_url: str) -> list[dict]:
 _CATEGORY_PATHS = {"carhartt.com": "/c/"}
 
 
+# Shopify 모음 페이지(/collections/<이름>). 상품은 /products/ 가 붙으므로 사이트와 무관하게 뺀다
+# (실측: 100percent.com 안내 배너의 "lenses $1 · gloves $10" 이 "Shop Goggles 90% 할인" 딜이 됐다).
+_COLLECTION = re.compile(r"/collections/[^/]+/?$")
+
+
 def is_category_url(url: str) -> bool:
     p = urlparse(url or "")
+    if _COLLECTION.search(p.path):
+        return True
     prefix = _CATEGORY_PATHS.get(p.netloc.lower().removeprefix("www."))
     return bool(prefix) and p.path.startswith(prefix)
 

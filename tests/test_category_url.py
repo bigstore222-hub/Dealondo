@@ -28,3 +28,9 @@ def test_product_tile_still_parsed():
 
 def test_other_sites_untouched():
     assert not G.is_category_url("https://www.example.com/c/12345")
+
+
+def test_shopify_collection_is_not_a_deal():
+    assert G.is_category_url("https://www.100percent.com/collections/moto-mtb-goggles")
+    assert not G.is_category_url("https://x.com/collections/sale/products/work-jacket")
+    assert not G.is_category_url("https://x.com/products/work-jacket")
