@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:23:48.139816+00:00",
+  "generated_at": "2027-01-01T00:23:57.300247+00:00",
   "count": 180,
   "deals": [
     {
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T00:23:48.139816+00:00",
+      "last_seen": "2027-01-01T00:23:57.300247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1285,7 +1285,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T00:23:48.139816+00:00",
+      "last_seen": "2027-01-01T00:23:57.300247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1376,7 +1376,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T00:23:48.139816+00:00",
+      "last_seen": "2027-01-01T00:23:57.300247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1790,7 +1790,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T22:37:55.693840+00:00",
-      "last_seen": "2027-01-01T00:23:48.139816+00:00",
+      "last_seen": "2027-01-01T00:23:57.300247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1878,7 +1878,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2027-01-01T00:23:48.139816+00:00",
+      "last_seen": "2027-01-01T00:23:57.300247+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -16009,7 +16009,6 @@
     "recent_gaps_min": [
       10,
       10,
-      10,
       4,
       6,
       10,
@@ -16047,12 +16046,6 @@
       "at": "2026-12-31T23:57:26+00:00"
     },
     "sources": {
-      "email:naver": {
-        "at": "2027-01-01T00:23:46+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T1": {
         "at": "2027-01-01T00:22:38+00:00",
         "ok": true,
@@ -16073,6 +16066,12 @@
       },
       "email:gmail": {
         "at": "2027-01-01T00:23:42+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-01T00:23:46+00:00",
         "ok": true,
         "n": 0,
         "err": ""
