@@ -86,3 +86,18 @@ def test_shopify_collects_and_nas_reads_it_from_laptop_drop(tmp_path, monkeypatc
     monkeypatch.setattr(sources_shopify, "INBOX_DIR", str(tmp_path / "none"))
     monkeypatch.setattr(sources, "SD_IMPORT_DIR", str(tmp_path))
     assert sources_shopify._from_inbox("shop.simon.com") == [prod]
+
+
+def test_empty_result_keeps_page_title_and_text_in_note():
+    page = {"ok": True, "title": "Deals", "data": {"text": "loading\n  spinner", "items": [], "jsonld": 0}}
+    doc = C.collect_site(SITE, "", opener(page=page))
+    assert doc["status"] == "ok" and "Deals" in doc["note"] and "loading spinner" in doc["note"]
+    doc.pop("note")
+    sources.validate_inbox(json.dumps(doc).encode(), {"macys.com"})
+
+
+def test_every_other_run_is_not_skipped_by_start_jitter():
+    """30분 실행 주기에서 시작 대기와 앞 사이트 수집 시간이 들쭉날쭉해도 첫 화면은 매 회차 읽는다."""
+    front = next(s for s in json.load(open(C.SITES_PATH, encoding="utf-8"))["sites"] if s["name"] == "slickdeals_front")
+    worst_gap = 30 * 60 - C.START_JITTER_SEC - (180 + 60)      # 직전 회차만 늦게 시작하고 메이시스까지 읽은 경우
+    assert C.due(front, {front["name"]: 10**9}, 10**9 + worst_gap)

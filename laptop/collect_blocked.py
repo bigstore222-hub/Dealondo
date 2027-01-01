@@ -5,7 +5,7 @@
   - robots.txt 를 먼저 브라우저로 받아 '*' 기준으로 허용될 때만 페이지를 연다. 못 받으면 그 회차는 건너뛴다.
   - 페이지에 captcha / Access Denied / Just a moment 등이 보이면 그 사이트는 건너뛰고 status "blocked" 로 남긴다.
     풀거나 다시 시도하지 않는다. 프록시·UA 위장도 쓰지 않는다.
-  - 시작할 때 0~30분, 사이트 사이 1~3분 무작위로 쉬고, 사이트별 min_interval_min 이 안 지났으면 건너뛴다.
+  - 시작할 때 0~5분, 사이트 사이 1~3분 무작위로 쉬고, 사이트별 min_interval_min 이 안 지났으면 건너뛴다.
   - 로그인하지 않은 전용 ego lite 프로필만 쓴다(--profile).
 
 결과: <drop>/<사이트>-<시각>.json (.tmp 로 쓴 뒤 이름 변경) · 생존 파일 <drop>/_heartbeat/<호스트>.json
@@ -37,6 +37,8 @@ BLOCK_RE = re.compile(r"captcha|access denied|just a moment|verify you are (a )?
                       r"unusual activity|pardon our interruption|request unsuccessful", re.I)
 MAX_ITEMS, MAX_TITLE, MAX_URL = 500, 300, 500
 SHOPIFY_PAGES = 4
+START_JITTER_SEC = 5 * 60   # 30분 주기보다 충분히 짧아야 한 회차가 다음 회차를 밀어내지 않는다
+CARD_WAIT_SEC = 20          # 상품 카드가 늦게 그려지는 경우 기다리는 상한(다시 요청하지 않는다)
 PRICE_RE = re.compile(r"(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)")
 
 
@@ -56,6 +58,11 @@ const out = { ok: true };
 try {
   await page.goto(cfg.url, { timeout: 45000, waitUntil: "domcontentloaded" });
   await page.waitForTimeout(cfg.settleMs);
+  const cards = cfg.extract && typeof cfg.extract === "object" ? cfg.extract.list_selector : null;
+  for (let i = 0; cards && i < cfg.cardWaitSec; i++) {
+    if (await page.evaluate((q) => document.querySelectorAll(q).length, cards)) break;
+    await page.waitForTimeout(1000);
+  }
   out.title = await page.title();
   out.data = await page.evaluate((args) => {
     const text = (document.body?.innerText || "").slice(0, 20000);
@@ -128,7 +135,7 @@ console.log(cfg.mark + JSON.stringify(out));
 def ego_open(url: str, profile: str, mode: str = "page", extract=None, settle_ms: int = 4000) -> dict:
     """ego lite 로 url 을 열어 {ok, title, data:{text, items, jsonld}} 를 돌려준다."""
     cfg = {"space": SPACE_NAME, "profileId": profile or None, "url": url, "mode": mode, "extract": extract,
-           "settleMs": settle_ms, "mark": MARK}
+           "settleMs": settle_ms, "cardWaitSec": CARD_WAIT_SEC, "mark": MARK}
     fd, path = tempfile.mkstemp(suffix=".mjs", prefix="dealondo-")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(_PAGE_JS.replace("__CFG__", json.dumps(cfg)))
@@ -229,6 +236,9 @@ def collect_site(site: dict, profile: str, opener=ego_open) -> dict:
         return doc
     doc["items"] = clean_items(data.get("items"), site["domain"])
     doc["note"] = f"JSON-LD {data.get('jsonld', 0)}개, 항목 {len(data.get('items') or [])}→{len(doc['items'])}"
+    if not doc["items"]:                                  # 다음에 원인을 볼 수 있게 화면 제목·앞부분을 로그에 남긴다
+        head = re.sub(r"\s+", " ", data.get("text") or "")[:200]
+        doc["note"] += f" · 제목 {pg.get('title', '')!r} · 본문 {head!r}"
     return doc
 
 
@@ -280,7 +290,7 @@ def main(argv=None) -> int:
         state = {}
 
     if not a.no_wait:
-        time.sleep(random.uniform(0, 30 * 60))
+        time.sleep(random.uniform(0, START_JITTER_SEC))
     if not a.probe:
         heartbeat(a.drop)
     first = True
