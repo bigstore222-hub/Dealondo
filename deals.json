@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T09:32:45.846548+00:00",
-  "count": 164,
+  "generated_at": "2027-01-01T09:42:43.854919+00:00",
+  "count": 174,
   "deals": [
     {
       "source": "6pm.com",
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T09:32:45.846548+00:00",
+      "last_seen": "2027-01-01T09:42:43.854919+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -451,7 +451,7 @@
       "badge": "관측 최저 (2026-08-23 이후 131일 중)",
       "obs_n": 244,
       "stock_signal": "",
-      "watch_at": "2027-01-01T09:12:27+00:00",
+      "watch_at": "2027-01-01T09:42:43+00:00",
       "title_kr": "올세인츠 크로스백",
       "id": "a1b2c20dbc",
       "history": [
@@ -637,7 +637,7 @@
       "badge": "이력 부족",
       "obs_n": 6,
       "stock_signal": "",
-      "watch_at": "2027-01-01T09:12:27+00:00",
+      "watch_at": "2027-01-01T09:42:43+00:00",
       "title_kr": "마이클 코어스 티셔츠",
       "id": "6f4800180d",
       "history": [
@@ -806,7 +806,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T09:32:45.846548+00:00",
+      "last_seen": "2027-01-01T09:42:43.854919+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -848,6 +848,101 @@
         [
           "2026-12-31",
           59.97
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:lenovo",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20597157",
+      "title": "Lenovo 5-Device USB-C Smart Charger w/ 100W Adapter",
+      "brand": "Lenovo",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20597157&t=15",
+      "price_current": 20.9,
+      "price_list": 70.99,
+      "price_baseline": null,
+      "price_alltime_low": 20.9,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 102,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 27790,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20597157",
+      "discount_pct": 70.6,
+      "score": 90,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": 25,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-28T23:44:09.478619+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": false,
+        "sd_age_min": 4928,
+        "sd_votes": 102,
+        "sd_velocity": 1.2,
+        "sd_fp_min": 9
+      },
+      "total_krw_min": 46392.0,
+      "total_krw_max": 76921.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "kc_required"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 169,
+      "title_kr": "레노버 충전기",
+      "id": "d677e9c0cb",
+      "history": [
+        [
+          "2026-12-28",
+          20.9
+        ],
+        [
+          "2026-12-29",
+          20.9
+        ],
+        [
+          "2026-12-30",
+          20.9
+        ],
+        [
+          "2027-01-01",
+          20.9
         ]
       ]
     },
@@ -897,7 +992,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T09:32:45.846548+00:00",
+      "last_seen": "2027-01-01T09:42:43.854919+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1052,84 +1147,6 @@
       ]
     },
     {
-      "source": "laptop:slickdeals_front",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20597157-lenovo-smart-charger-w-100w-adapter-20-99-free-shipping",
-      "title": "Lenovo 5-Device USB-C Smart Charger w/ 100W Adapter",
-      "brand": "Lenovo",
-      "category": "electronics",
-      "image": "",
-      "price_current": 21.0,
-      "price_list": 71.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 27923,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "laptop",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20597157-lenovo-smart-charger-w-100w-adapter-20-99-free-shipping",
-      "discount_pct": 70.4,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 15,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2027-01-01T05:03:59.008560+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 46525.0,
-      "total_krw_max": 77054.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [
-        "kc_required"
-      ],
-      "reject_code": "",
-      "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 4,
-      "title_kr": "레노버 충전기",
-      "id": "d677e9c0cb",
-      "history": [
-        [
-          "2027-01-01",
-          21.0
-        ]
-      ]
-    },
-    {
       "source": "slickdeals:ebay.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20589786",
@@ -1175,11 +1192,11 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-26T03:23:52.310896+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 9047,
+        "sd_age_min": 9057,
         "sd_votes": 94,
         "sd_velocity": 0.6,
         "sd_fp_min": 2299
@@ -1192,7 +1209,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -1200,7 +1217,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 279,
+      "obs_n": 280,
       "title_kr": "아디다스 여성용 운동화",
       "id": "01b36e05c5",
       "history": [
@@ -1276,11 +1293,11 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T19:04:05.627167+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 5200,
+        "sd_age_min": 5211,
         "sd_votes": 66,
         "sd_velocity": 0.8,
         "sd_fp_min": 1103
@@ -1293,7 +1310,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -1301,7 +1318,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 19,
+      "obs_n": 20,
       "title_kr": "스케쳐스 부츠",
       "id": "b997b479f3",
       "history": [
@@ -1369,11 +1386,11 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-28T04:03:55.397807+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 6155,
+        "sd_age_min": 6166,
         "sd_votes": 54,
         "sd_velocity": 0.5,
         "sd_fp_min": 2767
@@ -1386,7 +1403,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -1394,7 +1411,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 32,
+      "obs_n": 33,
       "title_kr": "푸마 남성용 운동화",
       "id": "35a0ecb620",
       "history": [
@@ -1409,6 +1426,90 @@
         [
           "2027-01-01",
           27.0
+        ]
+      ]
+    },
+    {
+      "source": "6pm.com",
+      "source_tier": "T3",
+      "url": "https://www.6pm.com/product/10034509",
+      "title": "Avril Metallic Boots",
+      "brand": "AllSaints",
+      "category": "premium_fashion",
+      "image": "https://m.media-amazon.com/images/I/71QSdcmTIeL._AC_SR255,340_.jpg",
+      "price_current": 83.8,
+      "price_list": 419.0,
+      "price_baseline": 419.0,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 111426,
+      "kr_lowest_price": null,
+      "stock_status": "low",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "scrape",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "premium",
+      "buy_url": "https://www.6pm.com/product/10034509",
+      "discount_pct": 80.0,
+      "score": 87,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 20,
+        "bonus": 4,
+        "brand": 12,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "FLASH",
+      "detected_at": "2026-12-31T17:26:48.681534+00:00",
+      "last_seen": "2027-01-01T09:42:43.854919+00:00",
+      "posted_at": "",
+      "signals": {
+        "editor_pick": true
+      },
+      "total_krw_min": 130028.0,
+      "total_krw_max": 149907.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T08:41:55+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 3,
+      "title_kr": "올세인츠 부츠",
+      "stock_signal": "Only 1 left",
+      "watch_at": "2027-01-01T09:42:43+00:00",
+      "id": "063e40cd46",
+      "history": [
+        [
+          "2026-12-31",
+          83.8
+        ],
+        [
+          "2027-01-01",
+          83.8
         ]
       ]
     },
@@ -1733,7 +1834,7 @@
       "badge": "이력 부족",
       "obs_n": 29,
       "stock_signal": "",
-      "watch_at": "2027-01-01T09:12:27+00:00",
+      "watch_at": "2027-01-01T09:42:43+00:00",
       "title_kr": "빈스 원피스",
       "id": "fc990717fc",
       "history": [
@@ -1744,88 +1845,6 @@
         [
           "2027-01-01",
           56.01
-        ]
-      ]
-    },
-    {
-      "source": "6pm.com",
-      "source_tier": "T3",
-      "url": "https://www.6pm.com/product/10034509",
-      "title": "Avril Metallic Boots",
-      "brand": "AllSaints",
-      "category": "premium_fashion",
-      "image": "https://m.media-amazon.com/images/I/71QSdcmTIeL._AC_SR255,340_.jpg",
-      "price_current": 83.8,
-      "price_list": 419.0,
-      "price_baseline": 419.0,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 111426,
-      "kr_lowest_price": null,
-      "stock_status": "low",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "scrape",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "premium",
-      "buy_url": "https://www.6pm.com/product/10034509",
-      "discount_pct": 80.0,
-      "score": 87,
-      "score_breakdown": {
-        "discount_depth": 40,
-        "price_history": null,
-        "category": 20,
-        "bonus": 4,
-        "brand": 12,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "FLASH",
-      "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T08:41:56.560169+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": 130028.0,
-      "total_krw_max": 149907.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T08:41:55+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 3,
-      "stock_signal": "Only 1 left",
-      "watch_at": "2027-01-01T09:12:27+00:00",
-      "title_kr": "올세인츠 부츠",
-      "id": "063e40cd46",
-      "history": [
-        [
-          "2026-12-31",
-          83.8
-        ],
-        [
-          "2027-01-01",
-          83.8
         ]
       ]
     },
@@ -1985,7 +2004,7 @@
       "badge": "이력 부족",
       "obs_n": 9,
       "stock_signal": "Only 2 left",
-      "watch_at": "2027-01-01T09:12:27+00:00",
+      "watch_at": "2027-01-01T09:42:43+00:00",
       "title_kr": "빈스 High V-Neck Short Sleeve",
       "id": "69cf2f3ff4",
       "history": [
@@ -2322,11 +2341,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-28T04:03:55.397807+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 6121,
+        "sd_age_min": 6131,
         "sd_votes": 143,
         "sd_velocity": 1.4,
         "sd_fp_min": 914
@@ -2339,7 +2358,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2347,7 +2366,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 19,
+      "obs_n": 20,
       "title_kr": "아디다스 여성용 운동화",
       "id": "823cbf7c39",
       "history": [
@@ -2407,11 +2426,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-25T19:03:53.938896+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 9508,
+        "sd_age_min": 9519,
         "sd_votes": 38,
         "sd_velocity": 0.2
       },
@@ -2423,7 +2442,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2431,7 +2450,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 325,
+      "obs_n": 326,
       "title_kr": "나이키 남성용 운동화",
       "id": "3f93d9a12a",
       "history": [
@@ -2507,11 +2526,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-26T01:43:47.497206+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 9123,
+        "sd_age_min": 9133,
         "sd_votes": 55,
         "sd_velocity": 0.4
       },
@@ -2523,7 +2542,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -2531,7 +2550,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 239,
+      "obs_n": 240,
       "title_kr": "칼하트 남성용 스니커즈",
       "id": "babe3c2fbb",
       "history": [
@@ -4382,6 +4401,99 @@
       ]
     },
     {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20608173",
+      "title": "Baseus Picogo 20000mAh 45W Portable Power Bank w/ Built-in 45W USB-C Cable",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20608173&t=15",
+      "price_current": 21.0,
+      "price_list": 40.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 65,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 27923,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20608173",
+      "discount_pct": 47.5,
+      "score": 79,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-30T15:34:19.458272+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 2544,
+        "sd_votes": 65,
+        "sd_velocity": 1.5,
+        "sd_fp_min": 435
+      },
+      "total_krw_min": 46525.0,
+      "total_krw_max": 77054.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "battery_only",
+        "kc_required"
+      ],
+      "reject_code": "fit_reject",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 93,
+      "title_kr": "보조배터리",
+      "id": "066c024ba8",
+      "history": [
+        [
+          "2026-12-30",
+          20.99
+        ],
+        [
+          "2026-12-31",
+          20.99
+        ],
+        [
+          "2027-01-01",
+          20.99
+        ]
+      ]
+    },
+    {
       "source": "slickdeals:nike.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20594457",
@@ -4428,11 +4540,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-27T20:53:56.891317+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 6541,
+        "sd_age_min": 6552,
         "sd_votes": 278,
         "sd_velocity": 2.5,
         "sd_fp_min": 63
@@ -4445,7 +4557,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -4453,7 +4565,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 275,
+      "obs_n": 276,
       "title_kr": "나이키 남성용 운동화",
       "id": "19de861871",
       "history": [
@@ -4718,6 +4830,173 @@
       ]
     },
     {
+      "source": "slickdeals:dickssportinggoods",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20611812",
+      "title": "Nike Women's 24.7 PerfectStretch Dri-FIT Shorts (2 Colors) for $11.40 at Dick's Sporting Goods",
+      "brand": "Nike",
+      "category": "sports_outdoor",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20611812&t=15",
+      "price_current": 11.4,
+      "price_list": 75.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 15158,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20611812",
+      "discount_pct": 84.8,
+      "score": 78,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 17,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-31T14:16:06.305081+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 33760.0,
+      "total_krw_max": 53639.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 4,
+      "title_kr": "나이키 여성용 반바지",
+      "id": "6f4a7200e7",
+      "history": [
+        [
+          "2026-12-31",
+          11.38
+        ],
+        [
+          "2027-01-01",
+          11.4
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:dickssportinggoods",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20584104",
+      "title": "adidas Originals Women's Sport Shorts (Power Pink)",
+      "brand": "Adidas",
+      "category": "sports_outdoor",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20584104&t=15",
+      "price_current": 9.9,
+      "price_list": 45.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 77,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 13164,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20584104",
+      "discount_pct": 78.0,
+      "score": 78,
+      "score_breakdown": {
+        "discount_depth": 35,
+        "price_history": null,
+        "category": 17,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-28T00:23:54.322912+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": false,
+        "sd_age_min": 6350,
+        "sd_votes": 77,
+        "sd_velocity": 0.7,
+        "sd_fp_min": 31
+      },
+      "total_krw_min": 31766.0,
+      "total_krw_max": 51645.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 10,
+      "title_kr": "아디다스 여성용 반바지",
+      "id": "4d91990b07",
+      "history": [
+        [
+          "2026-12-28",
+          9.9
+        ],
+        [
+          "2027-01-01",
+          9.9
+        ]
+      ]
+    },
+    {
       "source": "slickdeals:nike.com",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20577021",
@@ -4763,11 +5042,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-23T05:43:46.650562+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 13238,
+        "sd_age_min": 13248,
         "sd_votes": 5,
         "sd_velocity": 0.0
       },
@@ -4779,7 +5058,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -4787,7 +5066,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 28,
+      "obs_n": 29,
       "title_kr": "나이키 여성용 러닝화",
       "id": "ea3e37a65f",
       "history": [
@@ -4802,99 +5081,6 @@
         [
           "2027-01-01",
           47.23
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:nike.com",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20594022",
-      "title": "Nike Men's Flex Train Workout Shoes (Off White/University Red)",
-      "brand": "Nike",
-      "category": "sports_outdoor",
-      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20594022&t=15",
-      "price_current": 33.0,
-      "price_list": 80.0,
-      "price_baseline": null,
-      "price_alltime_low": 33.0,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 192,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 43879,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "email",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20594022",
-      "discount_pct": 58.8,
-      "score": 78,
-      "score_breakdown": {
-        "discount_depth": 26,
-        "price_history": 25,
-        "category": 17,
-        "bonus": 4,
-        "brand": 6
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-28T17:14:03.742120+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
-      "posted_at": "",
-      "signals": {
-        "sd_hot_origin": false,
-        "sd_age_min": 5354,
-        "sd_votes": 192,
-        "sd_velocity": 2.2,
-        "sd_fp_min": 55
-      },
-      "total_krw_min": 62481.0,
-      "total_krw_max": 82360.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 188,
-      "title_kr": "나이키 남성용 운동화",
-      "id": "ba3b72aea2",
-      "history": [
-        [
-          "2026-12-28",
-          33.0
-        ],
-        [
-          "2026-12-29",
-          33.0
-        ],
-        [
-          "2026-12-30",
-          33.0
-        ],
-        [
-          "2027-01-01",
-          33.0
         ]
       ]
     },
@@ -4944,11 +5130,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-28T23:44:09.478619+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 4947,
+        "sd_age_min": 4958,
         "sd_votes": 113,
         "sd_velocity": 1.4,
         "sd_fp_min": 39
@@ -4961,7 +5147,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -4969,7 +5155,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 36,
+      "obs_n": 37,
       "title_kr": "Gore-Tex 남성용 운동화",
       "id": "71439ac8fc",
       "history": [
@@ -5038,11 +5224,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-29T22:04:02.329733+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 3597,
+        "sd_age_min": 3608,
         "sd_votes": 97,
         "sd_velocity": 1.6,
         "sd_fp_min": 1569
@@ -5055,7 +5241,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -5063,7 +5249,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 25,
+      "obs_n": 26,
       "title_kr": "머렐 남성용 운동화",
       "id": "d5182a1de7",
       "history": [
@@ -6053,11 +6239,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-29T17:24:47.700231+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 3874,
+        "sd_age_min": 3884,
         "sd_votes": 35,
         "sd_velocity": 0.5
       },
@@ -6071,7 +6257,7 @@
       ],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -6079,7 +6265,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 5,
+      "obs_n": 6,
       "title_kr": "충전기",
       "id": "45683f421a",
       "history": [
@@ -7229,6 +7415,91 @@
     {
       "source": "slickdeals:merrell",
       "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20612415",
+      "title": "Merrell Women's Victorai Running Shorts (Iceberg Green) $8.99 + Free Shipping on +75",
+      "brand": "Merrell",
+      "category": "sports_outdoor",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20612415&t=15",
+      "price_current": 8.99,
+      "price_list": 55.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 9,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 11954,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20612415",
+      "discount_pct": 83.7,
+      "score": 72,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 17,
+        "bonus": 0,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-31T16:53:58.695183+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 1042,
+        "sd_votes": 9,
+        "sd_velocity": 0.5
+      },
+      "total_krw_min": 30556.0,
+      "total_krw_max": 50435.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 4,
+      "title_kr": "머렐 여성용 반바지",
+      "id": "129402782c",
+      "history": [
+        [
+          "2026-12-31",
+          8.99
+        ],
+        [
+          "2027-01-01",
+          8.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:merrell",
+      "source_tier": "T1",
       "url": "https://slickdeals.net/f/20603526",
       "title": "Merrell Men's Vapor Glove 7 Leather Barefoot Trail Shoes (Various)",
       "brand": "Merrell",
@@ -7273,11 +7544,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-30T02:04:00.844365+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 3386,
+        "sd_age_min": 3396,
         "sd_votes": 71,
         "sd_velocity": 1.3,
         "sd_fp_min": 58
@@ -7290,7 +7561,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -7298,7 +7569,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 21,
+      "obs_n": 22,
       "title_kr": "머렐 남성용 운동화",
       "id": "804c5ebce6",
       "history": [
@@ -7399,6 +7670,86 @@
       ]
     },
     {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20614020",
+      "title": "100W Baseus 20000mAh Power Bank w/ 2x Built-In USB-C Cables for $33.30 at Amazon",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20614020&t=15",
+      "price_current": 33.3,
+      "price_list": 79.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 44278,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": true,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20614020",
+      "discount_pct": 58.4,
+      "score": 71,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화",
+        "frontpage": "+6"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2027-01-01T02:13:58.120755+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {},
+      "total_krw_min": 62880.0,
+      "total_krw_max": 93409.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "battery_only",
+        "kc_required"
+      ],
+      "reject_code": "fit_reject",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 25,
+      "title_kr": "보조배터리",
+      "id": "1024c38ec7",
+      "history": [
+        [
+          "2027-01-01",
+          33.29
+        ]
+      ]
+    },
+    {
       "source": "slickdeals:merrell",
       "source_tier": "T1",
       "url": "https://slickdeals.net/f/20605185",
@@ -7445,11 +7796,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-29T21:14:06.591816+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 3629,
+        "sd_age_min": 3639,
         "sd_votes": 17,
         "sd_velocity": 0.3
       },
@@ -7461,7 +7812,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -7469,7 +7820,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 11,
+      "obs_n": 12,
       "title_kr": "머렐 여성용 운동화",
       "id": "0f0d534665",
       "history": [
@@ -7480,96 +7831,6 @@
         [
           "2027-01-01",
           32.99
-        ]
-      ]
-    },
-    {
-      "source": "slickdeals:merrell",
-      "source_tier": "T1",
-      "url": "https://slickdeals.net/f/20605113",
-      "title": "Merrell Men's Nova 4 Traveller Lace Shoes (Black, Limited Sizes)",
-      "brand": "Merrell",
-      "category": "sports_outdoor",
-      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20605113&t=15",
-      "price_current": 48.0,
-      "price_list": 160.0,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": 46,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": 63824,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "email",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://slickdeals.net/f/20605113",
-      "discount_pct": 70.0,
-      "score": 71,
-      "score_breakdown": {
-        "discount_depth": 35,
-        "price_history": null,
-        "category": 17,
-        "bonus": 4,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "HOT",
-      "detected_at": "2026-12-29T21:14:06.591816+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
-      "posted_at": "",
-      "signals": {
-        "sd_hot_origin": true,
-        "sd_age_min": 3647,
-        "sd_votes": 46,
-        "sd_velocity": 0.8,
-        "sd_fp_min": 1359
-      },
-      "total_krw_min": 82426.0,
-      "total_krw_max": 102305.0,
-      "cost_basis": "category_default",
-      "duty_free_status": "under",
-      "rate_version": "malltail_us_air@2026-12-10",
-      "fit_tags": [],
-      "reject_code": "",
-      "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
-      "v2_publish": true,
-      "pass_reason": "B",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "이력 부족",
-      "obs_n": 15,
-      "title_kr": "머렐 남성용 운동화",
-      "id": "f90e1dc18b",
-      "history": [
-        [
-          "2026-12-29",
-          47.99
-        ],
-        [
-          "2026-12-30",
-          48.0
-        ],
-        [
-          "2027-01-01",
-          48.0
         ]
       ]
     },
@@ -7619,11 +7880,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-27T14:03:56.207773+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 6928,
+        "sd_age_min": 6939,
         "sd_votes": 17,
         "sd_velocity": 0.1
       },
@@ -7638,7 +7899,7 @@
       ],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -7646,7 +7907,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 291,
+      "obs_n": 292,
       "title_kr": "Htc Vive Eagle AI Smart Glasses…",
       "id": "14b06ce4df",
       "history": [
@@ -7669,6 +7930,97 @@
         [
           "2027-01-01",
           199.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:bestbuy.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20597028",
+      "title": "UGREEN Nexode 6-Port up to 200W GaN USB-C Charging Station",
+      "brand": "UGREEN",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20597028&t=15",
+      "price_current": 60.0,
+      "price_list": 90.0,
+      "price_baseline": null,
+      "price_alltime_low": 60.0,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 132,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 79780,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20597028",
+      "discount_pct": 33.3,
+      "score": 70,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": 25,
+        "category": 15,
+        "bonus": 4,
+        "brand": 6
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "HOT",
+      "detected_at": "2026-12-28T02:43:52.497082+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 6221,
+        "sd_votes": 132,
+        "sd_velocity": 1.3,
+        "sd_fp_min": 3763
+      },
+      "total_krw_min": 98382.0,
+      "total_krw_max": 128911.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 26,
+      "title_kr": "UGREEN 충전 스테이션",
+      "id": "118116acb4",
+      "history": [
+        [
+          "2026-12-28",
+          60.0
+        ],
+        [
+          "2026-12-30",
+          60.0
+        ],
+        [
+          "2027-01-01",
+          60.0
         ]
       ]
     },
@@ -7718,11 +8070,11 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2026-12-28T18:45:29.060415+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 5278,
+        "sd_age_min": 5288,
         "sd_votes": 87,
         "sd_velocity": 1.0,
         "sd_fp_min": 71
@@ -7735,7 +8087,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -7743,7 +8095,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 17,
+      "obs_n": 18,
       "title_kr": "스케쳐스 남성용 스니커즈",
       "id": "bbf248aced",
       "history": [
@@ -8440,6 +8792,94 @@
       ]
     },
     {
+      "source": "slickdeals:bestbuy.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20604138",
+      "title": "Insignia 20W International Travel Adapter w/ 2 AC Outlets, 2 USB-C & 1 USB Port",
+      "brand": "",
+      "category": "etc",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20604138&t=15",
+      "price_current": 10.0,
+      "price_list": 24.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 98,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 13297,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20604138",
+      "discount_pct": 60.0,
+      "score": 68,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": null,
+        "category": 5,
+        "bonus": 0,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-30T12:06:32.193011+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": false,
+        "sd_age_min": 2757,
+        "sd_votes": 98,
+        "sd_velocity": 2.1,
+        "sd_fp_min": 21
+      },
+      "total_krw_min": 31899.0,
+      "total_krw_max": 62428.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 22,
+      "title_kr": "Insignia 20W International Travel Adapter w/…",
+      "id": "bbb1bdf431",
+      "history": [
+        [
+          "2026-12-30",
+          10.0
+        ],
+        [
+          "2027-01-01",
+          10.0
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/lg-oled65c6pua-smart-tv/848699.htm",
@@ -8748,11 +9188,11 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-26T18:23:58.428339+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 8158,
+        "sd_age_min": 8168,
         "sd_votes": 3,
         "sd_velocity": 0.0
       },
@@ -8764,7 +9204,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -8772,7 +9212,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 9,
+      "obs_n": 10,
       "title_kr": "푸마 여성용 운동화",
       "id": "466cd7ecc8",
       "history": [
@@ -8833,13 +9273,13 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2027-01-01T09:12:20.897657+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": false,
-        "sd_age_min": 20,
+        "sd_age_min": 30,
         "sd_votes": 23,
-        "sd_velocity": 69.1
+        "sd_velocity": 45.6
       },
       "total_krw_min": 106347.0,
       "total_krw_max": 126226.0,
@@ -8849,7 +9289,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -8857,7 +9297,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 2,
+      "obs_n": 3,
       "title_kr": "Gore-Tex 여성용 부츠",
       "id": "163583f719",
       "history": [
@@ -8950,6 +9390,347 @@
         [
           "2026-12-31",
           37.49
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:woot",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20591190",
+      "title": "Arctix Women Insulated Snow Pants $15",
+      "brand": "",
+      "category": "etc",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20591190&t=15",
+      "price_current": 15.0,
+      "price_list": 68.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 10,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 19945,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20591190",
+      "discount_pct": 78.3,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T09:42:36.482997+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": false,
+        "sd_age_min": 1,
+        "sd_votes": 10,
+        "sd_velocity": 60.0
+      },
+      "total_krw_min": 38547.0,
+      "total_krw_max": 69076.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 0,
+      "title_kr": "여성용 바지",
+      "id": "b3e095c4a6",
+      "history": [
+        [
+          "2027-01-01",
+          15.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20601864",
+      "title": "Smart Watch for Men Women Android & iPhone [40mm 3 Bands, Deep Black] | 1.75'' AMOLED Display Fitness Watch with Answer/Make Call, 24/7 Heal",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20601864&t=15",
+      "price_current": 20.99,
+      "price_list": 39.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 9,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 27910,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20601864",
+      "discount_pct": 47.5,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-29T03:24:00.406553+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 4721,
+        "sd_votes": 9,
+        "sd_velocity": 0.1
+      },
+      "total_krw_min": 46512.0,
+      "total_krw_max": 77041.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "kc_required"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 11,
+      "title_kr": "여성용 시계",
+      "id": "6630d66ab1",
+      "history": [
+        [
+          "2026-12-29",
+          20.99
+        ],
+        [
+          "2027-01-01",
+          20.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:amazon.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20608896",
+      "title": "5000mAh and 10000mAh Portable Power Bank with Built in 3 Cables and AC Plug w/ Promo Code $15.99-$21.49 w/ Prime",
+      "brand": "",
+      "category": "electronics",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20608896&t=15",
+      "price_current": 15.99,
+      "price_list": 31.99,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 5,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 21261,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20608896",
+      "discount_pct": 50.0,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": null,
+        "category": 15,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T09:12:20.897657+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": false,
+        "sd_age_min": 30,
+        "sd_votes": 5,
+        "sd_velocity": 9.9
+      },
+      "total_krw_min": 39863.0,
+      "total_krw_max": 70392.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "battery_only",
+        "kc_required"
+      ],
+      "reject_code": "fit_reject",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 3,
+      "title_kr": "보조배터리",
+      "id": "f0be32e256",
+      "history": [
+        [
+          "2027-01-01",
+          15.99
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:deals",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20600547",
+      "title": "Because of Alice Winter Sale: Satin Cross Strap Halter Gown $33, Formal Double Breasted Blazer $32, Lace Column Maxi Skirt $20 & More + $10 ",
+      "brand": "",
+      "category": "etc",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20600547&t=15",
+      "price_current": 33.0,
+      "price_list": 165.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 25,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 43879,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20600547",
+      "discount_pct": 80.0,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-28T20:34:10.352186+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 5129,
+        "sd_votes": 25,
+        "sd_velocity": 0.3
+      },
+      "total_krw_min": 62481.0,
+      "total_krw_max": 93010.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 7,
+      "title_kr": "스커트",
+      "id": "b10bd155e4",
+      "history": [
+        [
+          "2026-12-28",
+          20.0
+        ],
+        [
+          "2027-01-01",
+          33.0
         ]
       ]
     },
@@ -9062,6 +9843,108 @@
         [
           "2027-01-01",
           29800.0
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:footlocker.com",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20584809",
+      "title": "Men's Jordan AJ 1 Mid SE (White/Silver/White) - $69.99 + FS",
+      "brand": "",
+      "category": "etc",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20584809&t=15",
+      "price_current": 69.99,
+      "price_list": 140.0,
+      "price_baseline": null,
+      "price_alltime_low": 69.99,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 39,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 93063,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://slickdeals.net/f/20584809",
+      "discount_pct": 50.0,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 30,
+        "price_history": 25,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-24T20:53:56.058282+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 10902,
+        "sd_votes": 39,
+        "sd_velocity": 0.2
+      },
+      "total_krw_min": 111665.0,
+      "total_krw_max": 142194.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 313,
+      "title_kr": "Men's Jordan AJ 1 Mid SE…",
+      "id": "34b73613b9",
+      "history": [
+        [
+          "2026-12-24",
+          69.99
+        ],
+        [
+          "2026-12-26",
+          69.99
+        ],
+        [
+          "2026-12-27",
+          69.99
+        ],
+        [
+          "2026-12-29",
+          69.99
+        ],
+        [
+          "2026-12-30",
+          69.99
+        ],
+        [
+          "2027-01-01",
+          69.99
         ]
       ]
     },
@@ -9272,11 +10155,11 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-29T06:14:00.637259+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 4528,
+        "sd_age_min": 4538,
         "sd_votes": 39,
         "sd_velocity": 0.5,
         "sd_fp_min": 2020
@@ -9289,7 +10172,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -9297,7 +10180,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 30,
+      "obs_n": 31,
       "title_kr": "스케쳐스 남성용 운동화",
       "id": "c4ba58a7b9",
       "history": [
@@ -9361,11 +10244,11 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-27T04:33:49.146450+00:00",
-      "last_seen": "2027-01-01T09:32:24.336785+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
       "posted_at": "",
       "signals": {
         "sd_hot_origin": true,
-        "sd_age_min": 7527,
+        "sd_age_min": 7537,
         "sd_votes": 63,
         "sd_velocity": 0.5,
         "sd_fp_min": 1218
@@ -9378,7 +10261,7 @@
       "fit_tags": [],
       "reject_code": "",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T09:32:20+00:00",
+      "checked_at": "2027-01-01T09:42:38+00:00",
       "v2_publish": true,
       "pass_reason": "B",
       "rules_version": "judge@2026-12-10",
@@ -9386,7 +10269,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 184,
+      "obs_n": 185,
       "title_kr": "푸마 남성용 운동화",
       "id": "8ad01399e8",
       "history": [
@@ -9645,6 +10528,93 @@
         [
           "2026-12-30",
           47.24
+        ]
+      ]
+    },
+    {
+      "source": "slickdeals:googlestore",
+      "source_tier": "T1",
+      "url": "https://slickdeals.net/f/20605182",
+      "title": "Google Fitbit Charge 6 - Promotion until 01/09/2027 \"Save $60\" | $99.95",
+      "brand": "Google",
+      "category": "etc",
+      "image": "https://slickdeals.net/forums/daImageHandler.php?threadId=20605182&t=15",
+      "price_current": 99.95,
+      "price_list": 159.95,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": 54,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 132900,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "email",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "known",
+      "buy_url": "https://slickdeals.net/f/20605182",
+      "discount_pct": 37.5,
+      "score": 60,
+      "score_breakdown": {
+        "discount_depth": 20,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 6,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2026-12-29T21:14:06.591816+00:00",
+      "last_seen": "2027-01-01T09:42:39.804610+00:00",
+      "posted_at": "",
+      "signals": {
+        "sd_hot_origin": true,
+        "sd_age_min": 3639,
+        "sd_votes": 54,
+        "sd_velocity": 0.9
+      },
+      "total_krw_min": 151502.0,
+      "total_krw_max": 182031.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "ab_fail",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T09:42:38+00:00",
+      "v2_publish": false,
+      "pass_reason": "",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 12,
+      "title_kr": "Google Fitbit Charge 6 - Promotion until…",
+      "id": "7012b45d80",
+      "history": [
+        [
+          "2026-12-29",
+          99.95
+        ],
+        [
+          "2027-01-01",
+          99.95
         ]
       ]
     },
@@ -10546,80 +11516,6 @@
       "watch_at": "2027-01-01T06:03:58+00:00",
       "title_kr": "스케쳐스 남성용 스니커즈",
       "id": "265b028944",
-      "history": []
-    },
-    {
-      "source": "techbargains:adidas",
-      "source_tier": "T2",
-      "url": "https://www.adidas.com/us/sale",
-      "title": "Adidas Style Refresh Sale: Up to 50% Off + Extra 15% Off Shoes & Clothing",
-      "brand": "Adidas",
-      "category": "premium_fashion",
-      "image": "https://www.techbargains.com/imagery/deals/6829.1798726460.fit_lim.size_125x125.jpg",
-      "price_current": null,
-      "price_list": null,
-      "price_baseline": null,
-      "price_alltime_low": null,
-      "currency": "USD",
-      "country": "US",
-      "coupon_code": "",
-      "coupon_stackable": false,
-      "off_season": false,
-      "free_gift": false,
-      "community_votes": null,
-      "rating": null,
-      "review_count": null,
-      "ships_to_kr": true,
-      "forwarding_ok": true,
-      "krw_effective": null,
-      "kr_lowest_price": null,
-      "stock_status": "in_stock",
-      "is_refurbished": false,
-      "expires_at": null,
-      "collection_method": "rss",
-      "frontpage": false,
-      "code_kind": "",
-      "brand_tier": "known",
-      "buy_url": "https://www.adidas.com/us/sale",
-      "discount_pct": null,
-      "score": 55,
-      "score_breakdown": {
-        "discount_depth": 0,
-        "price_history": null,
-        "category": 20,
-        "bonus": 0,
-        "brand": 6,
-        "note": "가격이력 미축적 → 87점 척도 정규화",
-        "curated": "DealNews 엄선 → 하한 55"
-      },
-      "passed_hard_filter": true,
-      "reject_reason": "",
-      "urgency": "STEADY",
-      "detected_at": "2027-01-01T09:15:50.050496+00:00",
-      "last_seen": "2027-01-01T09:16:39.140993+00:00",
-      "posted_at": "",
-      "signals": {},
-      "total_krw_min": null,
-      "total_krw_max": null,
-      "cost_basis": "",
-      "duty_free_status": "",
-      "rate_version": "",
-      "fit_tags": [],
-      "reject_code": "cost_unavailable",
-      "fx_date": "",
-      "checked_at": "",
-      "v2_publish": false,
-      "pass_reason": "",
-      "rules_version": "judge@2026-12-10",
-      "model_code": "",
-      "model_code_source": "",
-      "kr_price_source": "",
-      "badge": "",
-      "obs_n": 3573,
-      "stock_signal": "",
-      "watch_at": "2027-01-01T04:54:01+00:00",
-      "title_kr": "아디다스 Style Refresh Sale: Up to 50%…",
-      "id": "03967ed27f",
       "history": []
     },
     {
@@ -14197,7 +15093,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T09:32:45.846548+00:00",
+      "last_seen": "2027-01-01T09:42:43.854919+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -14241,7 +15137,7 @@
   "fx_jpy_krw": 8.173,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2027-01-01T09:30:52+00:00",
+      "T1": "2027-01-01T09:40:53+00:00",
       "T2": "2027-01-01T09:12:48+00:00",
       "T3": "2027-01-01T08:39:18+00:00",
       "T4": "2027-01-01T08:42:46+00:00"
@@ -14275,6 +15171,7 @@
       11,
       4,
       6,
+      10,
       10
     ],
     "reddit": {
@@ -14283,37 +15180,37 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2027-01-01T09:32:23+00:00"
+      "at": "2027-01-01T09:42:38+00:00"
     },
     "sources": {
       "email:gmail": {
-        "at": "2027-01-01T09:32:13+00:00",
+        "at": "2027-01-01T09:42:31+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2027-01-01T09:32:17+00:00",
+        "at": "2027-01-01T09:42:36+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "watchlist:T1": {
-        "at": "2027-01-01T09:30:56+00:00",
+        "at": "2027-01-01T09:40:57+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2027-01-01T09:31:04+00:00",
+        "at": "2027-01-01T09:41:07+00:00",
         "ok": true,
         "n": 50,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2027-01-01T09:31:08+00:00",
+        "at": "2027-01-01T09:41:11+00:00",
         "ok": true,
-        "n": 91,
+        "n": 105,
         "err": ""
       },
       "watchlist:T2": {
@@ -14414,15 +15311,15 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2027-01-01T09:31:08+00:00",
+        "at": "2027-01-01T09:41:11+00:00",
         "state": "정상",
-        "mails": 10,
-        "deals": 91
+        "mails": 11,
+        "deals": 105
       },
       "newsletter": {
-        "at": "2027-01-01T09:32:17+00:00",
+        "at": "2027-01-01T09:42:36+00:00",
         "state": "정상",
-        "mails": 185,
+        "mails": 186,
         "deals": 0
       },
       "imap_env_names": [
@@ -14438,6 +15335,381 @@
     },
     "recent": [
       {
+        "url": "https://slickdeals.net/f/20611812",
+        "source": "slickdeals:dickssportinggoods",
+        "title": "Nike Women's 24.7 PerfectStretch Dri-FIT Shorts (2 Colors) for $11.40 at Dick's Sporting Goods",
+        "price": 11.4,
+        "list_price": 75.0,
+        "discount_pct": 84.8,
+        "krw": 15158,
+        "kr_lowest": null,
+        "score": 78,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20601021",
+        "source": "slickdeals:amazon.com",
+        "title": "Leapstride Women's Wide-Leg Baggy Lounge Sweatpants w/ Pockets (Light Khaki)",
+        "price": 13.0,
+        "list_price": 34.99,
+        "discount_pct": 62.8,
+        "krw": 17286,
+        "kr_lowest": null,
+        "score": 55,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20611908",
+        "source": "slickdeals:dickssportinggoods",
+        "title": "Nike Women's Sportswear Phoenix Fleece Mid-Rise 4\" Shorts (Magenta)",
+        "price": 11.4,
+        "list_price": 60.0,
+        "discount_pct": 81.0,
+        "krw": 15158,
+        "kr_lowest": null,
+        "score": 72,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20609190",
+        "source": "slickdeals:amazon.com",
+        "title": "Lepunuo Women's High Waist Wide Leg Capri Pants (various) $6.99 + Free Shipping w/ Prime or on $35+",
+        "price": 6.99,
+        "list_price": 29.99,
+        "discount_pct": 76.7,
+        "krw": 9294,
+        "kr_lowest": null,
+        "score": 0,
+        "published": false,
+        "reject_reason": "H10: $6.99 단품 — 배대지 배송비 대비 실익 적음",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20600235",
+        "source": "slickdeals:amazon.com",
+        "title": "Fleece Lined Leggings for Women 2-Pack w/ Promo Code $8.44-$9.74 w/ Prime",
+        "price": 8.44,
+        "list_price": 12.99,
+        "discount_pct": 35.0,
+        "krw": 11222,
+        "kr_lowest": null,
+        "score": 0,
+        "published": false,
+        "reject_reason": "H10: $8.44 단품 — 배대지 배송비 대비 실익 적음",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20599785",
+        "source": "slickdeals:amazon.com",
+        "title": "High Waisted Leggings for Women w/ Promo Code $4.54 w/ Prime",
+        "price": 4.54,
+        "list_price": 6.99,
+        "discount_pct": 35.1,
+        "krw": 6037,
+        "kr_lowest": null,
+        "score": 0,
+        "published": false,
+        "reject_reason": "H10: $4.54 단품 — 배대지 배송비 대비 실익 적음",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20612415",
+        "source": "slickdeals:merrell",
+        "title": "Merrell Women's Victorai Running Shorts (Iceberg Green) $8.99 + Free Shipping on +75",
+        "price": 8.99,
+        "list_price": 55.0,
+        "discount_pct": 83.7,
+        "krw": 11954,
+        "kr_lowest": null,
+        "score": 72,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20605305",
+        "source": "slickdeals:amazon.com",
+        "title": "Women's Wide Leg Jeans High Rise Pull On Elastic Waist Denim Pants w/ Promo Code $25.19 w/ Prime",
+        "price": 25.19,
+        "list_price": 41.99,
+        "discount_pct": 40.0,
+        "krw": 33494,
+        "kr_lowest": null,
+        "score": 39,
+        "published": false,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20600361",
+        "source": "slickdeals:dickssportinggoods",
+        "title": "Nike Women's Academy Dri-FIT 4\" Soccer Shorts (Mystic Navy) $10.77 + Free S&H on $49+",
+        "price": 10.77,
+        "list_price": 32.0,
+        "discount_pct": 66.3,
+        "krw": 14321,
+        "kr_lowest": null,
+        "score": 61,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20591190",
+        "source": "slickdeals:woot",
+        "title": "Arctix Women Insulated Snow Pants $15",
+        "price": 15.0,
+        "list_price": 68.99,
+        "discount_pct": 78.3,
+        "krw": 19945,
+        "kr_lowest": null,
+        "score": 65,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20584938",
+        "source": "slickdeals:amazon.com",
+        "title": "Leapstride Fleece Lined Thermal High Waisted Tummy Control Leggings Women with No Front Seam $14.99 AC",
+        "price": 14.99,
+        "list_price": 29.99,
+        "discount_pct": 50.0,
+        "krw": 19932,
+        "kr_lowest": null,
+        "score": 47,
+        "published": false,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20604708",
+        "source": "slickdeals:amazon.com",
+        "title": "Women's Cargo Pants Parachute Hiking Trousers w/ Promo Code $8.99 w/ Prime",
+        "price": 8.99,
+        "list_price": 14.99,
+        "discount_pct": 40.0,
+        "krw": 11954,
+        "kr_lowest": null,
+        "score": 0,
+        "published": false,
+        "reject_reason": "H10: $8.99 단품 — 배대지 배송비 대비 실익 적음",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20591466",
+        "source": "slickdeals:amazon.com",
+        "title": "G Gradual Women's Fleece Lined Joggers High Waisted Water Resistant Thermal Hiking Pants $18.99",
+        "price": 18.99,
+        "list_price": 35.99,
+        "discount_pct": 47.2,
+        "krw": 25250,
+        "kr_lowest": null,
+        "score": 52,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20584104",
+        "source": "slickdeals:dickssportinggoods",
+        "title": "adidas Originals Women's Sport Shorts (Power Pink)",
+        "price": 9.9,
+        "list_price": 45.0,
+        "discount_pct": 78.0,
+        "krw": 13164,
+        "kr_lowest": null,
+        "score": 78,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20603709",
+        "source": "slickdeals:amazon.com",
+        "title": "KIMCURVY Plus Size Dresses Wedding Guest One Shoulder Ruched Wrap Asymmetrical Hem Women's Club & Night Out Dresses $15",
+        "price": 15.0,
+        "list_price": 29.99,
+        "discount_pct": 50.0,
+        "krw": 19945,
+        "kr_lowest": null,
+        "score": 52,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20607831",
+        "source": "slickdeals:amazon.com",
+        "title": "Scarlet Darkness Floral Corset Sundress with Adjustable Straps, Cinched Waist and Pockets $16.57 AC",
+        "price": 16.57,
+        "list_price": 38.99,
+        "discount_pct": 57.5,
+        "krw": 22033,
+        "kr_lowest": null,
+        "score": 52,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20600547",
+        "source": "slickdeals:deals",
+        "title": "Because of Alice Winter Sale: Satin Cross Strap Halter Gown $33, Formal Double Breasted Blazer $32, Lace Column Maxi Ski",
+        "price": 33.0,
+        "list_price": 165.0,
+        "discount_pct": 80.0,
+        "krw": 43879,
+        "kr_lowest": null,
+        "score": 65,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20610813",
+        "source": "slickdeals:nike.com",
+        "title": "Nike Men's P-6000 SE Shoes (Anthracite / Pewter / Grey / Black) for $63 at Nike",
+        "price": 63.0,
+        "list_price": 125.0,
+        "discount_pct": 49.6,
+        "krw": 83769,
+        "kr_lowest": null,
+        "score": 58,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20606970",
+        "source": "slickdeals:zappos.com",
+        "title": "Nike Men's Calm Mules (Grey/Grey)",
+        "price": 30.75,
+        "list_price": 65.0,
+        "discount_pct": 52.7,
+        "krw": 40887,
+        "kr_lowest": null,
+        "score": 72,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20597172",
+        "source": "slickdeals:zappos.com",
+        "title": "PUMA Men's Homura OG+ Shoes (Various, Limited Sizes)",
+        "price": 27.0,
+        "list_price": 120.0,
+        "discount_pct": 77.5,
+        "krw": 35901,
+        "kr_lowest": null,
+        "score": 87,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20602404",
+        "source": "slickdeals:woot",
+        "title": "Skechers Men's John Deere Terraform Relaxed Fit Slip on Hiking Shoes (Size 8.5)",
+        "price": 31.5,
+        "list_price": 115.0,
+        "discount_pct": 72.6,
+        "krw": 41885,
+        "kr_lowest": null,
+        "score": 62,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20610186",
+        "source": "slickdeals:nike.com",
+        "title": "Nike Men's Run Swift 3 Road Running Shoes (White/Green Spark/Midnight Navy) for $51.95 at Nike",
+        "price": 51.95,
+        "list_price": 85.0,
+        "discount_pct": 38.9,
+        "krw": 69076,
+        "kr_lowest": null,
+        "score": 0,
+        "published": false,
+        "reject_reason": "H7: Nike 할인 39% < 40% (유명 브랜드 최소 할인)",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20591640",
+        "source": "slickdeals:amazon.com",
+        "title": "Skechers Men's Uno Stand On Air Sneaker (Navy)",
+        "price": 43.0,
+        "list_price": 75.0,
+        "discount_pct": 42.7,
+        "krw": 57176,
+        "kr_lowest": null,
+        "score": 70,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20594073",
+        "source": "slickdeals:nike.com",
+        "title": "Nike SB Zoom Nyjah 4 Skate Shoes (Cool Grey/Wolf Grey/Cool Grey/White) for $47.95 at Nike",
+        "price": 47.95,
+        "list_price": 115.0,
+        "discount_pct": 58.3,
+        "krw": 63758,
+        "kr_lowest": null,
+        "score": 67,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
+        "url": "https://slickdeals.net/f/20584809",
+        "source": "slickdeals:footlocker.com",
+        "title": "Men's Jordan AJ 1 Mid SE (White/Silver/White) - $69.99 + FS",
+        "price": 69.99,
+        "list_price": 140.0,
+        "discount_pct": 50.0,
+        "krw": 93063,
+        "kr_lowest": null,
+        "score": 64,
+        "published": true,
+        "reject_reason": "",
+        "first_seen": "2027-01-01T09:42:43+00:00",
+        "last_seen": "2027-01-01T09:42:43+00:00"
+      },
+      {
         "url": "https://slickdeals.net/f/20597067",
         "source": "slickdeals:nike.com",
         "title": "Nike Men's Free Metcon 7 Training Shoes (2 Colors)",
@@ -14450,7 +15722,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20597037",
@@ -14465,7 +15737,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20593989",
@@ -14480,7 +15752,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20593977",
@@ -14495,7 +15767,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20594031",
@@ -14510,7 +15782,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20581296",
@@ -14525,7 +15797,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20579928",
@@ -14540,7 +15812,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20589567",
@@ -14555,7 +15827,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20572068",
@@ -14570,7 +15842,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20608572",
@@ -14585,7 +15857,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20605488",
@@ -14600,7 +15872,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:32:26+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20598096",
@@ -14615,7 +15887,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20585505",
@@ -14630,7 +15902,7 @@
         "published": false,
         "reject_reason": "H13: 유료 회원 전용",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20593872",
@@ -14645,7 +15917,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20594049",
@@ -14660,7 +15932,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20589786",
@@ -14675,7 +15947,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20594022",
@@ -14690,7 +15962,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20584800",
@@ -14705,7 +15977,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20599491",
@@ -14720,7 +15992,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20601417",
@@ -14735,7 +16007,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20594457",
@@ -14750,7 +16022,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20543604",
@@ -14765,7 +16037,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20571114",
@@ -14780,7 +16052,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20593359",
@@ -14795,7 +16067,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:22:28+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20611137",
@@ -14810,7 +16082,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20609028",
@@ -14825,7 +16097,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20605344",
@@ -14840,7 +16112,7 @@
         "published": false,
         "reject_reason": "H7:  할인 31% < 40% (유명 브랜드 최소 할인)",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20605182",
@@ -14855,7 +16127,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20607438",
@@ -14870,7 +16142,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20606025",
@@ -14885,7 +16157,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20594142",
@@ -14900,7 +16172,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20601864",
@@ -14915,7 +16187,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20587965",
@@ -14930,7 +16202,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20586642",
@@ -14945,7 +16217,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20607090",
@@ -14960,7 +16232,7 @@
         "published": false,
         "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20614020",
@@ -14975,7 +16247,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20604138",
@@ -14990,7 +16262,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20608173",
@@ -15005,7 +16277,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20605179",
@@ -15020,7 +16292,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20597157",
@@ -15035,7 +16307,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20598075",
@@ -15050,7 +16322,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20597970",
@@ -15065,7 +16337,7 @@
         "published": false,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20608908",
@@ -15080,7 +16352,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20598015",
@@ -15095,7 +16367,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20597028",
@@ -15110,7 +16382,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20604369",
@@ -15125,7 +16397,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20598009",
@@ -15140,7 +16412,7 @@
         "published": false,
         "reject_reason": "H8: 할인 16% < 25% (허접 할인 제외)",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20608896",
@@ -15155,7 +16427,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20589909",
@@ -15170,7 +16442,7 @@
         "published": false,
         "reject_reason": "H8: 할인 0% < 25% (허접 할인 제외)",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20577057",
@@ -15185,7 +16457,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20581152",
@@ -15200,7 +16472,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20577021",
@@ -15215,7 +16487,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20571192",
@@ -15230,7 +16502,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20571186",
@@ -15245,7 +16517,7 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       },
       {
         "url": "https://slickdeals.net/f/20591814",
@@ -15260,387 +16532,12 @@
         "published": true,
         "reject_reason": "",
         "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20579505",
-        "source": "slickdeals:amazon.com",
-        "title": "BOSTANTEN Women's Wide Width Suede Slip-On Clogs $19.99 + Free Shipping w/ Prime or on $35+",
-        "price": 19.99,
-        "list_price": 39.99,
-        "discount_pct": 50.0,
-        "krw": 26580,
-        "kr_lowest": null,
-        "score": 52,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20597277",
-        "source": "slickdeals:ebay.com",
-        "title": "adidas Women's Cloudfoam Pure Shoes (Core Black / Core Black / Grey Six)",
-        "price": 23.0,
-        "list_price": 80.0,
-        "discount_pct": 71.2,
-        "krw": 30582,
-        "kr_lowest": null,
-        "score": 83,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20605185",
-        "source": "slickdeals:merrell",
-        "title": "Merrell Women's Alpine 83 Sneaker Recraft Shoes (2 Colors) $32.99 + Free Shipping on $75+",
-        "price": 32.99,
-        "list_price": 110.0,
-        "discount_pct": 70.0,
-        "krw": 43866,
-        "kr_lowest": null,
-        "score": 71,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20599857",
-        "source": "slickdeals:dickssportinggoods",
-        "title": "Brooks Women's Revel Max Running Shoes (White/Peach) $61.97 & More + Free Shipping",
-        "price": 61.97,
-        "list_price": 120.0,
-        "discount_pct": 48.4,
-        "krw": 82399,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20604126",
-        "source": "slickdeals:merrell",
-        "title": "Merrell Women's Moab Speed 2 Mid GORE-TEX Hiking Boots (Muted Sage) $65.99 + Free Shipping $75+",
-        "price": 65.99,
-        "list_price": 185.0,
-        "discount_pct": 64.3,
-        "krw": 87745,
-        "kr_lowest": null,
-        "score": 66,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20605539",
-        "source": "slickdeals:amazon.com",
-        "title": "Nike Women's Run Swift 3 Road Running Shoes (Summit White/Pink Glow) $50.70 + Free Shipping w/ Prime or $35+",
-        "price": 50.7,
-        "list_price": 85.0,
-        "discount_pct": 40.4,
-        "krw": 67414,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H7: Nike 할인 40% < 50% (유명 브랜드 최소 할인)",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20611314",
-        "source": "slickdeals:amazon.com",
-        "title": "Nike Men's Air Max Nuaxis Shoes (White/Black/White, Limited Sizes) for from $42 at Amazon",
-        "price": 42.0,
-        "list_price": 90.0,
-        "discount_pct": 53.3,
-        "krw": 55846,
-        "kr_lowest": null,
-        "score": 67,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20603400",
-        "source": "slickdeals:brooksmenshyperion3runningshoesvarious",
-        "title": "$80 or less",
-        "price": 140.0,
-        "list_price": null,
-        "discount_pct": null,
-        "krw": 186153,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H8: 할인 0% < 25% (허접 할인 제외)",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20603526",
-        "source": "slickdeals:merrell",
-        "title": "Merrell Men's Vapor Glove 7 Leather Barefoot Trail Shoes (Various)",
-        "price": 54.0,
-        "list_price": 130.0,
-        "discount_pct": 58.5,
-        "krw": 71802,
-        "kr_lowest": null,
-        "score": 72,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20605113",
-        "source": "slickdeals:merrell",
-        "title": "Merrell Men's Nova 4 Traveller Lace Shoes (Black, Limited Sizes)",
-        "price": 48.0,
-        "list_price": 160.0,
-        "discount_pct": 70.0,
-        "krw": 63824,
-        "kr_lowest": null,
-        "score": 71,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20608608",
-        "source": "slickdeals:shoecarnival",
-        "title": "Only Size Men's 7.5 or 8: Brooks Men's Ghost 17 Running Shoes (Various) $60 + Free Shipping",
-        "price": 60.0,
-        "list_price": 149.99,
-        "discount_pct": 60.0,
-        "krw": 79780,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20604060",
-        "source": "slickdeals:footlocker.com",
-        "title": "Nike Men's Dunk Low Shoes (3 Colors)",
-        "price": 70.0,
-        "list_price": 130.0,
-        "discount_pct": 46.2,
-        "krw": 93077,
-        "kr_lowest": null,
-        "score": 63,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20600265",
-        "source": "slickdeals:woot",
-        "title": "Skechers John Deere Respected Swamper Slip-In Boots (Sizes 7 & 7.5 X-Wide)",
-        "price": 30.1,
-        "list_price": 120.0,
-        "discount_pct": 74.9,
-        "krw": 40023,
-        "kr_lowest": null,
-        "score": 87,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20601144",
-        "source": "slickdeals:nike.com",
-        "title": "Nike: Extra 25% Off Select Styles: Men's Zoom Vomero 5",
-        "price": 128.0,
-        "list_price": 170.0,
-        "discount_pct": 24.7,
-        "krw": 170197,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H7: Nike 할인 25% < 40% (유명 브랜드 최소 할인)",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20605257",
-        "source": "slickdeals:merrell",
-        "title": "Merrell Men's Moab Speed 2 Jelly Shoes (Neon Green, Limited Sizes)",
-        "price": 52.2,
-        "list_price": 145.0,
-        "discount_pct": 64.0,
-        "krw": 69409,
-        "kr_lowest": null,
-        "score": 77,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20611578",
-        "source": "slickdeals:dickssportinggoods",
-        "title": "Nike Women's Club Golf Dri-FIT Flouncy Skort (Light Silver) for $11.40 at Dick's Sporting Goods",
-        "price": 11.4,
-        "list_price": 90.0,
-        "discount_pct": 87.3,
-        "krw": 15158,
-        "kr_lowest": null,
-        "score": 78,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20589996",
-        "source": "slickdeals:amazon.com",
-        "title": "OFEEFAN Women's V-Neck Ruffle Sleeve A-Line Midi Dress (Red Polka Dots)",
-        "price": 12.0,
-        "list_price": 34.99,
-        "discount_pct": 65.7,
-        "krw": 15956,
-        "kr_lowest": null,
-        "score": 55,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20602551",
-        "source": "slickdeals:woot",
-        "title": "Amazon Essentials Women's Georgette Long Sleeve Midi Shirt Dress (Various Colors/Sizes) $5.99",
-        "price": 5.99,
-        "list_price": 24.9,
-        "discount_pct": 75.9,
-        "krw": 7965,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H10: $5.99 단품 — 배대지 배송비 대비 실익 적음",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20606877",
-        "source": "slickdeals:amazon.com",
-        "title": "ZESICA Women's Long Sleeve V-Neck Velvet Midi Dress w/ Pockets (Various Colors/Sizes) $19.99",
-        "price": 19.99,
-        "list_price": 69.99,
-        "discount_pct": 71.4,
-        "krw": 26580,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H7: 무명 브랜드(미상) — 의류·잡화는 유명 브랜드만",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20603445",
-        "source": "slickdeals:amazon.com",
-        "title": "GRACE KARIN Women's 2027 Summer Maxi Dress Floral Sundress $20 - $23",
-        "price": 20.0,
-        "list_price": 39.99,
-        "discount_pct": 50.0,
-        "krw": 26593,
-        "kr_lowest": null,
-        "score": 52,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20609193",
-        "source": "slickdeals:amazon.com",
-        "title": "Scarlet Darkness Women's Floral Smocked Maxi Sundress (Various) $12.95 + Free Shipping w/ Prime or on $35+",
-        "price": 12.95,
-        "list_price": 35.99,
-        "discount_pct": 64.0,
-        "krw": 17219,
-        "kr_lowest": null,
-        "score": 55,
-        "published": true,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20609499",
-        "source": "slickdeals:amazon.com",
-        "title": "Sampeel Women's V-Neck Long Sleeve Babydoll Sweater Dress (S-XXL, Various Colors) $9.99 + Free Shipping w/ Prime or on $",
-        "price": 9.99,
-        "list_price": 29.99,
-        "discount_pct": 66.7,
-        "krw": 13283,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H10: $9.99 단품 — 배대지 배송비 대비 실익 적음",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20580528",
-        "source": "slickdeals:amazon.com",
-        "title": "MASCOMODA Women's Boho Floral V-Neck Sleeveless Maxi Dress w/ Pockets (White Black Flower) from $14.99 + Free Shipping w",
-        "price": 14.99,
-        "list_price": 27.99,
-        "discount_pct": 46.4,
-        "krw": 19932,
-        "kr_lowest": null,
-        "score": 47,
-        "published": false,
-        "reject_reason": "",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20600670",
-        "source": "slickdeals:amazon.com",
-        "title": "Zeagoo Black Dress Womens Tshirt Summer Dresses 2027 Casual Tank Dress Mini $6.49",
-        "price": 6.49,
-        "list_price": 24.98,
-        "discount_pct": 74.0,
-        "krw": 8630,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H10: $6.49 단품 — 배대지 배송비 대비 실익 적음",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
-      },
-      {
-        "url": "https://slickdeals.net/f/20584161",
-        "source": "slickdeals:woot",
-        "title": "Amazon Essentials Women's V-Neck Empire Waist Short Sleeve Maxi Dress (Green Leaf Print, Jade Green) $6.99 + Free Shippi",
-        "price": 6.99,
-        "list_price": 22.99,
-        "discount_pct": 69.6,
-        "krw": 9294,
-        "kr_lowest": null,
-        "score": 0,
-        "published": false,
-        "reject_reason": "H10: $6.99 단품 — 배대지 배송비 대비 실익 적음",
-        "first_seen": "2027-01-01T09:12:27+00:00",
-        "last_seen": "2027-01-01T09:32:26+00:00"
+        "last_seen": "2027-01-01T09:42:43+00:00"
       }
     ],
     "totals": {
       "collected_72h": 80,
-      "published_72h": 55
+      "published_72h": 59
     }
   }
 }
