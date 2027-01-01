@@ -6,7 +6,7 @@ DEAL_FILTER_SPEC.md 의 2~4단계(하드필터 / 스코어링 / 긴급도)를 �
 스펙 변경 시 여기 상수만 고치면 파이프라인 전체에 반영된다.
 """
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, asdict, replace
 from datetime import datetime, timezone
 from typing import Optional
 import os
@@ -982,7 +982,8 @@ def judge(deal: Deal, con=None) -> tuple:
         return True, "B", ""
 
     kr = deal.kr_lowest_price
-    mc, src = kr_price.resolve_model_code(deal)
+    # 카테고리는 채점(score_deal)에서 정해지므로 판정 시점엔 대개 비어 있다 → fit_check 처럼 추정값으로 본다
+    mc, src = kr_price.resolve_model_code(replace(deal, category=deal.category or infer_category(deal)[0]))
     if mc:
         deal.model_code, deal.model_code_source = mc, src
         if kr is None and con is not None:

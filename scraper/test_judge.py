@@ -71,6 +71,12 @@ class Judge(unittest.TestCase):
         d = deal(title="Sony WH-1000XM5", brand="Sony", price_list=None)
         self.assertEqual(fe.judge(d, db()), (False, "", "ab_fail"))
 
+    def test_empty_category_still_looks_up_kr_price(self):
+        d = deal(title="JBL Professional AC299 Two-Way speaker", brand="", category="", duty_free_status="over")
+        fe.judge(d, db())
+        self.assertEqual(self.lookup.call_args.args[1], "AC299")
+        self.assertEqual((d.model_code, d.category), ("AC299", ""))    # 카테고리 확정은 채점 단계 몫
+
     def test_cost_states(self):
         self.assertEqual(fe.judge(deal(total_krw_max=None), db())[2], "cost_unavailable")
         self.assertEqual(fe.judge(deal(reject_code="cost_error"), db())[2], "cost_error")
