@@ -163,11 +163,15 @@
     max-width:min(92vw,420px);line-height:1.45;transition:opacity .2s,transform .2s;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .brk{display:none}
-  /* 12/04: PC 헤더 2단 — 1단: 로고·갱신·계산기·검색·정렬 / 2단: 분류·딜 등급 필터 */
+  /* PC 헤더 3줄 — ① 로고·갱신·계산기·검색·정렬·가격 ② 나라·관세·등급 ③ 분류 */
   @media (min-width:641px){
     .brk{display:block;flex-basis:100%;height:0;order:9}
-    .search{order:2} #sorts{order:3} #price{order:3} .navlink.th{order:4}
-    #ctry{order:10} #duty{order:10} #cats{order:10} #filters{order:11;margin-left:auto}
+    header{padding:12px 28px;gap:6px 8px}
+    header .toolbar button{padding:0 11px}
+    .spacer,#sorts .lbl{display:none}
+    header .search{order:2;flex:1 1 120px;min-width:120px} #sorts{order:3} #price{order:3} .navlink.th{order:4}
+    #ctry,#duty,#filters{order:10} #cats{order:11;flex-basis:100%}
+    #duty,#filters{margin-left:8px}
     .cnt{order:2}
   }
   /* 12/04: 일본 직구 — 나라 표시·나라 필터 */
@@ -214,20 +218,21 @@
      PC 는 그대로 두고, 폭 640px 이하에서만:
      · 필터 버튼을 한 줄로 모으고 옆으로 밀어서 보게(줄바꿈 금지) → 헤더 높이 약 416px → 약 200px
      · 아래로 스크롤하면 헤더가 위로 숨고, 위로 조금만 올리면 다시 나타남 → 상품이 화면을 거의 다 씀 */
-  /* 12/09 개편(모바일 퍼스트): 헤더 2줄(약 100px) — ① 로고·검색·결과 수·계산기 ② 가로 스크롤 칩 한 줄
-     칩 순서: 나라 | 관세 | 분류 | 등급 | 정렬 | 가격. 선택한 칩은 가운데로 스크롤된다(JS). */
+  /* 모바일 헤더 4줄 — ① 로고·검색·결과 수·계산기 ② 정렬·가격 ③ 등급·나라·관세(가로 스크롤) ④ 분류(가로 스크롤)
+     누른 칩은 가운데로 스크롤된다(JS). */
   .cnt{font-size:12px;font-weight:700;color:var(--txt);background:var(--track);padding:4px 10px;border-radius:var(--r-chip);
     white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
   .cnt.bump{animation:cntbump .32s cubic-bezier(.2,.7,.3,1)}
   @keyframes cntbump{0%{transform:scale(.88);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
   .rail{display:contents}
   .navlink .ic{font-size:14px}
+  header{transition:transform .25s ease}
+  header.hide{transform:translateY(-100%)}
   :focus-visible,.search:focus-visible{outline:var(--focus-ring);outline-offset:2px}
   button,a,select,summary{touch-action:manipulation}
   @media (prefers-reduced-motion:reduce){.cnt.bump{animation:none}.toolbar button,header,.toast,.card,a.buy{transition:none!important}.card:hover{transform:none}}
   @media (max-width:640px){
-    header{padding:8px 12px;gap:6px 8px;transition:transform .25s ease;will-change:transform}
-    header.hide{transform:translateY(-100%)}
+    header{padding:8px 12px;gap:6px 8px}
     h1{font-size:18px}
     .brandmark{gap:7px}
     .meta,.navlink.th,.spacer,.brk,.navlink .tx{display:none}
@@ -235,17 +240,21 @@
     .cnt{order:2;height:32px;display:inline-flex;align-items:center}
     .navlink{order:3;flex:0 0 auto;width:var(--touch-min);height:var(--touch-min);padding:0;display:inline-flex;align-items:center;justify-content:center}
     .navlink .ic{font-size:18px}
-    .rail{display:flex;order:5;flex:1 1 100%;min-width:0;align-items:center;gap:6px;overflow-x:auto;
+    #sorts{order:4;flex:1 1 calc(100% - 130px);min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}
+    #sorts button{flex:1 0 auto;padding:0 6px}
+    .rail,#cats{display:flex;flex:1 1 100%;min-width:0;align-items:center;gap:6px;overflow-x:auto;
       scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
       margin:-4px -12px;padding:4px 12px;
       -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
-    .rail::-webkit-scrollbar{display:none}
-    .rail>.toolbar{flex:0 0 auto;flex-wrap:nowrap;gap:6px;order:0}
-    .rail>.toolbar+.toolbar{margin-left:2px;padding-left:8px;border-left:1px solid var(--line-s)}
-    .rail>#price{margin-left:8px}
+    .rail{order:5}
+    #cats{order:6;flex-wrap:nowrap}
+    .rail::-webkit-scrollbar,#cats::-webkit-scrollbar,#sorts::-webkit-scrollbar{display:none}
+    .rail>.toolbar{flex:0 0 auto;flex-wrap:nowrap;gap:6px}
+    .rail>#ctry,.rail>#duty{margin-left:2px;padding-left:8px;border-left:1px solid var(--line-s)}
+    .rail>#filters{order:-1}
     .toolbar button{padding:0 14px;font-size:13px;flex:0 0 auto;scroll-snap-align:center}
     .toolbar .lbl{display:none}
-    #price{order:0;flex:0 0 auto;font-size:13px;padding:0 12px}
+    #price{order:4;flex:0 0 auto;font-size:13px;padding:0 8px}
     /* 첫 화면에 카드 2장이 들어오게: 보조 정보를 덜고 푸터를 한 줄로 */
     .disclose{padding:6px 14px 0}
     .card .orig,.card .score,.card .lx{display:none}
@@ -273,34 +282,6 @@
   <span class="brk"></span>
   <input class="search" id="q" type="search" placeholder="브랜드·상품 검색…" aria-label="딜 검색">
   <span class="cnt" id="cnt" role="status" aria-live="polite"></span>
-  <div class="rail">
-  <div class="toolbar" role="group" aria-label="나라" id="ctry" title="나라별로 보기">
-    <button data-k="ALL" class="active" aria-pressed="true">🌏 모든 나라</button>
-    <button data-k="US" aria-pressed="false">🇺🇸 미국</button>
-    <button data-k="JP" aria-pressed="false">🇯🇵 일본</button>
-  </div>
-  <div class="toolbar" role="group" aria-label="관세" id="duty" title="관세 여부로 보기">
-    <button data-d="ALL" class="active" aria-pressed="true">관세 전체</button>
-    <button data-d="FREE" aria-pressed="false" title="관부가세가 붙지 않는 가격대(미국 $200·무선기기 $150·일본 $150 이하)">무관세</button>
-    <button data-d="TAX" aria-pressed="false" title="면세한도를 넘어 관부가세가 붙는 딜 — 고가 브랜드 포함">관부가세 포함</button>
-  </div>
-  <div class="toolbar" role="group" aria-label="분류" id="cats">
-    <button data-c="ALL" class="active" aria-pressed="true">전체</button>
-    <button data-c="kids" aria-pressed="false">육아·키즈</button>
-    <button data-c="fashion" aria-pressed="false">의류·잡화</button>
-    <button data-c="shoes" aria-pressed="false">신발</button>
-    <button data-c="elec" aria-pressed="false">전자·IT</button>
-    <button data-c="sports" aria-pressed="false">스포츠·아웃도어</button>
-    <button data-c="home" aria-pressed="false">홈·주방</button>
-    <button data-c="etc" aria-pressed="false">기타</button>
-  </div>
-  <div class="toolbar" role="group" aria-label="등급" id="filters">
-    <button data-f="ALL" class="active" aria-pressed="true">전체</button>
-    <button data-f="FLASH" aria-pressed="false" title="할인 폭·브랜드·가격 이력이 모두 좋은 딜 — 빨리 끝날 수 있어요">⚡ 급처</button>
-    <button data-f="HOT" aria-pressed="false" title="충분히 살 만한 할인">🔥 핫딜</button>
-    <button data-f="STEADY" aria-pressed="false" title="괜찮은 가격 — 필요하면 사도 좋은 딜">👍 괜찮은 딜</button>
-    <button data-f="PREMIUM" aria-pressed="false">프리미엄</button>
-  </div>
   <div class="toolbar" role="group" aria-label="정렬" id="sorts">
     <span class="lbl">정렬</span>
     <button data-s="score" class="active" aria-pressed="true">점수순</button>
@@ -315,6 +296,34 @@
     <option value="10-30">10~30만원</option>
     <option value="30p">30만원 이상</option>
   </select>
+  <div class="rail">
+  <div class="toolbar" role="group" aria-label="나라" id="ctry" title="나라별로 보기">
+    <button data-k="ALL" class="active" aria-pressed="true">🌏 모든 나라</button>
+    <button data-k="US" aria-pressed="false">🇺🇸 미국</button>
+    <button data-k="JP" aria-pressed="false">🇯🇵 일본</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="관세" id="duty" title="관세 여부로 보기">
+    <button data-d="ALL" class="active" aria-pressed="true">관세 전체</button>
+    <button data-d="FREE" aria-pressed="false" title="관부가세가 붙지 않는 가격대(미국 $200·무선기기 $150·일본 $150 이하)">무관세</button>
+    <button data-d="TAX" aria-pressed="false" title="면세한도를 넘어 관부가세가 붙는 딜 — 고가 브랜드 포함">관부가세 포함</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="등급" id="filters">
+    <button data-f="ALL" class="active" aria-pressed="true">전체</button>
+    <button data-f="FLASH" aria-pressed="false" title="할인 폭·브랜드·가격 이력이 모두 좋은 딜 — 빨리 끝날 수 있어요">⚡ 급처</button>
+    <button data-f="HOT" aria-pressed="false" title="충분히 살 만한 할인">🔥 핫딜</button>
+    <button data-f="STEADY" aria-pressed="false" title="괜찮은 가격 — 필요하면 사도 좋은 딜">👍 괜찮은 딜</button>
+    <button data-f="PREMIUM" aria-pressed="false">프리미엄</button>
+  </div>
+  </div>
+  <div class="toolbar" role="group" aria-label="분류" id="cats">
+    <button data-c="ALL" class="active" aria-pressed="true">전체</button>
+    <button data-c="kids" aria-pressed="false">육아·키즈</button>
+    <button data-c="fashion" aria-pressed="false">의류·잡화</button>
+    <button data-c="shoes" aria-pressed="false">신발</button>
+    <button data-c="elec" aria-pressed="false">전자·IT</button>
+    <button data-c="sports" aria-pressed="false">스포츠·아웃도어</button>
+    <button data-c="home" aria-pressed="false">홈·주방</button>
+    <button data-c="etc" aria-pressed="false">기타</button>
   </div>
 </header>
 <div class="lagbanner" id="lagbanner" role="status" hidden></div>
@@ -595,10 +604,10 @@ board.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.chip[role=button],.tag[role=button]')){e.preventDefault();toast(e.target.title);}
 });
 // 모바일: 누른 칩을 가로 스크롤 한가운데로 — 옆 칩이 보여 계속 밀어 넘기기 쉽다
-document.querySelector('.rail').addEventListener('click',e=>{
+document.querySelectorAll('.rail,#cats').forEach(el=>el.addEventListener('click',e=>{
   const b=e.target.closest('.toolbar button');
   if(b&&matchMedia('(max-width:640px)').matches)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-});
+}));
 {const dc=document.getElementById('disclose');if(dc&&matchMedia('(min-width:641px)').matches)dc.open=true;}
 // 필터·정렬 버튼 묶음: 선택 표시(active·aria-pressed)는 setActive 한 곳에서
 [['ctry','k',v=>ctry=v],['duty','d',v=>duty=v],['cats','c',v=>cat=v],['filters','f',v=>filter=v],['sorts','s',v=>sort=v]]
@@ -642,21 +651,19 @@ fetch('deals.json').then(r=>r.json()).then(data=>{
   console.error(e);
 });
 
-// 휴대폰: 아래로 스크롤하면 헤더 숨김, 위로 올리면 다시 표시 (2026-11-30)
+// 아래로 스크롤하면 헤더 숨김, 위로 올리면 다시 표시 (2026-11-30)
 (function(){
   const hd=document.querySelector('header'); if(!hd)return;
-  const mq=window.matchMedia('(max-width:640px)');
   let last=window.scrollY, ticking=false;
   function onScroll(){
     const y=window.scrollY;
-    if(!mq.matches||y<80){hd.classList.remove('hide');}
+    if(y<80){hd.classList.remove('hide');}
     else if(y>last+6){hd.classList.add('hide');}
     else if(y<last-6){hd.classList.remove('hide');}
     last=y; ticking=false;
   }
   window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
   hd.addEventListener('focusin',()=>hd.classList.remove('hide'));
-  mq.addEventListener&&mq.addEventListener('change',onScroll);
 })();
 </script>
 </body>
