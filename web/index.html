@@ -514,7 +514,7 @@ function render(){
   setCount(list.length);
   if(!list.length){board.innerHTML='<div class="empty">조건에 맞는 딜이 없어요.<br>필터를 하나 풀어 보세요.</div>';return;}
   const total=list.length;
-  board.innerHTML=list.slice(0,shown).map(d=>{
+  board.innerHTML=list.slice(0,shown).map((d,i)=>{
     const tags=[];
     if(d.coupon_stackable)tags.push('🎟️ 쿠폰중복');
     if(d.off_season)tags.push('❄️ 역시즌');
@@ -541,7 +541,7 @@ function render(){
     // 12/04: 코드딜 등급(A+·A·B·C) — 엔진이 붙인 signals.code_grade. C·등급 없음은 일반 등급 배지로 보여 준다
     const cg=d.coupon_code&&d.signals&&['A+','A','B'].includes(d.signals.code_grade)?d.signals.code_grade:'';
     return `<div class="card${(cg==='A+'||cg==='A'||(d.coupon_code&&!cg&&!(d.signals||{}).code_why))?' codedeal':''}${stale?' stale':''}${readIds.has(dealKey(d))?' read':''}" data-k="${esc(dealKey(d))}">
-      ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
+      ${img?`<img class="thumb" src="${esc(img)}" alt="" loading="${i<3?'eager':'lazy'}" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.ph" data-ph="${esc(placeholder(d))}">`:placeholder(d)}
       <div class="body">
       <div class="chips">
         <span class="chip" title="${isJP(d)?'일본 직구':'미국 직구'}"><span class="flag">${isJP(d)?'🇯🇵':'🇺🇸'}</span>${isJP(d)?'일본':'미국'}${storeName(d)?`<span class="lx"> · ${esc(storeName(d))}${alsoN(d)?` 외 ${alsoN(d)}곳`:''}</span>`:''}</span>
