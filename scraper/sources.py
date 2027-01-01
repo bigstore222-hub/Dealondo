@@ -1306,7 +1306,8 @@ def generic_sale_parser(html: str, site) -> list[dict]:
             return rows
     except Exception:
         pass
-    return _proximity_parser(html, site)
+    import generic_parser
+    return [r for r in _proximity_parser(html, site) if not generic_parser.is_category_url(r["url"])]
 
 
 def _proximity_parser(html: str, site) -> list[dict]:

@@ -28,6 +28,7 @@ generic_parser.py — 사이트 무관 범용 상품 추출기
 """
 from __future__ import annotations
 import json, re, html as htmlmod
+from urllib.parse import urlparse
 
 _TAG = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
@@ -396,6 +397,17 @@ def from_card_blocks(html: str, base_url: str) -> list[dict]:
     return rows
 
 
+# 상품이 아닌 모음(카테고리) 페이지 주소. 카드 전략이 모음 타일의 금액 두 개를 판매가·정가로 읽는다
+# (실측 2027-01-01: carhartt.com/c/gift-guides-… 가 $50/$150 '66% 할인' 딜로 올라가고, 상태 재확인은 계속 실패).
+_CATEGORY_PATHS = {"carhartt.com": "/c/"}
+
+
+def is_category_url(url: str) -> bool:
+    p = urlparse(url or "")
+    prefix = _CATEGORY_PATHS.get(p.netloc.lower().removeprefix("www."))
+    return bool(prefix) and p.path.startswith(prefix)
+
+
 # ---------------------------------------------------------------------------
 # 통합 — 가장 많이 뽑히는 전략 채택
 # ---------------------------------------------------------------------------
@@ -422,7 +434,8 @@ def parse(html: str, site, debug: bool = False) -> list[dict]:
         # 할인 있는 것만
         rows = [r for r in rows
                 if r.get("price_current") and r.get("price_list")
-                and r["price_list"] > r["price_current"]]
+                and r["price_list"] > r["price_current"]
+                and not is_category_url(r.get("url"))]
         if debug:
             print(f"    [{name}] {len(rows)}건")
         if len(rows) > len(best_rows):

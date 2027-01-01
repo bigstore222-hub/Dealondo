@@ -58,6 +58,7 @@ if os.environ.get("RADAR_LOG"):
 
 import watchlist as wl
 import sources
+import generic_parser
 import filter_engine as fe
 import brands
 import store
@@ -750,6 +751,8 @@ def write_board(all_deals: list) -> None:
             if row.get("country", "US") != "JP" and not sig.get("editor_pick") \
                     and not fe.penalize_used_row(row):
                 continue                      # 감점 도입 전 리퍼: 감점하고, 기준 미달이면 내린다
+            if not sig.get("editor_pick") and generic_parser.is_category_url(row.get("url")):
+                continue                      # 상품이 아닌 모음 페이지가 딜로 올라간 것을 내린다
             if row.get("collection_method") == "email" and _made_up_price(row.get("source"), row.get("price_list")):
                 continue
             seen = row.get("last_seen") or row.get("detected_at", "")
