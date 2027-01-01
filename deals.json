@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T06:04:06.567722+00:00",
-  "count": 172,
+  "generated_at": "2027-01-01T06:14:01.509815+00:00",
+  "count": 177,
   "deals": [
     {
       "source": "6pm.com",
@@ -327,7 +327,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-24T19:58:11.380866+00:00",
-      "last_seen": "2027-01-01T06:04:06.567722+00:00",
+      "last_seen": "2027-01-01T06:14:01.509815+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -806,7 +806,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-22T18:38:56.465443+00:00",
-      "last_seen": "2027-01-01T06:04:06.567722+00:00",
+      "last_seen": "2027-01-01T06:14:01.509815+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -897,7 +897,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-01T06:04:06.567722+00:00",
+      "last_seen": "2027-01-01T06:14:01.509815+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1209,7 +1209,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T18:07:37.220567+00:00",
-      "last_seen": "2027-01-01T06:04:06.567722+00:00",
+      "last_seen": "2027-01-01T06:14:01.509815+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -8931,6 +8931,95 @@
       ]
     },
     {
+      "source": "laptop:macys_sale",
+      "source_tier": "T1",
+      "url": "https://www.macys.com/shop/product/charter-club-550-thread-count-holiday-printed-100-cotton-sheet-set-exclusively-at-macys?ID=29878828",
+      "title": "Charter Club 550 Thread Count Holiday Printed 100% Cotton Sheet Set",
+      "brand": "",
+      "category": "home",
+      "image": "",
+      "price_current": 22.43,
+      "price_list": 90.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 29824.0,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "laptop",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/charter-club-550-thread-count-holiday-printed-100-cotton-sheet-set-exclusively-at-macys?ID=29878828",
+      "discount_pct": 75.1,
+      "score": 69,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 8,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T05:03:59.008560+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
+      "posted_at": "",
+      "signals": {
+        "landed": {
+          "platform": "macys",
+          "tax_model": "DDU",
+          "direct": false,
+          "ship_krw": 18000,
+          "tax_krw": 0,
+          "total_krw": 47824,
+          "duty_free": true,
+          "warn": []
+        }
+      },
+      "total_krw_min": 48426.0,
+      "total_krw_max": 78955.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T06:13:59+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "stock_signal": "",
+      "watch_at": "2027-01-01T06:14:01+00:00",
+      "title_kr": "침대 시트",
+      "id": "cc91f21359",
+      "history": [
+        [
+          "2027-01-01",
+          22.43
+        ]
+      ]
+    },
+    {
       "source": "dealsofamerica",
       "source_tier": "T2",
       "url": "https://www.dealsofamerica.com/boean-sl01-smart-pillow-speaker/848910.htm",
@@ -9649,6 +9738,189 @@
       ]
     },
     {
+      "source": "laptop:macys_sale",
+      "source_tier": "T1",
+      "url": "https://www.macys.com/shop/product/diamond-four-prong-stud-earrings-3-8-ct.-tw-in-14k-white-gold-or-14k-gold?ID=19668615",
+      "title": "Macy's Diamond Four Prong Stud Earrings (3/8 ct. tw) in 14k White Gold or 14k Yellow Gold",
+      "brand": "",
+      "category": "etc",
+      "image": "",
+      "price_current": 199.0,
+      "price_list": 710.71,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 264604.0,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "laptop",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/diamond-four-prong-stud-earrings-3-8-ct.-tw-in-14k-white-gold-or-14k-gold?ID=19668615",
+      "discount_pct": 72.0,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T05:03:59.008560+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
+      "posted_at": "",
+      "signals": {
+        "landed": {
+          "platform": "macys",
+          "tax_model": "DDU",
+          "direct": false,
+          "ship_krw": 18000,
+          "tax_krw": 0,
+          "total_krw": 282604,
+          "duty_free": true,
+          "warn": [
+            "면세 한도 임박(여유 약 $1.00): 환율 상승·합배송 주의"
+          ]
+        }
+      },
+      "total_krw_min": 283206.0,
+      "total_krw_max": 313735.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown",
+        "duty_free_near"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T06:13:59+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "stock_signal": "",
+      "watch_at": "2027-01-01T06:14:01+00:00",
+      "title_kr": "귀걸이",
+      "id": "6026bcefe6",
+      "history": [
+        [
+          "2027-01-01",
+          199.0
+        ]
+      ]
+    },
+    {
+      "source": "laptop:macys_sale",
+      "source_tier": "T1",
+      "url": "https://www.macys.com/shop/product/alfani-mens-100-merino-wool-quarter-zip-mock-neck-sweater-macys-exclusive?ID=26890068",
+      "title": "Alfani Men's 100% Merino Wool Quarter-Zip Mock-Neck Sweater",
+      "brand": "",
+      "category": "etc",
+      "image": "",
+      "price_current": 29.99,
+      "price_list": 110.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 39877.0,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "laptop",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/alfani-mens-100-merino-wool-quarter-zip-mock-neck-sweater-macys-exclusive?ID=26890068",
+      "discount_pct": 72.7,
+      "score": 65,
+      "score_breakdown": {
+        "discount_depth": 40,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T05:03:59.008560+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
+      "posted_at": "",
+      "signals": {
+        "landed": {
+          "platform": "macys",
+          "tax_model": "DDU",
+          "direct": false,
+          "ship_krw": 18000,
+          "tax_krw": 0,
+          "total_krw": 57877,
+          "duty_free": true,
+          "warn": []
+        }
+      },
+      "total_krw_min": 58479.0,
+      "total_krw_max": 89008.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T06:13:59+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "title_kr": "남성용 스웨터",
+      "id": "b68e160623",
+      "history": [
+        [
+          "2027-01-01",
+          29.99
+        ]
+      ]
+    },
+    {
       "source": "jp:amazon.co.jp",
       "source_tier": "T2",
       "url": "https://www.amazon.co.jp/dp/B0GSP7WLBL",
@@ -9757,6 +10029,97 @@
         [
           "2027-01-01",
           29800.0
+        ]
+      ]
+    },
+    {
+      "source": "laptop:macys_sale",
+      "source_tier": "T1",
+      "url": "https://www.macys.com/shop/product/greenpan-reserve-healthy-ceramic-nonstick-cookware-set-10-piece?ID=25354871",
+      "title": "GreenPan 10pc Reserve Healthy Ceramic Nonstick Cookware Set, Exclusively at Macy's",
+      "brand": "",
+      "category": "home",
+      "image": "",
+      "price_current": 199.99,
+      "price_list": 526.29,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 265920.0,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "laptop",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/greenpan-reserve-healthy-ceramic-nonstick-cookware-set-10-piece?ID=25354871",
+      "discount_pct": 62.0,
+      "score": 64,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": null,
+        "category": 8,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T05:03:59.008560+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
+      "posted_at": "",
+      "signals": {
+        "landed": {
+          "platform": "macys",
+          "tax_model": "DDU",
+          "direct": false,
+          "ship_krw": 18000,
+          "tax_krw": 0,
+          "total_krw": 283920,
+          "duty_free": true,
+          "warn": [
+            "면세 한도 임박(여유 약 $0.01): 환율 상승·합배송 주의"
+          ]
+        }
+      },
+      "total_krw_min": 284522.0,
+      "total_krw_max": 315051.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "duty_free_near"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T06:13:59+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "title_kr": "냄비 세트",
+      "id": "53458cddd1",
+      "history": [
+        [
+          "2027-01-01",
+          199.99
         ]
       ]
     },
@@ -10451,6 +10814,95 @@
       ]
     },
     {
+      "source": "laptop:macys_sale",
+      "source_tier": "T1",
+      "url": "https://www.macys.com/shop/product/macys-lab-grown-diamond-hoop-earrings-1-10-ct.-t.w.-in-14k-yellow-gold-plated-sterling-silver?ID=28235019",
+      "title": "Macy's Lab-Grown Diamond Hoop Earrings (1/10 ct. t.w.) in 14k Yellow Gold-Plated Sterling Silver or Sterling Silver",
+      "brand": "",
+      "category": "etc",
+      "image": "",
+      "price_current": 80.0,
+      "price_list": 200.0,
+      "price_baseline": null,
+      "price_alltime_low": null,
+      "currency": "USD",
+      "country": "US",
+      "coupon_code": "",
+      "coupon_stackable": false,
+      "off_season": false,
+      "free_gift": false,
+      "community_votes": null,
+      "rating": null,
+      "review_count": null,
+      "ships_to_kr": true,
+      "forwarding_ok": true,
+      "krw_effective": 106373.0,
+      "kr_lowest_price": null,
+      "stock_status": "in_stock",
+      "is_refurbished": false,
+      "expires_at": null,
+      "collection_method": "laptop",
+      "frontpage": false,
+      "code_kind": "",
+      "brand_tier": "",
+      "buy_url": "https://www.macys.com/shop/product/macys-lab-grown-diamond-hoop-earrings-1-10-ct.-t.w.-in-14k-yellow-gold-plated-sterling-silver?ID=28235019",
+      "discount_pct": 60.0,
+      "score": 60,
+      "score_breakdown": {
+        "discount_depth": 36,
+        "price_history": null,
+        "category": 5,
+        "bonus": 4,
+        "brand": 0,
+        "note": "가격이력 미축적 → 87점 척도 정규화"
+      },
+      "passed_hard_filter": true,
+      "reject_reason": "",
+      "urgency": "STEADY",
+      "detected_at": "2027-01-01T05:03:59.008560+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
+      "posted_at": "",
+      "signals": {
+        "landed": {
+          "platform": "macys",
+          "tax_model": "DDU",
+          "direct": false,
+          "ship_krw": 18000,
+          "tax_krw": 0,
+          "total_krw": 124373,
+          "duty_free": true,
+          "warn": []
+        }
+      },
+      "total_krw_min": 124975.0,
+      "total_krw_max": 155504.0,
+      "cost_basis": "category_default",
+      "duty_free_status": "under",
+      "rate_version": "malltail_us_air@2026-12-10",
+      "fit_tags": [
+        "category_unknown"
+      ],
+      "reject_code": "",
+      "fx_date": "2027-01-01",
+      "checked_at": "2027-01-01T06:13:59+00:00",
+      "v2_publish": true,
+      "pass_reason": "B",
+      "rules_version": "judge@2026-12-10",
+      "model_code": "",
+      "model_code_source": "",
+      "kr_price_source": "",
+      "badge": "이력 부족",
+      "obs_n": 1,
+      "title_kr": "귀걸이",
+      "id": "980c929bf7",
+      "history": [
+        [
+          "2027-01-01",
+          80.0
+        ]
+      ]
+    },
+    {
       "source": "nordstromrack.com",
       "source_tier": "T2",
       "url": "https://www.nordstromrack.com/s/levis-ribcage-high-waist-straight-leg-jeans-the-last-straw/8089966",
@@ -10891,16 +11343,16 @@
       "reject_reason": "",
       "urgency": "STEADY",
       "detected_at": "2026-12-28T14:04:12.419543+00:00",
-      "last_seen": "2027-01-01T06:03:58.047132+00:00",
+      "last_seen": "2027-01-01T06:14:01.415515+00:00",
       "posted_at": "2027-01-01T03:53:29+00:00",
       "signals": {
         "sd_feeds": [
           "frontpage"
         ],
         "sd_hot_origin": true,
-        "sd_age_min": 130,
+        "sd_age_min": 140,
         "sd_votes": 110,
-        "sd_velocity": 50.6,
+        "sd_velocity": 47.0,
         "sd_fp_min": 10
       },
       "total_krw_min": 43866.0,
@@ -10911,7 +11363,7 @@
       "fit_tags": [],
       "reject_code": "ab_fail",
       "fx_date": "2027-01-01",
-      "checked_at": "2027-01-01T06:03:57+00:00",
+      "checked_at": "2027-01-01T06:13:59+00:00",
       "v2_publish": false,
       "pass_reason": "",
       "rules_version": "judge@2026-12-10",
@@ -10919,7 +11371,7 @@
       "model_code_source": "",
       "kr_price_source": "",
       "badge": "이력 부족",
-      "obs_n": 20,
+      "obs_n": 21,
       "title_kr": "룰루레몬 벨트백",
       "id": "49cc5d2ef7",
       "history": [
@@ -14782,7 +15234,7 @@
       "obs_n": 2070,
       "stock_signal": "",
       "watch_price": 108.99,
-      "watch_at": "2027-01-01T00:13:57+00:00",
+      "watch_at": "2027-01-01T06:14:01+00:00",
       "title_kr": "Als Rossignol Electra Ski Poles - Women's…",
       "id": "83104b2ac4",
       "history": [
@@ -15154,7 +15606,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-01T06:04:06.567722+00:00",
+      "last_seen": "2027-01-01T06:14:01.509815+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -15198,7 +15650,7 @@
   "fx_jpy_krw": 8.173,
   "pipeline": {
     "tier_last_run": {
-      "T1": "2027-01-01T06:02:35+00:00",
+      "T1": "2027-01-01T06:12:34+00:00",
       "T2": "2027-01-01T05:54:21+00:00",
       "T3": "2027-01-01T04:14:11+00:00",
       "T4": "2027-01-01T02:38:33+00:00"
@@ -15232,7 +15684,8 @@
       10,
       10,
       4,
-      6
+      6,
+      10
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -15240,35 +15693,35 @@
       "found": 0,
       "errors": 1,
       "last_error": "HTTPError 403",
-      "at": "2027-01-01T05:58:16+00:00"
+      "at": "2027-01-01T06:14:00+00:00"
     },
     "sources": {
       "watchlist:T1": {
-        "at": "2027-01-01T06:02:39+00:00",
+        "at": "2027-01-01T06:12:40+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "slickdeals_rss": {
-        "at": "2027-01-01T06:02:46+00:00",
+        "at": "2027-01-01T06:12:49+00:00",
         "ok": true,
         "n": 49,
         "err": ""
       },
       "email:sd_alert": {
-        "at": "2027-01-01T06:02:47+00:00",
+        "at": "2027-01-01T06:12:50+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:gmail": {
-        "at": "2027-01-01T06:03:52+00:00",
+        "at": "2027-01-01T06:13:53+00:00",
         "ok": true,
         "n": 0,
         "err": ""
       },
       "email:naver": {
-        "at": "2027-01-01T06:03:56+00:00",
+        "at": "2027-01-01T06:13:58+00:00",
         "ok": true,
         "n": 0,
         "err": ""
@@ -15340,15 +15793,15 @@
         "err": "idle"
       },
       "laptop:macys_sale": {
-        "at": "2027-01-01T05:03:58+00:00",
+        "at": "2027-01-01T06:13:58+00:00",
         "ok": true,
-        "n": 67,
+        "n": 65,
         "err": ""
       },
       "laptop:slickdeals_front": {
-        "at": "2027-01-01T05:43:55+00:00",
+        "at": "2027-01-01T06:13:58+00:00",
         "ok": true,
-        "n": 500,
+        "n": 0,
         "err": ""
       }
     },
@@ -15371,15 +15824,15 @@
   "email_monitor": {
     "status": {
       "sd_alert": {
-        "at": "2027-01-01T06:02:47+00:00",
+        "at": "2027-01-01T06:12:50+00:00",
         "state": "로그인 실패",
         "mails": 0,
         "deals": 0
       },
       "newsletter": {
-        "at": "2027-01-01T06:03:56+00:00",
+        "at": "2027-01-01T06:13:58+00:00",
         "state": "정상",
-        "mails": 168,
+        "mails": 169,
         "deals": 0
       },
       "imap_env_names": [
