@@ -13,7 +13,7 @@ def _deal(brand, host, n, price=60.0, was=150.0):
     kinds = ["Fleece Hoodie", "Rain Jacket", "Cargo Pants", "Running Shorts"]
     return {"url": f"https://www.{host}/s/{brand}-{n}", "title": f"{brand} {kinds[n % 4]}", "brand": brand,
             "brand_tier": "premium", "price_current": price, "price_list": was, "discount_pct": 60,
-            "krw_effective": 90000, "score": 70, "category": "apparel", "currency": "USD",
+            "krw_effective": 90000, "total_krw_min": 110000.0, "total_krw_max": 130000.0, "score": 70, "category": "apparel", "currency": "USD",
             "last_seen": MON.isoformat(), "detected_at": MON.isoformat()}
 
 
@@ -27,7 +27,7 @@ def test_brand_spotlight_when_three_deals(monkeypatch):
     _setup(monkeypatch, [_deal("Nike", "nordstromrack.com", i) for i in range(3)])
     r = IP.spotlight_post({}, MON)
     assert r and r["type"] == "spotlight" and r["group"] == "brand:nike"
-    assert "Nike" in r["text"] and len(r["deals"]) == 3 and "배대지 배송비 제외" in r["text"]
+    assert "Nike" in r["text"] and len(r["deals"]) == 3 and "배대지비까지" in r["text"]
 
 
 def test_skip_when_fewer_than_three(monkeypatch):
