@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T11:04:34.177406+00:00",
+  "generated_at": "2027-01-02T11:12:17.141972+00:00",
   "count": 335,
   "deals": [
     {
@@ -259,7 +259,7 @@
       "badge": "이력 부족",
       "obs_n": 16,
       "stock_signal": "Only 1 left",
-      "watch_at": "2027-01-02T10:32:17+00:00",
+      "watch_at": "2027-01-02T11:12:17+00:00",
       "title_kr": "빈스 스웨터",
       "id": "cb2fe0db61",
       "history": [
@@ -807,7 +807,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-02T11:04:34.177406+00:00",
+      "last_seen": "2027-01-02T11:12:17.141972+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1222,7 +1222,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T11:04:34.177406+00:00",
+      "last_seen": "2027-01-02T11:12:17.141972+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4025,7 +4025,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-01T18:36:34.106662+00:00",
-      "last_seen": "2027-01-02T11:04:34.177406+00:00",
+      "last_seen": "2027-01-02T11:12:17.141972+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4049,7 +4049,7 @@
       "obs_n": 11,
       "title_kr": "타미힐피거 롱패딩",
       "stock_signal": "",
-      "watch_at": "2027-01-02T09:04:51+00:00",
+      "watch_at": "2027-01-02T11:12:17+00:00",
       "id": "f4235de491",
       "history": [
         [
@@ -7431,7 +7431,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-02T07:17:54.616887+00:00",
-      "last_seen": "2027-01-02T11:04:34.177406+00:00",
+      "last_seen": "2027-01-02T11:12:17.141972+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -19832,7 +19832,9 @@
           "2027-01-02",
           117.0
         ]
-      ]
+      ],
+      "stock_signal": "",
+      "watch_at": "2027-01-02T11:12:17+00:00"
     },
     {
       "source": "laptop:macys_sale",
@@ -20105,7 +20107,9 @@
           "2027-01-02",
           118.8
         ]
-      ]
+      ],
+      "stock_signal": "",
+      "watch_at": "2027-01-02T11:12:17+00:00"
     },
     {
       "source": "laptop:slickdeals_front",
@@ -29120,7 +29124,7 @@
       "obs_n": 0,
       "watch_status": "sold_out",
       "stock_signal": "",
-      "watch_at": "2027-01-02T10:32:17+00:00",
+      "watch_at": "2027-01-02T11:12:17+00:00",
       "title_kr": "어그 코트",
       "id": "d7dc42e941",
       "history": [
@@ -29177,7 +29181,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T11:04:34.177406+00:00",
+      "last_seen": "2027-01-02T11:12:17.141972+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -29255,7 +29259,8 @@
       3,
       4,
       7,
-      12
+      12,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -29266,42 +29271,6 @@
       "at": "2027-01-02T11:04:06+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2027-01-02T11:02:20+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "slickdeals_rss": {
-        "at": "2027-01-02T11:02:32+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2027-01-02T11:02:52+00:00",
-        "ok": true,
-        "n": 127,
-        "err": ""
-      },
-      "email:gmail": {
-        "at": "2027-01-02T11:03:56+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2027-01-02T11:04:01+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "laptop:slickdeals_front": {
-        "at": "2027-01-02T10:44:39+00:00",
-        "ok": true,
-        "n": 435,
-        "err": ""
-      },
       "watchlist:T2": {
         "at": "2027-01-02T10:33:03+00:00",
         "ok": true,
@@ -29338,10 +29307,46 @@
         "n": 0,
         "err": "idle"
       },
+      "watchlist:T1": {
+        "at": "2027-01-02T11:02:20+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2027-01-02T11:02:32+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2027-01-02T11:02:52+00:00",
+        "ok": true,
+        "n": 127,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2027-01-02T11:03:56+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-02T11:04:01+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
       "laptop:macys_sale": {
         "at": "2027-01-02T10:44:05+00:00",
         "ok": true,
         "n": 59,
+        "err": ""
+      },
+      "laptop:slickdeals_front": {
+        "at": "2027-01-02T10:44:39+00:00",
+        "ok": true,
+        "n": 435,
         "err": ""
       },
       "laptop:slickdeals_hot": {
