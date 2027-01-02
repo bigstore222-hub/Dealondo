@@ -387,7 +387,6 @@
   }
  },
  "done_updates": [
-  303763770,
   303763771,
   303763772,
   303763773,
@@ -829,11 +828,6 @@
  ],
  "runs": [
   {
-   "at": "2026-12-31T00:03:17+09:00",
-   "updates": 0,
-   "errors": []
-  },
-  {
    "at": "2026-12-31T03:03:35+09:00",
    "updates": 0,
    "errors": []
@@ -1026,6 +1020,11 @@
   {
    "at": "2027-01-02T18:42:20+09:00",
    "updates": 1,
+   "errors": []
+  },
+  {
+   "at": "2027-01-02T20:21:22+09:00",
+   "updates": 0,
    "errors": []
   }
  ],
@@ -1645,6 +1644,14 @@
     "id": "D202701021210",
     "status": "posted",
     "link": "https://www.threads.com/@deal_ondo/post/DhrYS4-CV1D",
+    "error": ""
+   },
+   "2027-01-02-evening": {
+    "tries": 1,
+    "at": "2027-01-02T20:20:04+09:00",
+    "id": "R08",
+    "status": "posted",
+    "link": "https://www.threads.com/@deal_ondo/post/DhsQV40CZ-c",
     "error": ""
    }
   },
@@ -2267,6 +2274,14 @@
     "slot": "lunch",
     "link": "https://www.threads.com/@deal_ondo/post/DhrYS4-CV1D",
     "first_line": "$200 아래라 세금 걱정 없는 브랜드 딜 3개."
+   },
+   {
+    "at": "2027-01-02T20:20:04+09:00",
+    "id": "R08",
+    "type": "repost",
+    "slot": "evening",
+    "link": "https://www.threads.com/@deal_ondo/post/DhsQV40CZ-c",
+    "first_line": "배대지 주소 고를 때 '판매세 없는 주'를 보는 이유."
    }
   ]
  },
