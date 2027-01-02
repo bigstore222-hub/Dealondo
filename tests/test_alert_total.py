@@ -72,3 +72,10 @@ def test_us_alert_shows_arrival_total():
     assert "한국 도착 약 125,707원" in notify.format_deal(_us(total_krw_min=125707.0))
     # 총액이 없으면 배대지비를 뺀 금액을 도착가처럼 보여 주지 않는다
     assert "한국 도착" not in notify.format_deal(_us(total_krw_min=None, total_krw_max=None))
+
+
+def test_alert_header_uses_store_name():
+    first = lambda src: notify.format_deal(_us(source=src)).split("\n")[0]
+    assert "Macy&#x27;s" not in first("laptop:macys_sale") and "Macy's" in first("laptop:macys_sale")
+    assert "slickdeals" not in first("slickdeals:woot") and "Woot" in first("slickdeals:woot")
+    assert "미국 쇼핑몰" in first("dealsofamerica")
