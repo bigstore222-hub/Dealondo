@@ -59,6 +59,7 @@ if os.environ.get("RADAR_LOG"):
 import watchlist as wl
 import sources
 import generic_parser
+import parsers
 import filter_engine as fe
 import brands
 import store
@@ -680,6 +681,11 @@ def _editor_picks(now) -> dict:
             raw.setdefault("collection_method", "telegram_pick")
             # 12/04: 접수 때 브랜드 조각이 제목에 남은 딜('Lauren Lauren Mens …')을 정리하고,
             #        상품 페이지 기준 'etc' 로 접수된 딜은 엔진이 카테고리를 다시 정하게 한다(메이시스 → 패션)
+            # 접수 때 저장한 Nordstrom 브랜드에 상품명 첫 단어가 붙은 것('… Three')을 떼어 낸다
+            if "nordstrom" in raw["url"]:
+                fixed = parsers._slug_to_brand(raw["url"], raw.get("title") or "")
+                if fixed and str(raw.get("brand") or "").lower().startswith(fixed.lower() + " "):
+                    raw["brand"] = fixed
             if raw.get("brand"):
                 raw["title"] = brands.clean_title(raw["title"], raw["brand"])
             if raw.get("category") in ("", "etc", None):
