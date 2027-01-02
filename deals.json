@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:24:42.533910+00:00",
+  "generated_at": "2027-01-02T14:32:16.761292+00:00",
   "count": 340,
   "deals": [
     {
@@ -259,7 +259,7 @@
       "badge": "이력 부족",
       "obs_n": 16,
       "stock_signal": "Only 1 left",
-      "watch_at": "2027-01-02T13:52:16+00:00",
+      "watch_at": "2027-01-02T14:32:17+00:00",
       "title_kr": "빈스 스웨터",
       "id": "cb2fe0db61",
       "history": [
@@ -712,7 +712,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-02T14:24:42.533910+00:00",
+      "last_seen": "2027-01-02T14:32:16.761292+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1127,7 +1127,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T14:24:42.533910+00:00",
+      "last_seen": "2027-01-02T14:32:16.761292+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4019,7 +4019,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-01T18:36:34.106662+00:00",
-      "last_seen": "2027-01-02T14:24:42.533910+00:00",
+      "last_seen": "2027-01-02T14:32:16.761292+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7522,7 +7522,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-02T07:17:54.616887+00:00",
-      "last_seen": "2027-01-02T14:24:42.533910+00:00",
+      "last_seen": "2027-01-02T14:32:16.761292+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -11046,7 +11046,7 @@
       "badge": "이력 부족",
       "obs_n": 21,
       "stock_signal": "",
-      "watch_at": "2027-01-02T12:32:16+00:00",
+      "watch_at": "2027-01-02T14:32:17+00:00",
       "title_kr": "마이클 코어스 여성용 앵클부츠",
       "id": "3e0094d636",
       "history": [
@@ -29550,7 +29550,7 @@
       "obs_n": 0,
       "watch_status": "sold_out",
       "stock_signal": "",
-      "watch_at": "2027-01-02T13:52:16+00:00",
+      "watch_at": "2027-01-02T14:32:17+00:00",
       "title_kr": "어그 코트",
       "id": "d7dc42e941",
       "history": [
@@ -29607,7 +29607,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T14:24:42.533910+00:00",
+      "last_seen": "2027-01-02T14:32:16.761292+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -29685,7 +29685,8 @@
       6,
       7,
       7,
-      12
+      12,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -29696,36 +29697,6 @@
       "at": "2027-01-02T14:24:18+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2027-01-02T14:22:21+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "slickdeals_rss": {
-        "at": "2027-01-02T14:22:33+00:00",
-        "ok": true,
-        "n": 50,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2027-01-02T14:22:54+00:00",
-        "ok": true,
-        "n": 137,
-        "err": ""
-      },
-      "email:gmail": {
-        "at": "2027-01-02T14:24:09+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2027-01-02T14:24:15+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
       "watchlist:T2": {
         "at": "2027-01-02T13:52:58+00:00",
         "ok": true,
@@ -29755,6 +29726,36 @@
         "ok": true,
         "n": 0,
         "err": "idle"
+      },
+      "watchlist:T1": {
+        "at": "2027-01-02T14:22:21+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2027-01-02T14:22:33+00:00",
+        "ok": true,
+        "n": 50,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2027-01-02T14:22:54+00:00",
+        "ok": true,
+        "n": 137,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2027-01-02T14:24:09+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-02T14:24:15+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
       },
       "laptop:slickdeals_hot": {
         "at": "2027-01-02T14:04:50+00:00",
