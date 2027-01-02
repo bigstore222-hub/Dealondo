@@ -49,12 +49,17 @@ def _slug_to_brand(href: str, title: str) -> str:
     if not m:
         return ""
     slug = m.group(1)
-    t_slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-    if t_slug and t_slug in slug:
-        brand = slug.split(t_slug)[0].strip("-")
+    words = re.sub(r"[^a-z0-9]+", " ", title.lower()).split()
+    parts = slug.split("-")
+    # 주소의 상품명은 뒷단어가 잘리거나(…-puffer) 성별이 붙기도 해서, 겹치는 구간의 시작점을 찾는다
+    start = next((i for i in range(len(parts)) if words and
+                  all(a == b for a, b in zip(parts[i:], words)) and
+                  (len(parts) - i >= len(words) or i > 0)), None)
+    if start is not None:
+        brand = "-".join(parts[:start])
     else:
         # 상품명 매칭 실패 시: 뒤쪽 성별/카테고리 토큰을 떼고 앞 3토큰까지를 브랜드 후보로
-        parts = [p for p in slug.split("-") if p not in ("women", "men", "kids", "girls", "boys")]
+        parts = [p for p in parts if p not in ("women", "men", "kids", "girls", "boys")]
         brand = "-".join(parts[:3])
     brand = brand.replace("-", " ").strip()
     return " ".join(w.capitalize() for w in brand.split())[:40]
