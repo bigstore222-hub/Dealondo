@@ -311,7 +311,8 @@ def eligible_deals(now: dt.datetime, min_pct: int = 40, need_free: bool = True) 
         if any(x in url for x in ("slickdeals.net", "dealnews.com", "dealsofamerica", "/search", "/sale")):
             continue
         f = W.facts(d, data.get("fx_usd_krw"))
-        if (need_free and not f["free"]) or W.problems(f):
+        # 원화는 도착 총액만 쓴다. 총액이 없는 딜은 정보 글에 넣지 않는다
+        if (need_free and not f["free"]) or not f["total"] or W.problems(f):
             continue
         if _posted_recently(url, d.get("buy_url")):
             continue
@@ -355,9 +356,9 @@ def data_post(st: dict, now: dt.datetime | None = None) -> dict | None:
     lines = [head, ""]
     rows = []
     for i, (d, f) in enumerate(picks, 1):
-        lines.append(f"{i}. {f['name']} {W.usd(f['now'])} ({f['pct']}% 할인) · {W.won(f['krw_now'])}")
-        rows.append([f["name"], f"{W.usd(f['was'])} → {W.usd(f['now'])} · {f['pct']}% 할인 · {W.won(f['krw_now'])}"])
-    lines += ["", "전부 미국발 면세한도 안이라 관부가세 없이 받아요. 배대지 배송비만 더하면 돼요.",
+        lines.append(f"{i}. {f['name']} {W.usd(f['now'])} ({f['pct']}% 할인) · 도착 {W.won(f['total'])}")
+        rows.append([f["name"], f"{W.usd(f['was'])} → {W.usd(f['now'])} · {f['pct']}% 할인 · 도착 {W.won(f['total'])}"])
+    lines += ["", "전부 미국발 면세한도 안이라 관부가세는 없고, 원화는 배대지비까지 넣은 도착 예상이에요.",
               "가격·재고는 금방 바뀌니 결제 전에 한 번 더 확인하세요."]
     links = [f"{i}. {d.get('buy_url') or d.get('url')}" for i, (d, f) in enumerate(picks, 1)]
     reply = "\n".join(links)
@@ -365,7 +366,7 @@ def data_post(st: dict, now: dt.datetime | None = None) -> dict | None:
         reply = "일부 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.\n" + reply
     card = {"kicker": f"오늘의 면세 딜 · {now:%m/%d}" + (f" · 블프 D-{dd}" if dd and 1 <= dd <= 12 else ""),
             "head": "관부가세 없이 받는<br><em>브랜드 딜 3</em>", "sub": "",
-            "rows": rows, "note": "미국발 면세한도 $200(무선기기 $150) 안 · 가격은 수시로 바뀌어요."}
+            "rows": rows, "note": "면세한도 $200(무선기기 $150) 안 · 원화는 배대지비 포함 · 가격은 수시로 바뀌어요."}
     return {"id": f"D{now:%Y%m%d%H%M}", "type": "data", "text": "\n".join(lines)[:500], "reply": reply[:500],
             "card": card, "image": None, "label": "딜보드 데이터 글(면세 딜 3)",
             "deals": [d.get("url") for d, f in picks], "buy": [d.get("buy_url") or d.get("url") for d, f in picks]}
@@ -391,8 +392,7 @@ def spotlight_post(st: dict, now: dt.datetime | None = None) -> dict | None:
     import deal_writer as W
     now = now or now_kst()
     cands = [(d, f) for d, f in eligible_deals(now, min_pct=30, need_free=False)
-             if (f["krw_now"] if f["free"] else f["krw_eff"])       # 원화가 없으면 글에 못 쓴다
-             and f.get("item")]                                     # 한글 품목명을 모르면 영문 상품명이 그대로 나가니 뺀다(12/21)
+             if f.get("item")]                                     # 한글 품목명을 모르면 영문 상품명이 그대로 나가니 뺀다(12/21)
     log = [x for x in info_state(st)["log"] if x.get("type") == "spotlight"]
     cut = now - dt.timedelta(days=SPOTLIGHT_GAP_DAYS)
     recent = set()
@@ -440,17 +440,16 @@ def _spotlight_item(W, now: dt.datetime, key: str, picks: list) -> dict:
             else f"{name}에서 지금 할인 큰 딜 3개.")
     lines, rows = [head, ""], []
     for i, (d, f) in enumerate(picks, 1):
-        krw = f["krw_now"] if f["free"] else f["krw_eff"]
-        lines.append(f"{i}. {f['name']} {W.usd(f['now'])} ({f['pct']}% 할인) · {W.won(krw)}")
-        rows.append([f["name"], f"{W.usd(f['was'])} → {W.usd(f['now'])} · {f['pct']}% 할인 · {W.won(krw)}"])
-    lines += ["", "원화는 관부가세 포함, 배대지 배송비 제외 기준이에요.",
+        lines.append(f"{i}. {f['name']} {W.usd(f['now'])} ({f['pct']}% 할인) · 도착 {W.won(f['total'])}")
+        rows.append([f["name"], f"{W.usd(f['was'])} → {W.usd(f['now'])} · {f['pct']}% 할인 · 도착 {W.won(f['total'])}"])
+    lines += ["", "원화는 관부가세·배대지비까지 넣은 도착 예상이에요.",
               "가격·재고는 금방 바뀌니 결제 전에 한 번 더 확인하세요."]
     reply = "\n".join(f"{i}. {d.get('buy_url') or d.get('url')}" for i, (d, f) in enumerate(picks, 1))
     if any(d.get("buy_url") and d.get("buy_url") != d.get("url") for d, f in picks):
         reply = "일부 링크는 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다.\n" + reply
     card = {"kicker": f"{'브랜드' if typ == 'brand' else '스토어'} 스포트라이트 · {now:%m/%d}",
             "head": f"{html.escape(name)}<br><em>직구 딜 3</em>", "sub": "", "rows": rows,
-            "note": "원화는 관부가세 포함·배대지 배송비 제외 · 가격은 수시로 바뀌어요."}
+            "note": "원화는 관부가세·배대지비 포함 도착 예상 · 가격은 수시로 바뀌어요."}
     return {"id": f"P{now:%Y%m%d%H%M}", "type": "spotlight", "group": key, "text": "\n".join(lines)[:500],
             "reply": reply[:500], "card": card, "image": None, "label": f"스포트라이트 글({name})",
             "deals": [d.get("url") for d, f in picks], "buy": [d.get("buy_url") or d.get("url") for d, f in picks]}
