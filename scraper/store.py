@@ -119,6 +119,11 @@ CREATE TABLE IF NOT EXISTS tier_runs (
     tier       TEXT PRIMARY KEY,         -- T1/T2/T3/T4
     last_run   REAL                      -- epoch seconds
 );
+-- 워치리스트 순회가 마지막으로 들어간 사이트. 시간 예산에 걸리면 다음 회차는 그 뒤부터 돈다.
+CREATE TABLE IF NOT EXISTS watch_cursor (
+    tiers  TEXT PRIMARY KEY,
+    domain TEXT
+);
 -- 수집처별 회차 기록(설계 dealondo-landed-judge 구성 요소 2). 감시(check_health)가 읽는다.
 CREATE TABLE IF NOT EXISTS source_run (
     source     TEXT,
