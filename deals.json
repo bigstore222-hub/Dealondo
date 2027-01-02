@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T12:24:39.055298+00:00",
+  "generated_at": "2027-01-02T12:32:16.404593+00:00",
   "count": 336,
   "deals": [
     {
@@ -259,7 +259,7 @@
       "badge": "이력 부족",
       "obs_n": 16,
       "stock_signal": "Only 1 left",
-      "watch_at": "2027-01-02T11:52:20+00:00",
+      "watch_at": "2027-01-02T12:32:16+00:00",
       "title_kr": "빈스 스웨터",
       "id": "cb2fe0db61",
       "history": [
@@ -713,7 +713,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-02T12:24:39.055298+00:00",
+      "last_seen": "2027-01-02T12:32:16.404593+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1128,7 +1128,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T12:24:39.055298+00:00",
+      "last_seen": "2027-01-02T12:32:16.404593+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3931,7 +3931,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-01T18:36:34.106662+00:00",
-      "last_seen": "2027-01-02T12:24:39.055298+00:00",
+      "last_seen": "2027-01-02T12:32:16.404593+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -7431,7 +7431,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-02T07:17:54.616887+00:00",
-      "last_seen": "2027-01-02T12:24:39.055298+00:00",
+      "last_seen": "2027-01-02T12:32:16.404593+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -10866,7 +10866,7 @@
       "badge": "이력 부족",
       "obs_n": 20,
       "stock_signal": "",
-      "watch_at": "2027-01-02T10:24:45+00:00",
+      "watch_at": "2027-01-02T12:32:16+00:00",
       "title_kr": "마이클 코어스 여성용 앵클부츠",
       "id": "3e0094d636",
       "history": [
@@ -29201,7 +29201,7 @@
       "obs_n": 0,
       "watch_status": "sold_out",
       "stock_signal": "",
-      "watch_at": "2027-01-02T11:52:20+00:00",
+      "watch_at": "2027-01-02T12:32:16+00:00",
       "title_kr": "어그 코트",
       "id": "d7dc42e941",
       "history": [
@@ -29258,7 +29258,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T12:24:39.055298+00:00",
+      "last_seen": "2027-01-02T12:32:16.404593+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -29336,7 +29336,8 @@
       6,
       7,
       7,
-      12
+      12,
+      8
     ],
     "reddit": {
       "mode": "공개 검색(키 없음)",
@@ -29347,48 +29348,6 @@
       "at": "2027-01-02T12:24:11+00:00"
     },
     "sources": {
-      "watchlist:T1": {
-        "at": "2027-01-02T12:22:22+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "slickdeals_rss": {
-        "at": "2027-01-02T12:22:33+00:00",
-        "ok": true,
-        "n": 49,
-        "err": ""
-      },
-      "email:sd_alert": {
-        "at": "2027-01-02T12:22:53+00:00",
-        "ok": true,
-        "n": 127,
-        "err": ""
-      },
-      "email:gmail": {
-        "at": "2027-01-02T12:24:04+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "email:naver": {
-        "at": "2027-01-02T12:24:08+00:00",
-        "ok": true,
-        "n": 0,
-        "err": ""
-      },
-      "laptop:slickdeals_front": {
-        "at": "2027-01-02T12:04:41+00:00",
-        "ok": true,
-        "n": 437,
-        "err": ""
-      },
-      "laptop:slickdeals_hot": {
-        "at": "2027-01-02T12:04:42+00:00",
-        "ok": true,
-        "n": 6,
-        "err": ""
-      },
       "watchlist:T2": {
         "at": "2027-01-02T11:53:08+00:00",
         "ok": true,
@@ -29419,6 +29378,36 @@
         "n": 0,
         "err": "idle"
       },
+      "watchlist:T1": {
+        "at": "2027-01-02T12:22:22+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "slickdeals_rss": {
+        "at": "2027-01-02T12:22:33+00:00",
+        "ok": true,
+        "n": 49,
+        "err": ""
+      },
+      "email:sd_alert": {
+        "at": "2027-01-02T12:22:53+00:00",
+        "ok": true,
+        "n": 127,
+        "err": ""
+      },
+      "email:gmail": {
+        "at": "2027-01-02T12:24:04+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
+      "email:naver": {
+        "at": "2027-01-02T12:24:08+00:00",
+        "ok": true,
+        "n": 0,
+        "err": ""
+      },
       "watchlist:T3": {
         "at": "2027-01-02T10:41:04+00:00",
         "ok": true,
@@ -29441,6 +29430,18 @@
         "at": "2027-01-02T12:04:07+00:00",
         "ok": true,
         "n": 62,
+        "err": ""
+      },
+      "laptop:slickdeals_front": {
+        "at": "2027-01-02T12:04:41+00:00",
+        "ok": true,
+        "n": 437,
+        "err": ""
+      },
+      "laptop:slickdeals_hot": {
+        "at": "2027-01-02T12:04:42+00:00",
+        "ok": true,
+        "n": 6,
         "err": ""
       },
       "watchlist:T4": {
