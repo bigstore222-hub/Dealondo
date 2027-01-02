@@ -1402,6 +1402,29 @@ RENDER_FALLBACK_CAP = int(os.environ.get("RADAR_RENDER_FALLBACK_CAP", "12"))
 SITE_BUDGET_SEC = int(os.environ.get("RADAR_SITE_BUDGET_SEC", "50"))
 
 
+def _resume_after(sites: list, last: str) -> list:
+    """지난 회차에 마지막으로 들어간 사이트 다음부터 한 바퀴. 기록이 없거나 목록에서 빠졌으면 처음부터."""
+    cut = next((i + 1 for i, s in enumerate(sites) if s.domain == last), 0)
+    return sites[cut:] + sites[:cut]
+
+
+def _watch_cursor(key: str, domain: str | None = None) -> str:
+    """domain 을 주면 저장, 없으면 읽기. DB 문제로 수집이 멈추면 안 되므로 실패는 알리고 넘어간다."""
+    try:
+        import contextlib
+        import store
+        with contextlib.closing(store.connect(store.DB_PATH)) as con:
+            if domain:
+                with con:
+                    con.execute("INSERT OR REPLACE INTO watch_cursor(tiers, domain) VALUES (?,?)", (key, domain))
+                return domain
+            row = con.execute("SELECT domain FROM watch_cursor WHERE tiers=?", (key,)).fetchone()
+            return row[0] if row else ""
+    except Exception as e:
+        print(f"[watchlist] 순회 위치 {'저장' if domain else '읽기'} 실패: {type(e).__name__}: {e}")
+        return ""
+
+
 def fetch_watchlist(tiers: tuple[str, ...] = ("T1", "T2"),
                     max_sites: int | None = None) -> list[Deal]:
     """워치리스트에서 직접 크롤 가능한 사이트를 순회하며 세일 페이지를 감시."""
@@ -1414,6 +1437,9 @@ def fetch_watchlist(tiers: tuple[str, ...] = ("T1", "T2"),
     #  둘 다 돌리면 렌더 예산만 낭비하고 같은 딜이 두 경로로 중복 수집된다.)
     if os.environ.get("WOOT_API_KEY"):
         sites = [s for s in sites if s.domain != "woot.com"]
+    # 항상 처음부터 돌면 시간 예산 뒤쪽 사이트는 영영 차례가 오지 않는다 → 지난번에 멈춘 곳부터
+    cursor_key = ",".join(tiers)
+    sites = _resume_after(sites, _watch_cursor(cursor_key))
     if max_sites:
         sites = sites[:max_sites]
 
@@ -1430,6 +1456,8 @@ def fetch_watchlist(tiers: tuple[str, ...] = ("T1", "T2"),
         # 사이트 진입 시 미리 한 줄 찍어 화면이 살아있게 한다.
         # 렌더링 사이트는 응답에 시간이 걸려, 이게 없으면 멈춘 것처럼 보인다.
         print(f"[{site.tier}] ({i}/{total}) {site.name} 확인 중...", flush=True)
+        # 들어갈 때 기록한다: 이 사이트에서 시간 상한으로 프로세스가 죽어도 다음 회차는 그 뒤부터
+        _watch_cursor(cursor_key, site.domain)
         parser = PARSERS.get(site.domain)
         got_site = 0
         # 후보 주소를 다 실패하면 한 줄로만 보고한다.
