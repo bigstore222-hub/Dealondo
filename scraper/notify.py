@@ -85,9 +85,14 @@ def brand_label(d, with_rest: bool = True, maxlen: int = 46) -> str:
     return head
 
 
+def _store(d) -> str:
+    import threads_deal                          # 수집기 내부 이름 대신 판매처 이름
+    return threads_deal.store_name({"source": d.source, "store_name": getattr(d, "store_name", None)})
+
+
 def format_deal(d) -> str:
     icon = URGENCY_ICON.get(d.urgency, "")
-    lines = [f"{icon} <b>{_esc(d.urgency)}</b>  ·  {d.score}점  ·  {_esc(d.source)}"]
+    lines = [f"{icon} <b>{_esc(d.urgency)}</b>  ·  {d.score}점  ·  {_esc(_store(d))}"]
 
     # 브랜드를 앞세워 도드라지게(티어 배지 포함). 제목은 그 뒤에 이어붙는다.
     # maxlen을 상품명 최대 길이(파서 title[:120]/[:140])보다 넉넉히 잡아
