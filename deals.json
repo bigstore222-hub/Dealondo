@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:45:25.128898+00:00",
+  "generated_at": "2027-01-02T14:52:16.981632+00:00",
   "count": 338,
   "deals": [
     {
@@ -712,7 +712,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-27T05:57:48.185586+00:00",
-      "last_seen": "2027-01-02T14:45:25.128898+00:00",
+      "last_seen": "2027-01-02T14:52:16.981632+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -1028,7 +1028,7 @@
       "reject_reason": "",
       "urgency": "FLASH",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T14:45:25.128898+00:00",
+      "last_seen": "2027-01-02T14:52:16.981632+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -3912,7 +3912,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-01T18:36:34.106662+00:00",
-      "last_seen": "2027-01-02T14:45:25.128898+00:00",
+      "last_seen": "2027-01-02T14:52:16.981632+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -4967,7 +4967,7 @@
       "badge": "이력 부족",
       "obs_n": 4,
       "stock_signal": "Only 2 left",
-      "watch_at": "2027-01-02T12:45:26+00:00",
+      "watch_at": "2027-01-02T14:52:17+00:00",
       "title_kr": "빈스 카무토 나시",
       "id": "ce8668fa20",
       "history": [
@@ -6409,7 +6409,7 @@
       "badge": "이력 부족",
       "obs_n": 3,
       "stock_signal": "",
-      "watch_at": "2027-01-02T12:45:26+00:00",
+      "watch_at": "2027-01-02T14:52:17+00:00",
       "title_kr": "마이클 코어스 남성용 블레이저",
       "id": "123035ea94",
       "history": [
@@ -6727,7 +6727,7 @@
       "reject_reason": "",
       "urgency": "HOT",
       "detected_at": "2027-01-02T07:17:54.616887+00:00",
-      "last_seen": "2027-01-02T14:45:25.128898+00:00",
+      "last_seen": "2027-01-02T14:52:16.981632+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -6840,7 +6840,7 @@
       "obs_n": 25,
       "variant_count": 2,
       "stock_signal": "",
-      "watch_at": "2027-01-02T12:48:38+00:00",
+      "watch_at": "2027-01-02T14:52:17+00:00",
       "title_kr": "캘빈클라인 남성용 수트 재킷",
       "id": "7a9d00f860",
       "history": [
@@ -29212,7 +29212,7 @@
       "reject_reason": "H4: 품절",
       "urgency": "STEADY",
       "detected_at": "2026-12-31T17:26:48.681534+00:00",
-      "last_seen": "2027-01-02T14:45:25.128898+00:00",
+      "last_seen": "2027-01-02T14:52:16.981632+00:00",
       "posted_at": "",
       "signals": {
         "editor_pick": true
@@ -29290,6 +29290,7 @@
       12,
       8,
       6,
+      7,
       7
     ],
     "reddit": {
@@ -29301,6 +29302,12 @@
       "at": "2027-01-02T14:45:02+00:00"
     },
     "sources": {
+      "watchlist:T4": {
+        "at": "2027-01-02T09:27:04+00:00",
+        "ok": true,
+        "n": 53,
+        "err": ""
+      },
       "watchlist:T1": {
         "at": "2027-01-02T14:42:21+00:00",
         "ok": true,
@@ -29329,18 +29336,6 @@
         "at": "2027-01-02T14:44:17+00:00",
         "ok": true,
         "n": 0,
-        "err": ""
-      },
-      "laptop:slickdeals_front": {
-        "at": "2027-01-02T14:44:54+00:00",
-        "ok": true,
-        "n": 444,
-        "err": ""
-      },
-      "watchlist:T4": {
-        "at": "2027-01-02T09:27:04+00:00",
-        "ok": true,
-        "n": 53,
         "err": ""
       },
       "watchlist:T3": {
@@ -29395,6 +29390,12 @@
         "at": "2027-01-02T14:44:20+00:00",
         "ok": true,
         "n": 64,
+        "err": ""
+      },
+      "laptop:slickdeals_front": {
+        "at": "2027-01-02T14:44:54+00:00",
+        "ok": true,
+        "n": 444,
         "err": ""
       },
       "laptop:slickdeals_hot": {
